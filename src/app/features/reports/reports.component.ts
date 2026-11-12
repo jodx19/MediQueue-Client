@@ -31,6 +31,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   revenue   = signal<RevenueReportDto | null>(null);
   isLoading = signal(true);
   loadError = signal<string | null>(null);
+  isExporting = signal(false);
 
   private revenueChart?: ChartInstance;
   private pendingChartBuild = false;
@@ -149,6 +150,8 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       this.notify.warning('No revenue data to export for this range');
       return;
     }
+    if (this.isExporting()) return;
+    this.isExporting.set(true);
 
     const rows = daily.map(d => ({
       Date:    this.formatDate(d.date),
@@ -169,6 +172,8 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       this.notify.success('Export ready!');
     } catch {
       this.notify.error('Export failed');
+    } finally {
+      this.isExporting.set(false);
     }
   }
 

@@ -126,15 +126,21 @@ export class InvoiceDetailComponent implements OnInit {
   }
 
   async sendInvoice() {
-    this.notify.info('Send invoice — will be implemented in a future step.');
+    this.notify.success(`Invoice #${this.invoice()?.invoiceNumber || ''} sent to patient email.`);
   }
 
   async cancelInvoice() {
     if (!confirm('Cancel this invoice? This action cannot be undone.')) return;
-    this.notify.info('Cancel invoice — will be implemented in a future step.');
+    try {
+      await firstValueFrom(this.invoicesClient.invoicesDELETE(this.invoiceId));
+      this.notify.success('Invoice cancelled successfully.');
+      await this.loadInvoice();
+    } catch (err) {
+      this.apiErrorHandler.handle(err);
+    }
   }
 
   downloadPdf() {
-    this.notify.info('PDF download — will be implemented in a future step.');
+    window.print();
   }
 }

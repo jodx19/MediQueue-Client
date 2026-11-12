@@ -6,7 +6,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
 import {
   DoctorsClient, DoctorDto, WorkingShiftDto,
-  AddWorkingShiftCommand, DayOfWeek,
+  AddWorkingShiftCommand, UpdateDoctorCommand, DayOfWeek,
 } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
 import { LoadingSkeletonComponent } from '../../../shared/components/loading-skeleton/loading-skeleton.component';
@@ -67,6 +67,17 @@ export class DoctorDetailComponent implements OnInit {
   showAddShift        = signal(false);
   deleteTarget        = signal<DayOfWeek | null>(null);
   readonly dayLabels  = DAY_LABELS;
+
+  // ── Edit-profile state ────────────────────────────────────────────────
+  // Persisted via doctorsPUT(id, UpdateDoctorCommand): consultation fee,
+  // follow-up fee and availability. Name/specialty/license are identity
+  // fields managed by the backend, so they are not editable here.
+  isEditing  = signal(false);
+  editForm = {
+    consultationFee: 0,
+    followUpFee:     0,
+    isAvailable:     true,
+  };
 
   // ── Add-shift form ────────────────────────────────────────────────────
   newShift = {
@@ -163,6 +174,50 @@ export class DoctorDetailComponent implements OnInit {
       await this.loadShifts();
     } catch (err: any) {
       this.notify.error(err?.error?.detail ?? 'Failed to remove shift');
+    } finally {
+      this.isSubmitting.set(false);
+    }
+  }
+
+  // ── Edit profile ─────────────────────────────────────────────────────
+  startEdit() {
+    const d = this.doctor();
+    if (!d) return;
+    this.editForm = {
+      consultationFee: d.consultationFee ?? 0,
+      followUpFee:     d.followUpFee ?? 0,
+      isAvailable:     d.isAvailable ?? true,
+    };
+    this.isEditing.set(true);
+  }
+
+  cancelEdit() {
+    this.isEditing.set(false);
+  }
+
+  async saveProfile() {
+    if (!this.doctorId) return;
+    if (this.editForm.consultationFee == null || this.editForm.consultationFee < 0 ||
+        this.editForm.followUpFee == null || this.editForm.followUpFee < 0) {
+      this.notify.error('Fees must be non-negative numbers');
+      return;
+    }
+    this.isSubmitting.set(true);
+    try {
+      await firstValueFrom(this.doctorsClient.doctorsPUT(
+        this.doctorId,
+        new UpdateDoctorCommand({
+          consultationFee: this.editForm.consultationFee,
+          followUpFee:     this.editForm.followUpFee,
+          isAvailable:     this.editForm.isAvailable,
+        }),
+      ));
+      this.notify.success('Doctor profile updated');
+      this.isEditing.set(false);
+      const result = await firstValueFrom(this.doctorsClient.doctorsGET2(this.doctorId));
+      this.doctor.set(result);
+    } catch (err: any) {
+      this.notify.error(err?.error?.detail ?? 'Failed to update profile');
     } finally {
       this.isSubmitting.set(false);
     }

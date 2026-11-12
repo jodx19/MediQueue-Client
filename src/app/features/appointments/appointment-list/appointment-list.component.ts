@@ -1,14 +1,11 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
 import {
   AppointmentsClient, AppointmentListItemDto,
-  PatientsClient, DoctorsClient,
-  BookAppointmentCommand, VisitType, AppointmentPriority,
-  CancelAppointmentCommand, PatientSummaryDto, DoctorSummaryDto,
+  CancelAppointmentCommand,
   ClinicalVisitsClient
 } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
@@ -21,13 +18,11 @@ const PAGE_SIZE = 20;
 @Component({
   selector: 'app-appointment-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule, PaginationComponent],
+  imports: [CommonModule, RouterLink, LucideAngularModule, PaginationComponent],
   templateUrl: './appointment-list.component.html',
 })
 export class AppointmentListComponent implements OnInit {
   private readonly appointmentsClient = inject(AppointmentsClient);
-  private readonly patientsClient     = inject(PatientsClient);
-  private readonly doctorsClient      = inject(DoctorsClient);
   private readonly visitsClient       = inject(ClinicalVisitsClient);
   private readonly notify             = inject(NotificationService);
   public  readonly router             = inject(Router);
@@ -37,29 +32,17 @@ export class AppointmentListComponent implements OnInit {
   page         = signal(1);
   total        = signal(0);
   activeFilter = signal<FilterTab>('today');
-  showModal    = signal(false);
 
   readonly appointments = computed(() => {
     const start = (this.page() - 1) * PAGE_SIZE;
     return this.allAppointments().slice(start, start + PAGE_SIZE);
   });
 
-  // Modal state
-  modalLoading    = signal(false);
-  patientSearch   = signal('');
-  patientResults  = signal<PatientSummaryDto[]>([]);
-  selectedPatient = signal<PatientSummaryDto | null>(null);
-  doctors         = signal<DoctorSummaryDto[]>([]);
-  bookForm = {
-    doctorId:    '',
-    scheduledAt: '',
-    reason:      '',
-    priority:    AppointmentPriority._1,
-  };
+  // Booking is unified on the dedicated /appointments/book route
+  // (single source of truth — no inline modal here).
 
   async ngOnInit() {
     await this.loadToday();
-    await this.loadDoctors();
   }
 
   async loadToday() {
@@ -98,52 +81,8 @@ export class AppointmentListComponent implements OnInit {
     this.page.set(newPage);
   }
 
-  private async loadDoctors() {
-    try {
-      const data = await firstValueFrom(this.doctorsClient.doctorsGET(1, 100));
-      this.doctors.set(data?.items ?? []);
-    } catch { /* silent */ }
-  }
-
-  async searchPatients(event: Event) {
-    const q = (event.target as HTMLInputElement).value;
-    this.patientSearch.set(q);
-    if (q.length < 2) { this.patientResults.set([]); return; }
-    try {
-      const res = await firstValueFrom(this.patientsClient.search(q, 1, 10));
-      this.patientResults.set(res?.items ?? []);
-    } catch { /* silent */ }
-  }
-
-  selectPatient(p: PatientSummaryDto) {
-    this.selectedPatient.set(p);
-    this.patientSearch.set(p.fullName ?? '');
-    this.patientResults.set([]);
-  }
-
-  async bookAppointment() {
-    if (!this.selectedPatient() || !this.bookForm.doctorId || !this.bookForm.scheduledAt) {
-      this.notify.error('Please fill all required fields');
-      return;
-    }
-    this.modalLoading.set(true);
-    try {
-      await firstValueFrom(this.appointmentsClient.appointmentsPOST(new BookAppointmentCommand({
-        patientId:   this.selectedPatient()!.id!,
-        doctorId:    this.bookForm.doctorId,
-        scheduledAt: new Date(this.bookForm.scheduledAt),
-        visitType:   VisitType._1,
-        priority:    this.bookForm.priority,
-        chiefComplaint: this.bookForm.reason,
-      })));
-      this.notify.success('Appointment booked successfully!');
-      this.showModal.set(false);
-      await this.loadToday();
-    } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Booking failed');
-    } finally {
-      this.modalLoading.set(false);
-    }
+  bookAppointment() {
+    this.router.navigate(['/appointments/book']);
   }
 
   async cancelAppt(id: string) {

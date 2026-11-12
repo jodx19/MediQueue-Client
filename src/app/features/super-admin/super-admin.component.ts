@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
@@ -28,6 +28,15 @@ export class SuperAdminComponent implements OnInit {
   staffList = signal<any[]>([]);
   isLoading = signal(false);
   isModalOpen = signal(false);
+
+  // ── Real counts derived from the loaded staff list ────────────────────
+  readonly totalStaffCount  = computed(() => this.staffList().length);
+  readonly activeStaffCount = computed(() =>
+    this.staffList().filter(s => s.status === 'Active').length);
+  readonly doctorsCount     = computed(() =>
+    this.staffList().filter(s => s.role === 'Doctor').length);
+  readonly adminsCount      = computed(() =>
+    this.staffList().filter(s => s.role === 'Admin').length);
   
   newStaff = {
     firstName: '',

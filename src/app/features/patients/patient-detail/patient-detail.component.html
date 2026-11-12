@@ -70,7 +70,7 @@
 
       <!-- Actions -->
       <div class="mq-card p-5 space-y-2.5">
-        <button (click)="router.navigate(['/appointments'], {queryParams:{patientId:patient()!.id}})"
+        <button (click)="router.navigate(['/appointments/book'], {queryParams:{patientId:patient()!.id}})"
                 class="btn-primary w-full">
           <lucide-icon name="calendar-plus" [size]="15"/>
           Book Appointment

@@ -74,12 +74,12 @@
           <div class="space-y-4">
             <div class="grid grid-cols-2 gap-3">
               <div class="bg-mq-navy/50 p-3 rounded-xl border border-mq-700/50">
-                <p class="text-[9px] text-mq-s400 uppercase font-bold mb-1">Age</p>
-                <p class="text-white font-medium">32 Years</p>
+                <p class="text-[9px] text-mq-s400 uppercase font-bold mb-1">Blood Type</p>
+                <p class="text-white font-medium">{{ visit()?.bloodType || 'Unknown' }}</p>
               </div>
               <div class="bg-mq-navy/50 p-3 rounded-xl border border-mq-700/50">
-                <p class="text-[9px] text-mq-s400 uppercase font-bold mb-1">Gender</p>
-                <p class="text-white font-medium">Male</p>
+                <p class="text-[9px] text-mq-s400 uppercase font-bold mb-1">MRN</p>
+                <p class="text-white font-medium font-mono text-xs">{{ visit()?.patientMrn || '—' }}</p>
               </div>
             </div>
             <div class="bg-rose-500/5 p-4 rounded-xl border border-rose-500/20">
@@ -97,6 +97,19 @@
                 <p class="text-mq-s600 text-[11px] italic">No known allergies</p>
               }
             </div>
+            @if (visit()?.chronicConditions?.length) {
+              <div class="bg-amber-500/5 p-4 rounded-xl border border-amber-500/20">
+                <p class="text-[9px] text-amber-400 uppercase font-bold mb-2 flex items-center gap-2">
+                  <lucide-icon name="activity" size="12"></lucide-icon>
+                  Chronic Conditions
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  @for (c of visit()?.chronicConditions; track c) {
+                    <span class="px-2 py-1 rounded-md bg-amber-500/10 text-amber-400 text-[10px] font-bold">{{ c }}</span>
+                  }
+                </div>
+              </div>
+            }
           </div>
         </div>
 

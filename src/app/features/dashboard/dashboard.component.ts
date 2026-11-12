@@ -62,9 +62,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   stats = signal<ClinicStatsDto | null>(null);
   todayAppointments = signal<AppointmentListItemDto[]>([]);
   
-  // Real-time Simulation
-  readonly liveRevenue = signal(0);
-  private revenueInterval: any;
+  // Live revenue derived from real API stats — updated on InvoicePaid SignalR event
+  readonly liveRevenue = computed(() => this.stats()?.revenueMonthToDate ?? 0);
 
   constructor() {
     // Listen for real-time InvoicePaid events to update dashboard stats
@@ -132,18 +131,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.refreshStats();
     this.loadAppointments();
-    
-    // Simulate real-time data updates
-    this.revenueInterval = setInterval(() => {
-      this.revenueBars.update(bars => {
-        const newBars = [...bars.slice(1), Math.floor(Math.random() * 60) + 30];
-        return newBars;
-      });
-    }, 5000);
   }
 
   ngOnDestroy() {
-    if (this.revenueInterval) clearInterval(this.revenueInterval);
+    // No interval to clean up — liveRevenue is now a computed signal from real stats
   }
 
   async refreshStats() {

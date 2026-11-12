@@ -52,7 +52,9 @@
             </div>
           </div>
           <div class="flex items-center gap-3">
-            <span class="badge-info">Status {{ appt.status }}</span>
+            <span class="badge" [ngClass]="getStatusBadgeClass(appt.status)">
+              {{ getStatusLabel(appt.status) }}
+            </span>
             <button type="button" class="btn-primary flex items-center gap-2" (click)="startVisit(appt)">
               <lucide-icon name="Play" class="h-4 w-4" />
               Start visit

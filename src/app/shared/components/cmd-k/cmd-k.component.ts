@@ -63,11 +63,11 @@ interface CmdItem {
           <!-- Footer hints -->
           <div class="flex items-center gap-4 px-5 py-3 border-t border-mq-700 bg-mq-850">
             <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
-              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">??</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">↑↓</kbd>
               Navigate
             </span>
             <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
-              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">?</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">↵</kbd>
               Open
             </span>
             <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
@@ -97,6 +97,8 @@ export class CmdKComponent {
     { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', route: '/dashboard', keywords: 'home overview stats' },
     { id: 'patients', label: 'Patients', icon: 'users', route: '/patients', keywords: 'list directory register' },
     { id: 'appointments', label: 'Appointments', icon: 'calendar', route: '/appointments', keywords: 'schedule booking visits' },
+    { id: 'book-appointment', label: 'Book Appointment', icon: 'calendar-plus', route: '/appointments/book', keywords: 'new appointment schedule slot' },
+    { id: 'clinical-visits', label: 'Clinical Visits', icon: 'file-text', route: '/clinical-visits', keywords: 'consultations encounters history' },
     { id: 'invoices', label: 'Invoices', icon: 'receipt', route: '/invoices', keywords: 'billing payments revenue' },
     { id: 'invoices-create', label: 'Create Invoice', icon: 'file-plus', route: '/invoices/create', keywords: 'new bill charge' },
     { id: 'revenue', label: 'Revenue Report', icon: 'bar-chart-3', route: '/invoices/revenue', keywords: 'earnings analytics' },
@@ -105,6 +107,7 @@ export class CmdKComponent {
     { id: 'reports', label: 'Reports & Analytics', icon: 'bar-chart-4', route: '/reports', keywords: 'statistics insights data' },
     { id: 'settings', label: 'Settings', icon: 'settings', route: '/settings', keywords: 'configuration preferences' },
     { id: 'super-admin', label: 'Staff Management', icon: 'shield', route: '/super-admin', keywords: 'admin users roles' },
+    { id: 'tenants', label: 'Tenant Management', icon: 'building-2', route: '/super-admin/tenants', keywords: 'clinics subscriptions saas' },
   ];
 
   @HostListener('document:keydown', ['$event'])

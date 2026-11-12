@@ -1,5 +1,7 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
 import { TenantsClient, TenantDto } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
@@ -8,80 +10,153 @@ import { ApiErrorHandlerService } from '../../../core/services/api-error-handler
 @Component({
   selector: 'app-tenant-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
-    <div class="p-6">
-      <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold">إدارة العيادات (Tenants)</h1>
+    <div class="space-y-6">
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white tracking-tight">إدارة العيادات المشتركة</h2>
+          <p class="text-mq-s400 text-sm mt-1">{{ tenants().length }} عيادة مسجلة على المنصة</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <lucide-icon name="search" class="absolute right-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none" [size]="15"/>
+            <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="filterTenants()"
+                   placeholder="بحث بالاسم أو الرابط..."
+                   class="mq-input !pr-10 !w-56 text-sm" />
+          </div>
+          <button (click)="loadTenants()" class="btn-ghost !py-2 !px-3 flex items-center gap-2 text-xs">
+            <lucide-icon name="refresh-cw" [size]="14" [class.animate-spin]="isLoading()"/>
+          </button>
+        </div>
       </div>
 
-      <div class="bg-white rounded-lg shadow overflow-hidden">
-        @if (isLoading()) {
-          <div class="p-8 text-center text-gray-500">جاري تحميل البيانات...</div>
-        } @else if (tenants().length === 0) {
-          <div class="p-8 text-center text-gray-500">لا توجد عيادات مسجلة حالياً</div>
-        } @else {
-          <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">العيادة</th>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الرابط</th>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المدير</th>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الباقة</th>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الانتهاء</th>
-                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody class="bg-white divide-y divide-gray-200">
-                @for (tenant of tenants(); track tenant.id!) {
-                  <tr>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <div class="text-sm font-medium text-gray-900">{{ tenant.name }}</div>
-                      <div class="text-xs text-gray-500">{{ tenant.createdAt | date:'shortDate' }}</div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <a [href]="'https://' + tenant.subdomain + '.mediqueue.com'" target="_blank" class="text-sm text-blue-600 hover:underline" dir="ltr">
-                        {{ tenant.subdomain }}.mediqueue.com
-                      </a>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <div class="text-sm text-gray-900">{{ tenant.adminEmail }}</div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                        {{ tenant.plan }}
-                      </span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                      @if (tenant.isActive) {
-                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">نشط</span>
-                      } @else {
-                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">موقوف</span>
-                      }
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      @if (tenant.subscriptionEndsAt) {
-                        <div class="text-green-600">اشتراك: {{ tenant.subscriptionEndsAt | date:'shortDate' }}</div>
-                      } @else {
-                        <div class="text-orange-600">تجريبي: {{ tenant.trialEndsAt | date:'shortDate' }}</div>
-                      }
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                      @if (tenant.isActive) {
-                        <button (click)="suspendTenant(tenant.id!)" class="text-red-600 hover:text-red-900 ml-4">إيقاف</button>
-                      } @else {
-                        <button (click)="activateTenant(tenant.id!)" class="text-green-600 hover:text-green-900">تفعيل</button>
-                      }
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        }
+      <!-- Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="mq-card p-4 border-l-4 border-emerald-500">
+          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">العيادات النشطة</p>
+          <p class="text-2xl font-black text-emerald-400">{{ activeCount() }}</p>
+        </div>
+        <div class="mq-card p-4 border-l-4 border-amber-500">
+          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">عيادات تجريبية</p>
+          <p class="text-2xl font-black text-amber-400">{{ trialCount() }}</p>
+        </div>
+        <div class="mq-card p-4 border-l-4 border-rose-500">
+          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">موقوفة</p>
+          <p class="text-2xl font-black text-rose-400">{{ suspendedCount() }}</p>
+        </div>
       </div>
+
+      <!-- Loading Skeleton -->
+      @if (isLoading()) {
+        <div class="space-y-2">
+          @for (i of [1,2,3,4]; track i) {
+            <div class="h-16 rounded-xl bg-mq-800/60 animate-pulse"></div>
+          }
+        </div>
+      }
+
+      <!-- Empty State -->
+      @else if (filtered().length === 0) {
+        <div class="mq-card py-16 text-center">
+          <lucide-icon name="building-2" class="text-mq-s500 mx-auto mb-3" [size]="40"/>
+          <p class="text-white font-semibold">لا توجد عيادات مطابقة</p>
+          <p class="text-mq-s400 text-sm mt-1">{{ searchQuery ? 'جرب كلمات بحث مختلفة' : 'لم يتم تسجيل أي عيادة بعد' }}</p>
+        </div>
+      }
+
+      <!-- Table -->
+      @else {
+        <div class="mq-card overflow-hidden">
+          <table class="mq-table w-full">
+            <thead>
+              <tr>
+                <th class="mq-th text-right">العيادة</th>
+                <th class="mq-th text-right hidden md:table-cell">الرابط</th>
+                <th class="mq-th text-right hidden lg:table-cell">المدير</th>
+                <th class="mq-th text-right">الباقة</th>
+                <th class="mq-th text-right">الحالة</th>
+                <th class="mq-th text-right hidden lg:table-cell">الاشتراك</th>
+                <th class="mq-th text-right w-24">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (tenant of filtered(); track tenant.id!) {
+                <tr class="mq-tr">
+                  <!-- Name -->
+                  <td class="mq-td">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mq-teal to-emerald-600
+                                  flex items-center justify-center text-white font-black text-sm flex-shrink-0">
+                        {{ (tenant.name || 'C')[0].toUpperCase() }}
+                      </div>
+                      <div>
+                        <p class="text-white font-semibold text-sm">{{ tenant.name }}</p>
+                        <p class="text-mq-s500 text-[11px] font-mono">{{ tenant.createdAt | date:'mediumDate' }}</p>
+                      </div>
+                    </div>
+                  </td>
+
+                  <!-- Subdomain -->
+                  <td class="mq-td hidden md:table-cell">
+                    <a [href]="'https://' + tenant.subdomain + '.mediqueue.com'" target="_blank"
+                       class="text-mq-teal-400 hover:text-mq-teal-300 text-xs font-mono hover:underline flex items-center gap-1" dir="ltr">
+                      {{ tenant.subdomain }}.mediqueue.com
+                      <lucide-icon name="external-link" [size]="11"/>
+                    </a>
+                  </td>
+
+                  <!-- Admin Email -->
+                  <td class="mq-td hidden lg:table-cell text-mq-s300 text-xs">{{ tenant.adminEmail }}</td>
+
+                  <!-- Plan Badge -->
+                  <td class="mq-td">
+                    <span [class]="planBadge(tenant.plan)" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold">
+                      {{ tenant.plan }}
+                    </span>
+                  </td>
+
+                  <!-- Status -->
+                  <td class="mq-td">
+                    @if (tenant.isActive) {
+                      <span class="badge-success text-[11px]">نشط</span>
+                    } @else {
+                      <span class="badge-danger text-[11px]">موقوف</span>
+                    }
+                  </td>
+
+                  <!-- Subscription -->
+                  <td class="mq-td hidden lg:table-cell text-xs">
+                    @if (tenant.subscriptionEndsAt) {
+                      <span class="text-emerald-400">اشتراك حتى: {{ tenant.subscriptionEndsAt | date:'shortDate' }}</span>
+                    } @else {
+                      <span class="text-amber-400">تجريبي حتى: {{ tenant.trialEndsAt | date:'shortDate' }}</span>
+                    }
+                  </td>
+
+                  <!-- Actions -->
+                  <td class="mq-td">
+                    @if (tenant.isActive) {
+                      <button (click)="suspendTenant(tenant.id!)"
+                              class="btn-danger !py-1.5 !px-3 !text-xs flex items-center gap-1.5">
+                        <lucide-icon name="pause-circle" [size]="12"/>
+                        إيقاف
+                      </button>
+                    } @else {
+                      <button (click)="activateTenant(tenant.id!)"
+                              class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
+                        <lucide-icon name="play-circle" [size]="12"/>
+                        تفعيل
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
     </div>
   `
 })
@@ -92,6 +167,16 @@ export class TenantListComponent implements OnInit {
 
   tenants = signal<TenantDto[]>([]);
   isLoading = signal(true);
+  searchQuery = '';
+  filteredTenants = signal<TenantDto[]>([]);
+
+  filtered = computed(() => this.filteredTenants().length > 0 || this.searchQuery
+    ? this.filteredTenants()
+    : this.tenants());
+
+  activeCount = computed(() => this.tenants().filter(t => t.isActive && !t.trialEndsAt).length);
+  trialCount = computed(() => this.tenants().filter(t => t.trialEndsAt).length);
+  suspendedCount = computed(() => this.tenants().filter(t => !t.isActive).length);
 
   ngOnInit() {
     this.loadTenants();
@@ -102,11 +187,34 @@ export class TenantListComponent implements OnInit {
     try {
       const response = await firstValueFrom(this.tenantsClient.tenants());
       this.tenants.set(response || []);
+      this.filteredTenants.set(response || []);
     } catch (err) {
       this.apiErrorHandler.handle(err);
     } finally {
       this.isLoading.set(false);
     }
+  }
+
+  filterTenants() {
+    if (!this.searchQuery.trim()) {
+      this.filteredTenants.set(this.tenants());
+      return;
+    }
+    const q = this.searchQuery.toLowerCase();
+    this.filteredTenants.set(
+      this.tenants().filter(t =>
+        t.name?.toLowerCase().includes(q) ||
+        t.subdomain?.toLowerCase().includes(q) ||
+        t.adminEmail?.toLowerCase().includes(q)
+      )
+    );
+  }
+
+  planBadge(plan: any): string {
+    const p = String(plan || '').toLowerCase();
+    if (p.includes('3') || p.toLowerCase() === 'enterprise') return 'bg-purple-500/15 text-purple-300 border border-purple-500/30';
+    if (p.includes('2') || p.toLowerCase() === 'pro') return 'bg-mq-teal/15 text-mq-teal-300 border border-mq-teal/30';
+    return 'bg-mq-800 text-mq-s300 border border-mq-700';
   }
 
   async suspendTenant(id: string) {

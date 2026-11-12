@@ -35,8 +35,13 @@ export class SignalRService {
       const stored = localStorage.getItem('mediqueue_notifications');
       if (stored) {
         const parsed = JSON.parse(stored);
-        this.notificationsList.set(parsed);
-        const unreadCount = parsed.filter((n: any) => !n.read).length;
+        // Ensure timestamp is always a proper Date string (parse + re-serialize)
+        const hydrated: NotificationItem[] = parsed.map((n: any) => ({
+          ...n,
+          timestamp: n.timestamp ? new Date(n.timestamp).toISOString() : new Date().toISOString(),
+        }));
+        this.notificationsList.set(hydrated);
+        const unreadCount = hydrated.filter(n => !n.read).length;
         this.notificationCount.set(unreadCount);
       }
     } catch (e) {

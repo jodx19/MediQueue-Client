@@ -85,4 +85,24 @@ export class MyQueueComponent implements OnInit {
       this.apiErrorHandler.handle(err);
     }
   }
+
+  getStatusLabel(status: any): string {
+    const s = String(status);
+    if (s === '1' || s === 'Scheduled') return 'Scheduled';
+    if (s === '2' || s === 'CheckedIn') return 'Checked In';
+    if (s === '3' || s === 'InSession') return 'In Session';
+    if (s === '4' || s === 'Completed') return 'Completed';
+    if (s === '5' || s === 'Cancelled') return 'Cancelled';
+    if (s === '6' || s === 'NoShow') return 'No Show';
+    return s || 'Scheduled';
+  }
+
+  getStatusBadgeClass(status: any): string {
+    const s = String(status);
+    if (s === '2' || s === 'CheckedIn') return 'badge-warning';
+    if (s === '3' || s === 'InSession') return 'badge-info animate-pulse';
+    if (s === '4' || s === 'Completed') return 'badge-success';
+    if (s === '5' || s === 'Cancelled' || s === '6' || s === 'NoShow') return 'badge-danger';
+    return 'badge-info';
+  }
 }

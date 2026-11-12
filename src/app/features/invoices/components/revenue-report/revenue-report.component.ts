@@ -60,7 +60,7 @@ import { InvoiceService } from '../../services/invoice.service';
         </div>
 
         @if (isLoading()) {
-          <div class="grid grid-cols-4 gap-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             @for (i of [1,2,3,4]; track i) {
               <div class="h-28 rounded-xl bg-mq-800/80 animate-pulse"></div>
             }

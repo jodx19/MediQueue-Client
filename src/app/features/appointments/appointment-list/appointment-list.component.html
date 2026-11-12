@@ -6,7 +6,7 @@
       <h1 class="page-title" data-testid="page-title">Appointments</h1>
       <p class="page-subtitle">{{ total() }} records</p>
     </div>
-    <button (click)="showModal.set(true)" data-testid="new-appointment-btn"
+    <button (click)="bookAppointment()" data-testid="new-appointment-btn"
             class="btn-primary flex items-center gap-2">
       <lucide-icon name="plus" [size]="16"/>
       Book Appointment
@@ -14,7 +14,7 @@
   </div>
 
   <!-- Stats row -->
-  <div class="grid grid-cols-4 gap-4 mb-6">
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
     @for (stat of [
       {label:'Total', count: total(), color:'text-white'},
       {label:'Waiting', count: getStatusCount('CheckedIn'), color:'text-amber-400'},
@@ -59,7 +59,7 @@
       <lucide-icon name="calendar" class="text-mq-s400 mb-4" [size]="40"/>
       <p class="text-white font-semibold">No appointments found</p>
       <p class="text-mq-s400 text-sm mt-1 mb-6">Book a new appointment to get started</p>
-      <button (click)="showModal.set(true)" class="btn-primary">
+      <button (click)="bookAppointment()" class="btn-primary">
         Book Appointment →
       </button>
     </div>
@@ -124,85 +124,3 @@
       (pageChange)="onPageChange($event)"/>
   }
 </div>
-
-<!-- BOOK APPOINTMENT MODAL -->
-@if (showModal()) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-       style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)">
-    <div class="mq-card-dark w-full max-w-lg p-8 rounded-2xl relative"
-         style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both">
-      <button (click)="showModal.set(false)"
-              class="absolute top-4 right-4 text-mq-s400 hover:text-white transition-colors">
-        <lucide-icon name="x" [size]="20"/>
-      </button>
-
-      <h2 class="text-xl font-black text-white mb-6">Book Appointment</h2>
-
-      <!-- Patient search -->
-      <div class="mb-4 relative">
-        <label class="mq-label">Patient *</label>
-        <input type="text"
-               [value]="patientSearch()"
-               (input)="searchPatients($event)"
-               class="mq-input"
-               placeholder="Search by name or MRN..."/>
-        @if (patientResults().length > 0) {
-          <div class="absolute top-full mt-1 left-0 right-0 bg-mq-800 border border-mq-700
-                      rounded-xl overflow-hidden z-10 shadow-xl">
-            @for (p of patientResults(); track p.id) {
-              <button (click)="selectPatient(p)"
-                      class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-mq-teal/10
-                             text-left transition-colors">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-mq-teal to-mq-t600
-                            flex items-center justify-center text-white text-xs font-bold">
-                  {{ (p.fullName ?? 'P')[0] }}
-                </div>
-                <div>
-                  <p class="text-white text-sm font-medium">{{ p.fullName }}</p>
-                  <p class="text-mq-s400 text-xs">{{ p.medicalRecordNumber }}</p>
-                </div>
-              </button>
-            }
-          </div>
-        }
-      </div>
-
-      <!-- Doctor -->
-      <div class="mb-4">
-        <label class="mq-label">Doctor *</label>
-        <select [(ngModel)]="bookForm.doctorId" class="mq-input">
-          <option value="">Select a doctor...</option>
-          @for (d of doctors(); track d.id) {
-            <option [value]="d.id">Dr. {{ d.fullName }} — {{ d.specialty }}</option>
-          }
-        </select>
-      </div>
-
-      <!-- Date + Time -->
-      <div class="mb-4">
-        <label class="mq-label">Date & Time *</label>
-        <input type="datetime-local" [(ngModel)]="bookForm.scheduledAt"
-               class="mq-input"/>
-      </div>
-
-      <!-- Reason -->
-      <div class="mb-6">
-        <label class="mq-label">Reason for Visit</label>
-        <input type="text" [(ngModel)]="bookForm.reason"
-               class="mq-input" placeholder="Routine checkup, follow-up..."/>
-      </div>
-
-      <div class="flex gap-3">
-        <button (click)="showModal.set(false)" class="btn-ghost flex-1">Cancel</button>
-        <button (click)="bookAppointment()"
-                class="btn-primary flex-1 flex items-center justify-center gap-2"
-                [disabled]="modalLoading() || !selectedPatient() || !bookForm.doctorId || !bookForm.scheduledAt">
-          @if (modalLoading()) {
-            <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-          }
-          Confirm Booking
-        </button>
-      </div>
-    </div>
-  </div>
-}

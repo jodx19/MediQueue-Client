@@ -201,6 +201,13 @@ export const routes: Routes = [
             .then(m => m.AppointmentListComponent),
       },
       {
+        path: 'appointments/book',
+        canActivate: [roleGuard(['Admin', 'Receptionist'])],
+        loadComponent: () =>
+          import('./features/appointments/appointment-book/appointment-book.component')
+            .then(m => m.AppointmentBookComponent),
+      },
+      {
         path: 'appointments/:id',
         canActivate: [roleGuard(['Admin', 'Receptionist'])],
         loadComponent: () =>

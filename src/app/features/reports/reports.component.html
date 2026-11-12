@@ -37,15 +37,23 @@
       </button>
       <div class="flex gap-2 ml-auto">
         <button (click)="exportRevenue('excel')"
-                [disabled]="isLoading() || !revenue()"
-                class="btn-ghost flex items-center gap-2 text-xs px-3 py-2 bg-mq-800 hover:bg-mq-700 border border-mq-700 text-white rounded-lg">
-          <lucide-icon name="download" [size]="14"/>
+                [disabled]="isLoading() || isExporting() || !revenue()"
+                class="btn-ghost flex items-center gap-2 text-xs px-3 py-2 bg-mq-800 hover:bg-mq-700 border border-mq-700 text-white rounded-lg disabled:opacity-50">
+          @if (isExporting()) {
+            <span class="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+          } @else {
+            <lucide-icon name="download" [size]="14"/>
+          }
           Export Excel
         </button>
         <button (click)="exportRevenue('pdf')"
-                [disabled]="isLoading() || !revenue()"
-                class="btn-ghost flex items-center gap-2 text-xs px-3 py-2 bg-mq-800 hover:bg-mq-700 border border-mq-700 text-white rounded-lg">
-          <lucide-icon name="printer" [size]="14"/>
+                [disabled]="isLoading() || isExporting() || !revenue()"
+                class="btn-ghost flex items-center gap-2 text-xs px-3 py-2 bg-mq-800 hover:bg-mq-700 border border-mq-700 text-white rounded-lg disabled:opacity-50">
+          @if (isExporting()) {
+            <span class="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+          } @else {
+            <lucide-icon name="printer" [size]="14"/>
+          }
           Export PDF
         </button>
       </div>

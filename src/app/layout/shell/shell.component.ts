@@ -56,6 +56,7 @@ export class ShellComponent implements OnInit, OnDestroy {
       { label: 'Staff Admin',       path: '/super-admin',            icon: 'shield-check',     roles: ['Admin', 'SuperAdmin'] },
       // H-5: Tenant Management — uses isSuperAdmin() to cover both role='SuperAdmin' and email-based superadmin
       ...(superAdmin ? [{ label: 'Tenant Management', path: '/super-admin/tenants', icon: 'building-2', roles: ['Admin', 'SuperAdmin'] }] : []),
+      { label: 'Audit Logs',        path: '/audit-logs',             icon: 'shield-alert',     roles: ['Admin'] },
       { label: 'Settings',          path: '/settings',               icon: 'settings',         roles: ['Admin'] },
     ];
     return items.filter(item => role && item.roles.includes(role));

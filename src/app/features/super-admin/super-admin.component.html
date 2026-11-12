@@ -38,10 +38,10 @@
   @if (activeTab() === 'staff') {
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
     @for (s of [
-      {label:'Total Staff', value: staffList().length, icon:'users', color:'#2DD4BF', bg:'rgba(13,148,136,.15)'},
-      {label:'Active', value: staffList().length, icon:'check-circle', color:'#34D399', bg:'rgba(16,185,129,.15)'},
-      {label:'Doctors', value: staffList().length, icon:'stethoscope', color:'#818CF8', bg:'rgba(124,58,237,.15)'},
-      {label:'Admins', value: 1, icon:'shield', color:'#FCD34D', bg:'rgba(245,158,11,.15)'}
+      {label:'Total Staff', value: totalStaffCount(), icon:'users', color:'#2DD4BF', bg:'rgba(13,148,136,.15)'},
+      {label:'Active', value: activeStaffCount(), icon:'check-circle', color:'#34D399', bg:'rgba(16,185,129,.15)'},
+      {label:'Doctors', value: doctorsCount(), icon:'stethoscope', color:'#818CF8', bg:'rgba(124,58,237,.15)'},
+      {label:'Admins', value: adminsCount(), icon:'shield', color:'#FCD34D', bg:'rgba(245,158,11,.15)'}
     ]; track s.label) {
       <div class="mq-card-dark p-5 flex items-center gap-4">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"

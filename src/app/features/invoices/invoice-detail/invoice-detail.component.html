@@ -1,12 +1,19 @@
 <div class="p-6 bg-mq-navy min-h-screen">
 
-  <!-- Back -->
-  <button (click)="router.navigate(['/invoices'])"
-          class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm
-                 transition-colors mb-6">
-    <lucide-icon name="arrow-left" [size]="14"/>
-    Back to Invoices
-  </button>
+  <!-- Top Bar -->
+  <div class="flex items-center justify-between mb-6">
+    <button (click)="router.navigate(['/invoices'])"
+            class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm
+                   transition-colors">
+      <lucide-icon name="arrow-left" [size]="14"/>
+      Back to Invoices
+    </button>
+    <button (click)="downloadPdf()"
+            class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-2">
+      <lucide-icon name="printer" [size]="14"/>
+      Print / PDF
+    </button>
+  </div>
 
   @if (isLoading()) {
     <div class="space-y-4">
