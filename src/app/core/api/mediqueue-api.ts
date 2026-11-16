@@ -5390,6 +5390,221 @@ export class TenantsClient implements ITenantsClient {
     }
 
     /**
+     * Change a tenant's plan (SuperAdmin only). — manual addition; regenerate from OpenAPI.
+     * @return OK
+     */
+    changePlan(id: string, plan: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/{id}/plan";
+        if (id === undefined || id === null)
+            throw new globalThis.Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ tenantId: id, plan: plan }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /**
+     * Record a paid subscription for a tenant (SuperAdmin only). — manual addition; regenerate from OpenAPI.
+     * @return OK
+     */
+    subscribe(id: string, months: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/{id}/subscribe";
+        if (id === undefined || id === null)
+            throw new globalThis.Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ tenantId: id, months: months }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /**
+     * Get current tenant details (TenantAdmin+). — manual addition; regenerate from OpenAPI.
+     */
+    getMyTenant(): Observable<TenantDto> {
+        let url_ = this.baseUrl + "/api/tenants/me";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json",
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processTenantResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processTenantResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<TenantDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<TenantDto>;
+        }));
+    }
+
+    /**
+     * Change current tenant's plan (TenantAdmin only). — manual addition; regenerate from OpenAPI.
+     */
+    changeMyPlan(plan: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/me/plan";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ plan: plan }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /**
+     * Subscribe current tenant (TenantAdmin only). — manual addition; regenerate from OpenAPI.
+     */
+    subscribeMyTenant(months: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/me/subscribe";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ months: months }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /** Shared handler for endpoints that return the unified envelope with no payload. */
+    protected processVoidResponse(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200 || status === 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status === 400 || status === 401 || status === 403 || status === 404) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result: any = null;
+            let resultData = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result = ProblemDetails.fromJS(resultData);
+            return throwException("Error", status, _responseText, _headers, result);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /** Handler for GET /api/tenants/me returning TenantDto. */
+    protected processTenantResponse(response: HttpResponseBase): Observable<TenantDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let resultData = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            // Unified envelope: {isSuccess, data, message, errors}
+            if (resultData && resultData.isSuccess === true && resultData.data) {
+                return _observableOf(TenantDto.fromJS(resultData.data));
+            }
+            throwException("Error", status, _responseText, _headers, ProblemDetails.fromJS(resultData));
+            return _observableOf(null as any);
+            }));
+        } else if (status === 400 || status === 401 || status === 403 || status === 404) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let resultData = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            let result = ProblemDetails.fromJS(resultData);
+            return throwException("Error", status, _responseText, _headers, result);
+            }));
+        } else {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+    }
+
+    /**
      * @return OK
      */
     activate(id: string): Observable<void> {

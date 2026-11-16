@@ -5,11 +5,12 @@ import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../core/services/notification.service';
 import { SettingsService } from '../../core/services/settings.service';
-import { ClinicSettingsDto, UpdateSettingsCommand } from '../../core/api/mediqueue-api';
+import { ClinicSettingsDto, UpdateSettingsCommand, TenantDto } from '../../core/api/mediqueue-api';
+import { TenantsClient } from '../../core/api/mediqueue-api';
 import { ApiErrorHandlerService } from '../../core/services/api-error-handler.service';
 import { LoadingSkeletonComponent } from '../../shared/components/loading-skeleton/loading-skeleton.component';
 
-type Tab = 'general' | 'hours' | 'notifications' | 'appearance';
+type Tab = 'general' | 'hours' | 'notifications' | 'appearance' | 'subscription';
 
 @Component({
   selector: 'app-settings',
@@ -24,6 +25,7 @@ type Tab = 'general' | 'hours' | 'notifications' | 'appearance';
 })
 export class SettingsComponent implements OnInit {
   private readonly settingsService     = inject(SettingsService);
+  private readonly tenantsClient       = inject(TenantsClient);
   private readonly notificationService = inject(NotificationService);
   private readonly apiErrorHandler     = inject(ApiErrorHandlerService);
   private readonly fb                 = inject(FormBuilder);
@@ -32,7 +34,9 @@ export class SettingsComponent implements OnInit {
   activeTab  = signal<Tab>('general');
   isLoading = signal(false);
   isSaving  = signal(false);
+  isSubLoading = signal(false);
   current   = signal<ClinicSettingsDto | null>(null);
+  tenantInfo = signal<TenantDto | null>(null);
 
   // Currency options for the selectors — centralised so both General and
   // Appearance tabs stay in sync without a separate source of truth.
@@ -89,8 +93,12 @@ export class SettingsComponent implements OnInit {
   async load() {
     this.isLoading.set(true);
     try {
-      const settings = await firstValueFrom(this.settingsService.getSettings());
+      const [settings, tenant] = await Promise.all([
+        firstValueFrom(this.settingsService.getSettings()),
+        firstValueFrom(this.tenantsClient.getMyTenant()).catch(() => null)
+      ]);
       this.current.set(settings);
+      this.tenantInfo.set(tenant);
       this.form.patchValue({
         clinicName:    settings.clinicName    ?? '',
         clinicPhone:   settings.clinicPhone   ?? '',
@@ -110,6 +118,75 @@ export class SettingsComponent implements OnInit {
     } finally {
       this.isLoading.set(false);
     }
+  }
+
+  // ─── Subscription actions ────────────────────────────────────────────
+  async changePlan(plan: number) {
+    const t = this.tenantInfo();
+    if (!t) return;
+    const planName = plan === 1 ? 'Basic' : plan === 2 ? 'Pro' : 'Enterprise';
+    if (!confirm(`تغيير الباقة إلى ${planName}؟ سيتم تطبيق الحدود الجديدة فورًا.`)) return;
+
+    this.isSubLoading.set(true);
+    try {
+      await firstValueFrom(this.tenantsClient.changeMyPlan(plan));
+      this.notificationService.success(`تم تغيير الباقة إلى ${planName} ✓`);
+      this.load();
+    } catch (err) {
+      this.apiErrorHandler.handle(err);
+    } finally {
+      this.isSubLoading.set(false);
+    }
+  }
+
+  async subscribe(months: number) {
+    if (!confirm(`تفعيل اشتراك مدفوع لمدة ${months} شهر؟ سيخرج العيادة من فترة التجربة.`)) return;
+
+    this.isSubLoading.set(true);
+    try {
+      await firstValueFrom(this.tenantsClient.subscribeMyTenant(months));
+      this.notificationService.success(`تم تفعيل الاشتراك لمدة ${months} شهر ✓`);
+      this.load();
+    } catch (err) {
+      this.apiErrorHandler.handle(err);
+    } finally {
+      this.isSubLoading.set(false);
+    }
+  }
+
+  // ─── Template helpers ────────────────────────────────────────────────
+  planValue(plan: any): number {
+    const p = String(plan || '').toLowerCase();
+    if (p.includes('enterprise') || p === '3') return 3;
+    if (p.includes('pro') || p === '2') return 2;
+    return 1;
+  }
+
+  planName(n: number): string {
+    return n === 1 ? 'Basic' : n === 2 ? 'Pro' : 'Enterprise';
+  }
+
+  planPrice(n: number): string {
+    return n === 1 ? 'مجاني (تجريبي)' : n === 2 ? '299 ج.م/شهر' : '999 ج.م/شهر';
+  }
+
+  planDescription(n: number): string {
+    return n === 1 ? 'للعيادات الصغيرة - 1 دكتور، 100 مريض' :
+           n === 2 ? 'للعيادات المتوسطة - 5 دكاترة، 500 مريض' :
+           'للشركات - غير محدود + ميزات متقدمة';
+  }
+
+  planLimits(n: number): { doctors: number; patients: number; appointments: number } {
+    if (n === 1) return { doctors: 1, patients: 100, appointments: 200 };
+    if (n === 2) return { doctors: 5, patients: 500, appointments: 1000 };
+    return { doctors: 2147483647, patients: 2147483647, appointments: 2147483647 };
+  }
+
+  planBadgeClass(plan: any): string {
+    const p = this.planValue(plan);
+    if (p === 3) return 'bg-purple-500/15 text-purple-300 border border-purple-500/30';
+    if (p === 2) return 'bg-mq-teal/15 text-mq-teal-300 border border-mq-teal/30';
+    return 'bg-mq-800 text-mq-s300 border border-mq-700';
   }
 
   async save() {
