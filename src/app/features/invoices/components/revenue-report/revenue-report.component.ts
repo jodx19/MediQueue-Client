@@ -33,21 +33,21 @@ import { InvoiceService } from '../../services/invoice.service';
         <div class="mq-card-dark p-6">
           <div class="flex items-end gap-4 flex-wrap">
             <div class="space-y-1.5">
-              <label class="form-label">From</label>
+              <label class="mq-label">From</label>
               <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event)"
-                     class="form-input"/>
+                     class="mq-input"/>
             </div>
             <div class="space-y-1.5">
-              <label class="form-label">To</label>
+              <label class="mq-label">To</label>
               <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event)"
-                     class="form-input"/>
+                     class="mq-input"/>
             </div>
             <button (click)="generateReport()" [disabled]="isLoading()"
                     class="btn-primary flex items-center gap-2 px-6 py-2.5">
               @if (isLoading()) {
-                <lucide-icon name="loader-2" class="animate-spin" [size]="14"/>
+                <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
               }
-              <lucide-icon name="bar-chart-3" [size]="14"/>
+              <lucide-icon name="chart-column" [size]="14"/>
               Generate Report
             </button>
             @if (reportData()) {
@@ -92,19 +92,19 @@ import { InvoiceService } from '../../services/invoice.service';
           @if ((reportData()!.dailyRevenue ?? []).length > 0) {
             <div class="mq-card-dark p-6">
               <h3 class="text-white font-bold mb-4">Daily Revenue Breakdown</h3>
-              <div class="table-wrap">
-                <table class="table">
+              <div class="mq-table-wrapper">
+                <table class="mq-table">
                   <thead>
                     <tr>
-                      <th class="th text-left">Date</th>
-                      <th class="th text-right">Amount</th>
+                      <th class="mq-th text-left">Date</th>
+                      <th class="mq-th text-right">Amount</th>
                     </tr>
                   </thead>
                   <tbody>
                     @for (d of reportData()!.dailyRevenue!; track $index) {
                       <tr>
-                        <td class="td text-white text-sm">{{ d.date | date:'MMM d, y' }}</td>
-                        <td class="td text-right font-mono text-white font-semibold">
+                        <td class="mq-td text-white text-sm">{{ d.date | date:'MMM d, y' }}</td>
+                        <td class="mq-td text-right font-mono text-white font-semibold">
                           EGP {{ (d.amount ?? 0).toLocaleString() }}
                         </td>
                       </tr>
@@ -118,7 +118,7 @@ import { InvoiceService } from '../../services/invoice.service';
 
         @if (!isLoading() && !reportData()) {
           <div class="flex flex-col items-center justify-center py-20 mq-card-dark text-center">
-            <lucide-icon name="bar-chart-3" class="text-mq-s400 mb-3" [size]="36"/>
+            <lucide-icon name="chart-column" class="text-mq-s400 mb-3" [size]="36"/>
             <p class="text-white font-medium">Select a date range and generate a report</p>
           </div>
         }

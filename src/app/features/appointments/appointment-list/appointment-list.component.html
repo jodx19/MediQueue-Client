@@ -87,32 +87,37 @@
           <!-- Info -->
           <div class="flex-1 min-w-0">
             <p class="text-white font-semibold text-sm truncate">{{ appt.patientName }}</p>
-            <p class="text-mq-s400 text-xs mt-0.5">{{ appt.doctorName }}</p>
+            <p class="text-mq-s400 text-xs mt-0.5 truncate">{{ appt.doctorName }}</p>
             @if (appt.reason) {
               <p class="text-mq-s400 text-xs mt-1 truncate italic opacity-70">{{ appt.reason }}</p>
             }
           </div>
 
           <!-- Status badges -->
-          <div class="flex flex-col items-end gap-2">
+          <div class="flex flex-col items-end gap-2 flex-shrink-0">
             <span [class]="statusClass(appt.status)">{{ appt.status }}</span>
             <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] bg-mq-700/50 text-mq-s400">
               {{ appt.type }}
             </span>
           </div>
 
-          <!-- Actions on hover -->
-          <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-            <button class="text-xs bg-mq-teal/15 text-mq-t400 px-3 py-1.5
-                           rounded-lg hover:bg-mq-teal/25 transition-colors"
-                    (click)="$event.stopPropagation(); startOrViewVisit(appt)">
-              {{ appt.visitId ? 'View Visit' : 'Start Visit' }}
-            </button>
-            <button class="text-xs text-rose-400 px-3 py-1.5 rounded-lg
-                           hover:bg-rose-500/10 transition-colors"
-                    (click)="$event.stopPropagation(); cancelAppt(appt.id!)">
-              Cancel
-            </button>
+          <!-- Actions on hover (display:none until hover — keeps the info column
+               from being squeezed to nothing on narrow screens) -->
+          <div class="hidden group-hover:flex gap-2 flex-shrink-0 transition-opacity">
+            @if (appt.status === 'CheckedIn' || appt.status === 'InProgress') {
+              <button class="text-xs bg-mq-teal/15 text-mq-t400 px-3 py-1.5
+                             rounded-lg hover:bg-mq-teal/25 transition-colors"
+                      (click)="$event.stopPropagation(); startOrViewVisit(appt)">
+                {{ appt.visitId ? 'View Visit' : 'Start Visit' }}
+              </button>
+            }
+            @if (appt.status !== 'Completed' && appt.status !== 'Cancelled') {
+              <button class="text-xs text-rose-400 px-3 py-1.5 rounded-lg
+                             hover:bg-rose-500/10 transition-colors"
+                      (click)="$event.stopPropagation(); cancelAppt(appt.id!)">
+                Cancel
+              </button>
+            }
           </div>
         </div>
       }

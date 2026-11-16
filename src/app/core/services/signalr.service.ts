@@ -99,19 +99,28 @@ export class SignalRService {
 
     // ═══ Events from Backend (ClinicHub)
     this.hub.on('AppointmentBooked', (data: any) => {
-      const msg = `New Appointment: ${data.patientName} with Dr. ${data.doctorName}`;
+      const patient = data.patientName || 'New patient';
+      const doctor = data.doctorName ? `Dr. ${data.doctorName}` : 'the doctor';
+      const msg = `New Appointment: ${patient} with ${doctor}`;
       this.notifications.info(msg);
       this.addNotification(msg, 'info');
     });
 
     this.hub.on('VisitStarted', (data: any) => {
-      const msg = `Visit Started: ${data.patientName} — Dr. ${data.doctorName}`;
+      const patient = data.patientName || 'A patient';
+      const doctor = data.doctorName ? `Dr. ${data.doctorName}` : 'the physician';
+      const msg = `Visit Started: ${patient} — ${doctor}`;
       this.notifications.success(msg);
       this.addNotification(msg, 'success');
     });
 
     this.hub.on('InvoicePaid', (data: any) => {
-      const msg = `Payment Received: Invoice #${data.invoiceNumber || data.invoiceId?.substring(0,6)} — EGP ${(data.amount || 0).toLocaleString()}`;
+      const id = data.invoiceNumber || data.invoiceId?.substring(0, 6) || '';
+      // Amount may be absent on older broadcasts — never render "EGP 0".
+      const amt = typeof data.amount === 'number' && data.amount > 0
+        ? ` — EGP ${data.amount.toLocaleString()}`
+        : '';
+      const msg = `Payment Received: Invoice #${id}${amt}`;
       this.notifications.success(msg);
       this.addNotification(msg, 'success');
       this.onInvoicePaid.set({ ...data, _ts: Date.now() });

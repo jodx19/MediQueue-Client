@@ -135,11 +135,40 @@
             <app-form-error [control]="c.email"/>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="mq-label">Street *</label>
+              <input formControlName="street"
+                     type="text"
+                     [class]="inputClass('street')"
+                     placeholder="15 El-Nasr St., Apt 4"/>
+              <app-form-error [control]="c.street"/>
+            </div>
+            <div>
+              <label class="mq-label">City *</label>
+              <input formControlName="city"
+                     type="text"
+                     [class]="inputClass('city')"
+                     placeholder="Cairo"/>
+              <app-form-error [control]="c.city"/>
+            </div>
+            <div>
+              <label class="mq-label">Governorate *</label>
+              <input formControlName="governorate"
+                     type="text"
+                     [class]="inputClass('governorate')"
+                     placeholder="Cairo"/>
+              <app-form-error [control]="c.governorate"/>
+            </div>
+          </div>
+
           <div>
-            <label class="mq-label">Address</label>
-            <textarea formControlName="address"
-                      class="mq-input h-20 resize-none"
-                      placeholder="Cairo, Egypt"></textarea>
+            <label class="mq-label">Marital Status *</label>
+            <select formControlName="maritalStatus" class="mq-input">
+              @for (m of maritalStatusOptions; track m.value) {
+                <option [value]="m.value">{{ m.label }}</option>
+              }
+            </select>
           </div>
 
           <!-- Conditional: Pregnancy Status — only for Female patients -->
@@ -176,11 +205,13 @@
               { label: 'First Name',   value: c.firstName.value   },
               { label: 'Last Name',    value: c.lastName.value    },
               { label: 'Date of Birth',value: c.dateOfBirth.value },
-              { label: 'Gender',       value: c.gender.value      },
+              { label: 'Gender',       value: genderLabel()       },
               { label: 'National ID',  value: c.nationalId.value  },
               { label: 'Phone',        value: c.phone.value       },
               { label: 'Email',        value: c.email.value || '—'},
-              { label: 'Address',      value: c.address.value || '—' }
+              { label: 'Street',       value: c.street.value || '—' },
+              { label: 'City',         value: c.city.value || '—'   },
+              { label: 'Governorate',  value: c.governorate.value || '—' }
             ]; track row.label) {
               <div class="flex justify-between py-2.5 border-b border-mq-700/60 text-sm">
                 <span class="text-mq-s400">{{ row.label }}</span>
@@ -221,7 +252,7 @@
         <div class="w-16 h-16 rounded-2xl bg-mq-teal/15 flex items-center
                     justify-center mx-auto mb-6"
              style="box-shadow:0 0 40px rgba(13,148,136,.4)">
-          <lucide-icon name="check-circle" class="text-mq-t400" [size]="32"/>
+          <lucide-icon name="circle-check" class="text-mq-t400" [size]="32"/>
         </div>
         <h2 class="text-2xl font-black text-white mb-2">Patient Registered!</h2>
         <p class="text-mq-s400 text-sm mb-8">

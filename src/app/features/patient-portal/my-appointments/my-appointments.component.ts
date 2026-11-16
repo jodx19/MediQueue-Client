@@ -73,13 +73,13 @@ export class MyAppointmentsComponent implements OnInit {
       if (!app.scheduledAt) return true;
       const appTime = new Date(app.scheduledAt);
       const isPast = appTime < now;
-      const isCancelled = app.status === AS._5;
+      const isCancelled = app.status === AS._6;
 
       if (filter === 'upcoming') {
-        return !isPast && !isCancelled && app.status !== AS._4 && app.status !== AS._6;
+        return !isPast && !isCancelled && app.status !== AS._5;
       }
       if (filter === 'past') {
-        return (isPast || app.status === AS._4) && !isCancelled;
+        return (isPast || app.status === AS._5) && !isCancelled;
       }
       if (filter === 'cancelled') {
         return isCancelled;
@@ -131,6 +131,19 @@ export class MyAppointmentsComponent implements OnInit {
     });
   }
 
+  /** MedicalSpecialty enum: GeneralPractice=1 … InternalMedicine=21 */
+  specialtyLabel(s?: number): string {
+    const names: Record<number, string> = {
+      1: 'General Practice', 2: 'Cardiology', 3: 'Orthopedics', 4: 'Dermatology',
+      5: 'Pediatrics', 6: 'Ophthalmology', 7: 'ENT', 8: 'Neurology',
+      9: 'General Surgery', 10: 'OB/GYN', 11: 'Urology', 12: 'Psychiatry',
+      13: 'Endocrinology', 14: 'Gastroenterology', 15: 'Pulmonology',
+      16: 'Nephrology', 17: 'Oncology', 18: 'Rheumatology', 19: 'Dentistry',
+      20: 'Emergency Medicine', 21: 'Internal Medicine',
+    };
+    return names[s ?? 0] ?? 'General Practice';
+  }
+
   openBookingModal() {
     this.bookingForm = {
       doctorId: this.doctors().length > 0 ? this.doctors()[0].id! : '',
@@ -164,10 +177,16 @@ export class MyAppointmentsComponent implements OnInit {
     this.isSubmitting.set(true);
     this.errorMsg.set('');
 
+    // datetime-local yields wall-clock digits ("2026-11-14T09:20"); append a
+    // fake "Z" so the backend (which stores wall time verbatim) receives the
+    // exact slot the patient picked instead of a timezone-shifted instant.
+    const dt = this.bookingForm.dateTime;
+    const fakeUtc = dt.length === 16 ? new Date(dt + ':00Z') : new Date(dt + 'Z');
+
     const command = new BookAppointmentCommand({
       patientId: patientId,
       doctorId: this.bookingForm.doctorId,
-      scheduledAt: new Date(this.bookingForm.dateTime),
+      scheduledAt: fakeUtc,
       durationMinutes: 30,
       visitType: Number(this.bookingForm.visitType) as VisitType,
       priority: Number(this.bookingForm.priority) as AppointmentPriority,
@@ -206,13 +225,17 @@ export class MyAppointmentsComponent implements OnInit {
   }
 
   getStatusLabel(status: AppointmentStatus | undefined): string {
+    // Backend enum: Scheduled=1, Confirmed=2, CheckedIn=3, InProgress=4,
+    // Completed=5, Cancelled=6, NoShow=7, Rescheduled=8
     switch (status) {
       case AS._1: return 'Scheduled';
-      case AS._2: return 'Checked In';
-      case AS._3: return 'In Session';
-      case AS._4: return 'Completed';
-      case AS._5: return 'Cancelled';
-      case AS._6: return 'No Show';
+      case AS._2: return 'Confirmed';
+      case AS._3: return 'Checked In';
+      case AS._4: return 'In Session';
+      case AS._5: return 'Completed';
+      case AS._6: return 'Cancelled';
+      case AS._7: return 'No Show';
+      case AS._8: return 'Rescheduled';
       default: return 'Unknown';
     }
   }
@@ -220,16 +243,19 @@ export class MyAppointmentsComponent implements OnInit {
   getSeverityClass(status: AppointmentStatus | undefined): string {
     switch (status) {
       case AS._1: return 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
-      case AS._2: return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
-      case AS._3: return 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
-      case AS._4: return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-      case AS._5: return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
-      case AS._6: return 'bg-mq-700 text-mq-s400';
+      case AS._2: return 'bg-teal-500/10 text-teal-400 border border-teal-500/20';
+      case AS._3: return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
+      case AS._4: return 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
+      case AS._5: return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+      case AS._6: return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
+      case AS._7: return 'bg-mq-700 text-mq-s400';
+      case AS._8: return 'bg-mq-700 text-mq-s400';
       default: return 'bg-mq-700 text-mq-s300';
     }
   }
 
   canCancel(status: AppointmentStatus | undefined): boolean {
-    return status === AS._1 || status === AS._2;
+    // Domain rule: Cancel allowed for everything except Completed/Cancelled.
+    return status !== AS._5 && status !== AS._6;
   }
 }

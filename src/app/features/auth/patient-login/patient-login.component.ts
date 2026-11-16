@@ -38,9 +38,11 @@ export class PatientLoginComponent {
     this.isLoading.set(true);
     this.errorMsg.set('');
     try {
-      const dob = new Date(this.dateOfBirth);
+      // Backend binds DateOnly — it only accepts "yyyy-MM-dd". Sending a JS
+      // Date object (plain literal, no PatientLoginCommand.toJSON) produced a
+      // full ISO timestamp "…T00:00:00.000Z" and the request 400'd.
       const response = await firstValueFrom(
-        this.authClient.patientLogin({ mrn: this.mrn.trim(), dateOfBirth: dob } as any)
+        this.authClient.patientLogin({ mrn: this.mrn.trim(), dateOfBirth: this.dateOfBirth } as any)
       );
       // Manually build session from response
       await this.authService.loginFromResponse(response as AuthResponseDto);

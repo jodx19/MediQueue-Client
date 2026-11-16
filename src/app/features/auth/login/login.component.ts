@@ -47,6 +47,7 @@ export class LoginComponent {
       };
       await this.router.navigateByUrl(ret || map[this.auth.userRole()??''] || '/dashboard');
     } catch(e:any) {
+      console.error('Login failed:', e);
       this.error.set(e?.error?.detail ?? 'Invalid email or password');
     } finally {
       this.isLoading.set(false);

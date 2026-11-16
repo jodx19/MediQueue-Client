@@ -18,8 +18,6 @@ import { trigger, transition, style, animate, query, stagger } from '@angular/an
 interface MetricStat {
   label: string;
   value: string | number;
-  change: string;
-  positive: boolean;
   icon: string;
   color: string;
   glowColor: string;
@@ -70,14 +68,33 @@ export class DashboardComponent implements OnInit, OnDestroy {
     effect(() => {
       const paidEvent = this.signalRService.onInvoicePaid();
       if (paidEvent) {
-        // Automatically refresh stats when an invoice is paid
+        // Automatically refresh stats + revenue chart when an invoice is paid
         this.refreshStats();
+        this.loadRevenueChart();
       }
     });
   }
 
-  // Mock data for charts
-  revenueBars = signal([40, 70, 45, 90, 65, 80, 55, 60, 40, 85, 50, 75]);
+  // Revenue bars driven by REAL monthly revenue report data (daily totals),
+  // normalized 0-100 relative to the peak day. No mock values.
+  revenueBars = signal<number[]>([]);
+
+  private async loadRevenueChart() {
+    try {
+      const now   = new Date();
+      const first = new Date(now.getFullYear(), now.getMonth(), 1);
+      const to    = new Date(now);
+      to.setHours(23, 59, 59, 999);
+      const report = await firstValueFrom(this.dashboardClient.revenueReport(first, to));
+      const daily  = report?.dailyRevenue ?? [];
+      const amounts = daily.map(d => Number(d.amount ?? 0));
+      const max = Math.max(...amounts, 1); // avoid division by 0
+      this.revenueBars.set(amounts.map(a => Math.max(4, Math.round((a / max) * 100))));
+    } catch {
+      // Chart stays empty rather than showing invented numbers
+      this.revenueBars.set([]);
+    }
+  }
   
   appointmentColumns: TableColumn<AppointmentListItemDto>[] = [
     { key: 'patientName', header: 'Patient', type: 'text' },
@@ -92,8 +109,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       {
         label: 'Total Patients',
         value: (s?.totalPatients ?? 0).toLocaleString(),
-        change: '+12%',
-        positive: true,
         icon: 'users',
         color: '#2dd4bf',
         glowColor: 'rgba(45, 212, 191, 0.2)'
@@ -101,8 +116,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       {
         label: 'Revenue (MTD)',
         value: `EGP ${(s?.revenueMonthToDate ?? 0).toLocaleString()}`,
-        change: '+8.4%',
-        positive: true,
         icon: 'banknote',
         color: '#fbbf24',
         glowColor: 'rgba(251, 191, 36, 0.2)'
@@ -110,8 +123,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       {
         label: "Today's Queue",
         value: s?.appointmentsToday ?? 0,
-        change: 'Live',
-        positive: true,
         icon: 'calendar',
         color: '#818cf8',
         glowColor: 'rgba(129, 140, 248, 0.2)'
@@ -119,8 +130,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       {
         label: 'Pending Billing',
         value: s?.pendingInvoices ?? 0,
-        change: '-12%',
-        positive: true,
         icon: 'receipt',
         color: '#f43f5e',
         glowColor: 'rgba(244, 63, 94, 0.2)'
@@ -131,6 +140,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.refreshStats();
     this.loadAppointments();
+    this.loadRevenueChart();
   }
 
   ngOnDestroy() {

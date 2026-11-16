@@ -38,7 +38,7 @@
           </div>
           <div>
             <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">Type</p>
-            <p class="text-white font-semibold">{{ appointment()!.visitType }}</p>
+            <p class="text-white font-semibold">{{ getVisitTypeName(appointment()!.visitType) }}</p>
           </div>
 
         </div>
@@ -48,16 +48,28 @@
       <div class="mq-card-dark p-6">
         <h3 class="text-white font-semibold mb-4">Actions</h3>
         <div class="flex flex-wrap gap-3">
-          @if (appointment()!.status === AppointmentStatus._1) {
+          @if (isStaff() && appointment()!.status === AppointmentStatus._1) {
+            <button (click)="confirmAppointment()" class="btn-primary flex items-center gap-2">
+              <lucide-icon name="check" [size]="16"/>
+              Confirm Appointment
+            </button>
+          }
+          @if (isStaff() && appointment()!.status === AppointmentStatus._2) {
             <button (click)="checkIn()" class="btn-primary flex items-center gap-2">
               <lucide-icon name="log-in" [size]="16"/>
               Check In Patient
             </button>
           }
-          @if (appointment()!.status === AppointmentStatus._2 || appointment()!.status === AppointmentStatus._3) {
+          @if (isDoctor() && appointment()!.status === AppointmentStatus._3) {
             <button (click)="startVisit()" class="btn-primary flex items-center gap-2">
               <lucide-icon name="stethoscope" [size]="16"/>
-              {{ appointment()!.status === AppointmentStatus._3 ? 'Continue Visit' : 'Start Visit' }}
+              Start Visit
+            </button>
+          }
+          @if (isDoctor() && appointment()!.status === AppointmentStatus._4) {
+            <button (click)="startVisit()" class="btn-primary flex items-center gap-2">
+              <lucide-icon name="stethoscope" [size]="16"/>
+              Continue Visit
             </button>
           }
           @if (canReschedule()) {

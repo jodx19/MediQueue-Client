@@ -38,15 +38,9 @@
       <!-- ══ METRIC CARDS ══ -->
       @for (stat of metricStats(); track stat.label) {
         <div class="bento-quarter metric-card relative overflow-hidden">
-          <div class="flex items-start justify-between">
-            <div class="icon-box-md rounded-xl flex items-center justify-center"
-                 [style.background]="stat.color + '1a'">
-              <lucide-icon [name]="stat.icon" [style.color]="stat.color" [size]="20"/>
-            </div>
-            <span class="badge" [ngClass]="stat.positive ? 'badge-success' : 'badge-danger'">
-              <lucide-icon [name]="stat.positive ? 'trending-up' : 'trending-down'" [size]="10"/>
-              {{ stat.change }}
-            </span>
+          <div class="icon-box-md rounded-xl flex items-center justify-center mb-3 w-fit"
+               [style.background]="stat.color + '1a'">
+            <lucide-icon [name]="stat.icon" [style.color]="stat.color" [size]="20"/>
           </div>
           <div>
             <p class="text-3xl font-black text-mq-text tracking-tight animate-count-up leading-none">
@@ -77,7 +71,7 @@
           @if (isLoadingAppointments()) {
             <div class="absolute inset-0 flex flex-col items-center justify-center
                         bg-mq-bg/50 backdrop-blur-sm z-10 rounded-b-2xl">
-              <lucide-icon name="loader-2" class="animate-spin text-mq-teal mb-3" [size]="28"/>
+              <lucide-icon name="loader-circle" class="animate-spin text-mq-teal mb-3" [size]="28"/>
               <p class="text-mq-s400 text-xs font-medium">Syncing live queue...</p>
             </div>
           }
@@ -112,13 +106,13 @@
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
                            hover:border-mq-teal/40 hover:text-mq-teal-400">
               <lucide-icon name="stethoscope" [size]="18"/>
-              Staff
+              Doctors
             </button>
-            <button (click)="navigate('/super-admin')"
+            <button (click)="navigate('/settings')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
                            hover:border-mq-teal/40 hover:text-mq-teal-400">
               <lucide-icon name="settings" [size]="18"/>
-              Config
+              Clinic Config
             </button>
           </div>
         </div>
@@ -138,13 +132,19 @@
 
           <!-- Mini bar chart -->
           <div class="flex-1 flex items-end gap-1 min-h-[100px] mb-5">
-            @for (bar of revenueBars(); track $index) {
-              <div class="flex-1 rounded-t transition-all duration-500 cursor-pointer"
-                   style="background:rgba(13,148,136,0.25)"
-                   [style.height.%]="bar"
-                   onmouseenter="this.style.background='rgba(13,148,136,0.45)'"
-                   onmouseleave="this.style.background='rgba(13,148,136,0.25)'">
+            @if (revenueBars().length === 0) {
+              <div class="flex-1 flex items-center justify-center h-full">
+                <p class="text-mq-s500 text-[11px] italic">No revenue recorded this month yet</p>
               </div>
+            } @else {
+              @for (bar of revenueBars(); track $index) {
+                <div class="flex-1 rounded-t transition-all duration-500 cursor-pointer"
+                     style="background:rgba(13,148,136,0.25)"
+                     [style.height.%]="bar"
+                     onmouseenter="this.style.background='rgba(13,148,136,0.45)'"
+                     onmouseleave="this.style.background='rgba(13,148,136,0.25)'">
+                </div>
+              }
             }
           </div>
 

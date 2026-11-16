@@ -92,7 +92,7 @@ export class AppointmentListComponent implements OnInit {
       this.notify.success('Appointment cancelled');
       await this.loadToday();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Cancel failed');
+      this.notify.error(err?.error?.errors?.[0] ?? err?.error?.detail ?? 'Cancel failed');
     }
   }
 

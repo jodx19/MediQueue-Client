@@ -40,7 +40,7 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
           <div class="mq-card-dark p-6 rounded-xl w-full max-w-lg space-y-4 shadow-2xl border border-amber-500/30">
             <div class="flex items-center gap-3">
-              <lucide-icon name="alert-triangle" class="text-amber-400 flex-shrink-0" [size]="20"/>
+              <lucide-icon name="triangle-alert" class="text-amber-400 flex-shrink-0" [size]="20"/>
               <h4 class="text-white font-semibold text-base">Drug Interaction Warning</h4>
             </div>
             <p class="text-mq-s300 text-sm">{{ interactionResult()!.summary }}</p>

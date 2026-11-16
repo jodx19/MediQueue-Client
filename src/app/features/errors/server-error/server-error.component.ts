@@ -10,7 +10,7 @@ import { LucideAngularModule, AlertTriangle, RefreshCw } from 'lucide-angular';
   template: `
     <div class="min-h-screen bg-mq-navy flex items-center justify-center p-8">
       <div class="glass p-12 text-center max-w-md">
-        <lucide-icon name="alert-triangle" class="text-amber-400 mx-auto mb-6" [size]="64"/>
+        <lucide-icon name="triangle-alert" class="text-amber-400 mx-auto mb-6" [size]="64"/>
         <h1 class="text-6xl font-black text-white mb-2">500</h1>
         <h2 class="text-xl font-semibold text-white mb-2">Server Error</h2>
         <p class="text-mq-s400 text-sm mb-8">Something went wrong on our end. Please try again later.</p>

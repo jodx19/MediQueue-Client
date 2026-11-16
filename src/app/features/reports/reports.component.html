@@ -72,7 +72,7 @@
     <!-- ══ ERROR ══ -->
     @else if (loadError()) {
       <div class="mq-card-dark p-8 flex flex-col items-center text-center">
-        <lucide-icon name="alert-triangle" class="text-rose-400 mb-3" [size]="32"/>
+        <lucide-icon name="triangle-alert" class="text-rose-400 mb-3" [size]="32"/>
         <p class="text-white font-semibold mb-1">Failed to load reports</p>
         <p class="text-mq-s400 text-sm">{{ loadError() }}</p>
         <button (click)="loadData()" class="btn-primary mt-4">Retry</button>
@@ -126,7 +126,7 @@
           </div>
         } @else {
           <div class="py-12 flex flex-col items-center text-center">
-            <lucide-icon name="bar-chart-3" class="text-mq-s400 mb-2" [size]="28"/>
+            <lucide-icon name="chart-column" class="text-mq-s400 mb-2" [size]="28"/>
             <p class="text-mq-s400 text-sm">No revenue recorded in this range</p>
           </div>
         }

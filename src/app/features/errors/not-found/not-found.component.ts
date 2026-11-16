@@ -15,7 +15,7 @@ import { LucideAngularModule, SearchX, Home } from 'lucide-angular';
         <h2 class="text-xl font-semibold text-white mb-2">Page Not Found</h2>
         <p class="text-mq-s400 text-sm mb-8">The page you're looking for doesn't exist or has been moved.</p>
         <a routerLink="/" class="btn-primary inline-flex items-center gap-2 !py-3 !px-6">
-          <lucide-icon name="home" [size]="16"/>
+          <lucide-icon name="house" [size]="16"/>
           Back to Home
         </a>
       </div>

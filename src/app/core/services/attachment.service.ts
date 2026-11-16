@@ -20,9 +20,9 @@ export const ATTACHMENT_CATEGORIES: { value: AttachmentCategory; label: string; 
   { value: 'ImagingReport',  label: 'Imaging Report',  icon: 'image' },
   { value: 'Prescription',   label: 'Prescription',    icon: 'pill' },
   { value: 'Referral',       label: 'Referral',        icon: 'arrow-right-from-line' },
-  { value: 'Consent',        label: 'Consent Form',    icon: 'file-signature' },
+  { value: 'Consent',        label: 'Consent Form',    icon: 'file-pen' },
   { value: 'InsuranceCard',  label: 'Insurance Card',  icon: 'id-card' },
-  { value: 'NationalId',     label: 'National ID',     icon: 'passport' },
+  { value: 'NationalId',     label: 'National ID',     icon: 'id-card' },
   { value: 'Other',          label: 'Other',           icon: 'file' },
 ];
 

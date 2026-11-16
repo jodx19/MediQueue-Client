@@ -2,12 +2,9 @@ import {
   HttpInterceptorFn,
   HttpEvent,
   HttpResponse,
-  HttpErrorResponse,
 } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { mergeMap } from 'rxjs';
 import { ApiError } from '../models/api-response.model';
-
-
 
 /**
  * Intercepts every HTTP response and unwraps the backend `ApiResponse<T>` envelope.
@@ -17,120 +14,77 @@ import { ApiError } from '../models/api-response.model';
  * - **JSON responses (raw HttpClient)** – the envelope is unwrapped:
  *   `isSuccess === true` → body replaced with `response.data`;
  *   `isSuccess === false` → a structured `ApiError` is thrown.
- * - Auth endpoints are skipped so that `AuthService` keeps reading the full payload.
+ *
+ * IMPORTANT: blob reading is async, so the envelope handling must be awaited
+ * inside the stream (mergeMap with a Promise). The previous implementation
+ * signaled `complete()` before the async blob read resolved, which made
+ * `firstValueFrom()` throw `EmptyError` on every NSwag-backed API call.
  *
  * Must be registered AFTER `refreshTokenInterceptor` in the interceptor chain.
  */
-export const apiResponseInterceptor: HttpInterceptorFn = (req, next) => {
-
-
-  return new Observable<HttpEvent<unknown>>((subscriber) => {
-    next(req).subscribe({
-      next(event: HttpEvent<unknown>) {
-        if (event instanceof HttpResponse && event.body != null) {
-          handleEnvelope(event, subscriber);
-          return;
-        }
-        subscriber.next(event);
-        subscriber.complete();
-      },
-      error(err: unknown) {
-        subscriber.error(err);
-      },
-      complete() {
-        subscriber.complete();
-      },
-    });
-  });
-};
+export const apiResponseInterceptor: HttpInterceptorFn = (req, next) =>
+  next(req).pipe(
+    mergeMap(async (event: HttpEvent<unknown>) => {
+      if (event instanceof HttpResponse && event.body != null) {
+        return await unwrapEnvelope(event);
+      }
+      return event;
+    }),
+  );
 
 /**
- * Inspect the response body for an `ApiResponse` envelope and take action.
- *
- * **Blob body (NSwag)** – unwrap `data` on success, throw on failure.
- * **Plain-object body (raw HttpClient)** – unwrap on success, throw on failure.
+ * Unwrap the `ApiResponse` envelope of a response event.
+ * Resolves with a (possibly cloned) `HttpResponse`, or rejects with `ApiError`.
  */
-function handleEnvelope(
-  event: HttpResponse<unknown>,
-  subscriber: {
-    next: (value: HttpEvent<unknown>) => void;
-    error: (err: unknown) => void;
-    complete: () => void;
-  },
-): void {
+async function unwrapEnvelope(event: HttpResponse<unknown>): Promise<HttpEvent<unknown>> {
   const body = event.body;
 
   /* ── Blob path (NSwag clients) – unwrap data ──────────────────── */
   if (body instanceof Blob) {
     const ct = event.headers.get('content-type') ?? '';
     if (!ct.includes('application/json') && !ct.includes('/json')) {
-      subscriber.next(event);
-      subscriber.complete();
-      return;
+      return event;
     }
 
-    body
-      .text()
-      .then((text: string) => {
-        try {
-          const parsed: Record<string, unknown> = JSON.parse(text);
-          if (isEnvelope(parsed)) {
-            if (parsed['isSuccess'] === true) {
-              const newBody = JSON.stringify(parsed['data']);
-              subscriber.next(
-                event.clone({ body: new Blob([newBody], { type: 'application/json' }) }),
-              );
-            } else {
-              subscriber.error(
-                new ApiError(
-                  (parsed['message'] as string) || 'Request failed',
-                  (parsed['errors'] as string[]) ?? null,
-                ),
-              );
-            }
-            subscriber.complete();
-            return;
-          }
-        } catch {
-          /* ignore – pass through */
-        }
-        subscriber.next(event);
-        subscriber.complete();
-      })
-      .catch(() => {
-        subscriber.next(event);
-        subscriber.complete();
-      });
-    return;
+    let parsed: Record<string, unknown>;
+    try {
+      const text = await body.text();
+      parsed = JSON.parse(text);
+    } catch {
+      /* not JSON – pass through untouched */
+      return event;
+    }
+
+    if (!isEnvelope(parsed)) {
+      return event;
+    }
+    if (parsed['isSuccess'] === true) {
+      const newBody = JSON.stringify(parsed['data']);
+      return event.clone({ body: new Blob([newBody], { type: 'application/json' }) });
+    }
+    throw new ApiError(
+      (parsed['message'] as string) || 'Request failed',
+      (parsed['errors'] as string[]) ?? null,
+    );
   }
 
   /* ── Plain-object path (raw HttpClient) – unwrap ──────────────── */
   if (typeof body === 'object' && body !== null && !Array.isArray(body)) {
     const obj = body as Record<string, unknown>;
     if (!isEnvelope(obj)) {
-      subscriber.next(event);
-      subscriber.complete();
-      return;
+      return event;
     }
-
     if (obj['isSuccess'] === true) {
-      subscriber.next(event.clone({ body: obj['data'] }));
-    } else {
-      subscriber.error(
-        new ApiError(
-          (obj['message'] as string) || 'Request failed',
-          (obj['errors'] as string[]) ?? null,
-        ),
-      );
-      return;
+      return event.clone({ body: obj['data'] });
     }
-    subscriber.complete();
-    return;
+    throw new ApiError(
+      (obj['message'] as string) || 'Request failed',
+      (obj['errors'] as string[]) ?? null,
+    );
   }
 
   /* ── Non-envelope body (string, number, file, etc.) ───────────── */
-  subscriber.next(event);
-  subscriber.complete();
+  return event;
 }
 
 /** Returns `true` when `value` looks like a backend `ApiResponse` envelope. */

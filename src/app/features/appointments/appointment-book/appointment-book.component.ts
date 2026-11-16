@@ -44,7 +44,7 @@ import { pageEnter } from '../../../shared/animations/page-animations';
               <option value="">— Select Doctor —</option>
               @for (doc of doctors(); track doc.id) {
                 <option [value]="doc.id">
-                  Dr. {{ doc.firstName }} {{ doc.lastName }} — {{ doc.specialization }}
+                  Dr. {{ doc.fullName }} — {{ specialtyLabel(doc.specialty) }}
                 </option>
               }
             </select>
@@ -98,8 +98,9 @@ import { pageEnter } from '../../../shared/animations/page-animations';
                   @for (slot of availableSlots(); track slot.startTime) {
                     <button type="button"
                             (click)="selectSlot(slot)"
+                            [disabled]="slot.isBooked"
                             [class]="isSelectedSlot(slot) ? 'slot-btn slot-btn--active' : 'slot-btn'">
-                      {{ slot.startTime | date:'h:mm a' }}
+                      {{ slot.label }}
                     </button>
                   }
                 </div>
@@ -213,6 +214,20 @@ export class AppointmentBookComponent implements OnInit, OnDestroy {
   readonly typeOptions   = ['Regular', 'FollowUp', 'Emergency', 'Consultation', 'CheckUp'];
   readonly priorityOptions = ['Normal', 'Urgent', 'Low'];
 
+  /** MedicalSpecialty enum (numeric from API) → human label. */
+  readonly specialtyLabels: Record<number, string> = {
+    1: 'General Practice', 2: 'Cardiology', 3: 'Orthopedics', 4: 'Dermatology',
+    5: 'Pediatrics', 6: 'Ophthalmology', 7: 'ENT', 8: 'Neurology',
+    9: 'General Surgery', 10: 'Obstetrics & Gynecology', 11: 'Urology', 12: 'Psychiatry',
+    13: 'Endocrinology', 14: 'Gastroenterology', 15: 'Pulmonology', 16: 'Nephrology',
+    17: 'Oncology', 18: 'Rheumatology', 19: 'Dentistry', 20: 'Emergency Medicine',
+    21: 'Internal Medicine',
+  };
+  specialtyLabel(value: number | string | undefined): string {
+    const n = Number(value);
+    return this.specialtyLabels[n] ?? 'General Practice';
+  }
+
   private readonly visitTypeMap: Record<string, VisitType> = {
     Regular: VisitType._1, FollowUp: VisitType._2, Emergency: VisitType._3,
     Consultation: VisitType._4, CheckUp: VisitType._5,
@@ -270,7 +285,24 @@ export class AppointmentBookComponent implements OnInit, OnDestroy {
       const avail = await firstValueFrom(
         this.doctorsClient.availability(doctorId, new Date(date))
       );
-      this.availableSlots.set(avail?.slots ?? []);
+      // API returns AvailableSlotDto { time: "HH:mm:ss", isBooked } (TimeOnly) —
+      // normalize to a Date the rest of the form can use. The trailing "Z" makes
+      // JS treat the wall-clock time as-is (no local→UTC shifting), so the API
+      // receives the exact clinic-time slot the user clicked (e.g. 09:20 stays 09:20).
+      // The label is formatted straight from the wall time string — the Angular
+      // date pipe would convert the UTC Date to the browser's timezone and shift it.
+      const slots = (avail?.slots ?? []).map((s: any) => {
+        const t = (s.time ?? '00:00:00').slice(0, 8);
+        const [h, m] = t.split(':').map(Number);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return {
+          startTime: new Date(`${date}T${t}Z`),
+          isBooked: !!s.isBooked,
+          label: `${h12}:${String(m).padStart(2, '0')} ${ampm}`,
+        };
+      });
+      this.availableSlots.set(slots);
     } catch {
       this.availableSlots.set([]);
     } finally {

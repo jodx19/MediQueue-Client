@@ -71,7 +71,7 @@
                     Visit ID: {{ app.id?.substring(0, 8) }}
                   </span>
                 </div>
-                <p class="text-mq-s400 text-sm mt-1 font-medium italic">"General consultation request"</p>
+                <p class="text-mq-s400 text-sm mt-1 font-medium italic">"{{ app.chiefComplaint || 'General consultation request' }}"</p>
                 <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-mq-s400">
                   <span class="flex items-center gap-1.5 text-emerald-400">
                     <lucide-icon name="calendar" [size]="13"/>
@@ -145,7 +145,7 @@
               <select name="doctorId" [(ngModel)]="bookingForm.doctorId"
                       class="w-full bg-mq-navy border border-mq-700 rounded-xl px-4 py-3 text-white text-sm focus:border-emerald-500 focus:outline-none transition-colors">
                 @for (doc of doctors(); track doc.id) {
-                  <option [value]="doc.id">Dr. {{ doc.fullName }} ({{ doc.specialty || 'General Practice' }})</option>
+                  <option [value]="doc.id">Dr. {{ doc.fullName }} ({{ specialtyLabel(doc.specialty) }})</option>
                 }
               </select>
             }

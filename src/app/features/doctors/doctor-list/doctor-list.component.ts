@@ -50,4 +50,17 @@ export class DoctorListComponent implements OnInit {
   getInitials(d: DoctorSummaryDto): string {
     return `${(d.fullName ?? 'D')[0]}`.toUpperCase();
   }
+
+  /** MedicalSpecialty enum: GeneralPractice=1 … InternalMedicine=21 */
+  specialtyLabel(s?: number): string {
+    const names: Record<number, string> = {
+      1: 'General Practice', 2: 'Cardiology', 3: 'Orthopedics', 4: 'Dermatology',
+      5: 'Pediatrics', 6: 'Ophthalmology', 7: 'ENT', 8: 'Neurology',
+      9: 'General Surgery', 10: 'OB/GYN', 11: 'Urology', 12: 'Psychiatry',
+      13: 'Endocrinology', 14: 'Gastroenterology', 15: 'Pulmonology',
+      16: 'Nephrology', 17: 'Oncology', 18: 'Rheumatology', 19: 'Dentistry',
+      20: 'Emergency Medicine', 21: 'Internal Medicine',
+    };
+    return names[s ?? 0] ?? '—';
+  }
 }

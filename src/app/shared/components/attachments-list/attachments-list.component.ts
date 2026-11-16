@@ -144,9 +144,9 @@ export class AttachmentsListComponent {
     if (type.includes('Lab') || type === 'LabResult') return 'flask-conical';
     if (type.includes('Imaging') || type === 'ImagingReport') return 'image';
     if (type.includes('Prescription')) return 'pill';
-    if (type.includes('Consent')) return 'file-signature';
+    if (type.includes('Consent')) return 'file-pen';
     if (type.includes('Insurance')) return 'id-card';
-    if (type.includes('National')) return 'passport';
+    if (type.includes('National')) return 'id-card';
     if (type.includes('Referral')) return 'arrow-right-from-line';
     return 'file';
   }

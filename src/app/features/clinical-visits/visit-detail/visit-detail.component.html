@@ -27,7 +27,7 @@
       <div class="hidden md:flex items-center gap-3 px-4 py-2 rounded-xl bg-mq-800/50 border border-mq-700">
         @if (isSaving()) {
           <div class="flex items-center gap-2 text-[10px] font-bold text-mq-t400 uppercase tracking-widest">
-            <lucide-icon name="loader-2" class="animate-spin" size="14"></lucide-icon>
+            <lucide-icon name="loader-circle" class="animate-spin" size="14"></lucide-icon>
             Saving...
           </div>
         } @else if (lastSaved()) {
@@ -67,7 +67,11 @@
               {{ visit()?.patientName?.[0] }}
             </div>
             <div>
-              <p class="text-xs font-bold text-mq-t400 uppercase tracking-wider mb-1">In Visit</p>
+              <!-- Reflect the real status — previously this was a hardcoded
+                   "In Visit" that stayed even after the record was finalized. -->
+              <p class="text-xs font-bold text-mq-t400 uppercase tracking-wider mb-1">
+                {{ visit()?.status === 'Finalized' ? 'Visit Finalized' : 'In Visit' }}
+              </p>
               <h3 class="text-white font-bold">{{ visit()?.patientName }}</h3>
             </div>
           </div>
@@ -84,7 +88,7 @@
             </div>
             <div class="bg-rose-500/5 p-4 rounded-xl border border-rose-500/20">
               <p class="text-[9px] text-rose-400 uppercase font-bold mb-2 flex items-center gap-2">
-                <lucide-icon name="alert-triangle" size="12"></lucide-icon>
+                <lucide-icon name="triangle-alert" size="12"></lucide-icon>
                 Allergies
               </p>
               @if (visit()?.allergies?.length) {

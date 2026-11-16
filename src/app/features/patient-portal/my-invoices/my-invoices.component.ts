@@ -54,7 +54,10 @@ export class MyInvoicesComponent implements OnInit {
   };
 
   private isUnpaid(inv: InvoiceDto): boolean {
-    return inv.status === IS._2 || inv.status === IS._3 || inv.status === IS._5;
+    // Draft(1) counts as needing payment too — auto-billed/issued invoices and
+    // admin drafts both have a balance due; RecordPaymentCommand issues drafts
+    // automatically when the patient pays.
+    return inv.status === IS._1 || inv.status === IS._2 || inv.status === IS._3 || inv.status === IS._5;
   }
 
   private isPaid(inv: InvoiceDto): boolean {

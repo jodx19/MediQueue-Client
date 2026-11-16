@@ -10,7 +10,7 @@
       <button (click)="router.navigate(['/invoices/revenue'])"
               *hasRole="['Admin']"
               class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-mq-800 hover:bg-mq-700/80 border border-mq-700 text-white rounded-lg transition-colors">
-        <lucide-icon name="bar-chart-3" [size]="14"/>
+        <lucide-icon name="chart-column" [size]="14"/>
         Revenue Report
       </button>
       <button (click)="exportCSV()" class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-mq-800 hover:bg-mq-700/80 border border-mq-700 text-white rounded-lg transition-colors">

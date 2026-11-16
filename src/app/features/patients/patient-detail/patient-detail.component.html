@@ -128,11 +128,11 @@
               </div>
               <div class="flex justify-between text-sm">
                 <span class="text-mq-s400">Gender</span>
-                <span class="text-mq-s300">{{ patient()!.gender }}</span>
+                <span class="text-mq-s300">{{ genderName(patient()!.gender) }}</span>
               </div>
               <div class="flex justify-between text-sm">
                 <span class="text-mq-s400">Blood Type</span>
-                <span class="text-mq-danger font-semibold">{{ patient()!.bloodType || '—' }}</span>
+                <span class="text-mq-danger font-semibold">{{ bloodTypeName(patient()!.bloodType) }}</span>
               </div>
             </div>
           </div>
@@ -360,7 +360,7 @@
           <div class="mq-card p-5">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
               <h3 class="text-sm font-semibold text-mq-text flex items-center gap-2">
-                <lucide-icon name="alert-circle" [size]="16" class="text-rose-400"/>
+                <lucide-icon name="circle-alert" [size]="16" class="text-rose-400"/>
                 Allergies
               </h3>
               <button (click)="showAddAllergy.set(true)"
@@ -465,7 +465,7 @@
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2">
           <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
-            <lucide-icon name="alert-circle" [size]="18"/>
+            <lucide-icon name="circle-alert" [size]="18"/>
           </div>
           <h3 class="text-lg font-bold text-mq-text">Add Allergy</h3>
         </div>

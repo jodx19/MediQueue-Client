@@ -47,6 +47,17 @@ export class PatientDetailComponent implements OnInit {
   activeTab    = signal<Tab>('overview');
   expandedVisit = signal<string | null>(null);
 
+  /** Gender enum: Male=1, Female=2, Other=3 */
+  genderName(g?: number): string {
+    return ({ 1: 'Male', 2: 'Female', 3: 'Other' })[g ?? 0] ?? '—';
+  }
+
+  /** BloodType enum: Unknown=0, A+=1 … O-=8 */
+  bloodTypeName(b?: number): string {
+    const names = ['Unknown', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    return (b === null || b === undefined) ? '—' : (names[b] ?? String(b));
+  }
+
   attachments = signal<AttachmentDto[]>([]);
   patientId = '';
 

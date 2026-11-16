@@ -9,6 +9,7 @@ import {
   PatientsClient,
   Gender,
   BloodType,
+  MaritalStatus,
 } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
 import { MedicalValidators } from '../../../core/validators/medical.validators';
@@ -34,9 +35,10 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   mrn       = signal<string | null>(null);
 
   // Expose enums to template
-  readonly Gender    = Gender;
-  readonly BloodType = BloodType;
-  readonly today     = new Date().toISOString().split('T')[0];
+  readonly Gender         = Gender;
+  readonly BloodType      = BloodType;
+  readonly MaritalStatus  = MaritalStatus;
+  readonly today          = new Date().toISOString().split('T')[0];
 
   readonly genderOptions = [
     { label: 'Male',   value: Gender._1 },
@@ -58,6 +60,13 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
     { label: 'Unknown',      value: 'Unknown'     },
   ];
 
+  readonly maritalStatusOptions = [
+    { label: 'Single',   value: MaritalStatus._1 },
+    { label: 'Married',  value: MaritalStatus._2 },
+    { label: 'Divorced', value: MaritalStatus._3 },
+    { label: 'Widowed',  value: MaritalStatus._4 },
+  ];
+
   // ── Reactive form ─────────────────────────────────────────────────────────
   readonly form = this.fb.group({
     // Step 1 — Personal
@@ -71,7 +80,10 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
     // Step 2 — Contact
     phone:            ['', [Validators.required, MedicalValidators.egyptianPhone()]],
     email:            ['', [Validators.email]],
-    address:          [''],
+    street:           ['', [Validators.required]],
+    city:             ['', [Validators.required]],
+    governorate:      ['', [Validators.required]],
+    maritalStatus:    [MaritalStatus._1 as MaritalStatus, [Validators.required]],
     pregnancyStatus:  [{ value: '', disabled: true }],   // enabled only for Female
   });
 
@@ -80,7 +92,7 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
 
   // ── Step validity (checked before allowing navigation) ────────────────────
   private readonly step1Names = ['firstName', 'lastName', 'dateOfBirth', 'nationalId', 'gender'] as const;
-  private readonly step2Names = ['phone', 'email'] as const;
+  private readonly step2Names = ['phone', 'email', 'street', 'city', 'governorate'] as const;
 
   get step1Valid(): boolean {
     return this.step1Names.every(n => !this.c[n].invalid);
@@ -92,6 +104,12 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
 
   isFemale(): boolean {
     return this.c.gender.value === Gender._2;
+  }
+
+  /** Human-readable gender label for the review step (control value is a number). */
+  genderLabel(): string {
+    const g = Number(this.c.gender.value);
+    return this.genderOptions.find(o => o.value === g)?.label ?? String(this.c.gender.value);
   }
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────
@@ -145,14 +163,20 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
     this.isLoading.set(true);
     try {
       const command = new RegisterPatientCommand({
-        firstName:   v.firstName!,
-        lastName:    v.lastName!,
-        dateOfBirth: new Date(v.dateOfBirth!),
-        gender:      v.gender!,
-        nationalId:  v.nationalId!,
-        phone:       v.phone!,
-        email:       v.email || undefined,
-        bloodType:   v.bloodType ?? BloodType._0,
+        firstName:     v.firstName!,
+        lastName:      v.lastName!,
+        dateOfBirth:   new Date(v.dateOfBirth!),
+        // [value] bindings on <option> elements yield strings — coerce back
+        // to the numeric enum values the API expects (otherwise 400).
+        gender:        Number(v.gender) as Gender,
+        nationalId:    v.nationalId!,
+        phone:         v.phone!,
+        email:         v.email || undefined,
+        bloodType:     (Number(v.bloodType) || BloodType._0) as BloodType,
+        street:        v.street!,
+        city:          v.city!,
+        governorate:   v.governorate!,
+        maritalStatus: Number(v.maritalStatus) as MaritalStatus,
       });
       const result = await firstValueFrom(this.patientsClient.patientsPOST(command));
       const mrnVal = (result as any)?.mrn

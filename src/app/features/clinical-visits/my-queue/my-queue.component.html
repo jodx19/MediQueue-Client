@@ -14,7 +14,7 @@
     <div class="flex items-center gap-3 px-5 py-4 rounded-xl
                 bg-amber-500/10 border border-amber-500/30 text-amber-400
                 text-sm mb-6 animate-pulse">
-      <lucide-icon name="alert-triangle" [size]="18" class="flex-shrink-0"/>
+      <lucide-icon name="triangle-alert" [size]="18" class="flex-shrink-0"/>
       {{ queueWarning() }}
     </div>
   }
@@ -55,10 +55,12 @@
             <span class="badge" [ngClass]="getStatusBadgeClass(appt.status)">
               {{ getStatusLabel(appt.status) }}
             </span>
-            <button type="button" class="btn-primary flex items-center gap-2" (click)="startVisit(appt)">
-              <lucide-icon name="Play" class="h-4 w-4" />
-              Start visit
-            </button>
+            @if (isStartable(appt.status)) {
+              <button type="button" class="btn-primary flex items-center gap-2" (click)="startVisit(appt)">
+                <lucide-icon name="Play" class="h-4 w-4" />
+                {{ isContinuing(appt.status) ? 'Continue visit' : 'Start visit' }}
+              </button>
+            }
           </div>
         </div>
       }

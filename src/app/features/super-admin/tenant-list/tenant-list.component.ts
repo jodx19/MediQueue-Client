@@ -140,13 +140,13 @@ import { ApiErrorHandlerService } from '../../../core/services/api-error-handler
                     @if (tenant.isActive) {
                       <button (click)="suspendTenant(tenant.id!)"
                               class="btn-danger !py-1.5 !px-3 !text-xs flex items-center gap-1.5">
-                        <lucide-icon name="pause-circle" [size]="12"/>
+                        <lucide-icon name="circle-pause" [size]="12"/>
                         إيقاف
                       </button>
                     } @else {
                       <button (click)="activateTenant(tenant.id!)"
                               class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
-                        <lucide-icon name="play-circle" [size]="12"/>
+                        <lucide-icon name="circle-play" [size]="12"/>
                         تفعيل
                       </button>
                     }

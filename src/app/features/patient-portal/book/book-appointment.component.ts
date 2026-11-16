@@ -224,7 +224,11 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
       const command = new BookAppointmentCommand({
         patientId:      patient.id,
         doctorId:       sv.doctorId!,
-        scheduledAt:    new Date(`${sv.date}T${sv.timeSlot}:00`),
+        // Slot times are clinic wall-clock time. The backend strips any UTC
+        // marker and stores the literal digits, so the slot must travel as a
+        // "Z" (fake-UTC) timestamp — without it the browser serializes the
+        // time in local UTC+2/UTC+3 and the appointment lands 2–3 hours early.
+        scheduledAt:    new Date(`${sv.date}T${sv.timeSlot}:00Z`),
         visitType:      VisitType._1,
         priority:       AppointmentPriority._1,
         chiefComplaint: dv.chiefComplaint || undefined,

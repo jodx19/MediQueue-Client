@@ -31,7 +31,11 @@ const AS = AppointmentStatus;
 })
 export class PatientDashboardComponent implements OnInit {
   readonly auth = inject(AuthService);
-  private readonly patientsClient = inject(PatientsClient);
+  /** BloodType enum: Unknown=0, A+=1 … O-=8 */
+  bloodTypeName(b?: number): string {
+    const names = ['Unknown', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    return (b === null || b === undefined) ? '—' : (names[b] ?? String(b));
+  }  private readonly patientsClient = inject(PatientsClient);
   private readonly appointmentsClient = inject(AppointmentsClient);
   private readonly visitsClient = inject(ClinicalVisitsClient);
   private readonly invoicesClient = inject(InvoicesClient);

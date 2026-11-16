@@ -71,7 +71,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     { id: 4, icon: 'shield', iconBg: 'rgba(245,158,11,.15)', iconColor: '#FCD34D',
       title: 'Role Access', tagline: '3 specialized portals',
       details: ['Admin command center', 'Doctor clinical workspace', 'Receptionist booking desk', 'Patient self-service'] },
-    { id: 5, icon: 'bar-chart-2', iconBg: 'rgba(244,63,94,.15)', iconColor: '#FB7185',
+    { id: 5, icon: 'chart-column', iconBg: 'rgba(244,63,94,.15)', iconColor: '#FB7185',
       title: 'Analytics Suite', tagline: 'Revenue intelligence',
       details: ['Daily / weekly / monthly', 'Patient flow charts', 'Export to PDF/Excel', 'Trend forecasting'] },
     { id: 6, icon: 'lock', iconBg: 'rgba(99,102,241,.15)', iconColor: '#818CF8',

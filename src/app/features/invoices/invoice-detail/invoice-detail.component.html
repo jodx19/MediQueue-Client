@@ -78,8 +78,14 @@
           <div class="space-y-2 max-w-xs ml-auto">
             <div class="flex justify-between text-sm">
               <span class="text-mq-s400">Subtotal</span>
-              <span class="text-white font-mono">EGP {{ (invoice().subtotal ?? 0).toLocaleString() }}</span>
+              <span class="text-white font-mono">EGP {{ (invoice().subTotal ?? 0).toLocaleString() }}</span>
             </div>
+            @if (invoice().taxAmount) {
+              <div class="flex justify-between text-sm">
+                <span class="text-mq-s400">Tax (14% VAT)</span>
+                <span class="text-mq-s300 font-mono">EGP {{ (invoice().taxAmount ?? 0).toLocaleString() }}</span>
+              </div>
+            }
             @if (invoice().discountAmount) {
               <div class="flex justify-between text-sm">
                 <span class="text-mq-s400">Discount</span>
@@ -126,7 +132,7 @@
               </button>
               <button (click)="cancelInvoice()"
                       class="btn-danger w-full text-sm flex items-center justify-center gap-2">
-                <lucide-icon name="x-circle" [size]="14"/>
+                <lucide-icon name="circle-x" [size]="14"/>
                 Cancel Invoice
               </button>
             }
@@ -171,7 +177,7 @@
               <button (click)="onApplyDiscount()" [disabled]="isApplyingDiscount() || !discountAmount()"
                       class="btn-ghost w-full text-sm flex items-center justify-center gap-2">
                 @if (isApplyingDiscount()) {
-                  <lucide-icon name="loader-2" class="animate-spin" [size]="14"/>
+                  <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                 }
                 Apply Discount
               </button>
@@ -225,7 +231,7 @@
                         [disabled]="isProcessingPayment() || !paymentAmount()"
                         class="btn-primary w-full flex items-center justify-center gap-2">
                   @if (isProcessingPayment()) {
-                    <lucide-icon name="loader-2" class="animate-spin" [size]="14"/>
+                    <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                   }
                   <lucide-icon name="credit-card" [size]="14"/>
                   Record Payment
@@ -239,7 +245,7 @@
           <div class="mq-card-dark p-5 text-center border border-emerald-500/30">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center
                         justify-center mx-auto mb-3">
-              <lucide-icon name="check-circle" class="text-emerald-400" [size]="24"/>
+              <lucide-icon name="circle-check" class="text-emerald-400" [size]="24"/>
             </div>
             <p class="text-emerald-400 font-bold">Fully Paid</p>
             <p class="text-mq-s400 text-xs mt-1">

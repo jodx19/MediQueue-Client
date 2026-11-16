@@ -5702,6 +5702,10 @@ export class AppointmentDto implements IAppointmentDto {
     status?: AppointmentStatus;
     priority?: AppointmentPriority;
     visitType?: VisitType;
+    // Manual addition (2026-11): backend AppointmentDto now returns the booking
+    // reason. Regenerate this file from the OpenAPI spec to pick it up properly.
+    chiefComplaint?: string | undefined;
+    notes?: string | undefined;
 
     constructor(data?: IAppointmentDto) {
         if (data) {
@@ -5725,6 +5729,8 @@ export class AppointmentDto implements IAppointmentDto {
             this.status = _data["status"];
             this.priority = _data["priority"];
             this.visitType = _data["visitType"];
+            this.chiefComplaint = _data["chiefComplaint"];
+            this.notes = _data["notes"];
         }
     }
 
@@ -5748,6 +5754,8 @@ export class AppointmentDto implements IAppointmentDto {
         data["status"] = this.status;
         data["priority"] = this.priority;
         data["visitType"] = this.visitType;
+        data["chiefComplaint"] = this.chiefComplaint;
+        data["notes"] = this.notes;
         return data;
     }
 }
@@ -5764,6 +5772,8 @@ export interface IAppointmentDto {
     status?: AppointmentStatus;
     priority?: AppointmentPriority;
     visitType?: VisitType;
+    chiefComplaint?: string | undefined;
+    notes?: string | undefined;
 }
 
 export class AppointmentListItemDto implements IAppointmentListItemDto {
@@ -6825,6 +6835,8 @@ export class ClinicalVisitDetailDto implements IClinicalVisitDetailDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    // Manual addition (2026-11): backend now returns the doctor display name.
+    doctorName?: string | undefined;
     status?: string | undefined;
     startedAt?: Date;
     endedAt?: Date | undefined;
@@ -6863,6 +6875,7 @@ export class ClinicalVisitDetailDto implements IClinicalVisitDetailDto {
             this.appointmentId = _data["appointmentId"];
             this.visitDate = _data["visitDate"] ? new Date(_data["visitDate"].toString()) : undefined as any;
             this.isFinalized = _data["isFinalized"];
+            this.doctorName = _data["doctorName"];
             this.status = _data["status"];
             this.startedAt = _data["startedAt"] ? new Date(_data["startedAt"].toString()) : undefined as any;
             this.endedAt = _data["endedAt"] ? new Date(_data["endedAt"].toString()) : undefined as any;
@@ -6941,6 +6954,7 @@ export class ClinicalVisitDetailDto implements IClinicalVisitDetailDto {
         data["appointmentId"] = this.appointmentId;
         data["visitDate"] = this.visitDate ? this.visitDate.toISOString() : undefined as any;
         data["isFinalized"] = this.isFinalized;
+        data["doctorName"] = this.doctorName;
         data["status"] = this.status;
         data["startedAt"] = this.startedAt ? this.startedAt.toISOString() : undefined as any;
         data["endedAt"] = this.endedAt ? this.endedAt.toISOString() : undefined as any;
@@ -7012,6 +7026,7 @@ export interface IClinicalVisitDetailDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
     status?: string | undefined;
     startedAt?: Date;
     endedAt?: Date | undefined;
@@ -7041,6 +7056,8 @@ export class ClinicalVisitDto implements IClinicalVisitDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    // Manual addition (2026-11): backend now returns the doctor display name.
+    doctorName?: string | undefined;
 
     constructor(data?: IClinicalVisitDto) {
         if (data) {
@@ -7059,6 +7076,7 @@ export class ClinicalVisitDto implements IClinicalVisitDto {
             this.appointmentId = _data["appointmentId"];
             this.visitDate = _data["visitDate"] ? new Date(_data["visitDate"].toString()) : undefined as any;
             this.isFinalized = _data["isFinalized"];
+            this.doctorName = _data["doctorName"];
         }
     }
 
@@ -7077,6 +7095,7 @@ export class ClinicalVisitDto implements IClinicalVisitDto {
         data["appointmentId"] = this.appointmentId;
         data["visitDate"] = this.visitDate ? this.visitDate.toISOString() : undefined as any;
         data["isFinalized"] = this.isFinalized;
+        data["doctorName"] = this.doctorName;
         return data;
     }
 }
@@ -7088,6 +7107,7 @@ export interface IClinicalVisitDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
 }
 
 export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
@@ -7097,6 +7117,7 @@ export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
     assessmentNote?: string | undefined;
     planNote?: string | undefined;
     diagnoses?: DiagnosisDto[] | undefined;
@@ -7118,6 +7139,7 @@ export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
             this.appointmentId = _data["appointmentId"];
             this.visitDate = _data["visitDate"] ? new Date(_data["visitDate"].toString()) : undefined as any;
             this.isFinalized = _data["isFinalized"];
+            this.doctorName = _data["doctorName"];
             this.assessmentNote = _data["assessmentNote"];
             this.planNote = _data["planNote"];
             if (Array.isArray(_data["diagnoses"])) {
@@ -7143,6 +7165,7 @@ export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
         data["appointmentId"] = this.appointmentId;
         data["visitDate"] = this.visitDate ? this.visitDate.toISOString() : undefined as any;
         data["isFinalized"] = this.isFinalized;
+        data["doctorName"] = this.doctorName;
         data["assessmentNote"] = this.assessmentNote;
         data["planNote"] = this.planNote;
         if (Array.isArray(this.diagnoses)) {
@@ -7161,6 +7184,7 @@ export interface IClinicalVisitSummaryDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
     assessmentNote?: string | undefined;
     planNote?: string | undefined;
     diagnoses?: DiagnosisDto[] | undefined;
@@ -8995,6 +9019,11 @@ export class InvoiceDto implements IInvoiceDto {
     issuedAt?: Date;
     dueDate?: Date;
     status?: InvoiceStatus;
+    subTotal?: number;
+    discountAmount?: number;
+    taxAmount?: number;
+    items?: IInvoiceItemDto[] | undefined;
+    payments?: any[] | undefined;
     totalAmount?: number;
     paidAmount?: number;
     remainingAmount?: number;
@@ -9018,6 +9047,11 @@ export class InvoiceDto implements IInvoiceDto {
             this.issuedAt = _data["issuedAt"] ? new Date(_data["issuedAt"].toString()) : undefined as any;
             this.dueDate = _data["dueDate"] ? new Date(_data["dueDate"].toString()) : undefined as any;
             this.status = _data["status"];
+            this.subTotal = _data["subTotal"];
+            this.discountAmount = _data["discountAmount"];
+            this.taxAmount = _data["taxAmount"];
+            this.items = _data["items"];
+            this.payments = _data["payments"];
             this.totalAmount = _data["totalAmount"];
             this.paidAmount = _data["paidAmount"];
             this.remainingAmount = _data["remainingAmount"];
@@ -9041,6 +9075,11 @@ export class InvoiceDto implements IInvoiceDto {
         data["issuedAt"] = this.issuedAt ? this.issuedAt.toISOString() : undefined as any;
         data["dueDate"] = this.dueDate ? formatDate(this.dueDate) : undefined as any;
         data["status"] = this.status;
+        data["subTotal"] = this.subTotal;
+        data["discountAmount"] = this.discountAmount;
+        data["taxAmount"] = this.taxAmount;
+        data["items"] = this.items;
+        data["payments"] = this.payments;
         data["totalAmount"] = this.totalAmount;
         data["paidAmount"] = this.paidAmount;
         data["remainingAmount"] = this.remainingAmount;
@@ -9057,9 +9096,22 @@ export interface IInvoiceDto {
     issuedAt?: Date;
     dueDate?: Date;
     status?: InvoiceStatus;
+    subTotal?: number;
+    discountAmount?: number;
+    taxAmount?: number;
+    items?: IInvoiceItemDto[] | undefined;
+    payments?: any[] | undefined;
     totalAmount?: number;
     paidAmount?: number;
     remainingAmount?: number;
+}
+
+export interface IInvoiceItemDto {
+    id?: string;
+    description?: string | undefined;
+    quantity?: number;
+    unitPrice?: number;
+    totalPrice?: number;
 }
 
 export class InvoiceListItemDto implements IInvoiceListItemDto {

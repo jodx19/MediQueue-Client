@@ -43,8 +43,8 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
           <div class="mq-card-dark p-6 border-l-4 border-purple-500 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="space-y-1.5">
-                <label class="mq-label">ICD Code</label>
-                <input type="text" [(ngModel)]="form.icdCode" class="mq-input" placeholder="A00.0"/>
+                <label class="mq-label">ICD Code <span class="text-rose-400">*</span></label>
+                <input type="text" [(ngModel)]="form.icdCode" class="mq-input" placeholder="R51.0"/>
               </div>
               <div class="space-y-1.5 sm:col-span-2">
                 <label class="mq-label">Description <span class="text-rose-400">*</span></label>
@@ -144,11 +144,17 @@ export class DiagnosesTabComponent {
 
   async confirmAdd() {
     if (!this.form.description.trim()) return;
+    // Backend requires a valid ICD-10 code (validator: ^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$)
+    // — the UI field is not optional despite the old label.
+    if (!/^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$/.test(this.form.icdCode.trim())) {
+      this.notify.error('Enter a valid ICD-10 code (e.g. R51.0)');
+      return;
+    }
     this.isLoading.set(true);
     try {
       const command = new AddDiagnosisCommand({
         visitId: this.visitId,
-        icD10Code: this.form.icdCode || undefined,
+        icD10Code: this.form.icdCode.trim(),
         codeDescription: this.form.description,
         diagnosisType: this.form.type,
         notes: this.form.notes || undefined,

@@ -190,7 +190,7 @@
       <div class="p-6 lg:p-8">
         <router-outlet/>
       </div>
-      <app-toast/>
+      <!-- toasts render once, app-level (app.component) — duplicates stacked every toast -->
     </main>
   </div>
 

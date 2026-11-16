@@ -40,7 +40,7 @@ import { FormErrorComponent } from '../../shared/components/form-error/form-erro
         @if (registrationDone()) {
           <div class="border-gradient rounded-3xl p-8 sm:p-12 text-center shadow-2xl space-y-6">
             <div class="w-20 h-20 rounded-3xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(16,242,160,0.2)]">
-              <lucide-icon name="check-circle" [size]="44"/>
+              <lucide-icon name="circle-check" [size]="44"/>
             </div>
 
             <h1 class="text-3xl font-black text-white">🎉 تم إنشاء عيادتك الرقمية بنجاح!</h1>
@@ -127,7 +127,7 @@ import { FormErrorComponent } from '../../shared/components/form-error/form-erro
                         }
                         @case ('taken') {
                           <span class="text-rose-400 flex items-center gap-1">
-                            <lucide-icon name="alert-circle" [size]="14"/>
+                            <lucide-icon name="circle-alert" [size]="14"/>
                             هذا الرابط محجوز، يرجى اختيار اسم آخر.
                           </span>
                         }

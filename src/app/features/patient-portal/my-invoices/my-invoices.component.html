@@ -99,7 +99,7 @@
               @for (inv of filteredInvoices(); track inv.id) {
                 <tr class="hover:bg-mq-750/30 transition-colors">
                   <td class="px-6 py-4 font-bold text-white tracking-wider">
-                    INV-{{ inv.invoiceNumber || inv.id?.substring(0, 6) }}
+                    {{ inv.invoiceNumber || ('INV-' + inv.id?.substring(0, 6)) }}
                   </td>
                   <td class="px-6 py-4">
                     {{ inv.issuedAt | date:'MMM d, y' }}
@@ -127,7 +127,7 @@
                       </button>
                     } @else {
                       <span class="text-xs text-emerald-400 font-semibold flex items-center justify-end gap-1">
-                        <lucide-icon name="check-circle" [size]="12"/>
+                        <lucide-icon name="circle-check" [size]="12"/>
                         Settled
                       </span>
                     }
@@ -166,7 +166,7 @@
             <div>
               <span class="text-[10px] text-mq-s400 font-bold block uppercase tracking-wider">Paying Statement</span>
               <span class="text-white text-sm font-bold mt-0.5 block">
-                INV-{{ selectedInvoice()?.invoiceNumber || selectedInvoice()?.id?.substring(0, 6) }}
+                {{ selectedInvoice()?.invoiceNumber || ('INV-' + selectedInvoice()?.id?.substring(0, 6)) }}
               </span>
             </div>
             <div class="text-right">
