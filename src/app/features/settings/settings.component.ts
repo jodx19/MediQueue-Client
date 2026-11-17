@@ -95,7 +95,11 @@ export class SettingsComponent implements OnInit {
     try {
       const [settings, tenant] = await Promise.all([
         firstValueFrom(this.settingsService.getSettings()),
-        firstValueFrom(this.tenantsClient.getMyTenant()).catch(() => null)
+        firstValueFrom(this.tenantsClient.getMyTenant()).catch(err => {
+          // Surface the real error instead of silently hiding the tab content.
+          console.error('[Settings] getMyTenant failed:', err);
+          return null;
+        })
       ]);
       this.current.set(settings);
       this.tenantInfo.set(tenant);
@@ -180,6 +184,12 @@ export class SettingsComponent implements OnInit {
     if (n === 1) return { doctors: 1, patients: 100, appointments: 200 };
     if (n === 2) return { doctors: 5, patients: 500, appointments: 1000 };
     return { doctors: 2147483647, patients: 2147483647, appointments: 2147483647 };
+  }
+
+  /** Human display for a plan limit: ∞ for unlimited (int.MaxValue). */
+  limitText(plan: number, key: 'doctors' | 'patients' | 'appointments'): string {
+    const v = this.planLimits(plan)[key];
+    return v >= 2147483647 ? '∞' : String(v);
   }
 
   planBadgeClass(plan: any): string {

@@ -5461,29 +5461,12 @@ export class TenantsClient implements ITenantsClient {
      * Get current tenant details (TenantAdmin+). — manual addition; regenerate from OpenAPI.
      */
     getMyTenant(): Observable<TenantDto> {
+        // Manual addition; regenerate from OpenAPI. NOTE: api-response.interceptor
+        // already unwraps the unified envelope, so the body here IS the TenantDto
+        // (isSuccess=false is thrown as ApiError by the interceptor itself).
         let url_ = this.baseUrl + "/api/tenants/me";
         url_ = url_.replace(/[?&]$/, "");
-
-        let options_: any = {
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json",
-            })
-        };
-
-        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_: any) => {
-            return this.processTenantResponse(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processTenantResponse(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<TenantDto>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<TenantDto>;
-        }));
+        return this.http.get<TenantDto>(url_);
     }
 
     /**
@@ -5571,37 +5554,6 @@ export class TenantsClient implements ITenantsClient {
             }));
         }
         return _observableOf(null as any);
-    }
-
-    /** Handler for GET /api/tenants/me returning TenantDto. */
-    protected processTenantResponse(response: HttpResponseBase): Observable<TenantDto> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            let resultData = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-            // Unified envelope: {isSuccess, data, message, errors}
-            if (resultData && resultData.isSuccess === true && resultData.data) {
-                return _observableOf(TenantDto.fromJS(resultData.data));
-            }
-            throwException("Error", status, _responseText, _headers, ProblemDetails.fromJS(resultData));
-            return _observableOf(null as any);
-            }));
-        } else if (status === 400 || status === 401 || status === 403 || status === 404) {
-            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            let resultData = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
-            let result = ProblemDetails.fromJS(resultData);
-            return throwException("Error", status, _responseText, _headers, result);
-            }));
-        } else {
-            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
     }
 
     /**
