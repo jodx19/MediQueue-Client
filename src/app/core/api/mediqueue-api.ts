@@ -5500,6 +5500,18 @@ export class TenantsClient implements ITenantsClient {
     }
 
     /**
+     * Current usage vs plan quotas for the subscription UI (TenantAdmin+).
+     * — manual addition; regenerate from OpenAPI.
+     * NOTE: api-response.interceptor unwraps the envelope; the body here IS
+     * the TenantUsageDto.
+     */
+    getMyTenantUsage(): Observable<TenantUsageDto> {
+        let url_ = this.baseUrl + "/api/tenants/me/usage";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.get<TenantUsageDto>(url_);
+    }
+
+    /**
      * Starts a paid subscription checkout for the current tenant (TenantAdmin
      * only). Returns the provider's hosted payment URL. — manual addition;
      * regenerate from OpenAPI.
@@ -10661,6 +10673,62 @@ export class PaymentSessionResultDto implements IPaymentSessionResultDto {
     errorMessage?: string | undefined;
 
     constructor(data?: IPaymentSessionResultDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface ITenantUsageItem {
+    used?: number;
+    limit?: number | undefined;
+    unlimited?: boolean;
+    percentUsed?: number;
+    nearLimit?: boolean;
+}
+
+/** Manual addition — mirrors server TenantUsageItem/TenantUsageDto (regenerate from OpenAPI). */
+export class TenantUsageItemDto implements ITenantUsageItem {
+    used?: number;
+    limit?: number | undefined;
+    unlimited?: boolean;
+    percentUsed?: number;
+    nearLimit?: boolean;
+    constructor(data?: ITenantUsageItem) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface ITenantUsageDto {
+    plan?: string | undefined;
+    doctors?: TenantUsageItemDto | undefined;
+    patients?: TenantUsageItemDto | undefined;
+    appointmentsThisMonth?: TenantUsageItemDto | undefined;
+    trialEndsAt?: Date | undefined;
+    subscriptionEndsAt?: Date | undefined;
+    isTrialActive?: boolean;
+    isSubscriptionActive?: boolean;
+}
+
+/** Manual addition — mirrors server TenantUsageDto (regenerate from OpenAPI). */
+export class TenantUsageDto implements ITenantUsageDto {
+    plan?: string | undefined;
+    doctors?: TenantUsageItemDto | undefined;
+    patients?: TenantUsageItemDto | undefined;
+    appointmentsThisMonth?: TenantUsageItemDto | undefined;
+    trialEndsAt?: Date | undefined;
+    subscriptionEndsAt?: Date | undefined;
+    isTrialActive?: boolean;
+    isSubscriptionActive?: boolean;
+    constructor(data?: ITenantUsageDto) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))

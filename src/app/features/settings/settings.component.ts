@@ -5,7 +5,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../core/services/notification.service';
 import { SettingsService } from '../../core/services/settings.service';
-import { ClinicSettingsDto, UpdateSettingsCommand, TenantDto } from '../../core/api/mediqueue-api';
+import { ClinicSettingsDto, UpdateSettingsCommand, TenantDto, TenantUsageDto } from '../../core/api/mediqueue-api';
 import { TenantsClient } from '../../core/api/mediqueue-api';
 import { ApiErrorHandlerService } from '../../core/services/api-error-handler.service';
 import { LoadingSkeletonComponent } from '../../shared/components/loading-skeleton/loading-skeleton.component';
@@ -37,6 +37,7 @@ export class SettingsComponent implements OnInit {
   isSubLoading = signal(false);
   current   = signal<ClinicSettingsDto | null>(null);
   tenantInfo = signal<TenantDto | null>(null);
+  usageInfo  = signal<TenantUsageDto | null>(null);
 
   // Currency options for the selectors — centralised so both General and
   // Appearance tabs stay in sync without a separate source of truth.
@@ -93,14 +94,19 @@ export class SettingsComponent implements OnInit {
   async load() {
     this.isLoading.set(true);
     try {
-      const [settings, tenant] = await Promise.all([
+      const [settings, tenant, usage] = await Promise.all([
         firstValueFrom(this.settingsService.getSettings()),
         firstValueFrom(this.tenantsClient.getMyTenant()).catch(err => {
           // Surface the real error instead of silently hiding the tab content.
           console.error('[Settings] getMyTenant failed:', err);
           return null;
+        }),
+        firstValueFrom(this.tenantsClient.getMyTenantUsage()).catch(err => {
+          console.error('[Settings] getMyTenantUsage failed:', err);
+          return null;
         })
       ]);
+      this.usageInfo.set(usage);
       this.current.set(settings);
       this.tenantInfo.set(tenant);
       this.form.patchValue({

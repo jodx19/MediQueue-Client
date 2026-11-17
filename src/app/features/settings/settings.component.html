@@ -310,20 +310,68 @@
                   </div>
                 </div>
 
-                <!-- Plan Limits -->
+                <!-- Plan Usage (live consumption vs quota; falls back to bare limits while usage loads) -->
                 <div class="mt-5 pt-5 border-t border-mq-700/40 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                  <div class="p-3 rounded-lg bg-mq-900/40">
-                    <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'doctors') }}</p>
-                    <p class="text-mq-s500 text-xs">Max Doctors</p>
-                  </div>
-                  <div class="p-3 rounded-lg bg-mq-900/40">
-                    <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'patients') }}</p>
-                    <p class="text-mq-s500 text-xs">Max Patients</p>
-                  </div>
-                  <div class="p-3 rounded-lg bg-mq-900/40">
-                    <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'appointments') }}</p>
-                    <p class="text-mq-s500 text-xs">Max Appointments/Month</p>
-                  </div>
+                  @if (usageInfo(); as usage) {
+                    <div class="p-3 rounded-lg bg-mq-900/40">
+                      <p class="text-2xl font-black" [class.text-white]="!usage.doctors?.nearLimit" [class.text-amber-400]="usage.doctors?.nearLimit">
+                        {{ usage.doctors?.unlimited ? '∞' : (usage.doctors?.used + ' / ' + usage.doctors?.limit) }}
+                      </p>
+                      <p class="text-mq-s500 text-xs">Doctors</p>
+                      @if (!usage.doctors?.unlimited) {
+                        <div class="mt-2 h-1.5 rounded-full bg-mq-800 overflow-hidden">
+                          <div class="h-full rounded-full transition-all"
+                               [class.bg-emerald-500]="!usage.doctors?.nearLimit"
+                               [class.bg-amber-500]="usage.doctors?.nearLimit"
+                               [style.width.%]="usage.doctors?.percentUsed">
+                          </div>
+                        </div>
+                      }
+                    </div>
+                    <div class="p-3 rounded-lg bg-mq-900/40">
+                      <p class="text-2xl font-black" [class.text-white]="!usage.patients?.nearLimit" [class.text-amber-400]="usage.patients?.nearLimit">
+                        {{ usage.patients?.unlimited ? '∞' : (usage.patients?.used + ' / ' + usage.patients?.limit) }}
+                      </p>
+                      <p class="text-mq-s500 text-xs">Patients</p>
+                      @if (!usage.patients?.unlimited) {
+                        <div class="mt-2 h-1.5 rounded-full bg-mq-800 overflow-hidden">
+                          <div class="h-full rounded-full transition-all"
+                               [class.bg-emerald-500]="!usage.patients?.nearLimit"
+                               [class.bg-amber-500]="usage.patients?.nearLimit"
+                               [style.width.%]="usage.patients?.percentUsed">
+                          </div>
+                        </div>
+                      }
+                    </div>
+                    <div class="p-3 rounded-lg bg-mq-900/40">
+                      <p class="text-2xl font-black" [class.text-white]="!usage.appointmentsThisMonth?.nearLimit" [class.text-amber-400]="usage.appointmentsThisMonth?.nearLimit">
+                        {{ usage.appointmentsThisMonth?.unlimited ? '∞' : (usage.appointmentsThisMonth?.used + ' / ' + usage.appointmentsThisMonth?.limit) }}
+                      </p>
+                      <p class="text-mq-s500 text-xs">Appointments / Month</p>
+                      @if (!usage.appointmentsThisMonth?.unlimited) {
+                        <div class="mt-2 h-1.5 rounded-full bg-mq-800 overflow-hidden">
+                          <div class="h-full rounded-full transition-all"
+                               [class.bg-emerald-500]="!usage.appointmentsThisMonth?.nearLimit"
+                               [class.bg-amber-500]="usage.appointmentsThisMonth?.nearLimit"
+                               [style.width.%]="usage.appointmentsThisMonth?.percentUsed">
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  } @else {
+                    <div class="p-3 rounded-lg bg-mq-900/40">
+                      <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'doctors') }}</p>
+                      <p class="text-mq-s500 text-xs">Max Doctors</p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-mq-900/40">
+                      <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'patients') }}</p>
+                      <p class="text-mq-s500 text-xs">Max Patients</p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-mq-900/40">
+                      <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'appointments') }}</p>
+                      <p class="text-mq-s500 text-xs">Max Appointments/Month</p>
+                    </div>
+                  }
                 </div>
               </div>
 
