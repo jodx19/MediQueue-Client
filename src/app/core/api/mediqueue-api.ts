@@ -10716,6 +10716,8 @@ export interface ITenantUsageDto {
     subscriptionEndsAt?: Date | undefined;
     isTrialActive?: boolean;
     isSubscriptionActive?: boolean;
+    isInGracePeriod?: boolean;
+    gracePeriodEndsAt?: Date | undefined;
 }
 
 /** Manual addition — mirrors server TenantUsageDto (regenerate from OpenAPI). */
@@ -10728,6 +10730,8 @@ export class TenantUsageDto implements ITenantUsageDto {
     subscriptionEndsAt?: Date | undefined;
     isTrialActive?: boolean;
     isSubscriptionActive?: boolean;
+    isInGracePeriod?: boolean;
+    gracePeriodEndsAt?: Date | undefined;
     constructor(data?: ITenantUsageDto) {
         if (data) {
             for (var property in data) {
