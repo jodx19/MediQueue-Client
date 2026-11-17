@@ -5500,6 +5500,19 @@ export class TenantsClient implements ITenantsClient {
     }
 
     /**
+     * Starts a paid subscription checkout for the current tenant (TenantAdmin
+     * only). Returns the provider's hosted payment URL. — manual addition;
+     * regenerate from OpenAPI.
+     * NOTE: api-response.interceptor unwraps the envelope; the body here IS
+     * the PaymentSessionResult.
+     */
+    createMySubscriptionCheckout(months: number): Observable<PaymentSessionResultDto> {
+        let url_ = this.baseUrl + "/api/tenants/me/subscription/checkout";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.post<PaymentSessionResultDto>(url_, { months: months });
+    }
+
+    /**
      * Subscribe current tenant (TenantAdmin only). — manual addition; regenerate from OpenAPI.
      */
     subscribeMyTenant(months: number): Observable<void> {
@@ -10631,6 +10644,30 @@ export class CheckSubdomainResponse implements ICheckSubdomainResponse {
 
 export interface ICheckSubdomainResponse {
     available?: boolean;
+}
+
+export interface IPaymentSessionResultDto {
+    isSuccess?: boolean;
+    checkoutUrl?: string | undefined;
+    sessionId?: string | undefined;
+    errorMessage?: string | undefined;
+}
+
+/** Manual addition — mirrors server PaymentSessionResult (regenerate from OpenAPI). */
+export class PaymentSessionResultDto implements IPaymentSessionResultDto {
+    isSuccess?: boolean;
+    checkoutUrl?: string | undefined;
+    sessionId?: string | undefined;
+    errorMessage?: string | undefined;
+
+    constructor(data?: IPaymentSessionResultDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
 }
 
 export class TenantDto implements ITenantDto {

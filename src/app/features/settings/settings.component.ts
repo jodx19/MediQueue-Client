@@ -148,6 +148,16 @@ export class SettingsComponent implements OnInit {
 
     this.isSubLoading.set(true);
     try {
+      // Preferred flow: hosted payment page. Amount is computed server-side;
+      // the subscription is granted by the payment webhook after the charge.
+      const session = await firstValueFrom(this.tenantsClient.createMySubscriptionCheckout(months));
+      if (session?.checkoutUrl && !session.checkoutUrl.includes('stub=true')) {
+        window.location.href = session.checkoutUrl;
+        return;
+      }
+
+      // Dev fallback (stub gateway, no real provider configured): record the
+      // subscription directly — same behaviour as before the checkout flow.
       await firstValueFrom(this.tenantsClient.subscribeMyTenant(months));
       this.notificationService.success(`تم تفعيل الاشتراك لمدة ${months} شهر ✓`);
       this.load();
