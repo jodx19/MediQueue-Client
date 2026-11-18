@@ -38,6 +38,10 @@ export class SuperAdminComponent implements OnInit {
   readonly planEntries = computed(() =>
     Object.entries(this.analytics()?.tenantsByPlan ?? {}));
 
+  /** True when the staff list carries tenant names (platform view). */
+  readonly isPlatformStaffView = computed(() =>
+    this.staffList().some(s => s.tenantName));
+
   // ── Real counts derived from the loaded staff list ────────────────────
   readonly totalStaffCount  = computed(() => this.staffList().length);
   readonly activeStaffCount = computed(() =>
@@ -95,11 +99,13 @@ export class SuperAdminComponent implements OnInit {
     try {
       const result = await firstValueFrom(this.usersApi.getAll());
       this.staffList.set((result ?? []).map(u => ({
+        id: u.id,
         firstName: u.firstName ?? '',
         lastName: u.lastName ?? '',
         email: u.email,
         role: u.role,
-        status: u.isActive ? 'Active' : 'Inactive'
+        status: u.isActive ? 'Active' : 'Inactive',
+        tenantName: u.tenantName ?? null
       })));
     } catch (err: any) {
       this.apiErrorHandler.handle(err);

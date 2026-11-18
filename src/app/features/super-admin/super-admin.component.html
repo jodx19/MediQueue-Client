@@ -22,7 +22,7 @@
             [class]="activeTab() === 'platform'
               ? 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-mq-teal/20 text-mq-t400 border border-mq-teal/30'
               : 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-mq-s400 hover:text-white transition-colors'">
-      <lucide-icon name="bar-chart-3" [size]="15"/>
+      <lucide-icon name="activity" [size]="15"/>
       Platform
     </button>
     <button (click)="activeTab.set('staff')"
@@ -222,6 +222,10 @@
           <tr>
             <th class="mq-th">Name</th>
             <th class="mq-th">Email</th>
+            <!-- Clinic column only exists in the platform (SuperAdmin) view -->
+            @if (isPlatformStaffView()) {
+              <th class="mq-th">Clinic</th>
+            }
             <th class="mq-th">Role</th>
             <th class="mq-th">Status</th>
             <th class="mq-th w-24"></th>
@@ -247,6 +251,13 @@
 
               <!-- Email -->
               <td class="mq-td">{{ staff.email }}</td>
+
+              <!-- Clinic (platform view only) -->
+              @if (isPlatformStaffView()) {
+                <td class="mq-td">
+                  <span class="text-xs text-mq-s300">{{ staff.tenantName || '—' }}</span>
+                </td>
+              }
 
               <!-- Role badge -->
               <td class="mq-td">
