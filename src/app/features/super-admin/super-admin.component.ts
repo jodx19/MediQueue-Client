@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
-import { AuthClient, RegisterCommand } from '../../core/api/mediqueue-api';
+import { AuthClient, RegisterCommand, TenantsClient, PlatformAnalyticsDto, ExpiringTenantDto, IntegrationStatusDto } from '../../core/api/mediqueue-api';
 import { UsersApiService } from '../../core/services/users-api.service';
 import { ApiErrorHandlerService } from '../../core/services/api-error-handler.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -20,14 +20,23 @@ import { pageEnter, fadeSlideIn } from '../../shared/animations/page-animations'
 })
 export class SuperAdminComponent implements OnInit {
   private readonly authClient = inject(AuthClient);
+  private readonly tenantsClient = inject(TenantsClient);
   private readonly usersApi = inject(UsersApiService);
   private readonly apiErrorHandler = inject(ApiErrorHandlerService);
   private readonly notify = inject(NotificationService);
 
-  activeTab = signal<'staff' | 'tenants'>('staff');
+  activeTab = signal<'platform' | 'staff' | 'tenants'>('platform');
   staffList = signal<any[]>([]);
   isLoading = signal(false);
   isModalOpen = signal(false);
+
+  // ── Platform analytics (Phase 5) ─────────────────────────────────────
+  analytics    = signal<PlatformAnalyticsDto | null>(null);
+  isAnalyticsLoading = signal(false);
+  impersonatingName = signal<string | null>(null);
+
+  readonly planEntries = computed(() =>
+    Object.entries(this.analytics()?.tenantsByPlan ?? {}));
 
   // ── Real counts derived from the loaded staff list ────────────────────
   readonly totalStaffCount  = computed(() => this.staffList().length);
@@ -50,6 +59,35 @@ export class SuperAdminComponent implements OnInit {
 
   ngOnInit() {
     this.loadStaff();
+    this.loadAnalytics();
+  }
+
+  async loadAnalytics() {
+    this.isAnalyticsLoading.set(true);
+    try {
+      const result = await firstValueFrom(this.tenantsClient.getPlatformAnalytics());
+      this.analytics.set(result ?? null);
+    } catch (err: any) {
+      // SuperAdmin without analytics access shouldn't break the staff tab.
+      console.error('[SuperAdmin] loadAnalytics failed:', err);
+    } finally {
+      this.isAnalyticsLoading.set(false);
+    }
+  }
+
+  /** True when this provider is a config-driven stub, NOT a real integration. */
+  isStub(integration: IntegrationStatusDto | undefined, kind: 'payments' | 'email' | 'sms'): boolean {
+    if (!integration) return false;
+    return kind === 'payments' ? !integration.paymentsLive
+         : kind === 'email'    ? !integration.emailLive
+         : !integration.smsLive;
+  }
+
+  provider(integration: IntegrationStatusDto | undefined, kind: 'payments' | 'email' | 'sms'): string {
+    if (!integration) return '—';
+    return kind === 'payments' ? (integration.paymentsProvider ?? '—')
+         : kind === 'email'    ? (integration.emailProvider ?? '—')
+         : (integration.smsProvider ?? '—');
   }
 
   async loadStaff() {

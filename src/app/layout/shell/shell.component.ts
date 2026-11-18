@@ -34,6 +34,16 @@ export class ShellComponent implements OnInit, OnDestroy {
   user = computed(() => this.auth.currentUser());
   role = computed(() => this.auth.userRole());
   initials = computed(() => this.user()?.name?.[0]?.toUpperCase() || 'U');
+
+  isImpersonating = computed(() => this.auth.impersonationState());
+  impersonatorEmail = computed(() => this.auth.impersonatorEmail ?? '');
+
+  /** Exit the support session: restore the SuperAdmin session, stay in-app. */
+  endImpersonation() {
+    if (this.auth.endImpersonation()) {
+      this.router.navigate(['/super-admin']);
+    }
+  }
   
   connected = computed(() => this.signalr.connectionState() === 'connected');
   notifCount = computed(() => this.signalr.notificationCount());

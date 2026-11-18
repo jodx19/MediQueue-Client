@@ -5512,6 +5512,29 @@ export class TenantsClient implements ITenantsClient {
     }
 
     /**
+     * Platform analytics (SuperAdmin only) — tenants lifecycle, MRR,
+     * cross-tenant totals, integration status. — manual addition; regenerate
+     * from OpenAPI. NOTE: the interceptor unwraps the envelope.
+     */
+    getPlatformAnalytics(): Observable<PlatformAnalyticsDto> {
+        let url_ = this.baseUrl + "/api/tenants/platform/analytics";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.get<PlatformAnalyticsDto>(url_);
+    }
+
+    /**
+     * Starts a support impersonation session for a tenant (SuperAdmin only).
+     * Returns a short-lived JWT bound to the tenant's admin. — manual
+     * addition; regenerate from OpenAPI.
+     */
+    impersonateTenant(tenantId: string): Observable<ImpersonationTokenDto> {
+        let url_ = this.baseUrl + "/api/tenants/{id}/impersonate";
+        url_ = url_.replace("{id}", encodeURIComponent("" + tenantId));
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.post<ImpersonationTokenDto>(url_, null);
+    }
+
+    /**
      * Starts a paid subscription checkout for the current tenant (TenantAdmin
      * only). Returns the provider's hosted payment URL. — manual addition;
      * regenerate from OpenAPI.
@@ -10733,6 +10756,136 @@ export class TenantUsageDto implements ITenantUsageDto {
     isInGracePeriod?: boolean;
     gracePeriodEndsAt?: Date | undefined;
     constructor(data?: ITenantUsageDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface IIntegrationStatusDto {
+    paymentsLive?: boolean;
+    paymentsProvider?: string | undefined;
+    emailLive?: boolean;
+    emailProvider?: string | undefined;
+    smsLive?: boolean;
+    smsProvider?: string | undefined;
+}
+
+export interface IExpiringTenantDto {
+    id?: string;
+    name?: string | undefined;
+    subdomain?: string | undefined;
+    plan?: string | undefined;
+    endsAt?: Date | undefined;
+    state?: string | undefined;
+}
+
+export interface IPlatformAnalyticsDto {
+    tenantsTotal?: number;
+    tenantsByPlan?: { [key: string]: number; } | undefined;
+    tenantsActive?: number;
+    tenantsInGrace?: number;
+    tenantsLapsed?: number;
+    tenantsSuspended?: number;
+    mrrEgp?: number;
+    usersTotal?: number;
+    doctorsTotal?: number;
+    patientsTotal?: number;
+    appointmentsThisMonth?: number;
+    expiringSoon?: ExpiringTenantDto[] | undefined;
+    graceNow?: ExpiringTenantDto[] | undefined;
+    integrations?: IntegrationStatusDto | undefined;
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class IntegrationStatusDto implements IIntegrationStatusDto {
+    paymentsLive?: boolean;
+    paymentsProvider?: string | undefined;
+    emailLive?: boolean;
+    emailProvider?: string | undefined;
+    smsLive?: boolean;
+    smsProvider?: string | undefined;
+    constructor(data?: IIntegrationStatusDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class ExpiringTenantDto implements IExpiringTenantDto {
+    id?: string;
+    name?: string | undefined;
+    subdomain?: string | undefined;
+    plan?: string | undefined;
+    endsAt?: Date | undefined;
+    state?: string | undefined;
+    constructor(data?: IExpiringTenantDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class PlatformAnalyticsDto implements IPlatformAnalyticsDto {
+    tenantsTotal?: number;
+    tenantsByPlan?: { [key: string]: number; } | undefined;
+    tenantsActive?: number;
+    tenantsInGrace?: number;
+    tenantsLapsed?: number;
+    tenantsSuspended?: number;
+    mrrEgp?: number;
+    usersTotal?: number;
+    doctorsTotal?: number;
+    patientsTotal?: number;
+    appointmentsThisMonth?: number;
+    expiringSoon?: ExpiringTenantDto[] | undefined;
+    graceNow?: ExpiringTenantDto[] | undefined;
+    integrations?: IntegrationStatusDto | undefined;
+    constructor(data?: IPlatformAnalyticsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface IImpersonationTokenDto {
+    token?: string;
+    refreshToken?: string | undefined;
+    username?: string | undefined;
+    role?: string | undefined;
+    expiryTime?: Date | undefined;
+    tenantId?: string;
+    tenantName?: string | undefined;
+    subdomain?: string | undefined;
+    adminEmail?: string | undefined;
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class ImpersonationTokenDto implements IImpersonationTokenDto {
+    token?: string;
+    refreshToken?: string | undefined;
+    username?: string | undefined;
+    role?: string | undefined;
+    expiryTime?: Date | undefined;
+    tenantId?: string;
+    tenantName?: string | undefined;
+    subdomain?: string | undefined;
+    adminEmail?: string | undefined;
+    constructor(data?: IImpersonationTokenDto) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))

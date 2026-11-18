@@ -18,6 +18,13 @@
 
   <!-- ══ TAB NAVIGATION ══ -->
   <div class="flex gap-1 mb-8 p-1 bg-mq-800/60 rounded-xl border border-mq-700/40 w-fit">
+    <button (click)="activeTab.set('platform')"
+            [class]="activeTab() === 'platform'
+              ? 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-mq-teal/20 text-mq-t400 border border-mq-teal/30'
+              : 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-mq-s400 hover:text-white transition-colors'">
+      <lucide-icon name="bar-chart-3" [size]="15"/>
+      Platform
+    </button>
     <button (click)="activeTab.set('staff')"
             [class]="activeTab() === 'staff'
               ? 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-mq-teal/20 text-mq-t400 border border-mq-teal/30'
@@ -33,6 +40,143 @@
       Tenants (Clinics)
     </button>
   </div>
+
+  <!-- ══ PLATFORM TAB ══ -->
+  @if (activeTab() === 'platform') {
+    @if (isAnalyticsLoading()) {
+      <p class="text-mq-s400 text-sm">Loading platform analytics…</p>
+    }
+    @if (analytics(); as a) {
+      <!-- KPI cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        @for (s of [
+          {label:'Tenants', value: a.tenantsTotal, sub: a.tenantsActive + ' active', icon:'building-2', color:'#2DD4BF', bg:'rgba(13,148,136,.15)'},
+          {label:'MRR', value: 'EGP ' + (a.mrrEgp | number:'1.0-0'), sub:'recurring / month', icon:'banknote', color:'#34D399', bg:'rgba(16,185,129,.15)'},
+          {label:'Users', value: a.usersTotal, sub: a.doctorsTotal + ' doctors', icon:'users', color:'#818CF8', bg:'rgba(124,58,237,.15)'},
+          {label:'Appointments', value: a.appointmentsThisMonth, sub:'this month', icon:'calendar', color:'#FCD34D', bg:'rgba(245,158,11,.15)'}
+        ]; track s.label) {
+          <div class="mq-card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                 [style.background]="s.bg">
+              <lucide-icon [name]="s.icon" [size]="20" [style.color]="s.color"/>
+            </div>
+            <div>
+              <p class="text-2xl font-black text-white">{{ s.value }}</p>
+              <p class="text-xs text-mq-s400">{{ s.label }} <span class="text-mq-s500">· {{ s.sub }}</span></p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Tenant lifecycle + plan mix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        <div class="mq-card-dark p-5">
+          <p class="text-sm font-bold text-white mb-3">Tenant Lifecycle</p>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-mq-s400">Active (trial/subscription running)</span><span class="text-emerald-400 font-bold">{{ a.tenantsActive }}</span></div>
+            <div class="flex justify-between"><span class="text-mq-s400">In grace period</span><span class="text-amber-400 font-bold">{{ a.tenantsInGrace }}</span></div>
+            <div class="flex justify-between"><span class="text-mq-s400">Lapsed (access blocked)</span><span class="text-red-400 font-bold">{{ a.tenantsLapsed }}</span></div>
+            <div class="flex justify-between"><span class="text-mq-s400">Suspended</span><span class="text-mq-s300 font-bold">{{ a.tenantsSuspended }}</span></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-mq-700/40 flex flex-wrap gap-2">
+            @for (p of planEntries(); track p[0]) {
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-mq-800 text-mq-s300">{{ p[0] }}: {{ p[1] }}</span>
+            }
+          </div>
+        </div>
+
+        <!-- Integrations: real vs stub visibility -->
+        <div class="mq-card-dark p-5">
+          <p class="text-sm font-bold text-white mb-1">Integrations</p>
+          <p class="text-xs text-mq-s500 mb-3">Provider status — stub rows mark integrations still pending real gateways.</p>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="credit-card" [size]="16"/>
+                <span class="text-mq-s300">Payments</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-mq-s400">{{ provider(a.integrations, 'payments') }}</span>
+                <span [class]="a.integrations?.paymentsLive
+                  ? 'px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-400'
+                  : 'px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400'">
+                  {{ a.integrations?.paymentsLive ? 'LIVE' : 'STUB' }}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="mail" [size]="16"/>
+                <span class="text-mq-s300">Email</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-mq-s400">{{ provider(a.integrations, 'email') }}</span>
+                <span [class]="a.integrations?.emailLive
+                  ? 'px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-400'
+                  : 'px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400'">
+                  {{ a.integrations?.emailLive ? 'LIVE' : 'STUB' }}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="message-square" [size]="16"/>
+                <span class="text-mq-s300">SMS</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-mq-s400">{{ provider(a.integrations, 'sms') }}</span>
+                <span [class]="a.integrations?.smsLive
+                  ? 'px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-400'
+                  : 'px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400'">
+                  {{ a.integrations?.smsLive ? 'LIVE' : 'STUB' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action tables: expiring soon + grace now -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="mq-card-dark p-5">
+          <p class="text-sm font-bold text-white mb-3">Expiring in ≤7 days</p>
+          @if (a.expiringSoon?.length) {
+            <div class="space-y-2">
+              @for (t of a.expiringSoon; track t.id) {
+                <div class="flex items-center justify-between gap-3 text-sm p-2 rounded-lg bg-mq-800/40">
+                  <div>
+                    <p class="text-white font-semibold">{{ t.name }}</p>
+                    <p class="text-xs text-mq-s500">{{ t.subdomain }} · {{ t.plan }}</p>
+                  </div>
+                  <span class="text-xs text-amber-400 font-semibold">{{ t.state }}</span>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="text-xs text-mq-s500">No tenants expiring within 7 days.</p>
+          }
+        </div>
+        <div class="mq-card-dark p-5">
+          <p class="text-sm font-bold text-white mb-3">In grace period now</p>
+          @if (a.graceNow?.length) {
+            <div class="space-y-2">
+              @for (t of a.graceNow; track t.id) {
+                <div class="flex items-center justify-between gap-3 text-sm p-2 rounded-lg bg-red-500/10">
+                  <div>
+                    <p class="text-white font-semibold">{{ t.name }}</p>
+                    <p class="text-xs text-mq-s500">{{ t.subdomain }} · {{ t.plan }}</p>
+                  </div>
+                  <span class="text-xs text-red-400 font-semibold">{{ t.state }}</span>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="text-xs text-mq-s500">No tenants in the grace window.</p>
+          }
+        </div>
+      </div>
+    }
+  }
 
   <!-- ══ STATS ROW — Staff tab only ══ -->
   @if (activeTab() === 'staff') {

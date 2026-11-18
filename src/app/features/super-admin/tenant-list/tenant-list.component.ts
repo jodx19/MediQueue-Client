@@ -6,6 +6,8 @@ import { firstValueFrom } from 'rxjs';
 import { TenantsClient, TenantDto } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
 import { ApiErrorHandlerService } from '../../../core/services/api-error-handler.service';
+import { AuthService } from '../../../core/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tenant-list',
@@ -137,19 +139,27 @@ import { ApiErrorHandlerService } from '../../../core/services/api-error-handler
 
                   <!-- Actions -->
                   <td class="mq-td">
-                    @if (tenant.isActive) {
-                      <button (click)="suspendTenant(tenant.id!)"
-                              class="btn-danger !py-1.5 !px-3 !text-xs flex items-center gap-1.5">
-                        <lucide-icon name="circle-pause" [size]="12"/>
-                        إيقاف
-                      </button>
-                    } @else {
-                      <button (click)="activateTenant(tenant.id!)"
-                              class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
-                        <lucide-icon name="circle-play" [size]="12"/>
-                        تفعيل
-                      </button>
-                    }
+                    <div class="flex items-center gap-1.5">
+                      @if (tenant.isActive) {
+                        <button (click)="impersonateTenant(tenant)"
+                                class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-mq-teal/40 !text-mq-t400 hover:!bg-mq-teal/10"
+                                title="Enter this clinic's workspace as its admin (support session)">
+                          <lucide-icon name="log-in" [size]="12"/>
+                          دخول كإدارة
+                        </button>
+                        <button (click)="suspendTenant(tenant.id!)"
+                                class="btn-danger !py-1.5 !px-3 !text-xs flex items-center gap-1.5">
+                          <lucide-icon name="circle-pause" [size]="12"/>
+                          إيقاف
+                        </button>
+                      } @else {
+                        <button (click)="activateTenant(tenant.id!)"
+                                class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
+                          <lucide-icon name="circle-play" [size]="12"/>
+                          تفعيل
+                        </button>
+                      }
+                    </div>
                   </td>
                 </tr>
               }
@@ -164,6 +174,8 @@ export class TenantListComponent implements OnInit {
   private tenantsClient = inject(TenantsClient);
   private notificationService = inject(NotificationService);
   private apiErrorHandler = inject(ApiErrorHandlerService);
+  private auth = inject(AuthService);
+  private router = inject(Router);
 
   tenants = signal<TenantDto[]>([]);
   isLoading = signal(true);
@@ -236,6 +248,23 @@ export class TenantListComponent implements OnInit {
       await firstValueFrom(this.tenantsClient.activate(id));
       this.notificationService.success('تم تفعيل العيادة بنجاح ✓');
       this.loadTenants();
+    } catch (err) {
+      this.apiErrorHandler.handle(err);
+    }
+  }
+
+  /**
+   * Support impersonation: open a short-lived session inside the tenant's
+   * admin workspace. The SuperAdmin session is backed up and restored on exit.
+   */
+  async impersonateTenant(tenant: TenantDto) {
+    if (!confirm(`الدخول لحساب "${tenant.name}" بصلاحيات إدارته؟\nجلسة دعم مؤقتة (ساعة) — سيتم تسجيل دخولك في السجل.`)) return;
+
+    try {
+      const result = await firstValueFrom(this.tenantsClient.impersonateTenant(tenant.id!));
+      await this.auth.beginImpersonation(result);
+      this.notificationService.success(`دخلت كإدارة ${tenant.name} — للخروج اضغط "إنهاء الجلسة"`);
+      this.router.navigate(['/dashboard']);
     } catch (err) {
       this.apiErrorHandler.handle(err);
     }

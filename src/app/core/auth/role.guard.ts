@@ -8,7 +8,7 @@ function roleHome(role: string | null | undefined): string {
     Doctor:       '/my-queue',
     Receptionist: '/appointments',
     Patient:      '/my-portal',
-    SuperAdmin:   '/super-admin/tenants',  // H-1: was missing → fell through to /auth/login
+    SuperAdmin:   '/super-admin',  // platform dashboard (staff/tenants/platform tabs)
   };
   return map[role ?? ''] ?? '/auth/login';
 }

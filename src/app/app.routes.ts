@@ -136,8 +136,10 @@ export const routes: Routes = [
             .then(m => m.DoctorDetailComponent),
       },
       {
+        // Platform dashboard + staff management. SuperAdmin is the primary
+        // audience (previously routed only to tenants page by the role guard).
         path: 'super-admin',
-        canActivate: [roleGuard(['Admin']), superAdminGuard],
+        canActivate: [roleGuard(['Admin', 'SuperAdmin']), superAdminGuard],
         loadComponent: () =>
           import('./features/super-admin/super-admin.component')
             .then(m => m.SuperAdminComponent),
