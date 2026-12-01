@@ -1,0 +1,26 @@
+/* ══════════════════════════════════
+   TICKER / MARQUEE
+══════════════════════════════════ */
+@keyframes tickerRtl {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  animation: tickerRtl 30s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}

@@ -1,0 +1,70 @@
+      <!-- TAB 3: DOCTOR EMR & SOAP -->
+      @if (activeDemoTab() === 'emr') {
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 text-right space-y-4">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold border border-purple-500/20">
+            📋 ملف طبي متكامل EMR
+          </div>
+          <h3 class="text-2xl font-black text-white font-cairo">
+            {{ t().isAr ? 'ملف طبي إلكتروني وروشتة معتمدة بنقرة زر' : 'Electronic SOAP Notes & One-Click Rx' }}
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            {{ t().isAr
+            ? 'وثّق الزيارة الطبية وفق المعايير الطبية الدولية (SOAP Notes). احفظ العلامات الحيوية، واكتب الروشتة مع فحص
+            تفاعلات الأدوية الآلي، واطبعها للمريض فوراً.'
+            : 'Complete clinical SOAP documentation, vital signs tracking, drug-to-drug interaction checks, and branded
+            printable prescriptions.' }}
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-slate-300 pt-2">
+            <li class="flex items-center gap-2"><span class="text-purple-400 font-bold">✓</span> حفظ تلقائي لحظي
+              (Auto-Save) يحميك من فقد البيانات</li>
+            <li class="flex items-center gap-2"><span class="text-purple-400 font-bold">✓</span> بنك أدوية كامل مع
+              الجرعات والتنبيهات</li>
+            <li class="flex items-center gap-2"><span class="text-purple-400 font-bold">✓</span> إصدار فاتورة الحساب
+              وسند القبض تلقائياً</li>
+          </ul>
+        </div>
+
+        <lp-card variant="panel-3" extra="md:col-span-7">
+          <div class="flex items-center justify-between pb-3 border-b border-white/10">
+            <span class="text-sm font-bold text-white">ملف الكشف الطبي EMR - روشتة إلكترونية</span>
+            <span class="text-xs text-purple-400">حفظ تلقائي ✓</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-lg bg-white/5">
+              <span class="text-[10px] text-slate-400 block">ضغط الدم:</span>
+              <span class="text-xs font-bold text-emerald-400">120 / 80 mmHg</span>
+            </div>
+            <div class="p-2 rounded-lg bg-white/5">
+              <span class="text-[10px] text-slate-400 block">النبض:</span>
+              <span class="text-xs font-bold text-white">74 bpm</span>
+            </div>
+            <div class="p-2 rounded-lg bg-white/5">
+              <span class="text-[10px] text-slate-400 block">الوزن:</span>
+              <span class="text-xs font-bold text-white">78 kg</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white/[0.04] border border-white/5 space-y-1.5 text-xs">
+            <span class="font-bold text-purple-300 block">الأدوية الموصوفة (Rx):</span>
+            <div class="flex justify-between items-center text-slate-200">
+              <span>1. Augmentin 1g Tablets</span>
+              <span class="text-slate-400 text-[11px]">قرص كل 12 ساعة بعد الأكل</span>
+            </div>
+            <div class="flex justify-between items-center text-slate-200">
+              <span>2. Panadol Extra 500mg</span>
+              <span class="text-slate-400 text-[11px]">عند اللزوم كل 8 ساعات</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-xs text-emerald-400 font-bold">لا يوجد أي تعارض دوائي ✓</span>
+            <button class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">
+              طباعة الروشتة PDF
+            </button>
+          </div>
+        </lp-card>
+      </div>
+      }

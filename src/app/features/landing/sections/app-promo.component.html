@@ -1,0 +1,51 @@
+<!-- Bottom-Left Floating Trigger Pill -->
+<button (click)="openAppModal()"
+  class="fixed bottom-6 left-6 z-40 px-4 py-2.5 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-extrabold text-xs shadow-lp-teal-10-30 border border-white/20 flex items-center gap-2 transform hover:scale-105 transition-all">
+  <span class="text-base leading-none">📱</span>
+  <span>{{ t().isAr ? 'تطبيق الموبايل (قريباً)' : 'Mobile App (Coming Soon)' }}</span>
+  <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+</button>
+
+<!-- Coming Soon Modal Dialog -->
+@if (showAppModal()) {
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in">
+  <div
+    class="bg-lp-elevated border-2 border-teal-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-right">
+    <button (click)="closeAppModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">✕</button>
+
+    <div
+      class="w-14 h-14 rounded-2xl bg-teal-500/20 text-teal-300 flex items-center justify-center mb-4 text-2xl shadow-lg">
+      📱
+    </div>
+
+    <h3 class="text-xl font-black text-white font-cairo mb-2">
+      {{ t().isAr ? 'تطبيق MediQueue للهواتف قريباً!' : 'MediQueue App is Coming Soon!' }}
+    </h3>
+    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+      {{ t().isAr
+      ? 'نقوم حالياً باللمسات الأخيرة لتطبيق الموبايل على iOS و Android. سجّل بريدك الإلكتروني أو رقم الواتساب لتكون أول
+      من يحصل على النسخة التجريبية الحصرية.'
+      : 'We are putting the final touches on our iOS & Android mobile apps. Drop your email to get early VIP beta
+      access.' }}
+    </p>
+
+    @if (!appWaitlistSubmitted()) {
+    <form (submit)="submitAppWaitlist($event)" class="space-y-3">
+      <input type="text" [ngModel]="appWaitlistInput()" (ngModelChange)="appWaitlistInput.set($event)"
+        name="waitlistInput"
+        [placeholder]="t().isAr ? 'أدخل بريدك الإلكتروني أو رقم الواتساب' : 'Enter your email or WhatsApp number'"
+        class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-teal-400">
+      <button type="submit"
+        class="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-black text-xs transition-colors shadow-lg shadow-teal-500/30">
+        {{ t().isAr ? 'احجز مكاني في قائمة الإطلاق المبكر' : 'Join Early VIP Access' }}
+      </button>
+    </form>
+    } @else {
+    <div
+      class="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold text-center">
+      🎉 تم تسجيل بياناتك بنجاح! سنقوم بإشعارك فور إطلاق التطبيق.
+    </div>
+    }
+  </div>
+</div>
+}

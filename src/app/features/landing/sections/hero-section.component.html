@@ -1,0 +1,46 @@
+<section id="search-section"
+  class="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden min-h-[640px] flex items-center justify-center">
+
+  <!-- Bright, High-Clarity Medical Photograph with Subtle Vignette -->
+  <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&auto=format&fit=crop&q=80"
+      alt="Doctor and Patient Consultation in Modern Clinic"
+      class="w-full h-full object-cover object-[center_35%] opacity-70 filter brightness-105 contrast-105 scale-100">
+    <!-- Gradient Overlays for Readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-lp-bg/90 via-lp-bg/60 to-lp-bg/95"></div>
+    <div class="absolute inset-0 bg-lp-hero-glow">
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center w-full">
+
+    <!-- Top Badge -->
+    <div
+      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lp-bg/80 border border-teal-400/50 text-teal-300 text-xs sm:text-sm font-extrabold shadow-2xl mb-6 backdrop-blur-xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+      <span>{{ t().hero.badge }}</span>
+    </div>
+
+    <!-- Main Hero Headline -->
+    <h1
+      class="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight font-cairo mb-4 drop-shadow-lp-dark-4-24">
+      {{ t().hero.title1 }}
+      <span
+        class="text-transparent bg-clip-text bg-gradient-to-l from-teal-300 via-cyan-200 to-white block sm:inline mt-1 sm:mt-0">
+        {{ t().hero.title2 }}
+      </span>
+    </h1>
+
+    <p
+      class="text-sm sm:text-lg md:text-xl text-slate-200 font-semibold leading-relaxed max-w-3xl mx-auto mb-10 drop-shadow-lp-dark-2-12">
+      {{ t().hero.subtitle }}
+    </p>
+
+
+  <app-search-panel [t]="t()" [lang]="lang()" />
+
+  <app-trust-badges [t]="t()" />
+
+
+  </div>
+</section>

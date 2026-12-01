@@ -1,0 +1,48 @@
+// ─────────────────────────────────────────────────────────────
+// MediQueue landing — design tokens (Stage 1 / S2)
+//
+// SINGLE SOURCE OF TRUTH: tailwind.config.js → theme.extend → colors.lp.*
+// The Sass variables and CSS custom properties below MIRROR that palette
+// 1:1. If a value changes in Tailwind, change it here too (and vice versa).
+// Consolidation / semantic remapping is deliberately NOT done in Stage 1:
+// every near-duplicate shipped colour keeps its own token.
+// ─────────────────────────────────────────────────────────────
+
+// Background / surface palette (hex)
+$lp-bg:          #060D1A; // page background, nav, most sections
+$lp-surface:     #081122; // alternating sections
+$lp-elevated:    #09152C; // search panel, floating cards, modal
+$lp-canvas:      #040812; // footer
+$lp-ticker:      #040A16; // live-activity ticker strip
+$lp-panel:       #050C1A; // demo preview panels
+$lp-drawer:      #0A1224; // mobile drawer
+$lp-preview-to:  #0A1428; // demo preview gradient end
+$lp-plan-to:     #0A162B; // featured plan gradient end
+$lp-calc-from:   #0B1528; // calculator gradient start
+$lp-plan-from:   #0F223D; // featured plan gradient start
+$lp-card:        #0F1E38; // raised card / calc gradient end
+$lp-b2b-via:     #0C243B; // B2B banner gradient middle
+$lp-option:      #0F172A; // native <option> background
+
+// Brand accents used only by the inline SVG logo gradient
+$lp-teal:        #0D9488;
+$lp-sky:         #0284C7;
+
+:host {
+  --lp-bg:         #{$lp-bg};
+  --lp-surface:    #{$lp-surface};
+  --lp-elevated:   #{$lp-elevated};
+  --lp-canvas:     #{$lp-canvas};
+  --lp-ticker:     #{$lp-ticker};
+  --lp-panel:      #{$lp-panel};
+  --lp-drawer:     #{$lp-drawer};
+  --lp-preview-to: #{$lp-preview-to};
+  --lp-plan-to:    #{$lp-plan-to};
+  --lp-calc-from:  #{$lp-calc-from};
+  --lp-plan-from:  #{$lp-plan-from};
+  --lp-card:       #{$lp-card};
+  --lp-b2b-via:    #{$lp-b2b-via};
+  --lp-option:     #{$lp-option};
+  --lp-teal:       #{$lp-teal};
+  --lp-sky:        #{$lp-sky};
+}

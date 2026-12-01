@@ -1,0 +1,37 @@
+﻿<lp-section sectionId="faq" tone="surface" border="top">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <div class="text-center mb-14">
+      <lp-eyebrow tone="teal">
+
+        <span>{{ t().faq.badge }}</span>
+      </lp-eyebrow>
+      <h2 class="text-2xl sm:text-4xl font-black text-white font-cairo">
+        {{ t().faq.title }}
+      </h2>
+      <p class="text-slate-400 text-sm mt-2">
+        {{ t().faq.subtitle }}
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      @for (item of faqItems(); track item.q; let i = $index) {
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 overflow-hidden transition-colors">
+        <button (click)="toggleFaq(i)"
+          class="w-full p-5 text-right flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-teal-300 transition-colors">
+          <span class="font-cairo">{{ item.q }}</span>
+          <lucide-icon [name]="openFaqIndex() === i ? 'minus' : 'plus'"
+            class="w-5 h-5 text-teal-400 flex-shrink-0 transition-transform"></lucide-icon>
+        </button>
+
+        @if (openFaqIndex() === i) {
+        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
+          {{ item.a }}
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+  </div>
+</lp-section>

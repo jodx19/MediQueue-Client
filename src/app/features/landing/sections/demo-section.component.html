@@ -1,0 +1,55 @@
+﻿<lp-section sectionId="demo-section" tone="surface" pad="24" border="bottom" [overflow]="true">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <!-- Section Title -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div
+        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold mb-3">
+        <lucide-icon name="sparkles" class="w-4 h-4"></lucide-icon>
+        <span>{{ t().demo.badge }}</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-black text-white font-cairo">
+        {{ t().demo.title }}
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base mt-2">
+        {{ t().demo.subtitle }}
+      </p>
+    </div>
+
+    <!-- Interactive Tabs Switcher -->
+    <div
+      class="flex items-center justify-center gap-2 sm:gap-4 mb-10 max-w-2xl mx-auto p-1.5 bg-black/40 rounded-2xl border border-white/10">
+      <button (click)="setDemoTab('patient')"
+        [class]="'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-center flex items-center justify-center gap-2 ' +
+                       (activeDemoTab() === 'patient' ? 'bg-gradient-to-l from-teal-500 to-teal-600 text-white shadow-lg shadow-teal-500/30' : 'text-slate-400 hover:text-white')">
+        <lucide-icon name="user-check" class="w-4 h-4"></lucide-icon>
+        <span>{{ t().demo.tabPatient }}</span>
+      </button>
+
+      <button (click)="setDemoTab('queue')"
+        [class]="'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-center flex items-center justify-center gap-2 ' +
+                       (activeDemoTab() === 'queue' ? 'bg-gradient-to-l from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30' : 'text-slate-400 hover:text-white')">
+        <lucide-icon name="list-ordered" class="w-4 h-4"></lucide-icon>
+        <span>{{ t().demo.tabQueue }}</span>
+      </button>
+
+      <button (click)="setDemoTab('emr')"
+        [class]="'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-center flex items-center justify-center gap-2 ' +
+                       (activeDemoTab() === 'emr' ? 'bg-gradient-to-l from-purple-500 to-indigo-600 text-white shadow-lg shadow-purple-500/30' : 'text-slate-400 hover:text-white')">
+        <lucide-icon name="clipboard-check" class="w-4 h-4"></lucide-icon>
+        <span>{{ t().demo.tabEmr }}</span>
+      </button>
+    </div>
+
+    <!-- Interactive Preview Screen Stage -->
+    <div
+      class="max-w-5xl mx-auto bg-gradient-to-b from-lp-card to-lp-preview-to rounded-3xl p-6 sm:p-10 border-2 border-white/15 shadow-lp-dark-20-70 relative">
+
+      <app-demo-patient-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+      <app-demo-queue-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+      <app-demo-emr-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+
+    </div>
+
+  </div>
+</lp-section>
