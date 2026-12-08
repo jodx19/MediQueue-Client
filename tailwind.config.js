@@ -75,22 +75,16 @@ module.exports = {
            SINGLE SOURCE OF TRUTH for the landing page palette.
            Mirrored 1:1 by landing.tokens.scss. Additive only. */
         lp: {
-          'bg':         '#060D1A',   /* page background, nav, sections */
-          'surface':    '#081122',   /* alternating sections */
-          'elevated':   '#09152C',   /* search panel, floating cards, modal */
-          'canvas':     '#040812',   /* footer */
-          'ticker':     '#040A16',   /* live-activity ticker strip */
-          'panel':      '#050C1A',   /* demo preview panels */
-          'drawer':     '#0A1224',   /* mobile drawer */
-          'preview-to': '#0A1428',   /* demo preview gradient end */
-          'plan-to':    '#0A162B',   /* featured plan gradient end */
-          'calc-from':  '#0B1528',   /* calculator gradient start */
-          'plan-from':  '#0F223D',   /* featured plan gradient start */
-          'card':       '#0F1E38',   /* raised card / calc gradient end */
-          'b2b-via':    '#0C243B',   /* B2B banner gradient middle */
-          'option':     '#0F172A',   /* native <option> background */
-          'teal':       '#0D9488',   /* inline SVG logo gradient start */
-          'sky':        '#0284C7',   /* inline SVG logo gradient end */
+          'bg':           '#060D1A', /* page background, alternating sections */
+          'surface':      '#081122', /* alternating sections / cards */
+          'elevated':     '#09152C', /* raised cards, panels, drawer, modal */
+          'text1':        '#F1F5F9', /* primary text (>= 4.5:1 on all 3 surfaces) */
+          'text2':        '#CBD5E1', /* secondary text (>= 4.5:1 on all 3 surfaces) */
+          'text3':        '#94A3B8', /* muted text (>= 4.5:1 on all 3 surfaces) */
+          'teal':         '#0D9488', /* primary brand fill */
+          'teal-light':   '#2DD4BF', /* primary brand highlight on dark */
+          'purple':       '#8B5CF6', /* secondary accent (< 5% of view) */
+          'purple-light': '#A78BFA', /* secondary accent text on dark */
         }
       },
       fontFamily: {
@@ -197,13 +191,7 @@ module.exports = {
         'purple-glow':  '0 0 30px rgba(124,58,237,.3)',
         'inner-teal':   'inset 0 1px 0 rgba(45,212,191,.15)',
         'soft':         '0 1px 2px rgba(11, 27, 43, 0.04), 0 8px 24px -4px rgba(11, 27, 43, 0.06)',
-        /* ─── Landing shadow tokens (Stage 1 / S2) — additive ─── */
-        'lp-glow-20-40':  '0 0 20px rgba(13,148,136,0.4)',
-        'lp-glow-20-60':  '0 0 20px rgba(13,148,136,0.6)',
-        'lp-glow-30-60':  '0 0 30px rgba(13,148,136,0.6)',
-        'lp-glow-50-30':  '0 0 50px rgba(13,148,136,0.3)',
-        'lp-teal-10-30':  '0 10px 30px rgba(13,148,136,0.5)',
-        'lp-teal-10-35':  '0 10px 35px rgba(13,148,136,0.5)',
+        /* ─── Landing shadow tokens (Stage 2) — neutral shadows only ─── */
         'lp-dark-20-50':  '0 20px 50px rgba(0,0,0,0.5)',
         'lp-dark-20-70':  '0 20px 70px rgba(0,0,0,0.7)',
         'lp-dark-25-80':  '0 25px 80px rgba(0,0,0,0.7)',

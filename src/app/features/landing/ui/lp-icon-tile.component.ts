@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-type Tone = 'teal' | 'amber' | 'cyan' | 'purple';
+type Tone = 'teal' | 'purple';
 
 /**
- * 40px rounded icon tile used by the hero trust badges.
- * Class literals mirror the existing markup exactly (Stage 1 / S3).
+ * 40px rounded icon tile used across landing cards and badges.
  */
 @Component({
   selector: 'lp-icon-tile',
@@ -17,10 +16,8 @@ export class LpIconTileComponent {
   readonly tone = input<Tone>('teal');
 
   private static readonly TONE = {
-    teal: 'bg-teal-500/20 text-teal-400',
-    amber: 'bg-amber-500/20 text-amber-400',
-    cyan: 'bg-cyan-500/20 text-cyan-400',
-    purple: 'bg-purple-500/20 text-purple-400',
+    teal: 'bg-lp-teal/15 text-lp-teal-light',
+    purple: 'bg-lp-purple/15 text-lp-purple-light',
   } as const;
 
   readonly classes = computed(

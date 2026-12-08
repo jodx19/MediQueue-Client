@@ -2,9 +2,9 @@
    FOOTER HOVER
 ══════════════════════════════════ */
 footer a {
-  transition: color 0.2s ease;
+  transition: color 150ms ease-out;
 
   &:hover {
-    color: #2DD4BF;
+    color: var(--lp-teal-light);
   }
 }

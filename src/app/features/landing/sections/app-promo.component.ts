@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import type { LandingCopy } from '../data/landing.copy';
@@ -14,9 +14,14 @@ import type { LandingCopy } from '../data/landing.copy';
 export class AppPromoComponent {
   readonly t = input.required<LandingCopy>();
 
+  readonly dismissed = signal(false);
   readonly showAppModal = signal(false);
   readonly appWaitlistInput = signal('');
   readonly appWaitlistSubmitted = signal(false);
+
+  dismissBanner() {
+    this.dismissed.set(true);
+  }
 
   openAppModal() {
     this.showAppModal.set(true);
@@ -25,6 +30,13 @@ export class AppPromoComponent {
 
   closeAppModal() {
     this.showAppModal.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.showAppModal()) {
+      this.closeAppModal();
+    }
   }
 
   submitAppWaitlist(event?: Event) {

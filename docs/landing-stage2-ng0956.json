@@ -1,0 +1,14 @@
+{
+  "mode": "dev (ng serve)",
+  "date": "2026-12-08",
+  "browser": "Playwright Chromium 1.60",
+  "toggles": [
+    { "before": "ar/rtl", "after": "en/ltr", "ng0956": 0 },
+    { "before": "en/ltr", "after": "ar/rtl", "ng0956": 0 },
+    { "before": "ar/rtl", "after": "en/ltr", "ng0956": 0 }
+  ],
+  "ng0956Count": 0,
+  "otherConsoleWarnings": 0,
+  "htmlLangStayed": "ar",
+  "landingRootLangDirChanged": true
+}

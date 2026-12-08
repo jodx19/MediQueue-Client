@@ -1,43 +1,30 @@
 <!-- ══════════════════════════════════════════════════════
-     LANDING PAGE COMPOSITION (Stage 1 / S4)
-     Every section is an isolated standalone component.
+     LANDING PAGE COMPOSITION (Stage 2 / D8)
+     lang/dir scoped to landing root only.
 ══════════════════════════════════════════════════════ -->
-<a href="#search-section"
-  class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:right-2 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-teal-600 focus:text-white focus:font-bold">
-  Skip to content
-</a>
+<div [attr.lang]="lang()" [attr.dir]="t().dir" class="min-h-screen bg-lp-bg text-lp-text1">
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-2 focus:right-2 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-teal-600 focus:text-white focus:font-bold min-h-[44px]">
+    {{ t().isAr ? 'انتقل إلى المحتوى الرئيسي' : 'Skip to main content' }}
+  </a>
 
-<app-announcement-bar [t]="t()"
-  [showAnnouncement]="showAnnouncement()"
-  (showAnnouncementChange)="showAnnouncement.set($event)" />
+  <app-navbar [t]="t()" (langToggle)="toggleLanguage()" />
 
-<app-navbar [t]="t()" [showAnnouncement]="showAnnouncement()" (langToggle)="toggleLanguage()" />
+  <main id="main-content" tabindex="-1">
+    <app-hero-section [t]="t()" [lang]="lang()" />
 
-<app-hero-section [t]="t()" [lang]="lang()" />
+    <app-demo-section [t]="t()" />
 
-<app-live-ticker [t]="t()" [liveActivities]="liveActivities" />
+    <app-specialties [t]="t()" [lang]="lang()" />
 
-<app-demo-section [t]="t()" />
+    <app-for-clinics [t]="t()" />
 
-<app-specialties [t]="t()" [lang]="lang()" />
+    <app-pricing [t]="t()" [lang]="lang()" />
 
-<app-featured-doctors [t]="t()" [lang]="lang()" />
+    <app-faq [t]="t()" [lang]="lang()" />
+  </main>
 
-<app-for-clinics [t]="t()" />
+  <app-promo [t]="t()" />
 
-<app-offers [t]="t()" [lang]="lang()" />
-
-<app-tenants-showcase [t]="t()" [lang]="lang()" />
-
-<app-pricing [t]="t()" [lang]="lang()"
-  [calcDoctors]="calcDoctors()" (calcDoctorsChange)="calcDoctors.set($event)"
-  [calcPatientsPerDay]="calcPatientsPerDay()" (calcPatientsPerDayChange)="calcPatientsPerDay.set($event)"
-  [calcConsultationFee]="calcConsultationFee()" (calcConsultationFeeChange)="calcConsultationFee.set($event)"
-  [monthlyVezeetaLoss]="monthlyVezeetaLoss()"
-  [netClinicSavingsMonthly]="netClinicSavingsMonthly()" />
-
-<app-faq [t]="t()" [lang]="lang()" />
-
-<app-promo [t]="t()" />
-
-<app-footer [t]="t()" />
+  <app-footer [t]="t()" />
+</div>

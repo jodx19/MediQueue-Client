@@ -1,117 +1,64 @@
-    <!-- Master Floating Search Box (Vezeeta Commercial Style with Booking Tabs) -->
-    <div class="max-w-4xl mx-auto mb-10 text-right">
-      <div
-        class="bg-lp-elevated/95 backdrop-blur-2xl p-4 sm:p-6 rounded-3xl border-2 border-white/20 shadow-lp-dark-25-80">
+    <!-- Compact Search Strip linking to /book -->
+    <div class="max-w-4xl mx-auto mb-5 text-right">
+      <form (submit)="onSearchSubmit($event)"
+        class="bg-lp-elevated p-3 sm:p-4 rounded-2xl border border-white/[0.08] shadow-lp-dark-25-80 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
 
-        <!-- Booking Mode Tabs (فوق شريط البحث كلياً) -->
-        <div class="flex items-center gap-2 mb-4 border-b border-white/10 pb-3">
-          <button type="button" (click)="searchMode.set('clinic')"
-            [class]="'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ' +
-                           (searchMode() === 'clinic' ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5')">
-            <lucide-icon name="building-2" class="w-4 h-4"></lucide-icon>
-            <span>{{ t().hero.tabClinic }}</span>
-          </button>
-
-          <button type="button" (click)="searchMode.set('telehealth')"
-            [class]="'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ' +
-                           (searchMode() === 'telehealth' ? 'bg-cyan-500 text-white shadow-lg shadow-cyan-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5')">
-            <lucide-icon name="video" class="w-4 h-4"></lucide-icon>
-            <span>{{ t().hero.tabTelehealth }}</span>
-            <span class="px-1.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 text-[10px]">جديد</span>
-          </button>
-
-          <button type="button" (click)="searchMode.set('home')"
-            [class]="'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ' +
-                           (searchMode() === 'home' ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5')">
-            <lucide-icon name="house" class="w-4 h-4"></lucide-icon>
-            <span>{{ t().hero.tabHome }}</span>
-          </button>
-        </div>
-
-        <!-- 3-Field Search Form -->
-        <form (submit)="onSearchSubmit($event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-
-          <!-- Field 1: Specialty -->
-          <div
-            class="md:col-span-4 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-all rounded-2xl px-4 py-3 border border-white/15 flex items-center gap-3">
-            <lucide-icon name="stethoscope" class="w-5 h-5 text-teal-400 flex-shrink-0"></lucide-icon>
-            <div class="flex-1 text-right">
-              <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">
-                {{ t().hero.specialtyLabel }}
-              </label>
-              <select [ngModel]="searchSpecialty()" (ngModelChange)="searchSpecialty.set($event)" name="specialty"
-                class="w-full bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer">
-                <option value="all" class="bg-lp-option text-white">{{ t().hero.specialtyAll }}</option>
-                @for (spec of specialties(); track spec.id) {
-                <option [value]="spec.id" class="bg-lp-option text-white">{{ spec.name }}</option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <!-- Field 2: City / District -->
-          <div
-            class="md:col-span-4 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-all rounded-2xl px-4 py-3 border border-white/15 flex items-center gap-3">
-            <lucide-icon name="map-pin" class="w-5 h-5 text-cyan-400 flex-shrink-0"></lucide-icon>
-            <div class="flex-1 text-right">
-              <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">
-                {{ t().hero.cityLabel }}
-              </label>
-              <select [ngModel]="searchCity()" (ngModelChange)="searchCity.set($event)" name="city"
-                class="w-full bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer">
-                @for (city of cities(); track city.id) {
-                <option [value]="city.id" class="bg-lp-option text-white">{{ city.name }}</option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <!-- Field 3: Doctor / Clinic Name -->
-          <div
-            class="md:col-span-4 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-all rounded-2xl px-4 py-3 border border-white/15 flex items-center gap-3">
-            <lucide-icon name="search" class="w-5 h-5 text-indigo-400 flex-shrink-0"></lucide-icon>
-            <div class="flex-1 text-right">
-              <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">
-                {{ t().hero.searchLabel }}
-              </label>
-              <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="searchQuery"
-                [placeholder]="t().hero.searchPlaceholder"
-                class="w-full bg-transparent text-white text-sm font-semibold placeholder-slate-400 focus:outline-none">
-            </div>
-          </div>
-
-          <!-- Submit CTA Button -->
-          <div class="md:col-span-12 mt-1">
-            <lp-button type="submit">
-
-              <lucide-icon name="calendar-check" class="w-6 h-6"></lucide-icon>
-              <span>{{ t().hero.searchBtn }}</span>
-              <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-5 h-5"></lucide-icon>
-            </lp-button>
-          </div>
-
-        </form>
-
-        <!-- Quick Trending Shortcuts -->
+        <!-- Specialty -->
         <div
-          class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-300 mt-4 pt-3 border-t border-white/10">
-          <span class="text-slate-400 text-[11px]">{{ t().isAr ? 'الأكثر بحثاً:' : 'Trending:' }}</span>
-          <a routerLink="/book" [queryParams]="{ specialty: 'dental' }"
-            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">🦷 {{
-            t().isAr ? 'أسنان' : 'Dental' }}</a>
-          <a routerLink="/book" [queryParams]="{ specialty: 'derma' }"
-            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">✨ {{
-            t().isAr ? 'جلدية' : 'Dermatology' }}</a>
-          <a routerLink="/book" [queryParams]="{ specialty: 'pediatrics' }"
-            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">👶 {{
-            t().isAr ? 'أطفال' : 'Pediatrics' }}</a>
-          <a routerLink="/book" [queryParams]="{ specialty: 'ortho' }"
-            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">🦴 {{
-            t().isAr ? 'عظام' : 'Orthopedics' }}</a>
-          <a routerLink="/book" [queryParams]="{ specialty: 'eyes' }"
-            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">👁️ {{
-            t().isAr ? 'عيون' : 'Ophthalmology' }}</a>
+          class="md:col-span-3 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-colors rounded-xl px-3.5 py-2 border border-white/[0.08] flex items-center gap-2.5">
+          <lucide-icon name="stethoscope" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
+          <div class="flex-1 min-w-0 text-right">
+            <label for="lp-search-specialty" class="block text-xs font-bold text-lp-text2">
+              {{ t().hero.specialtyLabel }}
+            </label>
+            <select id="lp-search-specialty" [ngModel]="searchSpecialty()" (ngModelChange)="searchSpecialty.set($event)" name="specialty"
+              class="w-full bg-transparent text-lp-text1 text-sm font-bold cursor-pointer min-h-[36px]">
+              <option value="all" class="bg-lp-elevated text-lp-text1">{{ t().hero.specialtyAll }}</option>
+              @for (spec of specialties(); track spec.id) {
+              <option [value]="spec.id" class="bg-lp-elevated text-lp-text1">{{ spec.name }}</option>
+              }
+            </select>
+          </div>
         </div>
 
-      </div>
+        <!-- City -->
+        <div
+          class="md:col-span-3 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-colors rounded-xl px-3.5 py-2 border border-white/[0.08] flex items-center gap-2.5">
+          <lucide-icon name="map-pin" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
+          <div class="flex-1 min-w-0 text-right">
+            <label for="lp-search-city" class="block text-xs font-bold text-lp-text2">
+              {{ t().hero.cityLabel }}
+            </label>
+            <select id="lp-search-city" [ngModel]="searchCity()" (ngModelChange)="searchCity.set($event)" name="city"
+              class="w-full bg-transparent text-lp-text1 text-sm font-bold cursor-pointer min-h-[36px]">
+              @for (city of cities(); track city.id) {
+              <option [value]="city.id" class="bg-lp-elevated text-lp-text1">{{ city.name }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Doctor / Clinic Query -->
+        <div
+          class="md:col-span-3 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-colors rounded-xl px-3.5 py-2 border border-white/[0.08] flex items-center gap-2.5">
+          <lucide-icon name="search" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
+          <div class="flex-1 min-w-0 text-right">
+            <label for="lp-search-query" class="block text-xs font-bold text-lp-text2">
+              {{ t().hero.searchLabel }}
+            </label>
+            <input id="lp-search-query" type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="searchQuery"
+              [placeholder]="t().hero.searchPlaceholder"
+              class="w-full bg-transparent text-lp-text1 text-sm font-semibold placeholder-lp-text3 min-h-[36px]">
+          </div>
+        </div>
+
+        <!-- Submit CTA -->
+        <div class="md:col-span-3 flex">
+          <lp-button type="submit">
+            <lucide-icon name="calendar-check" class="w-4 h-4 flex-shrink-0"></lucide-icon>
+            <span class="whitespace-nowrap">{{ t().hero.searchBtn }}</span>
+          </lp-button>
+        </div>
+
+      </form>
     </div>

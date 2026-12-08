@@ -19,8 +19,8 @@ export class LpCardComponent {
   readonly extra = input('');
 
   private static readonly VARIANT = {
-    'panel-3': 'bg-lp-panel rounded-2xl p-6 border border-white/10 shadow-2xl space-y-3',
-    'panel-4': 'bg-lp-panel rounded-2xl p-6 border border-white/10 shadow-2xl space-y-4',
+    'panel-3': 'bg-lp-elevated rounded-2xl p-6 border border-white/[0.08] shadow-lp-dark-20-50 space-y-3',
+    'panel-4': 'bg-lp-elevated rounded-2xl p-6 border border-white/[0.08] shadow-lp-dark-20-50 space-y-4',
   } as const;
 
   readonly classes = computed(() => {

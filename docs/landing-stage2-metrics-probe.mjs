@@ -1,0 +1,84 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const ROOT = path.resolve('dist/mediqueue-client/browser');
+const PORT = 4310;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+
+const server = http.createServer((req, res) => {
+  const urlPath = decodeURIComponent(req.url.split('?')[0]);
+  let file = path.join(ROOT, urlPath);
+  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(ROOT, 'index.html');
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise(r => server.listen(PORT, '127.0.0.1', r));
+
+const browser = await chromium.launch();
+const results = {};
+
+for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 1280, 900]]) {
+  const page = await browser.newPage({ viewport: { width: w, height: h } });
+  const consoleMsgs = [];
+  page.on('console', m => { if (['warning', 'error'].includes(m.type())) consoleMsgs.push(`${m.type()}: ${m.text()}`); });
+  page.on('pageerror', e => consoleMsgs.push(`pageerror: ${e.message}`));
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2500);
+
+  const base = await page.evaluate(() => {
+    const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, top: r.top, left: r.left, right: r.right, bottom: r.bottom, absTop: r.top + window.scrollY, absBottom: r.bottom + window.scrollY }; };
+    const trial = document.querySelector('a[href="/register-clinic"]');
+    const promo = document.querySelector('[data-promo-banner]');
+    const inter = (a, b) => {
+      if (!a || !b) return 0;
+      const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+      const y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+      return Math.round(x * y);
+    };
+    const all = [...document.querySelectorAll('*')];
+    const textColors = new Set(), bgColors = new Set();
+    for (const el of all) {
+      const s = getComputedStyle(el);
+      if (el.children.length === 0 && el.textContent.trim()) textColors.add(s.color);
+      if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') bgColors.add(s.backgroundColor);
+    }
+    return {
+      lang: document.documentElement.lang || document.body.lang || document.querySelector('[lang]')?.getAttribute('lang'),
+      dir: document.querySelector('[dir]')?.getAttribute('dir'),
+      hasMain: !!document.querySelector('main'),
+      tabCount: document.querySelectorAll('[role="tab"]').length,
+      tabpanelCount: document.querySelectorAll('[role="tabpanel"]').length,
+      pageHeight: document.documentElement.scrollHeight,
+      trial: rect(trial),
+      promo: rect(promo),
+      overlapArea: inter(rect(promo), rect(trial)),
+      textColors: [...textColors].sort(),
+      bgColors: [...bgColors].sort(),
+    };
+  });
+
+  const tabs = await page.evaluate(() => {
+    const first = document.querySelector('[role="tab"]');
+    const list = document.querySelector('[role="tablist"]');
+    return { firstId: first?.id, listTag: list?.tagName, listRole: list?.getAttribute('role') };
+  });
+  await page.locator('[role="tab"]').first().focus();
+  await page.waitForTimeout(150);
+  const focusBefore = await page.evaluate(() => ({ id: document.activeElement?.id, role: document.activeElement?.getAttribute('role') }));
+  await page.keyboard.press('End');
+  await page.waitForTimeout(200);
+  const endFocus = await page.evaluate(() => ({ id: document.activeElement?.id, role: document.activeElement?.getAttribute('role') }));
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(150);
+  const afterTab = await page.evaluate(() => ({ id: document.activeElement?.id, role: document.activeElement?.getAttribute('role'), tag: document.activeElement?.tagName }));
+  await page.keyboard.press('Shift+Tab');
+
+  results[label] = { viewport: `${w}x${h}`, ...base, tabs, endFocus, afterTab, consoleMsgs };
+  await page.close();
+}
+
+console.log(JSON.stringify(results, null, 2));
+await browser.close();
+server.close();

@@ -1,0 +1,231 @@
+﻿{
+  "375": {
+    "viewport": "375x812",
+    "lang": "ar",
+    "dir": "rtl",
+    "hasMain": true,
+    "tabCount": 3,
+    "tabpanelCount": 3,
+    "pageHeight": 7813,
+    "trial": {
+      "x": 45.21875,
+      "y": 763.390625,
+      "w": 284.5625,
+      "h": 44,
+      "top": 763.390625,
+      "left": 45.21875,
+      "right": 329.78125,
+      "bottom": 807.390625,
+      "absTop": 763.390625,
+      "absBottom": 807.390625
+    },
+    "promo": {
+      "x": 12,
+      "y": 746,
+      "w": 179.46875,
+      "h": 54,
+      "top": 746,
+      "left": 12,
+      "right": 191.46875,
+      "bottom": 800,
+      "absTop": 746,
+      "absBottom": 800
+    },
+    "overlapArea": 5354,
+    "textColors": [
+      "rgb(0, 0, 0)",
+      "rgb(148, 163, 184)",
+      "rgb(167, 139, 250)",
+      "rgb(203, 213, 225)",
+      "rgb(241, 245, 249)",
+      "rgb(251, 191, 36)",
+      "rgb(45, 212, 191)",
+      "rgb(52, 211, 153)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    "bgColors": [
+      "rgb(10, 15, 30)",
+      "rgb(13, 148, 136)",
+      "rgb(139, 92, 246)",
+      "rgb(6, 13, 26)",
+      "rgb(8, 17, 34)",
+      "rgb(9, 21, 44)",
+      "rgba(13, 148, 136, 0.15)",
+      "rgba(139, 92, 246, 0.15)",
+      "rgba(255, 255, 255, 0.03)",
+      "rgba(255, 255, 255, 0.04)",
+      "rgba(255, 255, 255, 0.05)",
+      "rgba(255, 255, 255, 0.1)",
+      "rgba(52, 211, 153, 0.15)",
+      "rgba(6, 13, 26, 0.8)"
+    ],
+    "tabs": {
+      "firstId": "demo-tab-patient",
+      "listTag": "DIV",
+      "listRole": "tablist"
+    },
+    "endFocus": {
+      "id": "demo-tab-emr",
+      "role": "tab"
+    },
+    "afterTab": {
+      "id": "",
+      "role": null,
+      "tag": "A"
+    },
+    "consoleMsgs": []
+  },
+  "768": {
+    "viewport": "768x1024",
+    "lang": "ar",
+    "dir": "rtl",
+    "hasMain": true,
+    "tabCount": 3,
+    "tabpanelCount": 3,
+    "pageHeight": 5995,
+    "trial": {
+      "x": 241.71875,
+      "y": 491.59375,
+      "w": 284.5625,
+      "h": 44,
+      "top": 491.59375,
+      "left": 241.71875,
+      "right": 526.28125,
+      "bottom": 535.59375,
+      "absTop": 491.59375,
+      "absBottom": 535.59375
+    },
+    "promo": {
+      "x": 24,
+      "y": 946,
+      "w": 187.46875,
+      "h": 54,
+      "top": 946,
+      "left": 24,
+      "right": 211.46875,
+      "bottom": 1000,
+      "absTop": 946,
+      "absBottom": 1000
+    },
+    "overlapArea": 0,
+    "textColors": [
+      "rgb(0, 0, 0)",
+      "rgb(148, 163, 184)",
+      "rgb(167, 139, 250)",
+      "rgb(203, 213, 225)",
+      "rgb(241, 245, 249)",
+      "rgb(251, 191, 36)",
+      "rgb(45, 212, 191)",
+      "rgb(52, 211, 153)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    "bgColors": [
+      "rgb(10, 15, 30)",
+      "rgb(13, 148, 136)",
+      "rgb(139, 92, 246)",
+      "rgb(6, 13, 26)",
+      "rgb(8, 17, 34)",
+      "rgb(9, 21, 44)",
+      "rgba(13, 148, 136, 0.15)",
+      "rgba(139, 92, 246, 0.15)",
+      "rgba(255, 255, 255, 0.03)",
+      "rgba(255, 255, 255, 0.04)",
+      "rgba(255, 255, 255, 0.05)",
+      "rgba(255, 255, 255, 0.1)",
+      "rgba(52, 211, 153, 0.15)",
+      "rgba(6, 13, 26, 0.8)"
+    ],
+    "tabs": {
+      "firstId": "demo-tab-patient",
+      "listTag": "DIV",
+      "listRole": "tablist"
+    },
+    "endFocus": {
+      "id": "demo-tab-emr",
+      "role": "tab"
+    },
+    "afterTab": {
+      "id": "",
+      "role": null,
+      "tag": "A"
+    },
+    "consoleMsgs": []
+  },
+  "1280": {
+    "viewport": "1280x900",
+    "lang": "ar",
+    "dir": "rtl",
+    "hasMain": true,
+    "tabCount": 3,
+    "tabpanelCount": 3,
+    "pageHeight": 4975,
+    "trial": {
+      "x": 497.71875,
+      "y": 519.59375,
+      "w": 284.5625,
+      "h": 44,
+      "top": 519.59375,
+      "left": 497.71875,
+      "right": 782.28125,
+      "bottom": 563.59375,
+      "absTop": 519.59375,
+      "absBottom": 563.59375
+    },
+    "promo": {
+      "x": 24,
+      "y": 822,
+      "w": 187.46875,
+      "h": 54,
+      "top": 822,
+      "left": 24,
+      "right": 211.46875,
+      "bottom": 876,
+      "absTop": 822,
+      "absBottom": 876
+    },
+    "overlapArea": 0,
+    "textColors": [
+      "rgb(0, 0, 0)",
+      "rgb(148, 163, 184)",
+      "rgb(167, 139, 250)",
+      "rgb(203, 213, 225)",
+      "rgb(241, 245, 249)",
+      "rgb(251, 191, 36)",
+      "rgb(45, 212, 191)",
+      "rgb(52, 211, 153)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    "bgColors": [
+      "rgb(10, 15, 30)",
+      "rgb(13, 148, 136)",
+      "rgb(139, 92, 246)",
+      "rgb(6, 13, 26)",
+      "rgb(8, 17, 34)",
+      "rgb(9, 21, 44)",
+      "rgba(13, 148, 136, 0.15)",
+      "rgba(139, 92, 246, 0.15)",
+      "rgba(255, 255, 255, 0.03)",
+      "rgba(255, 255, 255, 0.04)",
+      "rgba(255, 255, 255, 0.05)",
+      "rgba(255, 255, 255, 0.1)",
+      "rgba(52, 211, 153, 0.15)",
+      "rgba(6, 13, 26, 0.8)"
+    ],
+    "tabs": {
+      "firstId": "demo-tab-patient",
+      "listTag": "DIV",
+      "listRole": "tablist"
+    },
+    "endFocus": {
+      "id": "demo-tab-emr",
+      "role": "tab"
+    },
+    "afterTab": {
+      "id": "",
+      "role": null,
+      "tag": "A"
+    },
+    "consoleMsgs": []
+  }
+}
+
