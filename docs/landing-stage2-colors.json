@@ -1,0 +1,464 @@
+{
+  "definition": "Unique RGB bases painted inside <app-landing> only: text color of elements with direct text, background-color, and border color where border-width > 0. Alpha ignored, transparent excluded. Includes hidden tab panels in the DOM; visibleOnly restricts to elements with client rects.",
+  "totalUniqueBaseColorsAllDom": 13,
+  "totalUniqueBaseColorsVisible": 11,
+  "colors": [
+    {
+      "hex": "#FFFFFF",
+      "rgb": "255,255,255",
+      "kinds": [
+        "bg",
+        "border"
+      ],
+      "alph": [
+        0.03,
+        0.04,
+        0.05,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "count": 77,
+      "visibleCount": 65,
+      "examples": [
+        {
+          "tag": "button",
+          "cls": "px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/[0.08] text-xs font-bold text",
+          "visible": true,
+          "kind": "bg",
+          "text": "English"
+        },
+        {
+          "tag": "button",
+          "cls": "px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/[0.08] text-xs font-bold text",
+          "visible": true,
+          "kind": "border",
+          "text": "English"
+        },
+        {
+          "tag": "a",
+          "cls": "px-3.5 py-2 text-xs font-bold text-lp-text1 bg-white/10 hover:bg-white/15 border border-white/[0.08]",
+          "visible": true,
+          "kind": "bg",
+          "text": "دخول العيادات"
+        }
+      ]
+    },
+    {
+      "hex": "#F1F5F9",
+      "rgb": "241,245,249",
+      "kinds": [
+        "text"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 74,
+      "visibleCount": 49,
+      "examples": [
+        {
+          "tag": "a",
+          "cls": "sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-2 focus:right-2 focus:px-4 focus:py-2.",
+          "visible": true,
+          "kind": "text",
+          "text": "انتقل إلى المحتوى الرئيسي"
+        },
+        {
+          "tag": "span",
+          "cls": "text-lp-text1 font-bold text-xl leading-none block font-cairo",
+          "visible": true,
+          "kind": "text",
+          "text": "MediQueue"
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "visible": true,
+          "kind": "text",
+          "text": "دخول العيادات"
+        }
+      ]
+    },
+    {
+      "hex": "#94A3B8",
+      "rgb": "148,163,184",
+      "kinds": [
+        "text"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 64,
+      "visibleCount": 56,
+      "examples": [
+        {
+          "tag": "span",
+          "cls": "text-xs text-lp-text3",
+          "visible": true,
+          "kind": "text",
+          "text": "حجز مباشر للعيادة"
+        },
+        {
+          "tag": "span",
+          "cls": "text-xs text-lp-text3",
+          "visible": true,
+          "kind": "text",
+          "text": "تحكم بالوصول حسب الدور"
+        },
+        {
+          "tag": "span",
+          "cls": "text-xs text-lp-text3",
+          "visible": true,
+          "kind": "text",
+          "text": "تحديثات فورية بالعيادة"
+        }
+      ]
+    },
+    {
+      "hex": "#CBD5E1",
+      "rgb": "203,213,225",
+      "kinds": [
+        "text"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 41,
+      "visibleCount": 30,
+      "examples": [
+        {
+          "tag": "a",
+          "cls": "hover:text-lp-teal-light transition-colors duration-150 ease-out whitespace-nowrap py-2 min-h-[44px]",
+          "visible": true,
+          "kind": "text",
+          "text": "كيف يعمل النظام"
+        },
+        {
+          "tag": "a",
+          "cls": "hover:text-lp-teal-light transition-colors duration-150 ease-out whitespace-nowrap py-2 min-h-[44px]",
+          "visible": true,
+          "kind": "text",
+          "text": "التخصصات"
+        },
+        {
+          "tag": "a",
+          "cls": "hover:text-lp-teal-light transition-colors duration-150 ease-out whitespace-nowrap py-2 min-h-[44px]",
+          "visible": true,
+          "kind": "text",
+          "text": "الباقات"
+        }
+      ]
+    },
+    {
+      "hex": "#0D9488",
+      "rgb": "13,148,136",
+      "kinds": [
+        "border",
+        "bg"
+      ],
+      "alph": [
+        0.15,
+        0.4,
+        1
+      ],
+      "count": 37,
+      "visibleCount": 34,
+      "examples": [
+        {
+          "tag": "div",
+          "cls": "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lp-elevated border border-lp-teal/40 text",
+          "visible": true,
+          "kind": "border",
+          "text": "منظومة إدارة العيادات وحجز المواعيد"
+        },
+        {
+          "tag": "button",
+          "cls": "active:translate-y-0 bg-lp-teal duration-150 ease-out flex font-bold gap-2.5 hover:-translate-y-0.5 ",
+          "visible": true,
+          "kind": "bg",
+          "text": "احجز الآن"
+        },
+        {
+          "tag": "div",
+          "cls": "bg-lp-teal/15 flex flex-shrink-0 h-10 items-center justify-center rounded-xl text-lp-teal-light w-10",
+          "visible": true,
+          "kind": "bg",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "hex": "#09152C",
+      "rgb": "9,21,44",
+      "kinds": [
+        "bg"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 35,
+      "visibleCount": 17,
+      "examples": [
+        {
+          "tag": "div",
+          "cls": "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lp-elevated border border-lp-teal/40 text",
+          "visible": true,
+          "kind": "bg",
+          "text": "منظومة إدارة العيادات وحجز المواعيد"
+        },
+        {
+          "tag": "form",
+          "cls": "bg-lp-elevated p-3 sm:p-4 rounded-2xl border border-white/[0.08] shadow-lp-dark-25-80 grid grid-cols",
+          "visible": true,
+          "kind": "bg",
+          "text": "التخصص الطبي كل التخصصات الطبيةطب وجراحة"
+        },
+        {
+          "tag": "option",
+          "cls": "bg-lp-elevated text-lp-text1",
+          "visible": false,
+          "kind": "bg",
+          "text": "كل التخصصات الطبية"
+        }
+      ]
+    },
+    {
+      "hex": "#2DD4BF",
+      "rgb": "45,212,191",
+      "kinds": [
+        "text",
+        "border"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 19,
+      "visibleCount": 16,
+      "examples": [
+        {
+          "tag": "span",
+          "cls": "text-lp-teal-light text-xs font-bold leading-none block mt-1 whitespace-nowrap",
+          "visible": true,
+          "kind": "text",
+          "text": "إدارة العيادات والمواعيد"
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "visible": true,
+          "kind": "text",
+          "text": "منظومة إدارة العيادات وحجز المواعيد"
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "visible": true,
+          "kind": "text",
+          "text": "إمكانيات المنظومة عملياً"
+        }
+      ]
+    },
+    {
+      "hex": "#081122",
+      "rgb": "8,17,34",
+      "kinds": [
+        "bg"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 18,
+      "visibleCount": 17,
+      "examples": [
+        {
+          "tag": "section",
+          "cls": "bg-lp-surface border-b border-white/[0.08] md:py-24 overflow-hidden py-16 relative scroll-mt-24",
+          "visible": true,
+          "kind": "bg",
+          "text": "إمكانيات المنظومة عملياًكيف ينظم MediQue"
+        },
+        {
+          "tag": "div",
+          "cls": "p-4 rounded-xl bg-lp-surface border border-lp-teal/40 flex items-center justify-between",
+          "visible": true,
+          "kind": "bg",
+          "text": "رقم دورك في الكشف الآن:رقم #07الحالة:مري"
+        },
+        {
+          "tag": "div",
+          "cls": "p-4 rounded-xl bg-lp-surface border border-lp-teal/40 flex items-center justify-between",
+          "visible": false,
+          "kind": "bg",
+          "text": "المريض الحالي داخل غرفة الكشف:كشف رقم #0"
+        }
+      ]
+    },
+    {
+      "hex": "#34D399",
+      "rgb": "52,211,153",
+      "kinds": [
+        "text",
+        "bg"
+      ],
+      "alph": [
+        0.15,
+        1
+      ],
+      "count": 7,
+      "visibleCount": 3,
+      "examples": [
+        {
+          "tag": "span",
+          "cls": "px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-400 text-xs font-bold",
+          "visible": true,
+          "kind": "text",
+          "text": "مؤكد ومفعل"
+        },
+        {
+          "tag": "span",
+          "cls": "px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-400 text-xs font-bold",
+          "visible": true,
+          "kind": "bg",
+          "text": "مؤكد ومفعل"
+        },
+        {
+          "tag": "span",
+          "cls": "text-sm font-bold text-emerald-400",
+          "visible": true,
+          "kind": "text",
+          "text": "مريض واحد قبلك"
+        }
+      ]
+    },
+    {
+      "hex": "#060D1A",
+      "rgb": "6,13,26",
+      "kinds": [
+        "bg"
+      ],
+      "alph": [
+        0.8,
+        1
+      ],
+      "count": 6,
+      "visibleCount": 6,
+      "examples": [
+        {
+          "tag": "div",
+          "cls": "min-h-screen bg-lp-bg text-lp-text1",
+          "visible": true,
+          "kind": "bg",
+          "text": "انتقل إلى المحتوى الرئيسي MediQueue إدار"
+        },
+        {
+          "tag": "nav",
+          "cls": "backdrop-blur-md bg-lp-bg/80 duration-250 ease-out fixed py-4 top-0 transition-colors w-full z-50",
+          "visible": true,
+          "kind": "bg",
+          "text": "MediQueue إدارة العيادات والمواعيد كيف ي"
+        },
+        {
+          "tag": "div",
+          "cls": "flex items-center justify-center gap-2 sm:gap-4 mb-8 max-w-2xl mx-auto p-1.5 bg-lp-bg rounded-2xl bo",
+          "visible": true,
+          "kind": "bg",
+          "text": "1. تجربة المريض للحجز2. شاشة طابور العيا"
+        }
+      ]
+    },
+    {
+      "hex": "#8B5CF6",
+      "rgb": "139,92,246",
+      "kinds": [
+        "bg",
+        "border"
+      ],
+      "alph": [
+        0.15,
+        0.4,
+        1
+      ],
+      "count": 4,
+      "visibleCount": 1,
+      "examples": [
+        {
+          "tag": "div",
+          "cls": "bg-lp-purple/15 flex flex-shrink-0 h-10 items-center justify-center rounded-xl text-lp-purple-light ",
+          "visible": true,
+          "kind": "bg",
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "cls": "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-purple/15 text-lp-purple-light text-xs f",
+          "visible": false,
+          "kind": "bg",
+          "text": "ملف طبي إلكتروني EMR"
+        },
+        {
+          "tag": "div",
+          "cls": "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-purple/15 text-lp-purple-light text-xs f",
+          "visible": false,
+          "kind": "border",
+          "text": "ملف طبي إلكتروني EMR"
+        }
+      ]
+    },
+    {
+      "hex": "#A78BFA",
+      "rgb": "167,139,250",
+      "kinds": [
+        "text"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 3,
+      "visibleCount": 0,
+      "examples": [
+        {
+          "tag": "div",
+          "cls": "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-purple/15 text-lp-purple-light text-xs f",
+          "visible": false,
+          "kind": "text",
+          "text": "ملف طبي إلكتروني EMR"
+        },
+        {
+          "tag": "span",
+          "cls": "text-xs text-lp-purple-light",
+          "visible": false,
+          "kind": "text",
+          "text": "ICD-10 + Rx"
+        },
+        {
+          "tag": "span",
+          "cls": "font-bold text-lp-purple-light block",
+          "visible": false,
+          "kind": "text",
+          "text": "الأدوية والتشخيص (نموذج):"
+        }
+      ]
+    },
+    {
+      "hex": "#FBBF24",
+      "rgb": "251,191,36",
+      "kinds": [
+        "text"
+      ],
+      "alph": [
+        1
+      ],
+      "count": 1,
+      "visibleCount": 0,
+      "examples": [
+        {
+          "tag": "span",
+          "cls": "text-amber-400 font-bold",
+          "visible": false,
+          "kind": "text",
+          "text": "جاهز للدخول"
+        }
+      ]
+    }
+  ]
+}

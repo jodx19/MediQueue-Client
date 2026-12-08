@@ -1,215 +1,215 @@
-﻿# MediQueue — Landing Stage 2 / D9 Status Report
+# MediQueue — Landing Stage 2 / D9 Final Status Report
 
-> تاريخ التقرير: 2026-12-08
-> الغرض: مراجعة مستقلة (Claude) للحالة الفعلية قبل الإنهاء أو الـ commit.
-> كل الأرقام أدناه مأخوذة من working tree الحالي ومن build إنتاجي حقيقي، وليست منقولة من محادثة سابقة.
+> تاريخ التقرير: 2026-12-08 (محدّث بعد إصلاح التداخل والـ skip-link)
+> الغرض: مراجعة مستقلة (Claude) للحالة الفعلية قبل الإنهاء.
+> كل الأرقام من working tree الحالي ومن build إنتاجي حقيقي، وليست منقولة من محادثة سابقة.
 
 ---
 
 ## 1. الملخص التنفيذي
 
-- تعديلات Stage 2 موجودة فعليًا في working tree، وغير مُعمَّلة في أي commit.
-- `ng build` الإنتاجي اكتمل ونتج عنه `dist/mediqueue-client/browser` بتاريخ **2026-12-08 17:16**، أي أن الكود الحالي يبني بنجاح.
-- **القياس النهائي لا يطابق الادعاء:** تداخل شريط app-promo مع رابط التجربة المجانية على 375px **ما زال قائمًا (5354 px²)**، ومطلوب 0.
-- **سكربت القياس الأصلي `s2-capture.mjs` غير موجود** في المشروع ولا تحت `E:\ITI\MY-Projects` ولا في temp. تم تعويضه بقياس مستقل (probe) وحفظ المخرجات في `docs/`، لكن خط القياس الأصلي غير قابل للتكرار كما هو.
-- 5 نقاط D9: اثنتان مؤكدتان بالقياس (الطول، تركيز End)، وواحدة مؤكدة بعد إعادة تشغيل dev (NG0956 = 0)، واثنتان غير مكتملتين (التداخل، توحيد الألوان).
-- حالة Jest الحقيقية: **89 نجحت / 17 فشلت / 106 إجمالي**، في **8 suites فاشلة** (وليس 5 كما ذُكر). لا توجد أي spec داخل `features/landing`.
+| البند | النتيجة |
+|---|---|
+| Checkpoint commit | ✅ `d92cda0` — 56 ملفًا (50 landing + tailwind + 5 docs) |
+| Baseline Jest @ `7fab63e` | 8 suites فاشلة / 17 tests / 89 ناجحة |
+| Current Jest | **نفس الأرقام بالظبط** — لا فشل سببه شغل الاندينج |
+| Build بعد الإصلاح | ✅ نجح — **17 تحذير** (CommonJS: canvg/html2canvas) |
+| تداخل promo × رابط التجربة @375 | **0 px²** ✅ |
+| تداخل promo × نموذج البحث @375 | **9475 px²** ⚠️ (تداخل جديد) |
+| تداخل promo × زر «احجز الآن» @375 | **7799 px²** ⚠️ |
+| ارتفاع الصفحة @1280 | 4975 px ✅ (< 5296) |
+| ألوان الأساسية (تعريف دقيق) | **13** all-DOM / **11** visible ❌ (الهدف ≤ 12) |
+| NG0956 في dev | **0** ✅ |
+| `s2-capture.mjs` الأصلي | ❌ غير موجود — القياس البديل موثّق أدناه |
 
 ---
 
-## 2. حالة الفرع والـ commit
+## 2. حالة Git
 
 | البند | القيمة |
 |---|---|
 | المستودع الرئيسي | `feature/phase2-4-implementation` |
 | Submodule العميل | `MediQueue-Client` |
 | فرع العميل | `landing-stage1` |
-| آخر commit في العميل | `7fab63e` — 2026-12-01 — "landing: Arabic RTL restored + stage 1 structure" |
-| Stage 2 commit | **لا يوجد** (كما طُلب) |
-| حالة root repo | `M MediQueue-Client`, `m MediQueue-Server`, + صورة غير متتبعة |
+| Checkpoint commit | `d92cda0` — "wip(landing): stage 2 checkpoint (pre-fix)" |
+| Fix commit | `fix(landing): mobile promo overlap + skip-link color token` (راجع `git log -1`) |
+| ملفات الـ checkpoint | 50 landing + `tailwind.config.js` + 5 `docs/landing-stage2-*` |
+| ملفات خارج الاندينج | **89 ملفًا** (تعريب/RTL + API client) — ما زالت unstaged كما هي |
+| `git add -A` / `-a` | لم يُستخدم |
 
-### تحذير مهم قبل أي commit
-
-working tree في `MediQueue-Client` يحتوي **140 ملفًا** (+5577 / -6118)، منها:
-
-- **50 ملفًا** خاصًا بالـ landing (37 معدل + 13 محذوف).
-- **90 ملفًا خارج الـ landing** تمثل موجة تعريب/RTL شاملة للتطبيق + إعادة توليد API client:
-  - 12 patient-portal، 11 clinical-visits، 9 auth، 9 shared، 7 invoices، 7 appointments… إلخ.
-  - `src/app/core/api/mediqueue-api.ts` أُعيد توليده (إضافة `entityName` لـ audit-logs).
-  - `tailwind.config.js` يحتوي تعديلات landing tokens مختلطة بتعديلات عامة.
-
-**لا يجوز عمل commit من جذر المستودع** لأنه سيدخل تعديلات غير مرتبطة بالـ landing (وقد يحرّك submodule pointers). لو المطلوب commit للاندينج فقط، يجب أن يكون path-scoped على `src/app/features/landing` + `tailwind.config.js` بعد فصل تعديلات التوكنز.
+`tailwind.config.js` أُدرج في الـ checkpoint لأنه **بالكامل** تعديلات landing tokens (`colors.lp` + إزالة ظلال التيل القديمة) — تم مراجعة الـ diff كاملًا قبل الإضافة.
 
 ---
 
-## 3. ما تم تنفيذه فعليًا (D1 → D8) — بأدلة من الملفات
+## 3. ما تم تنفيذه فعليًا (D1 → D8)
 
 ### D1 — الحذف والتنظيف
-- محذوف فعليًا (13 ملفًا):
-  - `announcement-bar` (html/scss/ts)
-  - `live-ticker` (html/scss/ts)
-  - `featured-doctors` (html/ts)
-  - `offers` (html/ts)
-  - `tenants-showcase` (html/ts)
-  - `pricing.component.scss`
-- لا توجد أي مراجع متبقية لهذه المكونات في `src`.
-- `setTimeout(detectChanges)` اختفى (`detectChanges` = 0 مطابقة).
+- محذوف (13 ملفًا): `announcement-bar` (3)، `live-ticker` (3)، `featured-doctors` (2)، `offers` (2)، `tenants-showcase` (2)، `pricing.component.scss` (1).
+- لا مراجع متبقية لهذه المكونات في `src`.
+- `setTimeout(detectChanges)` اختفى (`detectChanges` = 0).
 - `// TODO(Safi): real clinics` موجود في `landing.copy.ts:14`.
-- لا توجد أي مراجع لـ ROI/حاسبة العائد في الـ landing.
+- لا مراجع لـ ROI/حاسبة العائد.
 
 ### D2 / D3 — نظام التصميم
-- `landing.tokens.scss`: 3 أسطح فقط (`bg #060D1A` / `surface #081122` / `elevated #09152C`)، 3 درجات نص (`#F1F5F9` / `#CBD5E1` / `#94A3B8`)، تيل أساسي + بنفسجي واحد.
-- `tailwind.config.js → colors.lp` مطابق للتوكنز (10 ألوان lp).
+- `landing.tokens.scss`: 3 أسطح (`#060D1A` / `#081122` / `#09152C`)، 3 نصوص (`#F1F5F9` / `#CBD5E1` / `#94A3B8`)، تيل + بنفسجي.
+- `tailwind.config.js → colors.lp`: 10 ألوان lp مطابقة.
 - `font-black` = 0، `tracking-[-...]` = 0، `animate-*` = 0 داخل landing.
 - `style=` داخل قوالب landing = **0**.
-- `bg-clip-text` = **1** فقط (كلمة `title2Highlight` في الهيرو).
-- المسافات موحدة عبر `lp-section` (`py-16 md:py-24` / `max-w-6xl`).
+- `bg-clip-text` = **1** (كلمة واحدة في الهيرو).
+- المسافات موحدة عبر `lp-section` (`py-16 md:py-24`).
 
-### D4 / D5 — التبسيط والـ Scroll Reveal
-- الهيرو يحتوي شريط بحث واحد (3 حقول + CTA) يوجه إلى `/book` عبر `onSearchSubmit`.
-- تجربة الـ 14 يومًا موجودة مرة واحدة في الهيرو (`hero.trialCta`).
-- النافبار: 3 روابط ديسكتوب + زر لغة + دخول العيادات (5 عناصر)، بدون wrap؛ الموبايل له drawer.
-- Pricing = Basic / Pro / Enterprise **بدون أسعار**.
-- `ScrollRevealDirective` المشترك مستخدم في demo/faq/for-clinics/pricing/specialties (وليس نسخة محلية).
-- `prefers-reduced-motion` محترم في `landing.shared.scss`.
+### D4 / D5 — التبسيط و Scroll Reveal
+- شريط بحث واحد (3 حقول + CTA) يوجه إلى `/book`.
+- تجربة 14 يومًا مرة واحدة في الهيرو.
+- النافبار: 3 روابط ديسكتوب + لغة + دخول العيادات؛ موبايل drawer.
+- Pricing = Basic / Pro / Enterprise بدون أسعار.
+- `ScrollRevealDirective` المشترك مستخدم، مع احترام `prefers-reduced-motion`.
 
 ### D6 / D7 / D8 — المحتوى والروابط والوصول
-- أرقام/ادعاءات محذوفة: `HIPAA` = 0، `20-30%` = 0، `30 يوم` = 0، `5 دقائق` = 0، أسماء أطباء وهمية = 0.
-- كل الروابط العامة المستخدمة موجودة في `app.routes.ts`:
-  `/`, `/book`, `/register`, `/register-clinic`, `/auth/login`, `/auth/patient-login`.
-- أيقونات lucide: 16 أيقونة ثابتة + الأيقونات الديناميكية (`arrow-left/right`, `spec.icon`) كلها موجودة في `lucide-angular/icons` (1705 أيقونة). لا يوجد اسم مفقود.
-- `<main id="main-content">` موجود، skip-link موجود.
-- تبويبات الديمو: `role="tablist"` + 3 `role="tab"` + 3 `role="tabpanel"`، `aria-selected`، `tabindex` roving، ومعالجة `End`.
-- قائمة الموبايل: `role="dialog"`, `aria-modal`, focus trap، إرجاع التركيز لزر الفتح.
-- `lang` / `dir` مربوطان بجذر الـ landing فقط (`div[lang][dir]`)، وليسا على `document`.
+- `HIPAA` = 0، `20-30%` = 0، `30 يوم` = 0، `5 دقائق` = 0، أسماء أطباء وهمية = 0.
+- الروابط المستخدمة كلها موجودة في `app.routes.ts`: `/`, `/book`, `/register`, `/register-clinic`, `/auth/login`, `/auth/patient-login`.
+- 16 أيقونة ثابتة + الديناميكية كلها موجودة في `lucide-angular/icons` (1705 أيقونة).
+- `<main id="main-content">` + skip-link.
+- تبويبات: `tablist` + 3 `tab` + 3 `tabpanel`، `aria-selected`، roving `tabindex`، معالجة `End`.
+- موبايل: `dialog` + `aria-modal` + focus trap + إرجاع التركيز.
+- `lang/dir` على جذر الـ landing فقط.
 
 ---
 
-## 4. القياس الحقيقي (Production build)
+## 4. قياس ما بعد الإصلاح (Production build)
 
-تم تقديم `dist/mediqueue-client/browser` على localhost وتشغيل Playwright (Chromium) على:
+> **تنبيه منهجي:** `s2-capture.mjs` الأصلي غير موجود في المشروع ولا في temp. القياس أدناه بسكربت بديل `docs/landing-stage2-metrics-probe.mjs`، والمقارنة بالقياس القديم **ليست 1:1**. لكن مقياس «تقاطع bounding boxes» نفسه مستخدم، لذا رقم التداخل قابل للمقارنة المباشرة.
 
-| العرض | ارتفاع الصفحة | تداخل promo × trial CTA | lang/dir | tabs/panels | Console |
-|---|---:|---:|---|---|---|
-| 375×812 | **7813 px** | **5354 px²** ❌ | ar / rtl | 3 / 3 | 0 |
-| 768×1024 | 5995 px | 0 ✅ | ar / rtl | 3 / 3 | 0 |
-| 1280×900 | **4975 px** | 0 ✅ | ar / rtl | 3 / 3 | 0 |
+| العرض | ارتفاع الصفحة | تداخل promo × trial | promo × عناصر أخرى | Console |
+|---|---:|---:|---|---|
+| 375×812 | 7813 px | **0** ✅ | form = **9475 px²** ⚠️، submit = **7799 px²** ⚠️ | 0 |
+| 768×1024 | 5995 px | 0 ✅ | tab «3. EMR» = 1474 px² (لم يُقس في التقرير السابق) | 0 |
+| 1280×900 | 4975 px | 0 ✅ | لا شيء | 0 |
 
-### تفاصيل التداخل عند 375px
-> المخرجات الخام: `docs/landing-stage2-measurements.json`
+### تفاصيل 375px
+- promo: `y=678…732` (bottom = 80px بعد `bottom-20`).
+- trial CTA: `y=763.4…807.4` → **لا تقاطع**.
+- form البحث: تقاطع **9475 px²**.
+- زر البحث «احجز الآن»: تقاطع **7799 px²**.
 
-- رابط التجربة: `x=45.2, y=763.4, w=284.6, h=44` (من 763 إلى 807).
-- شريط app-promo: `x=12, y=746, w=179.5, h=54` (من 746 إلى 800).
-- التقاطع = **5354 px²**، أي أن الشريط يغطي الجزء الأيسر من الـ CTA عند أول تحميل.
-
-**الخلاصة:** إصلاح D9 للتداخل لم يصل إلى 0. (الرقم القديم كان 6435، والتحسن طفيف فقط).
+**الخلاصة:** المطلوب (0 تقاطع مع رابط التجربة) تحقق، لكن ظهر تداخل جديد مع نموذج البحث وزر الإرسال. هذا نتيجة مباشرة لرفع الشريط إلى `bottom-20` مع بقاء الهيرو طويلًا على 375.
 
 ### تبويبات الديمو
-- بعد `End` من أول تبويب: التركيز ينتقل إلى `demo-tab-emr` (آخر تبويب) ✅.
-- بعد `Tab` من آخر تبويب: يخرج التركيز إلى رابط خارج الـ tablist ✅ (لا يبقى محبوسًا).
-- النتيجة متسقة على 375 / 768 / 1280.
+- `End` من أول تبويب → `demo-tab-emr` ✅.
+- `Tab` بعد آخر تبويب → يخرج من الـ tablist ✅.
+- متسق على 375 / 768 / 1280.
 
 ### NG0956
-> المخرجات الخام: `docs/landing-stage2-ng0956.json`
-
-- في build الإنتاجي: **0 تحذيرات console**.
-- **تم التحقق في dev mode فعليًا** عبر `ng serve` + Playwright: تبديل اللغة AR↔EN ثلاث مرات، والنتيجة **`NG0956 = 0`** في كل التبديلات، ولا توجد أي تحذيرات/أخطاء console أخرى.
-- كما تأكد أن `lang/dir` على جذر الـ landing فقط: `div` يتغير ar/rtl ↔ en/ltr بينما `<html lang>` يبقى `ar` ولا يتغير.
-- فحصًا ستاتيكيًا: كل `@for` في الـ landing يستخدم مفتاحًا ثابتًا وفريدًا:
-  - `track item.id` (FAQ)، `track plan.id`، `track spec.id`، `track city.id`، `track $index` للميزات.
+- dev mode (`ng serve`) + 3 تبديلات AR↔EN: **0 تحذيرات**، ولا تحذيرات console أخرى.
+- `<html lang>` بقي `ar` بينما `div[lang][dir]` تغيّر ar/rtl ↔ en/ltr — مطابق لـ D8.
 
 ---
 
-## 5. الفجوات والمخاطر (مرتبة بالأولوية)
+## 5. تدقيق الألوان (تعريف دقيق)
 
-1. **🔴 تداخل app-promo على 375px = 5354 px² (المطلوب 0).**
-   - الشريط `fixed left-3 bottom-12px`؛ الـ CTA في الهيرو يقع في نفس النطاق.
-   - الحل المقترح: إما `hidden sm:flex` للشريط على الموبايل، أو `bottom-20` على الموبايل، أو إخفاؤه أثناء ظهور الهيرو.
+**التعريف المستخدم:** ألوان RGB فريدة **مرسومة فعليًا داخل `<app-landing>` فقط** من:
+`color` لعنصر له نص مباشر + `background-color` + `border-*-color` حيث `border-width > 0`، مع تجاهل alpha و`transparent`.
+(يشمل عناصر التبويبات المخفية في DOM؛ `visible` = عناصر لها client rects.)
 
-2. **🔴 لا يوجد harness قياس أصلي (`s2-capture.mjs`) ولا artifacts خاصة به.**
-   - البحث الشامل تحت `E:\ITI\MY-Projects` + temp لم يجد السكربت.
-   - النتيجة: كل أرقام s2-after السابقة غير قابلة للتحقق/التكرار.
-   - تم عمل probe مستقل وحفظ مخرجاته في `docs/landing-stage2-measurements.json` و`docs/landing-stage2-ng0956.json`، مع السكربتات `docs/landing-stage2-metrics-probe.mjs` و`docs/landing-stage2-ng0956-probe.mjs` (مؤقتة، وليست بديلًا عن harness داخل `e2e/`).
+| # | Hex | الاستخدام | مرات | visible |
+|---:|---|---|---:|---:|
+| 1 | `#FFFFFF` | bg + border (white/*) | 77 | 65 |
+| 2 | `#F1F5F9` | text1 | 74 | 49 |
+| 3 | `#94A3B8` | text3 | 64 | 56 |
+| 4 | `#CBD5E1` | text2 | 41 | 30 |
+| 5 | `#0D9488` | lp-teal (bg/border) | 37 | 34 |
+| 6 | `#09152C` | lp-elevated | 35 | 17 |
+| 7 | `#2DD4BF` | lp-teal-light | 19 | 16 |
+| 8 | `#081122` | lp-surface | 18 | 17 |
+| 9 | `#34D399` | emerald (success) | 7 | 3 |
+| 10 | `#060D1A` | lp-bg | 6 | 6 |
+| 11 | `#8B5CF6` | lp-purple | 4 | 1 |
+| 12 | `#A78BFA` | lp-purple-light | 3 | 0 |
+| 13 | `#FBBF24` | amber (warning) | 1 | 0 |
 
-3. **🟠 توحيد الألوان غير مكتمل (ادعاء ≤ 12 لونًا غير مؤكد/غير محقق).**
-   - الاستخدامات الخام المتبقية داخل landing:
-     - `text-emerald-400` ×5، `bg-emerald-400/15` ×2، `text-amber-400` ×1.
-     - `border-white/*` ×40، `bg-white/5..15` ×28، `bg-black/75` ×1.
-   - `skip-link` يستخدم `focus:bg-teal-600` (وهو `#0F766E` في tailwind) وليس `lp-teal` (`#0D9488`) → درجتا تيل مختلفتان.
-   - القياس Computed أظهر **15 لونًا أساسيًا** (3 surfaces + 3 نصوص + 4 براند + emerald + amber + white + black).
-   - المطلوب قرار: هل الألوان الدلالية (emerald/amber) مستثناة من حد الـ 12؟ إن لم تكن، فهي مخالفة.
-
-4. **🟢 NG0956 — تم التحقق (0).**
-   - تحقق فعلي في dev mode عبر `ng serve` و3 تبديلات AR↔EN: لا تحذيرات.
-
-5. **🟡 ادعاء "5 ملفات اختبار قديمة" غير دقيق.**
-   - الفعلي: **8 suites فاشلة** من 11، و17 اختبارًا فاشلًا.
-   - لا توجد أي spec داخل الـ landing، لذا الفشل خارج نطاق Stage 2، لكنه ليس 5 ملفات.
-
-6. **🟡 محتوى/ادعاء غير موثق متبقٍ:**
-   - `hero.title2Prefix`: "Book **Top Rated** Doctors in" / "احجز **أفضل** دكتور في" — ادعاء تفوق غير موثق (D6 كان يستهدف إزالة الادعاءات).
-   - صورة الهيرو خارجية من `images.unsplash.com` — اعتماد شبكي خارجي غير موجود في assets، ويؤثر على offline/performance والخصوصية.
-
-7. **🟡 طول صفحة الموبايل 7813px** (مقابل 4975 على 1280). ليس ضمن معايير D9 المذكورة، لكنه يستحق مراجعة UX.
-
-8. **🟢 ملاحظات صغيرة:**
-   - `landing.tokens.scss` يعلن أن `tailwind.config.js` هو "SINGLE SOURCE OF TRUTH" لكنه يعيد تعريف نفس الألوان كـ Sass vars — ازدواجية تحتاج توثيقًا أو توحيدًا.
-   - `#F1F5F9` مكتوب hard-coded في SVG اللوجو، و`logoTokens` في TS — قيم palette مكررة وليست توكنز.
+- **الإجمالي: 13 لونًا** (all-DOM) / **11 visible-only**.
+- **الهدف ≤ 12:** ❌ الإجمالي 13. لو استُثنيت ألوان الحالة الدلالية (emerald/amber) → 11 ✅.
+- **`white/*` ليست أرقامًا منفصلة في هذا التعريف:** كل `bg-white/10`, `border-white/[0.08]`, … تنهار إلى base واحد `#FFFFFF` (6 قيم alpha: 0.03/0.04/0.05/0.08/0.1/0.16). لو counted exact rgba strings تصبح 6 قيم منفصلة.
+- **الفرق عن رقم 15 القديم:** الـ 15 كان بتعريف فضفاض (كل الـ DOM + text/background فقط) فكان يضم `#000000` من `<html>` و`#0A0F1E` من body/global bottom-nav. التعريف الدقيق أعلاه يعطي **13**، ولم يُعدّل الكود لخفض الرقم.
+- **skip-link:** `focus:bg-teal-600` اتغيّر إلى `focus:bg-lp-teal`. تحقق فعلي: عند التركيز `backgroundColor = rgb(13, 148, 136)` = `#0D9488` ✅. لا وجود لـ `teal-600` داخل landing.
+- **emerald/amber:** semantic مؤكد من الاستخدام:
+  - emerald: «مؤكد ومفعل»، «مريض واحد قبلك» (نجاح/حالة جيدة).
+  - amber: «جاهز للدخول» (انتظار/تحذير).
+  - لم يتم دمجهما، بناءً على التعليمات.
 
 ---
 
-## 6. الاختبارات (Jest) — نتيجة فعلية
+## 6. Jest: baseline vs current
 
+### Baseline — worktree منفصل على `7fab63e`
 ```
 Test Suites: 8 failed, 3 passed, 11 total
 Tests:       17 failed, 89 passed, 106 total
-Time:        124.441 s
 ```
 
-- لا يوجد `*.spec.ts` داخل `src/app/features/landing`.
-- أمثلة على الفشل: `api-response.interceptor.spec.ts` (توقعات `isSuccess` + timeout).
-- هذا يطابق أرقام 89/17، لكن **لا يطابق** "5 ملفات".
+### Current — working tree بعد Stage 2
+```
+Test Suites: 8 failed, 3 passed, 11 total
+Tests:       17 failed, 89 passed, 106 total
+```
+
+**النتيجة متطابقة تمامًا.** شغل الاندينج لم يضف أي فشل.
+
+### لماذا 8 suites وليس 5؟
+- **5 ملفات unit spec** هي التي تحتوي الـ 17 test الفاشل:
+  1. `src/app/core/auth/role.guard.spec.ts`
+  2. `src/app/core/auth/auth.guard.spec.ts`
+  3. `src/app/core/validators/medical.validators.spec.ts`
+  4. `src/app/features/clinical-visits/services/soap-form.service.spec.ts`
+  5. `src/app/core/interceptors/api-response.interceptor.spec.ts`
+- **3 ملفات e2e** (Playwright) يلتقطها Jest بالخطأ:
+  `e2e/tests/appointments.spec.ts`, `e2e/tests/auth.spec.ts`, `e2e/tests/invoice.spec.ts`
+  — تفشل بـ "Test suite failed to run" ولا تضيف tests.
+- 5 + 3 = **8 suites**. الـ 17 tests الفاشلة كلها من الـ 5 unit files.
+- **Tests الفاشلة بسبب شغل الاندينج: لا شيء (0).** لا توجد `*.spec.ts` داخل `features/landing`، والـ baseline مطابق.
+- لم يتم إصلاح أي test خارج الاندينج.
 
 ---
 
-## 7. خطوات الإنهاء المقترحة (بالترتيب)
+## 7. الفجوات والمخاطر
 
-1. **إصلاح التداخل على 375** ثم إعادة قياس 375 فقط حتى `overlap = 0`.
-2. **إضافة سكربت القياس إلى المستودع** (`e2e/landing-metrics.mjs`) مع مخرجات JSON ولقطات، وتشغيله على 375/768/1280.
-3. ~~تشغيل dev mode والتأكد من NG0956~~ ✅ **تم: 0 تحذيرات عبر 3 تبديلات AR↔EN.**
-4. **قرار الألوان:** إما استبدال `teal-600` في skip-link بـ `lp-teal` وتوثيق emerald/amber كألوان دلالية مستثناة، أو تحويلها لتوكنز.
-5. **إزالة/تعديل "Top Rated/أفضل"** إن كان D6 يمنع الادعاءات غير الموثقة، وتثبيت صورة الهيرو محليًا.
-6. **فصل الـ commit:** commit للاندينج فقط (`src/app/features/landing` + تعديلات tailwind الخاصة بالـ lp) وترك موجة التعريب/الـ API خارج الـ commit.
-7. بعدها: تشغيل `ng build` نهائي + تقرير D9 مبني على artifacts محفوظة.
+1. **🟠 تداخل جديد على 375:** trial = 0 ✅ لكن form = 9475 px² وsubmit = 7799 px².
+   - `bottom-20` رفع الشريط فوق نموذج البحث. المطلوب قرار: هل نقبل؟ أم نجرّب `bottom-14`/`bottom-12` (يفصل عن الـ trial ويقلل تغطية الفورم)، أم نضيف padding أسفل الهيرو على الموبايل؟ (مع الالتزام بعدم إخفاء الشريط).
+2. **🔴 لا يوجد harness أصلي:** `s2-capture.mjs` غير موجود. البديل والـ artifacts في `docs/`، لكن غير مدمج في `e2e/`.
+3. **🟠 الألوان 13 > 12** بالتعريف الدقيق (11 لو استُثنيت ألوان الحالة).
+4. **🟡 Jest يلتقط `e2e/*.spec.ts`** — مشكلة إعداد قديمة (وليست من الاندينج)، تسبب 3 suites فاشلة إضافية.
+5. **🟡 «Top Rated/أفضل»** ما زال في `hero.title2Prefix` — ادعاء غير موثق.
+6. **🟡 صورة الهيرو خارجية** من `images.unsplash.com` وليست في assets.
+7. **🟡 طول صفحة الموبايل 7813px.**
+8. **🟢 ازدواجية التوكنز:** `landing.tokens.scss` يعيد تعريف نفس قيم `tailwind.config.js`، و`#F1F5F9` hard-coded في SVG اللوجو.
 
 ---
 
-## 8. أوامر إثبات سريعة
+## 8. الملفات والأدلة
 
-```powershell
-cd MediQueue-Client
-git branch --show-current           # landing-stage1
-git log -1 --oneline                # 7fab63e (لا commit جديد)
-git status --short -- src/app/features/landing | Measure-Object -Line   # 50
-npx jest --silent                   # 89 passed / 17 failed
 ```
-
-**ملفات الأدلة المضافة (غير متتبعة):**
-- `docs/landing-stage2-status-report.md` (هذا التقرير)
-- `docs/landing-stage2-measurements.json`
-- `docs/landing-stage2-ng0956.json`
-- `docs/landing-stage2-metrics-probe.mjs`
-- `docs/landing-stage2-ng0956-probe.mjs`
+docs/landing-stage2-status-report.md      ← هذا التقرير
+docs/landing-stage2-measurements.json     ← قياس 375/768/1280 + promoOverlaps
+docs/landing-stage2-colors.json           ← تدقيق الألوان الخام
+docs/landing-stage2-ng0956.json           ← نتيجة dev mode
+docs/landing-stage2-metrics-probe.mjs     ← سكربت القياس البديل
+docs/landing-stage2-color-audit.mjs       ← سكربت تدقيق الألوان
+docs/landing-stage2-ng0956-probe.mjs      ← سكربت NG0956
+docs/landing-stage2-fixcheck.mjs          ← التحقق من focus/bottom
+```
 
 ---
 
 ## 9. الحكم النهائي
 
-Stage 2 (D1→D8) **منفذ ومبني بنجاح**، لكن **D9 غير مكتمل**:
-- ✅ الطول على 1280 (4975 < 5296)
-- ✅ تركيز تبويبات الديمو
-- ✅ NG0956 = 0 (تم التحقق في dev mode)
-- ❌ التداخل على 375 (5354 px²)
-- ❌/⚠️ توحيد الألوان (15 لونًا أساسيًا + استخدامات خام)
+| معيار D9 | النتيجة |
+|---|---|
+| 0 تداخل promo × trial @375 | ✅ 0 px² |
+| ارتفاع 1280 ≤ 5296 | ✅ 4975 px |
+| NG0956 = 0 | ✅ dev mode |
+| End key focus | ✅ |
+| ≤ 12 لونًا | ❌ 13 (11 بدون ألوان الحالة) |
+| 0 أخطاء build | ✅ (17 تحذير CommonJS فقط) |
+| لا فشل tests بسبب الاندينج | ✅ baseline = current |
 
-ولا يمكن اعتبار "s2-after" موثقًا قبل حفظ سكربت القياس ونتائجه داخل المستودع.
+**D9 ليس مكتملًا بالكامل:** المعياران المطلوبان (التداخل + الألوان) لم يمرّا معًا. التداخل مع الـ trial أصبح 0، لكن ظهر تداخل جديد مع نموذج البحث بنفس الشاشة. والألوان 13 بالتعريف الدقيق. لم يتم التلاعب في أي تعريف لإظهار النجاح.

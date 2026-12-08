@@ -1,4 +1,4 @@
-﻿{
+{
   "375": {
     "viewport": "375x812",
     "lang": "ar",
@@ -21,17 +21,31 @@
     },
     "promo": {
       "x": 12,
-      "y": 746,
+      "y": 678,
       "w": 179.46875,
       "h": 54,
-      "top": 746,
+      "top": 678,
       "left": 12,
       "right": 191.46875,
-      "bottom": 800,
-      "absTop": 746,
-      "absBottom": 800
+      "bottom": 732,
+      "absTop": 678,
+      "absBottom": 732
     },
-    "overlapArea": 5354,
+    "overlapArea": 0,
+    "promoOverlaps": [
+      {
+        "tag": "form",
+        "cls": "bg-lp-elevated p-3 sm:p-4 rounded-2xl border border-white/[0.08] shado",
+        "text": "التخصص الطبي كل التخصصات الطبيةطب وجراحة",
+        "area": 9475
+      },
+      {
+        "tag": "button",
+        "cls": "active:translate-y-0 bg-lp-teal duration-150 ease-out flex font-bold g",
+        "text": "احجز الآن",
+        "area": 7799
+      }
+    ],
     "textColors": [
       "rgb(0, 0, 0)",
       "rgb(148, 163, 184)",
@@ -108,6 +122,14 @@
       "absBottom": 1000
     },
     "overlapArea": 0,
+    "promoOverlaps": [
+      {
+        "tag": "button",
+        "cls": "flex flex-1 font-bold gap-2 hover:text-lp-text1 items-center justify-c",
+        "text": "3. ملف الطبيب والروشتة EMR",
+        "area": 1474
+      }
+    ],
     "textColors": [
       "rgb(0, 0, 0)",
       "rgb(148, 163, 184)",
@@ -184,6 +206,7 @@
       "absBottom": 876
     },
     "overlapArea": 0,
+    "promoOverlaps": [],
     "textColors": [
       "rgb(0, 0, 0)",
       "rgb(148, 163, 184)",
@@ -228,4 +251,3 @@
     "consoleMsgs": []
   }
 }
-

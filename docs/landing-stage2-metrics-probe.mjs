@@ -44,6 +44,17 @@ for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 128
       if (el.children.length === 0 && el.textContent.trim()) textColors.add(s.color);
       if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') bgColors.add(s.backgroundColor);
     }
+    const promoEl = promo;
+    const interactive = [...document.querySelectorAll('a, button, input, select, form, app-trust-badges, [role="tab"]')]
+      .filter(el => !promoEl || !promoEl.contains(el))
+      .filter(el => el.getClientRects().length > 0);
+    const promoOverlaps = interactive.map(el => ({
+      tag: el.tagName.toLowerCase(),
+      cls: (el.getAttribute('class') || '').replace(/\s+/g, ' ').slice(0, 70),
+      text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40),
+      href: el.getAttribute('href') || undefined,
+      area: inter(rect(promo), rect(el)),
+    })).filter(x => x.area > 0).sort((a, b) => b.area - a.area).slice(0, 8);
     return {
       lang: document.documentElement.lang || document.body.lang || document.querySelector('[lang]')?.getAttribute('lang'),
       dir: document.querySelector('[dir]')?.getAttribute('dir'),
@@ -54,6 +65,7 @@ for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 128
       trial: rect(trial),
       promo: rect(promo),
       overlapArea: inter(rect(promo), rect(trial)),
+      promoOverlaps,
       textColors: [...textColors].sort(),
       bgColors: [...bgColors].sort(),
     };
@@ -79,6 +91,18 @@ for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 128
   await page.close();
 }
 
-console.log(JSON.stringify(results, null, 2));
+const out = path.resolve('docs/landing-stage2-measurements.json');
+fs.writeFileSync(out, JSON.stringify(results, null, 2));
+console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([k, v]) => [k, {
+  viewport: v.viewport,
+  pageHeight: v.pageHeight,
+  overlapArea: v.overlapArea,
+  trial: v.trial,
+  promo: v.promo,
+  promoOverlaps: v.promoOverlaps,
+  endFocus: v.endFocus,
+  afterTab: v.afterTab,
+  consoleMsgs: v.consoleMsgs,
+}])), null, 2));
 await browser.close();
 server.close();
