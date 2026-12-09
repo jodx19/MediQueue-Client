@@ -1,0 +1,130 @@
+{
+  "mobile375": {
+    "atTop": {
+      "scrollY": 0,
+      "promoInDom": false,
+      "fab": null
+    },
+    "focusableAtTop": false,
+    "afterScrollDown": {
+      "scrollY": 1400,
+      "promoInDom": false,
+      "fab": null
+    },
+    "afterScrollUp": {
+      "scrollY": 1000,
+      "promoInDom": true,
+      "fab": {
+        "tag": "BUTTON",
+        "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+        "ariaHaspopup": "dialog",
+        "width": 48,
+        "height": 48,
+        "textDisplay": "none",
+        "animationName": "promo-pop",
+        "animationDuration": "0.18s",
+        "transition": "all",
+        "outline": "none",
+        "boxShadow": "none"
+      }
+    },
+    "beforeTab": {
+      "scrollY": 940,
+      "promoInDom": true,
+      "fab": {
+        "tag": "BUTTON",
+        "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+        "ariaHaspopup": "dialog",
+        "width": 48,
+        "height": 48,
+        "textDisplay": "none",
+        "animationName": "promo-pop",
+        "animationDuration": "0.18s",
+        "transition": "all",
+        "outline": "none",
+        "boxShadow": "none"
+      }
+    },
+    "focused": {
+      "isFab": true,
+      "focusVisible": true,
+      "boxShadow": "rgb(6, 13, 26) 0px 0px 0px 2px, rgb(45, 212, 191) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "outline": "solid"
+    },
+    "modalViaKeyboard": {
+      "open": true,
+      "title": "تطبيق MediQueue للهواتف قريباً",
+      "dismissLink": [
+        "سجّل لإشعار الإطلاق",
+        "لا تعرض هذا التنبيه مرة أخرى"
+      ]
+    },
+    "modalClosedByEscape": true,
+    "dismissVisible": true,
+    "clickError": null,
+    "afterDismiss": {
+      "scrollY": 940,
+      "promoInDom": false,
+      "fab": null
+    },
+    "consoleMsgs": []
+  },
+  "reducedMotion": {
+    "scrollY": 1000,
+    "promoInDom": true,
+    "fab": {
+      "tag": "BUTTON",
+      "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+      "ariaHaspopup": "dialog",
+      "width": 48,
+      "height": 48,
+      "textDisplay": "none",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "transition": "all",
+      "outline": "none",
+      "boxShadow": "none"
+    }
+  },
+  "tablet768": {
+    "atTop": {
+      "scrollY": 0,
+      "promoInDom": false,
+      "fab": null
+    },
+    "shown": {
+      "scrollY": 1200,
+      "promoInDom": true,
+      "fab": {
+        "tag": "BUTTON",
+        "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+        "ariaHaspopup": "dialog",
+        "width": 131,
+        "height": 44,
+        "textDisplay": "block",
+        "animationName": "promo-pop",
+        "animationDuration": "0.18s",
+        "transition": "all",
+        "outline": "none",
+        "boxShadow": "none"
+      }
+    }
+  },
+  "desktop1280": {
+    "scrollY": 1000,
+    "promoInDom": true,
+    "fab": {
+      "tag": "BUTTON",
+      "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+      "ariaHaspopup": "dialog",
+      "width": 131,
+      "height": 44,
+      "textDisplay": "block",
+      "animationName": "promo-pop",
+      "animationDuration": "0.18s",
+      "transition": "all",
+      "outline": "none",
+      "boxShadow": "none"
+    }
+  }
+}

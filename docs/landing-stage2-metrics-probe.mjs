@@ -19,7 +19,7 @@ await new Promise(r => server.listen(PORT, '127.0.0.1', r));
 const browser = await chromium.launch();
 const results = {};
 
-for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 1280, 900]]) {
+for (const [label, w, h] of [['375', 375, 812], ['390', 390, 844], ['414', 414, 896], ['768', 768, 1024], ['1280', 1280, 900]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const consoleMsgs = [];
   page.on('console', m => { if (['warning', 'error'].includes(m.type())) consoleMsgs.push(`${m.type()}: ${m.text()}`); });
@@ -45,6 +45,9 @@ for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 128
       if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') bgColors.add(s.backgroundColor);
     }
     const promoEl = promo;
+    const searchForm = document.querySelector('app-search-panel form');
+    const searchSubmit = document.querySelector('app-search-panel button[type="submit"]');
+    const emrTab = document.querySelector('#demo-tab-emr');
     const interactive = [...document.querySelectorAll('a, button, input, select, form, app-trust-badges, [role="tab"]')]
       .filter(el => !promoEl || !promoEl.contains(el))
       .filter(el => el.getClientRects().length > 0);
@@ -62,9 +65,17 @@ for (const [label, w, h] of [['375', 375, 812], ['768', 768, 1024], ['1280', 128
       tabCount: document.querySelectorAll('[role="tab"]').length,
       tabpanelCount: document.querySelectorAll('[role="tabpanel"]').length,
       pageHeight: document.documentElement.scrollHeight,
+      scrollY: window.scrollY,
+      promoPresentAtTop: !!promo,
       trial: rect(trial),
       promo: rect(promo),
+      searchForm: rect(searchForm),
+      searchSubmit: rect(searchSubmit),
+      emrTab: rect(emrTab),
       overlapArea: inter(rect(promo), rect(trial)),
+      overlapForm: inter(rect(promo), rect(searchForm)),
+      overlapSubmit: inter(rect(promo), rect(searchSubmit)),
+      overlapEmrTab: inter(rect(promo), rect(emrTab)),
       promoOverlaps,
       textColors: [...textColors].sort(),
       bgColors: [...bgColors].sort(),
@@ -96,7 +107,11 @@ fs.writeFileSync(out, JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([k, v]) => [k, {
   viewport: v.viewport,
   pageHeight: v.pageHeight,
+  promoPresentAtTop: v.promoPresentAtTop,
   overlapArea: v.overlapArea,
+  overlapForm: v.overlapForm,
+  overlapSubmit: v.overlapSubmit,
+  overlapEmrTab: v.overlapEmrTab,
   trial: v.trial,
   promo: v.promo,
   promoOverlaps: v.promoOverlaps,

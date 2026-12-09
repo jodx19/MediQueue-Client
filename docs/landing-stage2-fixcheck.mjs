@@ -26,8 +26,9 @@ const skip = await page.evaluate(() => {
 });
 const promo = await page.evaluate(() => {
   const el = document.querySelector('[data-promo-banner]');
+  if (!el) return { presentAtTop: false, note: 'FAB is not rendered at scroll=0 (scroll-away by design)' };
   const s = getComputedStyle(el);
-  return { bottom: s.bottom, position: s.position, cls: el.className };
+  return { presentAtTop: true, bottom: s.bottom, position: s.position, cls: el.className };
 });
 console.log(JSON.stringify({ skip, promo }, null, 2));
 await browser.close();

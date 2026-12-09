@@ -1,17 +1,21 @@
-<!-- Bottom-Left Floating Trigger Pill (dismissible, safe-area aware) -->
-@if (!dismissed()) {
+<!-- Floating app promo: compact FAB on mobile, pill from sm up.
+     Rendered only after the first viewport (promoVisible) and hidden while
+     scrolling down, so it never covers hero CTAs or fields. -->
+@if (!dismissed() && promoVisible()) {
 <div
   data-promo-banner
-  class="fixed z-40 left-3 sm:left-6 bottom-20 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-1">
-  <button type="button" (click)="openAppModal()"
-    class="px-2.5 sm:px-3.5 py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center gap-1.5 transition-colors min-h-[44px]">
-    <lucide-icon name="smartphone" class="w-4 h-4 flex-shrink-0"></lucide-icon>
-    <span>{{ t().isAr ? 'تطبيق الموبايل' : 'Mobile App' }}</span>
+  class="promo-pop fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1">
+  <button type="button" (click)="openAppModal()" data-promo-fab
+    aria-haspopup="dialog"
+    [attr.aria-label]="t().isAr ? 'تطبيق الموبايل: اعرض التفاصيل' : 'Mobile app: open details'"
+    class="w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg">
+    <lucide-icon name="smartphone" aria-hidden="true" class="w-5 h-5 sm:w-4 sm:h-4 flex-shrink-0"></lucide-icon>
+    <span class="hidden sm:inline">{{ t().isAr ? 'تطبيق الموبايل' : 'Mobile App' }}</span>
   </button>
   <button type="button" (click)="dismissBanner()"
     [attr.aria-label]="t().isAr ? 'إغلاق تنبيه تطبيق الموبايل' : 'Dismiss mobile app notice'"
-    class="w-11 h-11 rounded-full text-lp-text3 hover:text-lp-text1 hover:bg-white/10 flex items-center justify-center transition-colors">
-    <lucide-icon name="x" class="w-4 h-4"></lucide-icon>
+    class="hidden sm:flex w-11 h-11 rounded-full text-lp-text3 hover:text-lp-text1 hover:bg-white/10 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg">
+    <lucide-icon name="x" aria-hidden="true" class="w-4 h-4"></lucide-icon>
   </button>
 </div>
 }
@@ -61,6 +65,11 @@
       {{ t().isAr ? 'تم تسجيل طلبك بنجاح.' : 'Your request has been recorded.' }}
     </div>
     }
+
+    <button type="button" (click)="dismissPermanently()"
+      class="mt-4 mx-auto block text-xs text-lp-text3 hover:text-lp-text1 underline underline-offset-4 min-h-[44px] px-2">
+      {{ t().isAr ? 'لا تعرض هذا التنبيه مرة أخرى' : "Don't show this notice again" }}
+    </button>
   </div>
 </div>
 }
