@@ -1,0 +1,688 @@
+{
+  "375-ar": {
+    "viewport": "375x812",
+    "langRequested": "ar",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1400,
+    "lang": "ar",
+    "dir": "rtl",
+    "scrollY": 1000,
+    "fabVisible": true,
+    "visibleInteractive": 6,
+    "fab": {
+      "x": 13,
+      "y": 747,
+      "w": 48,
+      "h": 48,
+      "top": 747,
+      "left": 13,
+      "right": 61,
+      "bottom": 795,
+      "absTop": 1747,
+      "absBottom": 1795,
+      "text": "تطبيق الموبايل"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "للعيادات: تجربة مجانية لمدة 14 يوماً",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 45.21875,
+        "y": -236.609375,
+        "w": 284.5625,
+        "h": 44,
+        "top": -236.609375,
+        "left": 45.21875,
+        "right": 329.78125,
+        "bottom": -192.609375,
+        "absTop": 763.390625,
+        "absBottom": 807.390625
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "التخصص الطبي كل التخصصات الطبيةطب وجراحة الأسنانالجلدية والت",
+      "rect": {
+        "x": 16,
+        "y": -570.609375,
+        "w": 343,
+        "h": 314,
+        "top": -570.609375,
+        "left": 16,
+        "right": 359,
+        "bottom": -256.609375,
+        "absTop": 429.390625,
+        "absBottom": 743.390625
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "احجز الآن",
+      "rect": {
+        "x": 29,
+        "y": -317.609375,
+        "w": 317,
+        "h": 48,
+        "top": -317.609375,
+        "left": 29,
+        "right": 346,
+        "bottom": -269.609375,
+        "absTop": 682.390625,
+        "absBottom": 730.390625
+      },
+      "area": 0
+    },
+    "overlapCount": 0,
+    "overlaps": [],
+    "consoleMsgs": []
+  },
+  "375-en": {
+    "viewport": "375x812",
+    "langRequested": "en",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1400,
+    "lang": "en",
+    "dir": "ltr",
+    "scrollY": 1000,
+    "fabVisible": true,
+    "visibleInteractive": 6,
+    "fab": {
+      "x": 13,
+      "y": 747,
+      "w": 48,
+      "h": 48,
+      "top": 747,
+      "left": 13,
+      "right": 61,
+      "bottom": 795,
+      "absTop": 1747,
+      "absBottom": 1795,
+      "text": "Mobile App"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "For clinics: 14-day free trial",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 72.453125,
+        "y": -236.609375,
+        "w": 230.078125,
+        "h": 44,
+        "top": -236.609375,
+        "left": 72.453125,
+        "right": 302.53125,
+        "bottom": -192.609375,
+        "absTop": 763.390625,
+        "absBottom": 807.390625
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "Medical Specialty All Medical SpecialtiesDentistry & Implant",
+      "rect": {
+        "x": 16,
+        "y": -570.609375,
+        "w": 343,
+        "h": 314,
+        "top": -570.609375,
+        "left": 16,
+        "right": 359,
+        "bottom": -256.609375,
+        "absTop": 429.390625,
+        "absBottom": 743.390625
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "Book Now",
+      "rect": {
+        "x": 29,
+        "y": -317.609375,
+        "w": 317,
+        "h": 48,
+        "top": -317.609375,
+        "left": 29,
+        "right": 346,
+        "bottom": -269.609375,
+        "absTop": 682.390625,
+        "absBottom": 730.390625
+      },
+      "area": 0
+    },
+    "overlapCount": 0,
+    "overlaps": [],
+    "consoleMsgs": []
+  },
+  "390-ar": {
+    "viewport": "390x844",
+    "langRequested": "ar",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1400,
+    "lang": "ar",
+    "dir": "rtl",
+    "scrollY": 1000,
+    "fabVisible": true,
+    "visibleInteractive": 7,
+    "fab": {
+      "x": 13,
+      "y": 779,
+      "w": 48,
+      "h": 48,
+      "top": 779,
+      "left": 13,
+      "right": 61,
+      "bottom": 827,
+      "absTop": 1779,
+      "absBottom": 1827,
+      "text": "تطبيق الموبايل"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "للعيادات: تجربة مجانية لمدة 14 يوماً",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 52.71875,
+        "y": -276.609375,
+        "w": 284.5625,
+        "h": 44,
+        "top": -276.609375,
+        "left": 52.71875,
+        "right": 337.28125,
+        "bottom": -232.609375,
+        "absTop": 723.390625,
+        "absBottom": 767.390625
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "التخصص الطبي كل التخصصات الطبيةطب وجراحة الأسنانالجلدية والت",
+      "rect": {
+        "x": 16,
+        "y": -610.609375,
+        "w": 358,
+        "h": 314,
+        "top": -610.609375,
+        "left": 16,
+        "right": 374,
+        "bottom": -296.609375,
+        "absTop": 389.390625,
+        "absBottom": 703.390625
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "احجز الآن",
+      "rect": {
+        "x": 29,
+        "y": -357.609375,
+        "w": 332,
+        "h": 48,
+        "top": -357.609375,
+        "left": 29,
+        "right": 361,
+        "bottom": -309.609375,
+        "absTop": 642.390625,
+        "absBottom": 690.390625
+      },
+      "area": 0
+    },
+    "overlapCount": 0,
+    "overlaps": [],
+    "consoleMsgs": []
+  },
+  "390-en": {
+    "viewport": "390x844",
+    "langRequested": "en",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1400,
+    "lang": "en",
+    "dir": "ltr",
+    "scrollY": 1000,
+    "fabVisible": true,
+    "visibleInteractive": 6,
+    "fab": {
+      "x": 13,
+      "y": 779,
+      "w": 48,
+      "h": 48,
+      "top": 779,
+      "left": 13,
+      "right": 61,
+      "bottom": 827,
+      "absTop": 1779,
+      "absBottom": 1827,
+      "text": "Mobile App"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "For clinics: 14-day free trial",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 79.953125,
+        "y": -236.609375,
+        "w": 230.078125,
+        "h": 44,
+        "top": -236.609375,
+        "left": 79.953125,
+        "right": 310.03125,
+        "bottom": -192.609375,
+        "absTop": 763.390625,
+        "absBottom": 807.390625
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "Medical Specialty All Medical SpecialtiesDentistry & Implant",
+      "rect": {
+        "x": 16,
+        "y": -570.609375,
+        "w": 358,
+        "h": 314,
+        "top": -570.609375,
+        "left": 16,
+        "right": 374,
+        "bottom": -256.609375,
+        "absTop": 429.390625,
+        "absBottom": 743.390625
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "Book Now",
+      "rect": {
+        "x": 29,
+        "y": -317.609375,
+        "w": 332,
+        "h": 48,
+        "top": -317.609375,
+        "left": 29,
+        "right": 361,
+        "bottom": -269.609375,
+        "absTop": 682.390625,
+        "absBottom": 730.390625
+      },
+      "area": 0
+    },
+    "overlapCount": 0,
+    "overlaps": [],
+    "consoleMsgs": []
+  },
+  "414-ar": {
+    "viewport": "414x896",
+    "langRequested": "ar",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1400,
+    "lang": "ar",
+    "dir": "rtl",
+    "scrollY": 1000,
+    "fabVisible": true,
+    "visibleInteractive": 7,
+    "fab": {
+      "x": 13,
+      "y": 831,
+      "w": 48,
+      "h": 48,
+      "top": 831,
+      "left": 13,
+      "right": 61,
+      "bottom": 879,
+      "absTop": 1831,
+      "absBottom": 1879,
+      "text": "تطبيق الموبايل"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "للعيادات: تجربة مجانية لمدة 14 يوماً",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 64.71875,
+        "y": -276.609375,
+        "w": 284.5625,
+        "h": 44,
+        "top": -276.609375,
+        "left": 64.71875,
+        "right": 349.28125,
+        "bottom": -232.609375,
+        "absTop": 723.390625,
+        "absBottom": 767.390625
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "التخصص الطبي كل التخصصات الطبيةطب وجراحة الأسنانالجلدية والت",
+      "rect": {
+        "x": 16,
+        "y": -610.609375,
+        "w": 382,
+        "h": 314,
+        "top": -610.609375,
+        "left": 16,
+        "right": 398,
+        "bottom": -296.609375,
+        "absTop": 389.390625,
+        "absBottom": 703.390625
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "احجز الآن",
+      "rect": {
+        "x": 29,
+        "y": -357.609375,
+        "w": 356,
+        "h": 48,
+        "top": -357.609375,
+        "left": 29,
+        "right": 385,
+        "bottom": -309.609375,
+        "absTop": 642.390625,
+        "absBottom": 690.390625
+      },
+      "area": 0
+    },
+    "overlapCount": 0,
+    "overlaps": [],
+    "consoleMsgs": []
+  },
+  "414-en": {
+    "viewport": "414x896",
+    "langRequested": "en",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1400,
+    "lang": "en",
+    "dir": "ltr",
+    "scrollY": 1000,
+    "fabVisible": true,
+    "visibleInteractive": 7,
+    "fab": {
+      "x": 13,
+      "y": 831,
+      "w": 48,
+      "h": 48,
+      "top": 831,
+      "left": 13,
+      "right": 61,
+      "bottom": 879,
+      "absTop": 1831,
+      "absBottom": 1879,
+      "text": "Mobile App"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "For clinics: 14-day free trial",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 91.953125,
+        "y": -236.609375,
+        "w": 230.078125,
+        "h": 44,
+        "top": -236.609375,
+        "left": 91.953125,
+        "right": 322.03125,
+        "bottom": -192.609375,
+        "absTop": 763.390625,
+        "absBottom": 807.390625
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "Medical Specialty All Medical SpecialtiesDentistry & Implant",
+      "rect": {
+        "x": 16,
+        "y": -570.609375,
+        "w": 382,
+        "h": 314,
+        "top": -570.609375,
+        "left": 16,
+        "right": 398,
+        "bottom": -256.609375,
+        "absTop": 429.390625,
+        "absBottom": 743.390625
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "Book Now",
+      "rect": {
+        "x": 29,
+        "y": -317.609375,
+        "w": 356,
+        "h": 48,
+        "top": -317.609375,
+        "left": 29,
+        "right": 385,
+        "bottom": -269.609375,
+        "absTop": 682.390625,
+        "absBottom": 730.390625
+      },
+      "area": 0
+    },
+    "overlapCount": 0,
+    "overlaps": [],
+    "consoleMsgs": []
+  },
+  "768-ar": {
+    "viewport": "768x1024",
+    "langRequested": "ar",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1624,
+    "lang": "ar",
+    "dir": "rtl",
+    "scrollY": 1224,
+    "fabVisible": true,
+    "visibleInteractive": 10,
+    "fab": {
+      "x": 75,
+      "y": 951,
+      "w": 131.46875,
+      "h": 44,
+      "top": 951,
+      "left": 75,
+      "right": 206.46875,
+      "bottom": 995,
+      "absTop": 2175,
+      "absBottom": 2219,
+      "text": "تطبيق الموبايل"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "للعيادات: تجربة مجانية لمدة 14 يوماً",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 241.71875,
+        "y": -732.40625,
+        "w": 284.5625,
+        "h": 44,
+        "top": -732.40625,
+        "left": 241.71875,
+        "right": 526.28125,
+        "bottom": -688.40625,
+        "absTop": 491.59375,
+        "absBottom": 535.59375
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "التخصص الطبي كل التخصصات الطبيةطب وجراحة الأسنانالجلدية والت",
+      "rect": {
+        "x": 24,
+        "y": -872.40625,
+        "w": 720,
+        "h": 120,
+        "top": -872.40625,
+        "left": 24,
+        "right": 744,
+        "bottom": -752.40625,
+        "absTop": 351.59375,
+        "absBottom": 471.59375
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "احجز الآن",
+      "rect": {
+        "x": 41,
+        "y": -855.40625,
+        "w": 164,
+        "h": 86,
+        "top": -855.40625,
+        "left": 41,
+        "right": 205,
+        "bottom": -769.40625,
+        "absTop": 368.59375,
+        "absBottom": 454.59375
+      },
+      "area": 0
+    },
+    "overlapCount": 1,
+    "overlaps": [
+      {
+        "tag": "a",
+        "text": "باطنة وجهاز هضمي وكبد قولون عصبي، سكر، ضغط احجز الآن",
+        "href": "/book?specialty=internal",
+        "rect": {
+          "x": 24,
+          "y": 877.15625,
+          "w": 226.671875,
+          "h": 205,
+          "top": 877.15625,
+          "left": 24,
+          "right": 250.671875,
+          "bottom": 1082.15625,
+          "absTop": 2101.15625,
+          "absBottom": 2306.15625
+        },
+        "area": 5785
+      }
+    ],
+    "consoleMsgs": []
+  },
+  "768-en": {
+    "viewport": "768x1024",
+    "langRequested": "en",
+    "visible": true,
+    "nudges": 0,
+    "downAmount": 1624,
+    "lang": "en",
+    "dir": "ltr",
+    "scrollY": 1224,
+    "fabVisible": true,
+    "visibleInteractive": 10,
+    "fab": {
+      "x": 29,
+      "y": 951,
+      "w": 108.34375,
+      "h": 44,
+      "top": 951,
+      "left": 29,
+      "right": 137.34375,
+      "bottom": 995,
+      "absTop": 2175,
+      "absBottom": 2219,
+      "text": "Mobile App"
+    },
+    "trial": {
+      "tag": "a",
+      "text": "For clinics: 14-day free trial",
+      "href": "/register-clinic",
+      "rect": {
+        "x": 268.953125,
+        "y": -732.40625,
+        "w": 230.078125,
+        "h": 44,
+        "top": -732.40625,
+        "left": 268.953125,
+        "right": 499.03125,
+        "bottom": -688.40625,
+        "absTop": 491.59375,
+        "absBottom": 535.59375
+      },
+      "area": 0
+    },
+    "form": {
+      "tag": "form",
+      "text": "Medical Specialty All Medical SpecialtiesDentistry & Implant",
+      "rect": {
+        "x": 24,
+        "y": -872.40625,
+        "w": 720,
+        "h": 120,
+        "top": -872.40625,
+        "left": 24,
+        "right": 744,
+        "bottom": -752.40625,
+        "absTop": 351.59375,
+        "absBottom": 471.59375
+      },
+      "area": 0
+    },
+    "submit": {
+      "tag": "button",
+      "type": "submit",
+      "text": "Book Now",
+      "rect": {
+        "x": 563,
+        "y": -855.40625,
+        "w": 164,
+        "h": 86,
+        "top": -855.40625,
+        "left": 563,
+        "right": 727,
+        "bottom": -769.40625,
+        "absTop": 368.59375,
+        "absBottom": 454.59375
+      },
+      "area": 0
+    },
+    "overlapCount": 1,
+    "overlaps": [
+      {
+        "tag": "a",
+        "text": "Ophthalmology & Lasik Vision Correction, Cataract Book Now",
+        "href": "/book?specialty=eyes",
+        "rect": {
+          "x": 24,
+          "y": 904.359375,
+          "w": 226.65625,
+          "h": 181,
+          "top": 904.359375,
+          "left": 24,
+          "right": 250.65625,
+          "bottom": 1085.359375,
+          "absTop": 2128.359375,
+          "absBottom": 2309.359375
+        },
+        "area": 4767
+      }
+    ],
+    "consoleMsgs": []
+  }
+}

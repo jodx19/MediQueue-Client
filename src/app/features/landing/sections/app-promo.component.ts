@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, HostListener, computed, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  ViewChild,
+  computed,
+  input,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import type { LandingCopy } from '../data/landing.copy';
@@ -19,6 +28,8 @@ import type { LandingCopy } from '../data/landing.copy';
 export class AppPromoComponent {
   readonly t = input.required<LandingCopy>();
 
+  @ViewChild('promoRoot') private promoRoot?: ElementRef<HTMLElement>;
+
   readonly dismissed = signal(false);
   readonly showAppModal = signal(false);
   readonly appWaitlistInput = signal('');
@@ -30,8 +41,10 @@ export class AppPromoComponent {
   private scrollFrame = 0;
 
   /**
-   * Not rendered at the top of the page (0 overlap with hero CTA/fields),
+   * Not visible at the top of the page (0 overlap with hero CTA/fields),
    * appears after the first viewport and hides again on downward scroll.
+   * The host element stays in the DOM (visibility/inert) so a focused FAB
+   * never disappears underneath the user's focus.
    */
   readonly promoVisible = computed(() => this.pastFirstViewport() && !this.scrollingDown());
 
@@ -41,14 +54,20 @@ export class AppPromoComponent {
     this.scrollFrame = requestAnimationFrame(() => {
       this.scrollFrame = 0;
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      this.pastFirstViewport.set(y > window.innerHeight);
+      const past = y > window.innerHeight;
       const delta = y - this.lastScrollY;
+      const down = Math.abs(delta) > 8 ? delta > 0 : this.scrollingDown();
+      if (!(past && !down)) {
+        this.releaseFocusIfInsidePromo();
+      }
+      this.pastFirstViewport.set(past);
       if (Math.abs(delta) > 8) this.scrollingDown.set(delta > 0);
       this.lastScrollY = y;
     });
   }
 
   dismissBanner() {
+    this.releaseFocusIfInsidePromo();
     this.dismissed.set(true);
   }
 
@@ -82,6 +101,19 @@ export class AppPromoComponent {
         this.appWaitlistInput.set('');
         this.appWaitlistSubmitted.set(false);
       }, 3000);
+    }
+  }
+
+  /** Move focus to the main landmark before the FAB becomes hidden/inert. */
+  private releaseFocusIfInsidePromo() {
+    const root = this.promoRoot?.nativeElement;
+    const active = document.activeElement;
+    if (!root || !active || !root.contains(active)) return;
+    const main = document.getElementById('main-content');
+    if (main) {
+      main.focus({ preventScroll: true });
+    } else if (active instanceof HTMLElement) {
+      active.blur();
     }
   }
 }

@@ -24,8 +24,13 @@ for (const [label, w, h] of [['375', 375, 812], ['390', 390, 844], ['414', 414, 
   const consoleMsgs = [];
   page.on('console', m => { if (['warning', 'error'].includes(m.type())) consoleMsgs.push(`${m.type()}: ${m.text()}`); });
   page.on('pageerror', e => consoleMsgs.push(`pageerror: ${e.message}`));
-  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2500);
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
+  // Guard: never measure before the global stylesheet is applied.
+  await page.waitForFunction(() => {
+    const f = document.querySelector('[data-promo-fab]');
+    return !!f && getComputedStyle(f).minHeight === '44px';
+  }, null, { timeout: 15000 });
+  await page.waitForTimeout(400);
 
   const base = await page.evaluate(() => {
     const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, top: r.top, left: r.left, right: r.right, bottom: r.bottom, absTop: r.top + window.scrollY, absBottom: r.bottom + window.scrollY }; };
@@ -45,6 +50,11 @@ for (const [label, w, h] of [['375', 375, 812], ['390', 390, 844], ['414', 414, 
       if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') bgColors.add(s.backgroundColor);
     }
     const promoEl = promo;
+    const promoVisible = !!(promo
+      && getComputedStyle(promo).visibility !== 'hidden'
+      && !promo.hasAttribute('inert')
+      && promo.getClientRects().length > 0);
+    const promoRect = promoVisible ? rect(promo) : null;
     const searchForm = document.querySelector('app-search-panel form');
     const searchSubmit = document.querySelector('app-search-panel button[type="submit"]');
     const emrTab = document.querySelector('#demo-tab-emr');
@@ -56,7 +66,7 @@ for (const [label, w, h] of [['375', 375, 812], ['390', 390, 844], ['414', 414, 
       cls: (el.getAttribute('class') || '').replace(/\s+/g, ' ').slice(0, 70),
       text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40),
       href: el.getAttribute('href') || undefined,
-      area: inter(rect(promo), rect(el)),
+      area: inter(promoRect, rect(el)),
     })).filter(x => x.area > 0).sort((a, b) => b.area - a.area).slice(0, 8);
     return {
       lang: document.documentElement.lang || document.body.lang || document.querySelector('[lang]')?.getAttribute('lang'),
@@ -66,16 +76,20 @@ for (const [label, w, h] of [['375', 375, 812], ['390', 390, 844], ['414', 414, 
       tabpanelCount: document.querySelectorAll('[role="tabpanel"]').length,
       pageHeight: document.documentElement.scrollHeight,
       scrollY: window.scrollY,
-      promoPresentAtTop: !!promo,
+      promoInDom: !!promo,
+      promoVisible,
+      promoInert: promo ? promo.hasAttribute('inert') : null,
+      promoAriaHidden: promo ? promo.getAttribute('aria-hidden') : null,
+      promoVisibility: promo ? getComputedStyle(promo).visibility : null,
       trial: rect(trial),
-      promo: rect(promo),
+      promo: promoRect,
       searchForm: rect(searchForm),
       searchSubmit: rect(searchSubmit),
       emrTab: rect(emrTab),
-      overlapArea: inter(rect(promo), rect(trial)),
-      overlapForm: inter(rect(promo), rect(searchForm)),
-      overlapSubmit: inter(rect(promo), rect(searchSubmit)),
-      overlapEmrTab: inter(rect(promo), rect(emrTab)),
+      overlapArea: inter(promoRect, rect(trial)),
+      overlapForm: inter(promoRect, rect(searchForm)),
+      overlapSubmit: inter(promoRect, rect(searchSubmit)),
+      overlapEmrTab: inter(promoRect, rect(emrTab)),
       promoOverlaps,
       textColors: [...textColors].sort(),
       bgColors: [...bgColors].sort(),
@@ -107,7 +121,9 @@ fs.writeFileSync(out, JSON.stringify(results, null, 2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(results).map(([k, v]) => [k, {
   viewport: v.viewport,
   pageHeight: v.pageHeight,
-  promoPresentAtTop: v.promoPresentAtTop,
+  promoInDom: v.promoInDom,
+  promoVisible: v.promoVisible,
+  promoInert: v.promoInert,
   overlapArea: v.overlapArea,
   overlapForm: v.overlapForm,
   overlapSubmit: v.overlapSubmit,

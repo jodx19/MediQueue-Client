@@ -2,18 +2,76 @@
   "mobile375": {
     "atTop": {
       "scrollY": 0,
-      "promoInDom": false,
-      "fab": null
+      "vw": 375,
+      "vh": 812,
+      "sheets": 34,
+      "mqSm": false,
+      "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 invisible pointer-events-none ng-star-inserted",
+      "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+      "fabCount": 1,
+      "bannerCount": 1,
+      "promoInDom": true,
+      "promoVisible": false,
+      "promoInert": true,
+      "promoAriaHidden": "true",
+      "promoVisibility": "hidden",
+      "fab": {
+        "tag": "BUTTON",
+        "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+        "ariaHaspopup": "dialog",
+        "width": 48,
+        "height": 48,
+        "textDisplay": "none",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "outline": "none",
+        "boxShadow": "none"
+      }
     },
     "focusableAtTop": false,
     "afterScrollDown": {
       "scrollY": 1400,
-      "promoInDom": false,
-      "fab": null
+      "vw": 375,
+      "vh": 812,
+      "sheets": 34,
+      "mqSm": false,
+      "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 invisible pointer-events-none ng-star-inserted",
+      "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+      "fabCount": 1,
+      "bannerCount": 1,
+      "promoInDom": true,
+      "promoVisible": false,
+      "promoInert": true,
+      "promoAriaHidden": "true",
+      "promoVisibility": "hidden",
+      "fab": {
+        "tag": "BUTTON",
+        "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+        "ariaHaspopup": "dialog",
+        "width": 48,
+        "height": 48,
+        "textDisplay": "none",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "outline": "none",
+        "boxShadow": "none"
+      }
     },
     "afterScrollUp": {
       "scrollY": 1000,
+      "vw": 375,
+      "vh": 812,
+      "sheets": 34,
+      "mqSm": false,
+      "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 ng-star-inserted promo-pop",
+      "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+      "fabCount": 1,
+      "bannerCount": 1,
       "promoInDom": true,
+      "promoVisible": true,
+      "promoInert": false,
+      "promoAriaHidden": null,
+      "promoVisibility": "visible",
       "fab": {
         "tag": "BUTTON",
         "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
@@ -23,14 +81,25 @@
         "textDisplay": "none",
         "animationName": "promo-pop",
         "animationDuration": "0.18s",
-        "transition": "all",
         "outline": "none",
         "boxShadow": "none"
       }
     },
     "beforeTab": {
       "scrollY": 940,
+      "vw": 375,
+      "vh": 812,
+      "sheets": 34,
+      "mqSm": false,
+      "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 ng-star-inserted promo-pop",
+      "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+      "fabCount": 1,
+      "bannerCount": 1,
       "promoInDom": true,
+      "promoVisible": true,
+      "promoInert": false,
+      "promoAriaHidden": null,
+      "promoVisibility": "visible",
       "fab": {
         "tag": "BUTTON",
         "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
@@ -40,7 +109,6 @@
         "textDisplay": "none",
         "animationName": "promo-pop",
         "animationDuration": "0.18s",
-        "transition": "all",
         "outline": "none",
         "boxShadow": "none"
       }
@@ -64,14 +132,55 @@
     "clickError": null,
     "afterDismiss": {
       "scrollY": 940,
+      "vw": 375,
+      "vh": 812,
+      "sheets": 34,
+      "mqSm": false,
+      "bannerCls": null,
+      "fabCls": null,
+      "fabCount": 0,
+      "bannerCount": 0,
       "promoInDom": false,
+      "promoVisible": false,
+      "promoInert": null,
+      "promoAriaHidden": null,
+      "promoVisibility": null,
       "fab": null
     },
     "consoleMsgs": []
   },
+  "focusRetention": {
+    "beforeHide": {
+      "isFab": true,
+      "activeTag": "BUTTON",
+      "activeId": "",
+      "activeInsidePromo": true
+    },
+    "afterHide": {
+      "promoInDom": true,
+      "promoVisible": false,
+      "promoInert": true,
+      "activeTag": "MAIN",
+      "activeId": "main-content",
+      "activeIsBody": false,
+      "activeInsidePromo": false
+    }
+  },
   "reducedMotion": {
     "scrollY": 1000,
+    "vw": 375,
+    "vh": 812,
+    "sheets": 34,
+    "mqSm": false,
+    "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 ng-star-inserted promo-pop",
+    "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+    "fabCount": 1,
+    "bannerCount": 1,
     "promoInDom": true,
+    "promoVisible": true,
+    "promoInert": false,
+    "promoAriaHidden": null,
+    "promoVisibility": "visible",
     "fab": {
       "tag": "BUTTON",
       "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
@@ -81,7 +190,6 @@
       "textDisplay": "none",
       "animationName": "none",
       "animationDuration": "0s",
-      "transition": "all",
       "outline": "none",
       "boxShadow": "none"
     }
@@ -89,12 +197,47 @@
   "tablet768": {
     "atTop": {
       "scrollY": 0,
-      "promoInDom": false,
-      "fab": null
+      "vw": 768,
+      "vh": 1024,
+      "sheets": 34,
+      "mqSm": true,
+      "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 invisible pointer-events-none ng-star-inserted",
+      "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+      "fabCount": 1,
+      "bannerCount": 1,
+      "promoInDom": true,
+      "promoVisible": false,
+      "promoInert": true,
+      "promoAriaHidden": "true",
+      "promoVisibility": "hidden",
+      "fab": {
+        "tag": "BUTTON",
+        "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
+        "ariaHaspopup": "dialog",
+        "width": 131,
+        "height": 44,
+        "textDisplay": "block",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "outline": "none",
+        "boxShadow": "none"
+      }
     },
     "shown": {
       "scrollY": 1200,
+      "vw": 768,
+      "vh": 1024,
+      "sheets": 34,
+      "mqSm": true,
+      "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 ng-star-inserted promo-pop",
+      "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+      "fabCount": 1,
+      "bannerCount": 1,
       "promoInDom": true,
+      "promoVisible": true,
+      "promoInert": false,
+      "promoAriaHidden": null,
+      "promoVisibility": "visible",
       "fab": {
         "tag": "BUTTON",
         "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
@@ -104,7 +247,6 @@
         "textDisplay": "block",
         "animationName": "promo-pop",
         "animationDuration": "0.18s",
-        "transition": "all",
         "outline": "none",
         "boxShadow": "none"
       }
@@ -112,7 +254,19 @@
   },
   "desktop1280": {
     "scrollY": 1000,
+    "vw": 1280,
+    "vh": 900,
+    "sheets": 34,
+    "mqSm": true,
+    "bannerCls": "fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 sm:p-1 ng-star-inserted promo-pop",
+    "fabCls": "w-12 h-12 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg",
+    "fabCount": 1,
+    "bannerCount": 1,
     "promoInDom": true,
+    "promoVisible": true,
+    "promoInert": false,
+    "promoAriaHidden": null,
+    "promoVisibility": "visible",
     "fab": {
       "tag": "BUTTON",
       "ariaLabel": "تطبيق الموبايل: اعرض التفاصيل",
@@ -122,7 +276,6 @@
       "textDisplay": "block",
       "animationName": "promo-pop",
       "animationDuration": "0.18s",
-      "transition": "all",
       "outline": "none",
       "boxShadow": "none"
     }
