@@ -1,0 +1,492 @@
+{
+  "base": "http://127.0.0.1:4401/",
+  "generatedAt": "2026-12-10T14:21:46.183Z",
+  "heights": [
+    {
+      "vp": "375x812",
+      "lang": "ar",
+      "pageHeight": 7813
+    },
+    {
+      "vp": "390x844",
+      "lang": "ar",
+      "pageHeight": 7661
+    },
+    {
+      "vp": "414x896",
+      "lang": "ar",
+      "pageHeight": 7460
+    },
+    {
+      "vp": "768x1024",
+      "lang": "ar",
+      "pageHeight": 5995
+    },
+    {
+      "vp": "1280x900",
+      "lang": "ar",
+      "pageHeight": 4975
+    }
+  ],
+  "overlaps": [
+    {
+      "lang": "ar",
+      "vp": "1024x768",
+      "stop": 824,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1024x768",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1024x768",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1024x768",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": [
+        {
+          "cat": "c",
+          "tag": "button",
+          "type": "button",
+          "href": "",
+          "role": null,
+          "id": "faq-btn-4",
+          "text": "ما الذي توفره بوابة المريض في MediQueue؟",
+          "overlap": 349
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "vp": "1180x820",
+      "stop": 824,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1180x820",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1180x820",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1180x820",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1279x900",
+      "stop": 824,
+      "promoVisible": false,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1279x900",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1279x900",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1279x900",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1280x900",
+      "stop": 824,
+      "promoVisible": false,
+      "fab": {
+        "w": 187,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1280x900",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 187,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1280x900",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 187,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "ar",
+      "vp": "1280x900",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 187,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": [
+        {
+          "cat": "c",
+          "tag": "button",
+          "type": "button",
+          "href": "",
+          "role": null,
+          "id": "faq-btn-5",
+          "text": "هل يعمل النظام على الموبايل والتابلت داخل العيادة؟",
+          "overlap": 105
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "vp": "1024x768",
+      "stop": 824,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1024x768",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1024x768",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1024x768",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": [
+        {
+          "cat": "c",
+          "tag": "button",
+          "type": "button",
+          "href": "",
+          "role": null,
+          "id": "faq-btn-3",
+          "text": "How is clinic data isolated and audited?",
+          "overlap": 179
+        },
+        {
+          "cat": "c",
+          "tag": "button",
+          "type": "button",
+          "href": "",
+          "role": null,
+          "id": "faq-btn-4",
+          "text": "What can patients access through the patient portal?",
+          "overlap": 145
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "vp": "1180x820",
+      "stop": 824,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1180x820",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1180x820",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1180x820",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1279x900",
+      "stop": 824,
+      "promoVisible": false,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1279x900",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1279x900",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1279x900",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 50,
+        "h": 50
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1280x900",
+      "stop": 824,
+      "promoVisible": false,
+      "fab": {
+        "w": 164,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1280x900",
+      "stop": 1600,
+      "promoVisible": true,
+      "fab": {
+        "w": 164,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1280x900",
+      "stop": 2600,
+      "promoVisible": true,
+      "fab": {
+        "w": 164,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    },
+    {
+      "lang": "en",
+      "vp": "1280x900",
+      "stop": 3600,
+      "promoVisible": true,
+      "fab": {
+        "w": 164,
+        "h": 54
+      },
+      "a": [],
+      "b": [],
+      "c": []
+    }
+  ]
+}

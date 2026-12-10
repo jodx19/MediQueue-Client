@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   HostListener,
+  OnDestroy,
   ViewChild,
   computed,
   input,
@@ -25,7 +26,7 @@ import type { LandingCopy } from '../data/landing.copy';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppPromoComponent {
+export class AppPromoComponent implements OnDestroy {
   readonly t = input.required<LandingCopy>();
 
   @ViewChild('promoRoot') private promoRoot?: ElementRef<HTMLElement>;
@@ -64,6 +65,13 @@ export class AppPromoComponent {
       if (Math.abs(delta) > 8) this.scrollingDown.set(delta > 0);
       this.lastScrollY = y;
     });
+  }
+
+  ngOnDestroy() {
+    if (this.scrollFrame) {
+      cancelAnimationFrame(this.scrollFrame);
+      this.scrollFrame = 0;
+    }
   }
 
   dismissBanner() {
