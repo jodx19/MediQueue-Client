@@ -1046,9 +1046,10 @@ export interface IAuditLogsClient {
      * @param userId (optional) 
      * @param from (optional) 
      * @param to (optional) 
+     * @param entityName (optional) 
      * @return OK
      */
-    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined): Observable<void>;
+    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined, entityName?: string | undefined): Observable<void>;
 }
 
 @Injectable()
@@ -1068,9 +1069,10 @@ export class AuditLogsClient implements IAuditLogsClient {
      * @param userId (optional) 
      * @param from (optional) 
      * @param to (optional) 
+     * @param entityName (optional) 
      * @return OK
      */
-    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined): Observable<void> {
+    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined, entityName?: string | undefined): Observable<void> {
         let url_ = this.baseUrl + "/api/audit-logs?";
         if (page === null)
             throw new globalThis.Error("The parameter 'page' cannot be null.");
@@ -1092,6 +1094,12 @@ export class AuditLogsClient implements IAuditLogsClient {
             throw new globalThis.Error("The parameter 'to' cannot be null.");
         else if (to !== undefined)
             url_ += "to=" + encodeURIComponent(to ? "" + to.toISOString() : "") + "&";
+
+        if (entityName === null)
+            throw new globalThis.Error("The parameter 'entityName' cannot be null.");
+        else if (entityName !== undefined)
+            url_ += "entityName=" + encodeURIComponent(entityName) + "&";
+
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -3368,6 +3376,11 @@ export interface IInvoicesClient {
      * @return No Content
      */
     payments(id: string, body?: RecordPaymentCommand | undefined): Observable<void>;
+    /**
+     * Create a hosted payment checkout session for an invoice.
+     * Staff or the owning patient only; returns the provider redirect URL.
+     */
+    createPaymentSession(id: string, body?: CheckoutSessionRequest | undefined): Observable<PaymentSessionResponse>;
 }
 
 @Injectable()
@@ -3947,6 +3960,20 @@ export class InvoicesClient implements IInvoicesClient {
             }));
         }
         return _observableOf(null as any);
+    }
+
+    /**
+     * Manually added — mirrors POST /api/Invoices/{id}/create-payment-session.
+     * Patients must use the gateway checkout instead of recording a payment
+     * directly (that endpoint is staff-only).
+     */
+    createPaymentSession(id: string, body?: CheckoutSessionRequest | undefined): Observable<PaymentSessionResponse> {
+        let url_ = this.baseUrl + "/api/Invoices/{id}/create-payment-session";
+        if (id === undefined || id === null)
+            throw new globalThis.Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.post<PaymentSessionResponse>(url_, body ?? {});
     }
 }
 
@@ -5532,6 +5559,19 @@ export class TenantsClient implements ITenantsClient {
         url_ = url_.replace("{id}", encodeURIComponent("" + tenantId));
         url_ = url_.replace(/[?&]$/, "");
         return this.http.post<ImpersonationTokenDto>(url_, null);
+    }
+
+    /**
+     * Hard-deletes a tenant and ALL of its data (SuperAdmin only). The
+     * 'confirm' value must equal the tenant's subdomain. — manual addition;
+     * regenerate from OpenAPI.
+     */
+    deleteTenant(tenantId: string, confirmSubdomain: string): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/{id}?confirm={confirm}";
+        url_ = url_.replace("{id}", encodeURIComponent("" + tenantId));
+        url_ = url_.replace("{confirm}", encodeURIComponent("" + confirmSubdomain));
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.delete<void>(url_);
     }
 
     /**
@@ -10679,6 +10719,22 @@ export class CheckSubdomainResponse implements ICheckSubdomainResponse {
 
 export interface ICheckSubdomainResponse {
     available?: boolean;
+}
+
+/** Manual addition — mirrors server CheckoutSessionRequest (POST create-payment-session). */
+export interface CheckoutSessionRequest {
+    currency?: string | undefined;
+    patientName?: string | undefined;
+    patientEmail?: string | undefined;
+    successUrl?: string | undefined;
+    cancelUrl?: string | undefined;
+}
+
+/** Manual addition — mirrors server PaymentSessionResponse (POST create-payment-session). */
+export interface PaymentSessionResponse {
+    checkoutUrl?: string | undefined;
+    sessionId?: string | undefined;
+    invoiceId?: string | undefined;
 }
 
 export interface IPaymentSessionResultDto {
