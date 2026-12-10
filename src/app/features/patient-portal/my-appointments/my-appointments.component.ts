@@ -4,10 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SignalRService } from '../../../core/services/signalr.service';
-import { 
-  AppointmentsClient, 
-  DoctorsClient, 
-  AppointmentDto, 
+import {
+  AppointmentsClient,
+  DoctorsClient,
+  AppointmentDto,
   DoctorSummaryDto,
   BookAppointmentCommand,
   CancelAppointmentCommand,
@@ -53,17 +53,15 @@ export class MyAppointmentsComponent implements OnInit {
   errorMsg = signal('');
   successMsg = signal('');
 
-  // Booking Form FormModel
   bookingForm = {
     doctorId: '',
     dateTime: '',
-    visitType: '1', // 1 = General
-    priority: '1',  // 1 = Routine
+    visitType: '1',
+    priority: '1',
     chiefComplaint: '',
     notes: ''
   };
 
-  // Filtered appointments list
   filteredAppointments = computed(() => {
     const list = this.appointments();
     const filter = this.activeFilter();
@@ -84,7 +82,7 @@ export class MyAppointmentsComponent implements OnInit {
       if (filter === 'cancelled') {
         return isCancelled;
       }
-      return true; // 'all'
+      return true;
     }).sort((a, b) => new Date(b.scheduledAt!).getTime() - new Date(a.scheduledAt!).getTime());
   });
 
@@ -101,7 +99,6 @@ export class MyAppointmentsComponent implements OnInit {
 
     this.isLoading.set(true);
 
-    // Load appointments and doctors in parallel
     this.appointmentsClient.patient(patientId, 1, 100).subscribe({
       next: (res: any) => {
         if (res && res.items) {
@@ -134,14 +131,14 @@ export class MyAppointmentsComponent implements OnInit {
   /** MedicalSpecialty enum: GeneralPractice=1 … InternalMedicine=21 */
   specialtyLabel(s?: number): string {
     const names: Record<number, string> = {
-      1: 'General Practice', 2: 'Cardiology', 3: 'Orthopedics', 4: 'Dermatology',
-      5: 'Pediatrics', 6: 'Ophthalmology', 7: 'ENT', 8: 'Neurology',
-      9: 'General Surgery', 10: 'OB/GYN', 11: 'Urology', 12: 'Psychiatry',
-      13: 'Endocrinology', 14: 'Gastroenterology', 15: 'Pulmonology',
-      16: 'Nephrology', 17: 'Oncology', 18: 'Rheumatology', 19: 'Dentistry',
-      20: 'Emergency Medicine', 21: 'Internal Medicine',
+      1: 'طب عام', 2: 'قلب وأوعية دموية', 3: 'عظام ومفاصل', 4: 'جلدية وتجميل',
+      5: 'أطفال وحديثي الولادة', 6: 'عيون ورمد', 7: 'أنف وأذن وحنجرة', 8: 'مخ وأعصاب',
+      9: 'جراحة عامة', 10: 'نساء وتوليد', 11: 'مسالك بولية', 12: 'طب نفسي',
+      13: 'غدد صماء وسكر', 14: 'جهاز هضمي وكبد', 15: 'صدر وجهاز تنفسي',
+      16: 'أمراض كلى', 17: 'أورام', 18: 'روماتيزم', 19: 'طب أسنان',
+      20: 'طب طوارئ', 21: 'باطنة عامة',
     };
-    return names[s ?? 0] ?? 'General Practice';
+    return names[s ?? 0] ?? 'طب عام';
   }
 
   openBookingModal() {
@@ -165,21 +162,18 @@ export class MyAppointmentsComponent implements OnInit {
   async onBookSubmit() {
     const patientId = this.auth.currentUser()?.patientId;
     if (!patientId) {
-      this.errorMsg.set('Invalid session. Please login again.');
+      this.errorMsg.set('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
       return;
     }
 
     if (!this.bookingForm.doctorId || !this.bookingForm.dateTime || !this.bookingForm.chiefComplaint.trim()) {
-      this.errorMsg.set('Please fill out all required fields.');
+      this.errorMsg.set('يرجى ملء جميع الحقول المطلوبة.');
       return;
     }
 
     this.isSubmitting.set(true);
     this.errorMsg.set('');
 
-    // datetime-local yields wall-clock digits ("2026-11-14T09:20"); append a
-    // fake "Z" so the backend (which stores wall time verbatim) receives the
-    // exact slot the patient picked instead of a timezone-shifted instant.
     const dt = this.bookingForm.dateTime;
     const fakeUtc = dt.length === 16 ? new Date(dt + ':00Z') : new Date(dt + 'Z');
 
@@ -196,7 +190,7 @@ export class MyAppointmentsComponent implements OnInit {
 
     this.appointmentsClient.appointmentsPOST(command).subscribe({
       next: () => {
-        this.successMsg.set('Your appointment request was booked successfully!');
+        this.successMsg.set('تم إرسال وتأكيد حجز موعدك بنجاح!');
         setTimeout(() => {
           this.showBookModal.set(false);
           this.loadData();
@@ -204,39 +198,37 @@ export class MyAppointmentsComponent implements OnInit {
       },
       error: (err: any) => {
         this.apiErrorHandler.handle(err);
-        this.errorMsg.set('An error occurred while booking. Please try again.');
+        this.errorMsg.set('حدث خطأ أثناء حجز الموعد. يرجى المحاولة مرة أخرى.');
         this.isSubmitting.set(false);
       }
     });
   }
 
   cancelAppointment(id: string) {
-    if (!confirm('Are you sure you want to cancel this appointment?')) return;
+    if (!confirm('هل أنت متأكد من إلغاء هذا الموعد؟')) return;
 
-    this.appointmentsClient.cancel(id, new CancelAppointmentCommand({ reason: 'Patient cancelled' })).subscribe({
+    this.appointmentsClient.cancel(id, new CancelAppointmentCommand({ reason: 'تم الإلغاء بواسطة المريض' })).subscribe({
       next: () => {
         this.loadData();
       },
       error: (err: any) => {
         this.apiErrorHandler.handle(err);
-        alert('Could not cancel appointment. It may already be in progress.');
+        alert('تعذر إلغاء الموعد. ربما بدأت الجلسة بالفعل.');
       }
     });
   }
 
   getStatusLabel(status: AppointmentStatus | undefined): string {
-    // Backend enum: Scheduled=1, Confirmed=2, CheckedIn=3, InProgress=4,
-    // Completed=5, Cancelled=6, NoShow=7, Rescheduled=8
     switch (status) {
-      case AS._1: return 'Scheduled';
-      case AS._2: return 'Confirmed';
-      case AS._3: return 'Checked In';
-      case AS._4: return 'In Session';
-      case AS._5: return 'Completed';
-      case AS._6: return 'Cancelled';
-      case AS._7: return 'No Show';
-      case AS._8: return 'Rescheduled';
-      default: return 'Unknown';
+      case AS._1: return 'مجدول';
+      case AS._2: return 'مؤكد';
+      case AS._3: return 'حاضر في الانتظار';
+      case AS._4: return 'في غرفة الكشف';
+      case AS._5: return 'مكتمل';
+      case AS._6: return 'ملغي';
+      case AS._7: return 'لم يحضر';
+      case AS._8: return 'أُعيد جدولته';
+      default: return 'غير محدد';
     }
   }
 
@@ -255,7 +247,6 @@ export class MyAppointmentsComponent implements OnInit {
   }
 
   canCancel(status: AppointmentStatus | undefined): boolean {
-    // Domain rule: Cancel allowed for everything except Completed/Cancelled.
     return status !== AS._5 && status !== AS._6;
   }
 }

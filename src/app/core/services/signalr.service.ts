@@ -99,28 +99,27 @@ export class SignalRService {
 
     // ═══ Events from Backend (ClinicHub)
     this.hub.on('AppointmentBooked', (data: any) => {
-      const patient = data.patientName || 'New patient';
-      const doctor = data.doctorName ? `Dr. ${data.doctorName}` : 'the doctor';
-      const msg = `New Appointment: ${patient} with ${doctor}`;
+      const patient = data.patientName || 'مريض جديد';
+      const doctor = data.doctorName ? `د. ${data.doctorName}` : 'الطبيب';
+      const msg = `موعد جديد: ${patient} مع ${doctor}`;
       this.notifications.info(msg);
       this.addNotification(msg, 'info');
     });
 
     this.hub.on('VisitStarted', (data: any) => {
-      const patient = data.patientName || 'A patient';
-      const doctor = data.doctorName ? `Dr. ${data.doctorName}` : 'the physician';
-      const msg = `Visit Started: ${patient} — ${doctor}`;
+      const patient = data.patientName || 'مريض';
+      const doctor = data.doctorName ? `د. ${data.doctorName}` : 'الطبيب';
+      const msg = `بدأت الزيارة: ${patient} — ${doctor}`;
       this.notifications.success(msg);
       this.addNotification(msg, 'success');
     });
 
     this.hub.on('InvoicePaid', (data: any) => {
       const id = data.invoiceNumber || data.invoiceId?.substring(0, 6) || '';
-      // Amount may be absent on older broadcasts — never render "EGP 0".
       const amt = typeof data.amount === 'number' && data.amount > 0
-        ? ` — EGP ${data.amount.toLocaleString()}`
+        ? ` — ${data.amount.toLocaleString()} ج.م`
         : '';
-      const msg = `Payment Received: Invoice #${id}${amt}`;
+      const msg = `تم سداد فاتورة: رقم #${id}${amt}`;
       this.notifications.success(msg);
       this.addNotification(msg, 'success');
       this.onInvoicePaid.set({ ...data, _ts: Date.now() });
@@ -131,28 +130,28 @@ export class SignalRService {
     });
 
     this.hub.on('NotifyPrescriptionReady', (patientId: string, visitId: string) => {
-      const msg = 'Your prescription is ready to download.';
+      const msg = 'روشتتك الطبية جاهزة للتحميل.';
       this.notifications.success(msg);
       this.addNotification(msg, 'success');
       this.onPrescriptionReady.set({ patientId, visitId, _ts: Date.now() });
     });
 
     this.hub.on('NotifyAppointmentConfirmed', (appointmentId: string, patientName: string) => {
-      const msg = `Appointment confirmed for ${patientName}.`;
+      const msg = `تم تأكيد موعد ${patientName}.`;
       this.notifications.info(msg);
       this.addNotification(msg, 'info');
       this.onAppointmentChanged.set({ type: 'confirmed', appointmentId, patientName, _ts: Date.now() });
     });
 
     this.hub.on('NotifyAppointmentCancelled', (appointmentId: string, reason: string) => {
-      const msg = `Appointment cancelled: ${reason}`;
+      const msg = `تم إلغاء الموعد: ${reason}`;
       this.notifications.warning(msg);
       this.addNotification(msg, 'warning');
       this.onAppointmentChanged.set({ type: 'cancelled', appointmentId, reason, _ts: Date.now() });
     });
 
     this.hub.on('NotifyAppointmentRescheduled', (appointmentId: string, newDateTime: string) => {
-      const msg = `Appointment rescheduled to ${new Date(newDateTime).toLocaleString()}`;
+      const msg = `تم تعديل موعد الزيارة إلى ${new Date(newDateTime).toLocaleString('ar-EG')}`;
       this.notifications.info(msg);
       this.addNotification(msg, 'info');
       this.onAppointmentChanged.set({ type: 'rescheduled', appointmentId, newDateTime, _ts: Date.now() });

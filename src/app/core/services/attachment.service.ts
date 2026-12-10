@@ -16,14 +16,14 @@ export type AttachmentCategory =
   | 'Other';
 
 export const ATTACHMENT_CATEGORIES: { value: AttachmentCategory; label: string; icon: string }[] = [
-  { value: 'LabResult',      label: 'Lab Result',      icon: 'flask-conical' },
-  { value: 'ImagingReport',  label: 'Imaging Report',  icon: 'image' },
-  { value: 'Prescription',   label: 'Prescription',    icon: 'pill' },
-  { value: 'Referral',       label: 'Referral',        icon: 'arrow-right-from-line' },
-  { value: 'Consent',        label: 'Consent Form',    icon: 'file-pen' },
-  { value: 'InsuranceCard',  label: 'Insurance Card',  icon: 'id-card' },
-  { value: 'NationalId',     label: 'National ID',     icon: 'id-card' },
-  { value: 'Other',          label: 'Other',           icon: 'file' },
+  { value: 'LabResult',      label: 'نتيجة تحليل',    icon: 'flask-conical' },
+  { value: 'ImagingReport',  label: 'تقرير أشعة',     icon: 'image' },
+  { value: 'Prescription',   label: 'روشتة',          icon: 'pill' },
+  { value: 'Referral',       label: 'خطاب إحالة',     icon: 'arrow-right-from-line' },
+  { value: 'Consent',        label: 'موافقة علاج',    icon: 'file-pen' },
+  { value: 'InsuranceCard',  label: 'بطاقة تأمين',    icon: 'id-card' },
+  { value: 'NationalId',     label: 'بطاقة هوية',     icon: 'id-card' },
+  { value: 'Other',          label: 'أخرى',           icon: 'file' },
 ];
 
 export const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -49,10 +49,10 @@ export class AttachmentService {
 
   validateFile(file: File): string | null {
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      return `File type "${file.type}" is not supported. Allowed: JPEG, PNG, WebP, PDF`;
+      return `نوع الملف "${file.type}" غير مدعوم. الأنواع المسموحة: JPEG, PNG, WebP, PDF`;
     }
     if (file.size > MAX_FILE_SIZE) {
-      return `File "${file.name}" exceeds the 10 MB limit`;
+      return `حجم الملف "${file.name}" يتجاوز الحد الأقصى (10 ميجابايت)`;
     }
     return null;
   }
@@ -147,7 +147,7 @@ export class AttachmentService {
         document.body.removeChild(a);
       },
       error: () => {
-        this.notification.error('Failed to download file. Please try again.');
+        this.notification.error('تعذر تحميل الملف. يرجى المحاولة مرة أخرى.');
       }
     });
   }

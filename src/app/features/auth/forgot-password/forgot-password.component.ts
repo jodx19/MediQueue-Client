@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { LucideAngularModule, ArrowLeft, ArrowRight, AlertCircle, CheckCircle } from 'lucide-angular';
+import { LucideAngularModule } from 'lucide-angular';
 import { environment } from '../../../../environments/environment';
 
 @Component({
@@ -13,10 +13,8 @@ import { environment } from '../../../../environments/environment';
   templateUrl: './forgot-password.component.html'
 })
 export class ForgotPasswordComponent {
-  readonly LucideIcons = { ArrowLeft, ArrowRight, AlertCircle, CheckCircle };
-
   email = '';
-  
+
   isLoading = signal(false);
   error = signal<string | null>(null);
   success = signal(false);
@@ -37,9 +35,9 @@ export class ForgotPasswordComponent {
         this.isLoading.set(false);
         this.success.set(true);
       },
-      error: (err) => {
+      error: () => {
         this.isLoading.set(false);
-        this.error.set('Failed to process request. Please try again.');
+        this.error.set('تعذر إتمام الطلب حالياً. يرجى التأكد من البريد والمحاولة مرة أخرى.');
       }
     });
   }

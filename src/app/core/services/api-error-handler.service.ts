@@ -32,7 +32,7 @@ export class ApiErrorHandlerService {
    * Inspect `error` and show a suitable notification.
    * Call from `catch` blocks in components / services.
    */
-  handle(error: unknown, locale: 'en' | 'ar' = 'en'): void {
+  handle(error: unknown, locale: 'en' | 'ar' = 'ar'): void {
     if (error instanceof ApiError) {
       this.handleApiError(error);
     } else if (error instanceof HttpErrorResponse) {
@@ -40,7 +40,7 @@ export class ApiErrorHandlerService {
     } else if (error instanceof Error) {
       this.notify.error(error.message);
     } else {
-      this.notify.error('An unexpected error occurred.');
+      this.notify.error(locale === 'ar' ? 'حدث خطأ غير متوقع.' : 'An unexpected error occurred.');
     }
   }
 
@@ -68,7 +68,7 @@ export class ApiErrorHandlerService {
     } else if (httpError.error?.detail) {
       this.notify.error(httpError.error.detail);
     } else {
-      this.notify.error(httpError.message || 'An unexpected error occurred.');
+      this.notify.error(httpError.message || (locale === 'ar' ? 'حدث خطأ غير متوقع.' : 'An unexpected error occurred.'));
     }
   }
 }

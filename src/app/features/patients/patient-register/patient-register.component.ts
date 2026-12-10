@@ -41,13 +41,13 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   readonly today          = new Date().toISOString().split('T')[0];
 
   readonly genderOptions = [
-    { label: 'Male',   value: Gender._1 },
-    { label: 'Female', value: Gender._2 },
-    { label: 'Other',  value: Gender._3 },
+    { label: 'ذكر',  value: Gender._1 },
+    { label: 'أنثى', value: Gender._2 },
+    { label: 'أخرى', value: Gender._3 },
   ];
 
   readonly bloodTypeOptions = [
-    { label: 'Unknown', value: BloodType._0 },
+    { label: 'غير معروفة', value: BloodType._0 },
     { label: 'A+',  value: BloodType._1 }, { label: 'A-',  value: BloodType._2 },
     { label: 'B+',  value: BloodType._3 }, { label: 'B-',  value: BloodType._4 },
     { label: 'AB+', value: BloodType._5 }, { label: 'AB-', value: BloodType._6 },
@@ -55,16 +55,16 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   ];
 
   readonly pregnancyStatusOptions = [
-    { label: 'Not Pregnant', value: 'NotPregnant' },
-    { label: 'Pregnant',     value: 'Pregnant'    },
-    { label: 'Unknown',      value: 'Unknown'     },
+    { label: 'غير حامل',  value: 'NotPregnant' },
+    { label: 'حامل',      value: 'Pregnant'    },
+    { label: 'غير معروف', value: 'Unknown'     },
   ];
 
   readonly maritalStatusOptions = [
-    { label: 'Single',   value: MaritalStatus._1 },
-    { label: 'Married',  value: MaritalStatus._2 },
-    { label: 'Divorced', value: MaritalStatus._3 },
-    { label: 'Widowed',  value: MaritalStatus._4 },
+    { label: 'أعزب / عزباء',   value: MaritalStatus._1 },
+    { label: 'متزوج / متزوجة',  value: MaritalStatus._2 },
+    { label: 'مطلق / مطلقة',    value: MaritalStatus._3 },
+    { label: 'أرمل / أرملة',    value: MaritalStatus._4 },
   ];
 
   // ── Reactive form ─────────────────────────────────────────────────────────
@@ -185,7 +185,7 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
       this.mrn.set(mrnVal);
       this.step.set(4);
     } catch (err: any) {
-      this.notifications.error(err?.error?.detail ?? 'Failed to register patient.');
+      this.notifications.error(err?.error?.detail ?? 'فشل تسجيل المريض.');
     } finally {
       this.isLoading.set(false);
     }
@@ -194,7 +194,7 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   copyMrn(): void {
     if (this.mrn()) {
       navigator.clipboard.writeText(this.mrn()!);
-      this.notifications.success('MRN copied!');
+      this.notifications.success('تم نسخ رقم السجل الطبي!');
     }
   }
 

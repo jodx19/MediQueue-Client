@@ -12,7 +12,7 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
   standalone: true,
   imports: [CommonModule, LucideAngularModule, FileSizePipe],
   template: `
-    <div class="space-y-4">
+    <div class="space-y-4 font-cairo" dir="rtl">
       <!-- Filter chips -->
       <div class="flex flex-wrap gap-2">
         <button
@@ -21,7 +21,7 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
             !filter() ? 'bg-mq-teal/15 text-mq-teal border-mq-teal/40' : 'bg-mq-800 text-mq-s400 border-mq-700'
           )"
         >
-          All ({{ attachments().length }})
+          الكل ({{ attachments().length }})
         </button>
         @for (cat of categories; track cat.value) {
           <button
@@ -39,7 +39,7 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
       @if (filtered().length === 0) {
         <div class="flex flex-col items-center justify-center py-16 text-center">
           <lucide-icon name="file" class="text-mq-s400 mb-3" [size]="28"/>
-          <p class="text-mq-s400 text-sm">No attachments found</p>
+          <p class="text-mq-s400 text-sm">لا توجد مرفقات</p>
         </div>
       } @else {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -87,7 +87,7 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
 
               <!-- Meta -->
               <div class="flex items-center justify-between text-xs text-mq-s400">
-                <span class="capitalize">{{ att.type || 'Other' }}</span>
+                <span>{{ getCategoryLabel(att.type) }}</span>
                 <span>{{ att.uploadedAt | date:'MMM d, y' }}</span>
               </div>
 
@@ -100,18 +100,18 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
                 <a
                   [href]="attachmentService.getFileUrl(att)"
                   target="_blank"
-                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-mq-teal/10 text-mq-teal hover:bg-mq-teal/20 transition-all"
+                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-mq-teal/10 text-mq-teal hover:bg-mq-teal/20 transition-all inline-flex items-center justify-center gap-1"
                 >
-                  <lucide-icon name="eye" [size]="12" class="mr-1"/>
-                  Preview
+                  <lucide-icon name="eye" [size]="12"/>
+                  معاينة
                 </a>
                 <a
                   [href]="attachmentService.getFileUrl(att)"
                   download="{{ att.fileName }}"
-                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-mq-700 text-mq-s300 hover:text-mq-text transition-all"
+                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-mq-700 text-mq-s300 hover:text-mq-text transition-all inline-flex items-center justify-center gap-1"
                 >
-                  <lucide-icon name="download" [size]="12" class="mr-1"/>
-                  Download
+                  <lucide-icon name="download" [size]="12"/>
+                  تحميل
                 </a>
               </div>
             </div>
@@ -139,6 +139,10 @@ export class AttachmentsListComponent {
     return this.attachments().filter(a => a.type === f);
   });
 
+  getCategoryLabel(type?: string): string {
+    return this.categories.find(c => c.value === type)?.label ?? (type || 'أخرى');
+  }
+
   getIcon(att: AttachmentDto): string {
     const type = att.type ?? '';
     if (type.includes('Lab') || type === 'LabResult') return 'flask-conical';
@@ -158,11 +162,11 @@ export class AttachmentsListComponent {
   async confirmDelete(attachmentId: string): Promise<void> {
     try {
       await firstValueFrom(this.attachmentService.deleteAttachment(attachmentId));
-      this.notification.success('Attachment deleted');
+      this.notification.success('تم حذف المرفق');
       this.deleted.emit(attachmentId);
       this.confirmingDeleteId.set(null);
     } catch {
-      this.notification.error('Failed to delete attachment');
+      this.notification.error('تعذر حذف المرفق');
       this.confirmingDeleteId.set(null);
     }
   }

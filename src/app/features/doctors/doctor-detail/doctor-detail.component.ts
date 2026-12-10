@@ -18,13 +18,13 @@ type Tab = 'profile' | 'schedule';
 // The API exposes DayOfWeek as _0.._6 (Sunday-Saturday) to mirror .NET's
 // System.DayOfWeek — keep this table as the single source of truth.
 const DAY_LABELS: ReadonlyArray<{ value: DayOfWeek; label: string }> = [
-  { value: DayOfWeek._0, label: 'Sunday'    },
-  { value: DayOfWeek._1, label: 'Monday'    },
-  { value: DayOfWeek._2, label: 'Tuesday'   },
-  { value: DayOfWeek._3, label: 'Wednesday' },
-  { value: DayOfWeek._4, label: 'Thursday'  },
-  { value: DayOfWeek._5, label: 'Friday'    },
-  { value: DayOfWeek._6, label: 'Saturday'  },
+  { value: DayOfWeek._0, label: 'الأحد'    },
+  { value: DayOfWeek._1, label: 'الإثنين'  },
+  { value: DayOfWeek._2, label: 'الثلاثاء' },
+  { value: DayOfWeek._3, label: 'الأربعاء' },
+  { value: DayOfWeek._4, label: 'الخميس'   },
+  { value: DayOfWeek._5, label: 'الجمعة'   },
+  { value: DayOfWeek._6, label: 'السبت'    },
 ];
 
 function dayLabel(value: DayOfWeek | undefined): string {
@@ -90,12 +90,12 @@ export class DoctorDetailComponent implements OnInit {
   /** MedicalSpecialty enum: GeneralPractice=1 … InternalMedicine=21 */
   specialtyLabel(s?: number): string {
     const names: Record<number, string> = {
-      1: 'General Practice', 2: 'Cardiology', 3: 'Orthopedics', 4: 'Dermatology',
-      5: 'Pediatrics', 6: 'Ophthalmology', 7: 'ENT', 8: 'Neurology',
-      9: 'General Surgery', 10: 'OB/GYN', 11: 'Urology', 12: 'Psychiatry',
-      13: 'Endocrinology', 14: 'Gastroenterology', 15: 'Pulmonology',
-      16: 'Nephrology', 17: 'Oncology', 18: 'Rheumatology', 19: 'Dentistry',
-      20: 'Emergency Medicine', 21: 'Internal Medicine',
+      1: 'طب عام', 2: 'قلب وأوعية دموية', 3: 'عظام', 4: 'جلدية',
+      5: 'أطفال', 6: 'عيون', 7: 'أنف وأذن وحنجرة', 8: 'مخ وأعصاب',
+      9: 'جراحة عامة', 10: 'نساء وتوليد', 11: 'مسالك بولية', 12: 'طب نفسي',
+      13: 'غدد صماء', 14: 'جهاز هضمي', 15: 'صدر وجهاز تنفسي',
+      16: 'كلى', 17: 'أورام', 18: 'روماتيزم', 19: 'طب أسنان',
+      20: 'طب طوارئ', 21: 'باطنة',
     };
     return names[s ?? 0] ?? '—';
   }
@@ -158,11 +158,11 @@ export class DoctorDetailComponent implements OnInit {
           slotDurationMinutes: this.newShift.slotDurationMinutes,
         }),
       ));
-      this.notify.success('Shift added successfully');
+      this.notify.success('تمت إضافة مناوبة العمل بنجاح');
       this.showAddShift.set(false);
       await this.loadShifts();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to add shift');
+      this.notify.error(err?.error?.detail ?? 'فشل إضافة مناوبة العمل');
     } finally {
       this.isSubmitting.set(false);
     }
@@ -182,11 +182,11 @@ export class DoctorDetailComponent implements OnInit {
     this.isSubmitting.set(true);
     try {
       await firstValueFrom(this.doctorsClient.shiftsDELETE(this.doctorId, day));
-      this.notify.success('Shift removed');
+      this.notify.success('تم حذف المناوبة');
       this.deleteTarget.set(null);
       await this.loadShifts();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to remove shift');
+      this.notify.error(err?.error?.detail ?? 'فشل حذف المناوبة');
     } finally {
       this.isSubmitting.set(false);
     }
@@ -212,7 +212,7 @@ export class DoctorDetailComponent implements OnInit {
     if (!this.doctorId) return;
     if (this.editForm.consultationFee == null || this.editForm.consultationFee < 0 ||
         this.editForm.followUpFee == null || this.editForm.followUpFee < 0) {
-      this.notify.error('Fees must be non-negative numbers');
+      this.notify.error('يجب أن تكون الرسوم أرقاماً موجبة');
       return;
     }
     this.isSubmitting.set(true);
@@ -225,12 +225,12 @@ export class DoctorDetailComponent implements OnInit {
           isAvailable:     this.editForm.isAvailable,
         }),
       ));
-      this.notify.success('Doctor profile updated');
+      this.notify.success('تم تحديث ملف الطبيب بنجاح');
       this.isEditing.set(false);
       const result = await firstValueFrom(this.doctorsClient.doctorsGET2(this.doctorId));
       this.doctor.set(result);
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to update profile');
+      this.notify.error(err?.error?.detail ?? 'فشل تحديث ملف الطبيب');
     } finally {
       this.isSubmitting.set(false);
     }

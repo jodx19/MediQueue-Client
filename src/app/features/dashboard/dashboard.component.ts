@@ -3,11 +3,11 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
-import { 
-  DashboardClient, 
-  AppointmentsClient, 
-  ClinicStatsDto, 
-  AppointmentListItemDto 
+import {
+  DashboardClient,
+  AppointmentsClient,
+  ClinicStatsDto,
+  AppointmentListItemDto
 } from '../../core/api/mediqueue-api';
 import { InteractiveTableComponent, TableColumn } from '../../shared/components/interactive-table/interactive-table.component';
 import { ApiErrorHandlerService } from '../../core/services/api-error-handler.service';
@@ -27,9 +27,9 @@ interface MetricStat {
   selector: 'app-dashboard',
   standalone: true,
   imports: [
-    CommonModule, 
-    LucideAngularModule, 
-    InteractiveTableComponent, 
+    CommonModule,
+    LucideAngularModule,
+    InteractiveTableComponent,
     CurrencyEgpPipe
   ],
   templateUrl: './dashboard.component.html',
@@ -59,24 +59,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
   isLoadingAppointments = signal(true);
   stats = signal<ClinicStatsDto | null>(null);
   todayAppointments = signal<AppointmentListItemDto[]>([]);
-  
+
   // Live revenue derived from real API stats — updated on InvoicePaid SignalR event
   readonly liveRevenue = computed(() => this.stats()?.revenueMonthToDate ?? 0);
 
   constructor() {
-    // Listen for real-time InvoicePaid events to update dashboard stats
     effect(() => {
       const paidEvent = this.signalRService.onInvoicePaid();
       if (paidEvent) {
-        // Automatically refresh stats + revenue chart when an invoice is paid
         this.refreshStats();
         this.loadRevenueChart();
       }
     });
   }
 
-  // Revenue bars driven by REAL monthly revenue report data (daily totals),
-  // normalized 0-100 relative to the peak day. No mock values.
   revenueBars = signal<number[]>([]);
 
   private async loadRevenueChart() {
@@ -88,18 +84,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
       const report = await firstValueFrom(this.dashboardClient.revenueReport(first, to));
       const daily  = report?.dailyRevenue ?? [];
       const amounts = daily.map(d => Number(d.amount ?? 0));
-      const max = Math.max(...amounts, 1); // avoid division by 0
+      const max = Math.max(...amounts, 1);
       this.revenueBars.set(amounts.map(a => Math.max(4, Math.round((a / max) * 100))));
     } catch {
-      // Chart stays empty rather than showing invented numbers
       this.revenueBars.set([]);
     }
   }
-  
+
   appointmentColumns: TableColumn<AppointmentListItemDto>[] = [
-    { key: 'patientName', header: 'Patient', type: 'text' },
-    { key: 'scheduledAt', header: 'Time', type: 'date' },
-    { key: 'status', header: 'Status', type: 'badge' },
+    { key: 'patientName', header: 'المريض', type: 'text' },
+    { key: 'scheduledAt', header: 'الموعد', type: 'date' },
+    { key: 'status', header: 'الحالة', type: 'badge' },
     { key: 'actions', header: '', type: 'custom' }
   ];
 
@@ -107,28 +102,28 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const s = this.stats();
     return [
       {
-        label: 'Total Patients',
-        value: (s?.totalPatients ?? 0).toLocaleString(),
+        label: 'إجمالي المرضى',
+        value: (s?.totalPatients ?? 0).toLocaleString('ar-EG'),
         icon: 'users',
         color: '#2dd4bf',
         glowColor: 'rgba(45, 212, 191, 0.2)'
       },
       {
-        label: 'Revenue (MTD)',
-        value: `EGP ${(s?.revenueMonthToDate ?? 0).toLocaleString()}`,
+        label: 'إيرادات الشهر الحالي',
+        value: `${(s?.revenueMonthToDate ?? 0).toLocaleString()} ج.م`,
         icon: 'banknote',
         color: '#fbbf24',
         glowColor: 'rgba(251, 191, 36, 0.2)'
       },
       {
-        label: "Today's Queue",
+        label: 'حجوزات اليوم',
         value: s?.appointmentsToday ?? 0,
         icon: 'calendar',
         color: '#818cf8',
         glowColor: 'rgba(129, 140, 248, 0.2)'
       },
       {
-        label: 'Pending Billing',
+        label: 'فواتير معلقة',
         value: s?.pendingInvoices ?? 0,
         icon: 'receipt',
         color: '#f43f5e',
@@ -143,9 +138,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.loadRevenueChart();
   }
 
-  ngOnDestroy() {
-    // No interval to clean up — liveRevenue is now a computed signal from real stats
-  }
+  ngOnDestroy() {}
 
   async refreshStats() {
     this.isLoading.set(true);

@@ -57,7 +57,7 @@ export class InvoiceListComponent implements OnInit {
       this.invoices.set(response?.items ?? []);
       this.total.set(response?.totalCount ?? 0);
     } catch (err) {
-      this.notify.error('Failed to load invoices');
+      this.notify.error('تعذر تحميل قائمة الفواتير');
     } finally {
       this.isLoading.set(false);
     }
@@ -86,7 +86,7 @@ export class InvoiceListComponent implements OnInit {
   exportCSV() {
     const data = this.invoices();
     if (data.length === 0) {
-      this.notify.warning('No invoice data available to export.');
+      this.notify.warning('لا توجد فواتير متاحة للتصدير.');
       return;
     }
     const headers = ['Invoice #', 'Patient Name', 'Amount (EGP)', 'Status', 'Date'];
@@ -103,7 +103,7 @@ export class InvoiceListComponent implements OnInit {
     link.href = URL.createObjectURL(blob);
     link.download = `MediQueue_Invoices_Report_${new Date().toISOString().substring(0, 10)}.csv`;
     link.click();
-    this.notify.success('Invoice report CSV exported successfully!');
+    this.notify.success('تم تصدير تقرير الفواتير بنجاح!');
   }
 
   printPDF() {

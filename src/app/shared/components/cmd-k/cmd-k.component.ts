@@ -7,6 +7,7 @@ import { LucideAngularModule } from 'lucide-angular';
 interface CmdItem {
   id: string;
   label: string;
+  subtitle: string;
   icon: string;
   route: string;
   keywords: string;
@@ -19,7 +20,8 @@ interface CmdItem {
   template: `
     <!-- Backdrop -->
     @if (isOpen()) {
-      <div class="fixed inset-0 bg-mq-navy/60 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[15vh]"
+      <div class="fixed inset-0 bg-mq-navy/60 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[15vh] font-cairo"
+           dir="rtl"
            (click)="close()">
         <!-- Modal -->
         <div class="w-full max-w-xl bg-mq-800 border border-mq-700 rounded-2xl shadow-2xl overflow-hidden"
@@ -31,8 +33,8 @@ interface CmdItem {
                    type="text"
                    [(ngModel)]="query"
                    (ngModelChange)="filterItems()"
-                   placeholder="Search pages, patients, actions..."
-                   class="flex-1 bg-transparent text-white text-base placeholder-mq-s500 outline-none border-none"
+                   placeholder="بحث سريع عن الصفحات والإجراءات..."
+                   class="flex-1 bg-transparent text-white text-base placeholder-mq-s500 outline-none border-none text-right"
                    autofocus/>
             <kbd class="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-mq-700 text-mq-s400 text-xs font-mono border border-mq-600">
               ESC
@@ -45,17 +47,17 @@ interface CmdItem {
               @for (item of filteredItems(); track item.id; let i = $index) {
                 <button (click)="navigate(item)"
                         [ngClass]="{'bg-mq-teal/10': selectedIndex() === i}"
-                        class="w-full flex items-center gap-3 px-5 py-3 text-left hover:bg-mq-700/50 transition-colors">
+                        class="w-full flex items-center gap-3 px-5 py-3 text-right hover:bg-mq-700/50 transition-colors">
                   <lucide-icon [name]="item.icon" class="text-mq-t400 flex-shrink-0" [size]="16"/>
-                  <span class="text-white text-sm flex-1">{{ item.label }}</span>
-                  <span class="text-mq-s500 text-xs">{{ item.keywords }}</span>
+                  <span class="text-white text-sm flex-1 font-medium">{{ item.label }}</span>
+                  <span class="text-mq-s500 text-xs">{{ item.subtitle }}</span>
                 </button>
               }
             } @else {
               <div class="px-5 py-12 text-center">
                 <lucide-icon name="search-x" class="text-mq-s500 mx-auto mb-2" [size]="24"/>
-                <p class="text-mq-s400 text-sm">No results found</p>
-                <p class="text-mq-s500 text-xs mt-1">Try a different search term</p>
+                <p class="text-mq-s400 text-sm">لا توجد نتائج مطابقة</p>
+                <p class="text-mq-s500 text-xs mt-1">جرّب كلمة بحث أخرى</p>
               </div>
             }
           </div>
@@ -64,15 +66,15 @@ interface CmdItem {
           <div class="flex items-center gap-4 px-5 py-3 border-t border-mq-700 bg-mq-850">
             <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
               <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">↑↓</kbd>
-              Navigate
+              تنقل
             </span>
             <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
               <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">↵</kbd>
-              Open
+              فتح
             </span>
             <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
               <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">Esc</kbd>
-              Close
+              إغلاق
             </span>
           </div>
         </div>
@@ -94,20 +96,20 @@ export class CmdKComponent {
   filteredItems = signal<CmdItem[]>([]);
 
   private readonly allItems: CmdItem[] = [
-    { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', route: '/dashboard', keywords: 'home overview stats' },
-    { id: 'patients', label: 'Patients', icon: 'users', route: '/patients', keywords: 'list directory register' },
-    { id: 'appointments', label: 'Appointments', icon: 'calendar', route: '/appointments', keywords: 'schedule booking visits' },
-    { id: 'book-appointment', label: 'Book Appointment', icon: 'calendar-plus', route: '/appointments/book', keywords: 'new appointment schedule slot' },
-    { id: 'clinical-visits', label: 'Clinical Visits', icon: 'file-text', route: '/clinical-visits', keywords: 'consultations encounters history' },
-    { id: 'invoices', label: 'Invoices', icon: 'receipt', route: '/invoices', keywords: 'billing payments revenue' },
-    { id: 'invoices-create', label: 'Create Invoice', icon: 'file-plus', route: '/invoices/create', keywords: 'new bill charge' },
-    { id: 'revenue', label: 'Revenue Report', icon: 'chart-column', route: '/invoices/revenue', keywords: 'earnings analytics' },
-    { id: 'doctors', label: 'Doctors', icon: 'stethoscope', route: '/doctors', keywords: 'physicians specialists' },
-    { id: 'my-queue', label: 'My Queue', icon: 'list-ordered', route: '/my-queue', keywords: 'waiting patients triage' },
-    { id: 'reports', label: 'Reports & Analytics', icon: 'chart-column-big', route: '/reports', keywords: 'statistics insights data' },
-    { id: 'settings', label: 'Settings', icon: 'settings', route: '/settings', keywords: 'configuration preferences' },
-    { id: 'super-admin', label: 'Staff Management', icon: 'shield', route: '/super-admin', keywords: 'admin users roles' },
-    { id: 'tenants', label: 'Tenant Management', icon: 'building-2', route: '/super-admin/tenants', keywords: 'clinics subscriptions saas' },
+    { id: 'dashboard', label: 'لوحة التحكم', subtitle: 'الرئيسية والإحصائيات', icon: 'layout-dashboard', route: '/dashboard', keywords: 'لوحة التحكم الرئيسية إحصائيات dashboard home overview stats' },
+    { id: 'patients', label: 'المرضى', subtitle: 'قائمة المرضى والتسجيل', icon: 'users', route: '/patients', keywords: 'المرضى مريض سجل قائمة patients list directory register' },
+    { id: 'appointments', label: 'المواعيد', subtitle: 'جدول المواعيد والحجوزات', icon: 'calendar', route: '/appointments', keywords: 'المواعيد جدول حجز appointments schedule booking visits' },
+    { id: 'book-appointment', label: 'حجز موعد', subtitle: 'موعد جديد لمريض', icon: 'calendar-plus', route: '/appointments/book', keywords: 'حجز موعد جديد new appointment schedule slot' },
+    { id: 'clinical-visits', label: 'الزيارات الطبية', subtitle: 'الكشوفات والملفات', icon: 'file-text', route: '/clinical-visits', keywords: 'الزيارات الطبية الكشوفات consultations encounters history' },
+    { id: 'invoices', label: 'الفواتير', subtitle: 'الفواتير والمدفوعات', icon: 'receipt', route: '/invoices', keywords: 'الفواتير المدفوعات billing payments revenue' },
+    { id: 'invoices-create', label: 'إنشاء فاتورة', subtitle: 'إصدار فاتورة جديدة', icon: 'file-plus', route: '/invoices/create', keywords: 'إنشاء فاتورة جديدة new bill charge' },
+    { id: 'revenue', label: 'تقرير الإيرادات', subtitle: 'الأرباح والتحليلات المالية', icon: 'chart-column', route: '/invoices/revenue', keywords: 'تقرير الإيرادات المالية earnings analytics' },
+    { id: 'doctors', label: 'الأطباء', subtitle: 'دليل الأطباء والتخصصات', icon: 'stethoscope', route: '/doctors', keywords: 'الأطباء التخصصات physicians specialists' },
+    { id: 'my-queue', label: 'طابور الانتظار', subtitle: 'المرضى المنتظرون اليوم', icon: 'list-ordered', route: '/my-queue', keywords: 'طابور الانتظار الكشف waiting patients triage' },
+    { id: 'reports', label: 'التقارير والتحليلات', subtitle: 'إحصائيات العيادة', icon: 'chart-column-big', route: '/reports', keywords: 'التقارير الإحصائيات التحليلات statistics insights data' },
+    { id: 'settings', label: 'الإعدادات', subtitle: 'تفضيلات النظام والعيادة', icon: 'settings', route: '/settings', keywords: 'الإعدادات التفضيلات configuration preferences' },
+    { id: 'super-admin', label: 'إدارة الطاقم', subtitle: 'المستخدمون والصلاحيات', icon: 'shield', route: '/super-admin', keywords: 'إدارة الطاقم الموظفين الصلاحيات admin users roles' },
+    { id: 'tenants', label: 'إدارة العيادات', subtitle: 'المستأجرون والاشتراكات', icon: 'building-2', route: '/super-admin/tenants', keywords: 'إدارة العيادات الاشتراكات clinics subscriptions saas' },
   ];
 
   @HostListener('document:keydown', ['$event'])

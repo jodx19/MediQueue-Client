@@ -55,7 +55,7 @@ export class AppointmentListComponent implements OnInit {
       this.allAppointments.set(items);
       this.total.set(items.length);
     } catch (err) {
-      this.notify.error('Failed to load appointments');
+      this.notify.error('تعذر تحميل قائمة مواعيد اليوم');
     } finally {
       this.isLoading.set(false);
     }
@@ -71,7 +71,7 @@ export class AppointmentListComponent implements OnInit {
       this.allAppointments.set(items);
       this.total.set(items.length);
     } catch (err) {
-      this.notify.error('Failed to load upcoming');
+      this.notify.error('تعذر تحميل المواعيد القادمة');
     } finally {
       this.isLoading.set(false);
     }
@@ -86,13 +86,13 @@ export class AppointmentListComponent implements OnInit {
   }
 
   async cancelAppt(id: string) {
-    if (!confirm('Cancel this appointment?')) return;
+    if (!confirm('هل أنت متأكد من إلغاء هذا الموعد؟')) return;
     try {
-      await firstValueFrom(this.appointmentsClient.cancel(id, new CancelAppointmentCommand({ reason: 'Cancelled via UI' })));
-      this.notify.success('Appointment cancelled');
+      await firstValueFrom(this.appointmentsClient.cancel(id, new CancelAppointmentCommand({ reason: 'تم الإلغاء من لوحة الاستقبال' })));
+      this.notify.success('تم إلغاء الموعد بنجاح');
       await this.loadToday();
     } catch (err: any) {
-      this.notify.error(err?.error?.errors?.[0] ?? err?.error?.detail ?? 'Cancel failed');
+      this.notify.error(err?.error?.errors?.[0] ?? err?.error?.detail ?? 'تعذر إلغاء الموعد');
     }
   }
 
@@ -104,22 +104,58 @@ export class AppointmentListComponent implements OnInit {
         this.router.navigate(['/clinical-visits', visit.id]);
       }
     } catch (err: any) {
-      this.notify.error('Could not open visit');
+      this.notify.error('تعذر فتح ملف الزيارة السريرية');
     }
   }
 
   getStatusCount(status: string): number {
+    if (status === 'InSession') {
+      return this.allAppointments().filter(a => {
+        const s = String(a.status);
+        return s === 'InSession' || s === 'InProgress' || s === '4';
+      }).length;
+    }
     return this.allAppointments().filter(a => (a.status as any) === status).length;
   }
 
-  statusClass(status: any): string {
+  statusLabel(status: any): string {
+    const s = String(status ?? '');
     const map: Record<string, string> = {
-      'Scheduled': 'inline-flex px-2 py-0.5 rounded-full text-xs bg-blue-500/15 text-blue-400 border border-blue-500/30',
-      'CheckedIn': 'inline-flex px-2 py-0.5 rounded-full text-xs bg-amber-500/15 text-amber-400 border border-amber-500/30',
-      'InSession':  'inline-flex px-2 py-0.5 rounded-full text-xs bg-purple-500/15 text-purple-400 border border-purple-500/30',
-      'Completed':  'inline-flex px-2 py-0.5 rounded-full text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-      'Cancelled':  'inline-flex px-2 py-0.5 rounded-full text-xs bg-rose-500/15 text-rose-400 border border-rose-500/30',
+      '1': 'مجدول', 'Scheduled': 'مجدول',
+      '2': 'مؤكد', 'Confirmed': 'مؤكد',
+      '3': 'حاضر في الانتظار', 'CheckedIn': 'حاضر في الانتظار',
+      '4': 'قيد الكشف', 'InSession': 'قيد الكشف', 'InProgress': 'قيد الكشف',
+      '5': 'مكتمل', 'Completed': 'مكتمل',
+      '6': 'ملغي', 'Cancelled': 'ملغي',
+      '7': 'لم يحضر', 'NoShow': 'لم يحضر',
+      '8': 'أُعيد جدولته', 'Rescheduled': 'أُعيد جدولته',
     };
-    return map[status] ?? 'inline-flex px-2 py-0.5 rounded-full text-xs bg-mq-700 text-mq-s400';
+    return map[s] ?? s;
+  }
+
+  typeLabel(type: any): string {
+    const t = String(type ?? '');
+    const map: Record<string, string> = {
+      '1': 'كشف جديد', 'FirstVisit': 'كشف جديد', 'Initial': 'كشف جديد',
+      '2': 'متابعة', 'FollowUp': 'متابعة',
+      '3': 'طوارئ', 'Emergency': 'طوارئ',
+      '4': 'استشارة أونلاين', 'Telehealth': 'استشارة أونلاين',
+      'WalkIn': 'حضور مباشر',
+    };
+    return map[t] ?? (t || 'كشف طبي');
+  }
+
+  statusClass(status: any): string {
+    const s = String(status ?? '');
+    const map: Record<string, string> = {
+      'Scheduled':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30',
+      'Confirmed':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30',
+      'CheckedIn':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30',
+      'InSession':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30',
+      'InProgress': 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30',
+      'Completed':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
+      'Cancelled':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30',
+    };
+    return map[s] ?? 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/10 text-slate-300';
   }
 }

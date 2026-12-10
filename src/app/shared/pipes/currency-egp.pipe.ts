@@ -7,6 +7,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class CurrencyEgpPipe implements PipeTransform {
   transform(value: number | null | undefined): string {
     if (value == null) return '—';
-    return `EGP ${value.toLocaleString('en-EG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `${value.toLocaleString('en-EG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
   }
 }

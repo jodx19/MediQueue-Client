@@ -26,29 +26,31 @@ export interface VisitItem {
   imports: [CommonModule, PageHeaderComponent, LoadingSkeletonComponent, BadgeComponent, EmptyStateComponent],
   animations: [pageEnter],
   template: `
-    <app-page-header title="Clinical Visits" subtitle="My patient visits" [hasActions]="false" />
+    <div dir="rtl" class="font-cairo">
+      <app-page-header title="الزيارات الطبية" subtitle="زياراتي مع المرضى اليوم" [hasActions]="false" />
 
-    @if (isLoading()) {
-      <app-loading-skeleton [count]="4" />
-    } @else if (visits().length === 0) {
-      <app-empty-state title="No visits assigned" message="Visits are created when appointments are started." />
-    } @else {
-      <div class="visits-list" @pageEnter>
-        @for (visit of visits(); track visit.id) {
-          <div class="visit-card" (click)="open(visit)">
-            <div class="visit-card__date">
-              <span class="day">{{ visit.startedAt | date:'d' }}</span>
-              <span class="month">{{ visit.startedAt | date:'MMM' }}</span>
+      @if (isLoading()) {
+        <app-loading-skeleton [count]="4" />
+      } @else if (visits().length === 0) {
+        <app-empty-state title="لا توجد زيارات" description="تُنشأ الزيارات عند بدء المواعيد المحجوزة." />
+      } @else {
+        <div class="visits-list" @pageEnter>
+          @for (visit of visits(); track visit.id) {
+            <div class="visit-card" (click)="open(visit)">
+              <div class="visit-card__date">
+                <span class="day">{{ visit.startedAt | date:'d' }}</span>
+                <span class="month">{{ visit.startedAt | date:'MMM' }}</span>
+              </div>
+              <div class="visit-card__info">
+                <div class="visit-patient">{{ visit.patientName }}</div>
+                <div class="visit-reason">{{ visit.chiefComplaint }}</div>
+              </div>
+              <app-badge [label]="statusLabel(visit.status)" [variant]="statusVariant(visit.status)" />
             </div>
-            <div class="visit-card__info">
-              <div class="visit-patient">{{ visit.patientName }}</div>
-              <div class="visit-reason">{{ visit.chiefComplaint }}</div>
-            </div>
-            <app-badge [label]="visit.status" [variant]="statusVariant(visit.status)" />
-          </div>
-        }
-      </div>
-    }
+          }
+        </div>
+      }
+    </div>
   `,
   styles: [`
     .visits-list { display: flex; flex-direction: column; gap: 12px; }
@@ -87,10 +89,10 @@ export class VisitListComponent implements OnInit {
       const list: VisitItem[] = (appts ?? []).map(a => ({
         id: a.id ?? '',
         visitId: a.visitId,
-        patientName: a.patientName ?? 'Patient',
+        patientName: a.patientName ?? 'مريض',
         patientMrn: a.patientMrn,
         startedAt: a.scheduledAt,
-        chiefComplaint: a.reason || 'General Consultation',
+        chiefComplaint: a.reason || 'استشارة طبية عامة',
         status: a.status ?? 'Scheduled'
       }));
       this.visits.set(list);
@@ -118,6 +120,20 @@ export class VisitListComponent implements OnInit {
       }
       void this.router.navigate(['/appointments', item.id]);
     }
+  }
+
+  statusLabel(status: string | undefined): string {
+    const map: Record<string, string> = {
+      'Completed': 'مكتمل',
+      'Finalized': 'معتمد',
+      'InSession': 'قيد الكشف',
+      'InProgress': 'قيد الكشف',
+      'Cancelled': 'ملغى',
+      'NoShow': 'لم يحضر',
+      'CheckedIn': 'في الانتظار',
+      'Scheduled': 'مجدول',
+    };
+    return map[status ?? ''] ?? (status || 'مجدول');
   }
 
   statusVariant(status: string | undefined): 'success' | 'warning' | 'danger' | 'info' | 'default' {

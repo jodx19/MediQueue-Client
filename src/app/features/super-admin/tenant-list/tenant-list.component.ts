@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
-    <div class="space-y-6">
+    <div class="space-y-6 font-cairo" dir="rtl">
       <!-- Page Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -36,15 +36,15 @@ import { Router } from '@angular/router';
 
       <!-- Stats Row -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="mq-card p-4 border-l-4 border-emerald-500">
+        <div class="mq-card p-4 border-r-4 border-emerald-500">
           <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">العيادات النشطة</p>
           <p class="text-2xl font-black text-emerald-400">{{ activeCount() }}</p>
         </div>
-        <div class="mq-card p-4 border-l-4 border-amber-500">
+        <div class="mq-card p-4 border-r-4 border-amber-500">
           <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">عيادات تجريبية</p>
           <p class="text-2xl font-black text-amber-400">{{ trialCount() }}</p>
         </div>
-        <div class="mq-card p-4 border-l-4 border-rose-500">
+        <div class="mq-card p-4 border-r-4 border-rose-500">
           <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">موقوفة</p>
           <p class="text-2xl font-black text-rose-400">{{ suspendedCount() }}</p>
         </div>
@@ -70,17 +70,17 @@ import { Router } from '@angular/router';
 
       <!-- Table -->
       @else {
-        <div class="mq-card overflow-hidden">
+        <div class="mq-card overflow-x-auto">
           <table class="mq-table w-full">
             <thead>
               <tr>
-                <th class="mq-th text-right">العيادة</th>
-                <th class="mq-th text-right hidden md:table-cell">الرابط</th>
-                <th class="mq-th text-right hidden lg:table-cell">المدير</th>
-                <th class="mq-th text-right">الباقة</th>
-                <th class="mq-th text-right">الحالة</th>
-                <th class="mq-th text-right hidden lg:table-cell">الاشتراك</th>
-                <th class="mq-th text-right w-24">إجراءات</th>
+                <th class="mq-th text-right whitespace-nowrap">العيادة</th>
+                <th class="mq-th text-right hidden md:table-cell whitespace-nowrap">الرابط</th>
+                <th class="mq-th text-right hidden lg:table-cell whitespace-nowrap">المدير</th>
+                <th class="mq-th text-right whitespace-nowrap">الباقة</th>
+                <th class="mq-th text-right whitespace-nowrap">الحالة</th>
+                <th class="mq-th text-right hidden lg:table-cell whitespace-nowrap">الاشتراك</th>
+                <th class="mq-th text-right min-w-[270px] whitespace-nowrap">إجراءات</th>
               </tr>
             </thead>
             <tbody>
@@ -104,7 +104,7 @@ import { Router } from '@angular/router';
                   <td class="mq-td hidden md:table-cell">
                     <a [href]="'https://' + tenant.subdomain + '.mediqueue.com'" target="_blank"
                        class="text-mq-teal-400 hover:text-mq-teal-300 text-xs font-mono hover:underline flex items-center gap-1" dir="ltr">
-                      {{ tenant.subdomain }}.mediqueue.com
+                       {{ tenant.subdomain }}.mediqueue.com
                       <lucide-icon name="external-link" [size]="11"/>
                     </a>
                   </td>
@@ -138,27 +138,34 @@ import { Router } from '@angular/router';
                   </td>
 
                   <!-- Actions -->
-                  <td class="mq-td">
-                    <div class="flex items-center gap-1.5">
+                  <td class="mq-td min-w-[270px] whitespace-nowrap">
+                    <div class="flex items-center gap-2 whitespace-nowrap flex-shrink-0">
                       @if (tenant.isActive) {
                         <button (click)="impersonateTenant(tenant)"
-                                class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-mq-teal/40 !text-mq-t400 hover:!bg-mq-teal/10"
-                                title="Enter this clinic's workspace as its admin (support session)">
+                                class="btn-secondary !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 !border-mq-teal/40 !text-mq-t400 hover:!bg-mq-teal/10"
+                                title="الدخول لمساحة عمل هذه العيادة كمدير (جلسة دعم)">
                           <lucide-icon name="log-in" [size]="12"/>
                           دخول كإدارة
                         </button>
                         <button (click)="suspendTenant(tenant.id!)"
-                                class="btn-danger !py-1.5 !px-3 !text-xs flex items-center gap-1.5">
+                                class="btn-danger !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
                           <lucide-icon name="circle-pause" [size]="12"/>
                           إيقاف
                         </button>
                       } @else {
                         <button (click)="activateTenant(tenant.id!)"
-                                class="btn-secondary !py-1.5 !px-3 !text-xs flex items-center gap-1.5 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
+                                class="btn-secondary !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
                           <lucide-icon name="circle-play" [size]="12"/>
                           تفعيل
                         </button>
                       }
+                      <!-- IRREVERSIBLE: deletes the tenant and every row of its data.
+                           Guarded by a double confirm requiring the exact subdomain. -->
+                      <button (click)="deleteTenant(tenant)"
+                              class="btn-ghost !py-1.5 !px-2 !text-xs !text-rose-400 hover:!bg-rose-500/10 whitespace-nowrap flex-shrink-0"
+                              title="حذف نهائي — يمسح كل بيانات العيادة نهائيًا">
+                        <lucide-icon name="trash-2" [size]="13"/>
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -247,6 +254,31 @@ export class TenantListComponent implements OnInit {
     try {
       await firstValueFrom(this.tenantsClient.activate(id));
       this.notificationService.success('تم تفعيل العيادة بنجاح ✓');
+      this.loadTenants();
+    } catch (err) {
+      this.apiErrorHandler.handle(err);
+    }
+  }
+
+  /**
+   * IRREVERSIBLE: hard-deletes the tenant and ALL of its data (staff,
+   * patients, EMRs, invoices). Double confirm — the second prompt must
+   * receive the tenant's exact subdomain.
+   */
+  async deleteTenant(tenant: TenantDto) {
+    if (!confirm(`⚠️ حذف نهائي لـ "${tenant.name}"؟\nسيتم مسح كل بيانات العيادة نهائيًا: الأطباء، المرضى، المواعيد، السجلات الطبية، الفواتير.`)) return;
+
+    const confirmText = prompt(
+      `هذا الإجراء لا يمكن التراجع عنه.\nاكتب دومين العيادة (${tenant.subdomain}) للتأكيد:`);
+    if (confirmText === null) return;
+    if (confirmText.trim().toLowerCase() !== tenant.subdomain?.toLowerCase()) {
+      this.notificationService.error('التأكيد غير مطابق للدومين — لم يتم الحذف.');
+      return;
+    }
+
+    try {
+      await firstValueFrom(this.tenantsClient.deleteTenant(tenant.id!, confirmText.trim()));
+      this.notificationService.success(`تم حذف ${tenant.name} وكل بياناته نهائيًا.`);
       this.loadTenants();
     } catch (err) {
       this.apiErrorHandler.handle(err);

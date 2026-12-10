@@ -1,64 +1,210 @@
-<div class="min-h-full bg-mq-navy p-6" @pageEnter>
-  <header class="page-header !mb-6">
+<!-- ══════════════════════════════════════════════════════
+     DOCTOR LIVE QUEUE — ARABIC RTL REDESIGN
+     MediQueue Clinic Live Waiting Room & Patient Call
+══════════════════════════════════════════════════════ -->
+<div class="min-h-full bg-[#060D1A] p-4 sm:p-6 lg:p-8 font-cairo" dir="rtl" @pageEnter>
+
+  <!-- ── HEADER BAR ── -->
+  <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
     <div>
-      <h1 class="page-title flex items-center gap-2">
-        <lucide-icon name="ListOrdered" class="h-7 w-7 text-mq-t400" />
-        Today's Queue
+      <div class="flex flex-wrap items-center gap-3 mb-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"
+              [class]="signalr.connectionState() === 'connected'
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-400'">
+          <span class="w-2 h-2 rounded-full animate-pulse"
+                [class]="signalr.connectionState() === 'connected' ? 'bg-emerald-400' : 'bg-amber-400'"></span>
+          {{ signalr.connectionState() === 'connected' ? 'بث مباشر لحظي (SignalR)' : 'تحديث تلقائي مفعّل' }}
+        </span>
+        <span class="text-slate-500 text-xs font-semibold">{{ todayLabel() }}</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3 font-cairo">
+        <div class="w-10 h-10 rounded-2xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center flex-shrink-0">
+          <lucide-icon name="list-ordered" class="h-5 w-5 text-teal-400"></lucide-icon>
+        </div>
+        الطابور الحي للعيادة اليوم
       </h1>
-      <p class="page-sub">{{ todayLabel() }} · {{ waitingCount() }} appointment(s) loaded</p>
+      <p class="text-slate-400 text-sm mt-1">
+        {{ auth.currentUser()?.name ? 'د. ' + auth.currentUser()?.name + ' · ' : '' }}
+        {{ waitingCount() }} موعد مسجل في قائمة اليوم
+      </p>
     </div>
-    <button type="button" class="btn-ghost text-mq-t400 border-mq-700" (click)="load()">Retry</button>
+
+    <div class="flex items-center gap-3">
+      <a routerLink="/appointments"
+         class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 text-xs font-bold transition-all">
+        <lucide-icon name="calendar" [size]="15"></lucide-icon>
+        جدول المواعيد
+      </a>
+      <button type="button"
+              (click)="load()"
+              class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 hover:bg-teal-500/25 text-xs font-bold transition-all">
+        <lucide-icon name="refresh-cw" [size]="15" [class.animate-spin]="loading()"></lucide-icon>
+        تحديث الطابور
+      </button>
+    </div>
   </header>
 
+  <!-- ── KPI STATS ROW ── -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bg-[#09152C] border border-white/10 rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-slate-400 text-xs font-bold">إجمالي اليوم</span>
+        <lucide-icon name="users" [size]="16" class="text-slate-500"></lucide-icon>
+      </div>
+      <p class="text-2xl sm:text-3xl font-black text-white">{{ waitingCount() }}</p>
+    </div>
+
+    <div class="bg-[#09152C] border border-amber-500/25 rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-amber-400 text-xs font-bold">حاضر في الانتظار</span>
+        <lucide-icon name="clock" [size]="16" class="text-amber-400"></lucide-icon>
+      </div>
+      <p class="text-2xl sm:text-3xl font-black text-amber-300">{{ checkedInCount() }}</p>
+    </div>
+
+    <div class="bg-[#09152C] border border-teal-500/30 rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-teal-400 text-xs font-bold">قيد الكشف الآن</span>
+        <lucide-icon name="activity" [size]="16" class="text-teal-400"></lucide-icon>
+      </div>
+      <p class="text-2xl sm:text-3xl font-black text-teal-300">{{ inProgressCount() }}</p>
+    </div>
+
+    <div class="bg-[#09152C] border border-emerald-500/25 rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-emerald-400 text-xs font-bold">مكتمل اليوم</span>
+        <lucide-icon name="circle-check" [size]="16" class="text-emerald-400"></lucide-icon>
+      </div>
+      <p class="text-2xl sm:text-3xl font-black text-emerald-300">{{ completedCount() }}</p>
+    </div>
+  </div>
+
+  <!-- ── WARNING BANNER ── -->
   @if (queueWarning()) {
-    <div class="flex items-center gap-3 px-5 py-4 rounded-xl
-                bg-amber-500/10 border border-amber-500/30 text-amber-400
-                text-sm mb-6 animate-pulse">
-      <lucide-icon name="triangle-alert" [size]="18" class="flex-shrink-0"/>
-      {{ queueWarning() }}
+    <div class="flex items-center gap-3 px-5 py-4 rounded-2xl
+                bg-amber-500/10 border border-amber-500/30 text-amber-300
+                text-sm font-semibold mb-6">
+      <lucide-icon name="triangle-alert" [size]="18" class="flex-shrink-0 text-amber-400"/>
+      <span>{{ queueWarning() }}</span>
     </div>
   }
 
+  <!-- ── SPOTLIGHT BANNER: ACTIVE SESSION OR CALL NEXT PATIENT ── -->
+  @if (!loading() && !error() && inProgressAppt()) {
+    <div class="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-teal-500/15 via-[#09152C] to-[#09152C] border-2 border-teal-500/50 shadow-xl shadow-teal-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-teal-500 text-white flex items-center justify-center shadow-lg shadow-teal-500/30 animate-pulse flex-shrink-0">
+          <lucide-icon name="stethoscope" [size]="26"></lucide-icon>
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-teal-400 text-xs font-black mb-1">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+            جلسة كشف جارية الآن
+          </span>
+          <h2 class="text-xl font-black text-white">{{ inProgressAppt()!.patientName || 'مريض' }}</h2>
+          <p class="text-slate-400 text-xs mt-0.5">
+            موعد {{ inProgressAppt()!.scheduledAt | date: 'shortTime' }} · {{ getTypeLabel(inProgressAppt()!.type) }}
+          </p>
+        </div>
+      </div>
+
+      <button type="button"
+              (click)="startVisit(inProgressAppt()!)"
+              class="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-teal-500 to-cyan-500 text-white font-black text-sm shadow-lg shadow-teal-500/30 hover:opacity-95 transition-all">
+        <lucide-icon name="play" [size]="16"></lucide-icon>
+        متابعة الكشف والملف الطبي
+      </button>
+    </div>
+  } @else if (!loading() && !error() && nextPatient()) {
+    <div class="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-amber-500/10 via-[#09152C] to-[#09152C] border-2 border-amber-500/40 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center flex-shrink-0">
+          <lucide-icon name="volume-2" [size]="26"></lucide-icon>
+        </div>
+        <div>
+          <span class="text-amber-400 text-xs font-black block mb-1">🔊 المريض التالي الجاهز في الانتظار</span>
+          <h2 class="text-xl font-black text-white">{{ nextPatient()!.patientName || 'مريض' }}</h2>
+          <p class="text-slate-400 text-xs mt-0.5">
+            موعد {{ nextPatient()!.scheduledAt | date: 'shortTime' }} · {{ getTypeLabel(nextPatient()!.type) }}
+          </p>
+        </div>
+      </div>
+
+      <button type="button"
+              (click)="startVisit(nextPatient()!)"
+              class="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-teal-500 to-emerald-500 text-white font-black text-sm shadow-lg shadow-teal-500/30 hover:opacity-95 transition-all">
+        <lucide-icon name="volume-2" [size]="17"></lucide-icon>
+        نادِ المريض وابدأ الكشف
+      </button>
+    </div>
+  }
+
+  <!-- ── QUEUE LIST STATES ── -->
   @if (loading()) {
     <div class="space-y-3">
       @for (i of [1, 2, 3, 4, 5]; track i) {
-        <div class="h-20 rounded-2xl skeleton"></div>
+        <div class="h-20 rounded-2xl bg-[#09152C] border border-white/5 animate-pulse"></div>
       }
     </div>
   } @else if (error()) {
-    <div class="glass p-6 text-rose-300 text-sm">{{ error() }}</div>
+    <div class="bg-[#09152C] border border-rose-500/30 rounded-3xl p-8 text-center">
+      <lucide-icon name="circle-alert" [size]="36" class="text-rose-400 mx-auto mb-3"></lucide-icon>
+      <p class="text-rose-300 font-bold text-sm mb-4">{{ error() }}</p>
+      <button type="button"
+              (click)="load()"
+              class="px-5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25 transition-all">
+        إعادة المحاولة
+      </button>
+    </div>
   } @else if (appointments().length === 0) {
-    <div class="glass p-10 text-center text-mq-s400">
-      No appointments scheduled for today in this view. Ensure the API returns today's list for your clinic (doctor filter may be required on the server).
+    <div class="bg-[#09152C] border border-white/10 rounded-3xl p-12 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4">
+        <lucide-icon name="users" [size]="30" class="text-slate-500"></lucide-icon>
+      </div>
+      <h3 class="text-white font-black text-lg mb-2">لا توجد مواعيد مسجلة اليوم حتى الآن</h3>
+      <p class="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
+        ستظهر هنا تلقائياً جميع حالات الحضور والانتظار فور تسجيل وصولها من الاستقبال أو عبر الحجز الإلكتروني.
+      </p>
     </div>
   } @else {
-    <div class="grid gap-4" @listStagger>
+    <div class="space-y-3" @listStagger>
       @for (appt of appointments(); track appt.id; let idx = $index) {
-        <div
-          class="mq-card-dark p-5 flex flex-wrap items-center justify-between gap-4 border border-mq-700"
-          [class.ring-2]="idx === 0"
-          [class.ring-mq-teal]="idx === 0"
-          [class.shadow-teal-glow-sm]="idx === 0">
+        <div class="bg-[#09152C] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border transition-all"
+             [ngClass]="{'border-teal-500 shadow-lg': idx === 0 || isContinuing(appt.status), 'border-white/10': idx !== 0 && !isContinuing(appt.status)}">
+
           <div class="flex items-center gap-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-mq-teal/20 text-mq-t400 font-bold flex items-center justify-center">
-              {{ idx + 1 }}
+            <!-- Queue Number Badge -->
+            <div class="w-12 h-12 rounded-2xl font-black text-lg flex items-center justify-center flex-shrink-0"
+                 [ngClass]="isContinuing(appt.status) ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/30' : isStartable(appt.status) ? 'bg-amber-500/15 border border-amber-500/30 text-amber-300' : 'bg-white/5 border border-white/10 text-slate-400'">
+              #{{ idx + 1 }}
             </div>
+
             <div>
-              <div class="text-white font-semibold">{{ appt.patientName || 'Patient' }}</div>
-              <div class="text-mq-s400 text-sm">
-                {{ appt.scheduledAt | date: 'shortTime' }} · {{ appt.type ?? 'Visit' }}
+              <div class="text-white font-black text-base">{{ appt.patientName || 'مريض' }}</div>
+              <div class="flex flex-wrap items-center gap-2 text-slate-400 text-xs mt-1">
+                <span class="flex items-center gap-1">
+                  <lucide-icon name="clock" [size]="12" class="text-teal-400"></lucide-icon>
+                  {{ appt.scheduledAt | date: 'shortTime' }}
+                </span>
+                <span>·</span>
+                <span>{{ getTypeLabel(appt.type) }}</span>
               </div>
             </div>
           </div>
-          <div class="flex items-center gap-3">
+
+          <div class="flex items-center gap-3 flex-wrap">
             <span class="badge" [ngClass]="getStatusBadgeClass(appt.status)">
               {{ getStatusLabel(appt.status) }}
             </span>
-            @if (isStartable(appt.status)) {
-              <button type="button" class="btn-primary flex items-center gap-2" (click)="startVisit(appt)">
-                <lucide-icon name="Play" class="h-4 w-4" />
-                {{ isContinuing(appt.status) ? 'Continue visit' : 'Start visit' }}
+
+            @if (isStartable(appt.status) || isContinuing(appt.status)) {
+              <button type="button"
+                      (click)="startVisit(appt)"
+                      class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-black text-xs shadow-lg shadow-teal-500/20 transition-all">
+                <lucide-icon name="play" class="h-3.5 w-3.5"></lucide-icon>
+                {{ isContinuing(appt.status) ? 'متابعة الكشف' : 'بدء الكشف' }}
               </button>
             }
           </div>

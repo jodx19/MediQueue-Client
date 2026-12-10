@@ -62,12 +62,30 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
   selectedDoctor = signal<DoctorSummaryDto | null>(null);
   confirmed     = signal<{ referenceNumber: string; doctorName: string; scheduledAt: Date } | null>(null);
 
-  // ── Computed helpers ─────────────────────────────────────────────────────────
-  readonly specialties = [
-    'General Medicine', 'Cardiology', 'Dermatology',
-    'Orthopedics', 'Pediatrics', 'Gynecology',
-    'Neurology', 'ENT', 'Ophthalmology', 'Dentistry',
+  // ── Step definitions (stepper) ───────────────────────────────────────────────
+  readonly stepDefs = [
+    { num: 1 as const, label: 'بياناتك' },
+    { num: 2 as const, label: 'التخصص' },
+    { num: 3 as const, label: 'الطبيب والوقت' },
+    { num: 4 as const, label: 'التأكيد' },
   ];
+
+  // ── Specialties (bilingual with icons) ──────────────────────────────────────
+  readonly specialtiesAr = [
+    { en: 'General Medicine',  ar: 'طب عام',         icon: '🩺' },
+    { en: 'Cardiology',        ar: 'قلب وأوعية دموية', icon: '❤️' },
+    { en: 'Dermatology',       ar: 'جلدية وتجميل',   icon: '✨' },
+    { en: 'Orthopedics',       ar: 'عظام ومفاصل',    icon: '🦴' },
+    { en: 'Pediatrics',        ar: 'أطفال وحديثي الولادة', icon: '👶' },
+    { en: 'Gynecology',        ar: 'نساء وتوليد',    icon: '🌸' },
+    { en: 'Neurology',         ar: 'مخ وأعصاب',      icon: '🧠' },
+    { en: 'ENT',               ar: 'أنف وأذن وحنجرة', icon: '👂' },
+    { en: 'Ophthalmology',     ar: 'عيون ورمد',      icon: '👁️' },
+    { en: 'Dentistry',         ar: 'أسنان وتقويم',   icon: '🦷' },
+  ];
+
+  // ── English list (kept for API compatibility) ────────────────────────────────
+  readonly specialties = this.specialtiesAr.map(s => s.en);
 
   readonly tomorrow = computed(() => {
     const d = new Date();
@@ -83,6 +101,50 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
 
   // Specialty selection (step 2) — tracked by signal, no form control needed
   selectedSpecialty = signal<string>('');
+  readonly selectedSpecialtyAr = computed(() =>
+    this.specialtiesAr.find(s => s.en === this.selectedSpecialty())?.ar ?? this.selectedSpecialty()
+  );
+
+  specialtyLabel(s: any): string {
+    if (s == null) return this.selectedSpecialtyAr() || 'طب عام';
+    const numMap: Record<number, string> = {
+      1: 'طب عام', 2: 'قلب وأوعية دموية', 3: 'عظام ومفاصل', 4: 'جلدية وتجميل',
+      5: 'أطفال وحديثي الولادة', 6: 'عيون ورمد', 7: 'أنف وأذن وحنجرة', 8: 'مخ وأعصاب',
+      9: 'جراحة عامة', 10: 'نساء وتوليد', 11: 'مسالك بولية', 12: 'طب نفسي',
+      13: 'غدد صماء', 14: 'جهاز هضمي', 15: 'صدر وجهاز تنفسي', 16: 'كلى',
+      17: 'أورام', 18: 'روماتيزم', 19: 'أسنان وتقويم', 20: 'طب طوارئ', 21: 'باطنة عامة',
+    };
+    const n = Number(s);
+    if (!Number.isNaN(n) && numMap[n]) return numMap[n];
+    const str = String(s);
+    const byEn = this.specialtiesAr.find(item => item.en.toLowerCase() === str.toLowerCase());
+    return byEn?.ar ?? str;
+  }
+
+  formatSlot(time?: string): string {
+    if (!time) return '';
+    const [hStr, mStr] = time.split(':');
+    const h = Number(hStr);
+    const m = Number(mStr ?? 0);
+    if (Number.isNaN(h)) return time;
+    const period = h >= 12 ? 'م' : 'ص';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+  }
+
+  formatScheduledDate(d?: Date): string {
+    if (!d) return '';
+    return new Date(d).toLocaleString('ar-EG', {
+      weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+    });
+  }
+
+  copyReference(): void {
+    const ref = this.confirmed()?.referenceNumber;
+    if (!ref) return;
+    navigator.clipboard.writeText(ref);
+    this.notify.success('تم نسخ رقم المرجع بنجاح ✓');
+  }
 
   // Doctor + Slot form (step 3)
   readonly slotForm = this.fb.group({
@@ -148,9 +210,9 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
     try {
       const p = await firstValueFrom(this.patientsClient.mrn(mrn));
       this.foundPatient.set(p as PatientLookup);
-      this.notify.success(`Welcome back, ${(p as any).firstName ?? (p as any).fullName ?? 'Patient'}!`);
+      this.notify.success(`أهلاً بك مجدداً، ${(p as any).firstName ?? (p as any).fullName ?? 'مريضنا العزيز'}!`);
     } catch {
-      this.notify.error('Patient not found. Register first.');
+      this.notify.error('لم يتم العثور على ملف طبي بهذا الرقم. يرجى التسجيل أولاً.');
     } finally {
       this.isLoadingPatient.set(false);
     }
@@ -210,7 +272,7 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
 
     const patient = this.foundPatient();
     if (!patient) {
-      this.notify.error('No patient selected.');
+      this.notify.error('يرجى تحديد بيانات المريض أولاً.');
       return;
     }
 
@@ -221,6 +283,7 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
       const doc = this.selectedDoctor();
 
       // NSwag: BookAppointmentCommand — scheduledAt: Date, visitType: VisitType, priority: AppointmentPriority
+      const hhmm = (sv.timeSlot ?? '09:00').slice(0, 5);
       const command = new BookAppointmentCommand({
         patientId:      patient.id,
         doctorId:       sv.doctorId!,
@@ -228,7 +291,7 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
         // marker and stores the literal digits, so the slot must travel as a
         // "Z" (fake-UTC) timestamp — without it the browser serializes the
         // time in local UTC+2/UTC+3 and the appointment lands 2–3 hours early.
-        scheduledAt:    new Date(`${sv.date}T${sv.timeSlot}:00Z`),
+        scheduledAt:    new Date(`${sv.date}T${hhmm}:00Z`),
         visitType:      VisitType._1,
         priority:       AppointmentPriority._1,
         chiefComplaint: dv.chiefComplaint || undefined,
@@ -240,7 +303,7 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
 
       this.confirmed.set({
         referenceNumber: result.id?.substring(0, 8).toUpperCase() ?? 'N/A',
-        doctorName:      `Dr. ${doc?.fullName ?? ''}`,
+        doctorName:      `د. ${doc?.fullName ?? ''}`,
         scheduledAt:     result.scheduledAt ?? new Date(`${sv.date}T${sv.timeSlot}:00`),
       });
       this.step.set(4);

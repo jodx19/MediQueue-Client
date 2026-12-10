@@ -19,6 +19,7 @@ interface AuditLogDto {
   userRole: string | null;
   action: string;
   entityName: string | null;
+  impersonatorEmail: string | null;
   timestamp: string;
   isSuccess: boolean;
   errorMessage: string | null;
@@ -55,10 +56,15 @@ export class AuditLogComponent implements OnInit {
         .set('pageSize', PAGE_SIZE.toString());
 
       if (this.fromDate) {
-        params = params.set('from', new Date(this.fromDate).toISOString());
+        params = params.set('from', new Date(this.fromDate + 'T00:00:00').toISOString());
       }
       if (this.toDate) {
-        params = params.set('to', new Date(this.toDate).toISOString());
+        // Inclusive end-of-day so records on the selected day are not excluded.
+        params = params.set('to', new Date(this.toDate + 'T23:59:59.999').toISOString());
+      }
+
+      if (this.entityFilter) {
+        params = params.set('entityName', this.entityFilter.trim());
       }
 
       const response = await firstValueFrom(
@@ -83,14 +89,15 @@ export class AuditLogComponent implements OnInit {
     void this.loadLogs();
   }
 
+  clearFilters() {
+    this.fromDate = '';
+    this.toDate = '';
+    this.entityFilter = '';
+    this.onFilterChange();
+  }
+
   onPageChange(newPage: number) {
     this.page.set(newPage);
     void this.loadLogs();
-  }
-
-  statusBadge(isSuccess: boolean): string {
-    return isSuccess
-      ? 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400'
-      : 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-400';
   }
 }

@@ -1,6 +1,8 @@
 :host {
   display: block;
   height: 100vh;
+  direction: rtl;
+  font-family: 'Cairo', 'Readex Pro', system-ui, sans-serif;
 }
 
 .custom-scrollbar {
@@ -24,8 +26,8 @@
   to { opacity: 1; }
 }
 
-@keyframes slideInLeft {
-  from { transform: translateX(-100%); }
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
 

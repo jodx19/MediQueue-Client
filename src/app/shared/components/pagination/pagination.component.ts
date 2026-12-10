@@ -11,15 +11,15 @@ import { CommonModule } from '@angular/common';
   template: `
     @if (totalPages() > 1) {
       <div class="flex items-center justify-between
-                  px-4 py-3 border-t border-mq-700">
+                  px-4 py-3 border-t border-mq-700 font-cairo" dir="rtl">
 
         <!-- Info -->
         <p class="text-xs text-mq-s400">
-          Showing
+          عرض
           <span class="text-mq-text font-medium">
             {{ from() }}–{{ to() }}
           </span>
-          of
+          من
           <span class="text-mq-text font-medium">{{ total() }}</span>
         </p>
 
@@ -31,8 +31,8 @@ import { CommonModule } from '@angular/common';
             (click)="onPageChange(currentPage() - 1)"
             [disabled]="currentPage() === 1"
             class="mq-page-btn"
-            aria-label="Previous page">
-            ← Prev
+            aria-label="الصفحة السابقة">
+            → السابق
           </button>
 
           <!-- Page numbers (max 5 visible) -->
@@ -55,8 +55,8 @@ import { CommonModule } from '@angular/common';
             (click)="onPageChange(currentPage() + 1)"
             [disabled]="currentPage() === totalPages()"
             class="mq-page-btn"
-            aria-label="Next page">
-            Next →
+            aria-label="الصفحة التالية">
+            التالي ←
           </button>
         </div>
       </div>
@@ -82,7 +82,7 @@ export class PaginationComponent {
   );
 
   readonly visiblePages = computed(() => {
-    const total   = this.totalPages();
+    const total = this.totalPages();
     const current = this.currentPage();
     const pages: number[] = [];
 
@@ -95,7 +95,7 @@ export class PaginationComponent {
     if (current > 3) pages.push(-1);
 
     const start = Math.max(2, current - 1);
-    const end   = Math.min(total - 1, current + 1);
+    const end = Math.min(total - 1, current + 1);
 
     for (let i = start; i <= end; i++) pages.push(i);
 

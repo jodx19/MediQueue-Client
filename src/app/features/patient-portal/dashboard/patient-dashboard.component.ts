@@ -4,10 +4,10 @@ import { RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SignalRService } from '../../../core/services/signalr.service';
-import { 
-  PatientsClient, 
-  AppointmentsClient, 
-  ClinicalVisitsClient, 
+import {
+  PatientsClient,
+  AppointmentsClient,
+  ClinicalVisitsClient,
   InvoicesClient,
   PatientDetailDto,
   AppointmentDto,
@@ -31,11 +31,14 @@ const AS = AppointmentStatus;
 })
 export class PatientDashboardComponent implements OnInit {
   readonly auth = inject(AuthService);
+
   /** BloodType enum: Unknown=0, A+=1 … O-=8 */
   bloodTypeName(b?: number): string {
-    const names = ['Unknown', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    const names = ['غير معروف', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
     return (b === null || b === undefined) ? '—' : (names[b] ?? String(b));
-  }  private readonly patientsClient = inject(PatientsClient);
+  }
+
+  private readonly patientsClient = inject(PatientsClient);
   private readonly appointmentsClient = inject(AppointmentsClient);
   private readonly visitsClient = inject(ClinicalVisitsClient);
   private readonly invoicesClient = inject(InvoicesClient);
@@ -64,7 +67,6 @@ export class PatientDashboardComponent implements OnInit {
     return inv.status === IS._2 || inv.status === IS._3 || inv.status === IS._5;
   }
 
-  // Statistics signals
   unpaidCount = computed(() => {
     return this.invoices().filter(inv => this.isInvoiceUnpaid(inv)).length;
   });
@@ -94,7 +96,6 @@ export class PatientDashboardComponent implements OnInit {
       return;
     }
 
-    // Parallel fetch of patient details, appointments, medical records, and invoices
     forkJoin({
       details: this.patientsClient.patientsGET2(patientId).pipe(catchError(() => of(null))),
       appointments: this.appointmentsClient.patient(patientId, 1, 10).pipe(catchError(() => of(null))),
@@ -124,15 +125,12 @@ export class PatientDashboardComponent implements OnInit {
   }
 
   getSeverityClass(status: any): string {
-    // Green: Paid, Completed, Scheduled
     if (status === IS._4 || status === AS._4 || status === AS._1) {
       return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
     }
-    // Orange: Checked In, In Session, PartiallyPaid
     if (status === IS._3 || status === AS._2 || status === AS._3) {
       return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
     }
-    // Red: Unpaid, Overdue, Cancelled, No Show
     if (status === IS._2 || status === IS._5 || status === AS._5 || status === AS._6) {
       return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
     }
@@ -140,20 +138,20 @@ export class PatientDashboardComponent implements OnInit {
   }
 
   getStatusLabel(status: any): string {
-    if (status === IS._1) return 'Draft';
-    if (status === IS._2) return 'Unpaid';
-    if (status === IS._3) return 'Partial';
-    if (status === IS._4) return 'Paid';
-    if (status === IS._5) return 'Overdue';
-    if (status === IS._6) return 'Cancelled';
+    if (status === IS._1) return 'مسودة';
+    if (status === IS._2) return 'غير مدفوعة';
+    if (status === IS._3) return 'مدفوعة جزئياً';
+    if (status === IS._4) return 'مدفوعة';
+    if (status === IS._5) return 'متأخرة السداد';
+    if (status === IS._6) return 'ملغاة';
 
-    if (status === AS._1) return 'Scheduled';
-    if (status === AS._2) return 'Checked In';
-    if (status === AS._3) return 'In Session';
-    if (status === AS._4) return 'Completed';
-    if (status === AS._5) return 'Cancelled';
-    if (status === AS._6) return 'No Show';
+    if (status === AS._1) return 'مجدول';
+    if (status === AS._2) return 'حاضر في الانتظار';
+    if (status === AS._3) return 'في غرفة الكشف';
+    if (status === AS._4) return 'مكتمل';
+    if (status === AS._5) return 'ملغي';
+    if (status === AS._6) return 'لم يحضر';
 
-    return 'Unknown';
+    return 'غير محدد';
   }
 }

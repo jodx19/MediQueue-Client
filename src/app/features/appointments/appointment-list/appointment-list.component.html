@@ -1,46 +1,51 @@
-<div class="page-bg p-6 min-h-screen">
+<div class="min-h-screen bg-[#060D1A] p-4 sm:p-6 lg:p-8 font-cairo" dir="rtl">
 
   <!-- Header -->
-  <div class="page-header">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
     <div>
-      <h1 class="page-title" data-testid="page-title">Appointments</h1>
-      <p class="page-subtitle">{{ total() }} records</p>
+      <h1 class="text-2xl sm:text-3xl font-black text-white font-cairo flex items-center gap-3" data-testid="page-title">
+        <div class="w-10 h-10 rounded-2xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center">
+          <lucide-icon name="calendar" [size]="20" class="text-teal-400"/>
+        </div>
+        المواعيد والحجوزات
+      </h1>
+      <p class="text-slate-400 text-sm mt-1">{{ total() }} موعد مسجل</p>
     </div>
     <button (click)="bookAppointment()" data-testid="new-appointment-btn"
-            class="btn-primary flex items-center gap-2">
+            class="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-l from-teal-500 to-cyan-500 text-white font-black text-sm shadow-lg shadow-teal-500/25 hover:opacity-95 transition-all">
       <lucide-icon name="plus" [size]="16"/>
-      Book Appointment
+      حجز موعد جديد
     </button>
   </div>
 
   <!-- Stats row -->
   <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
     @for (stat of [
-      {label:'Total', count: total(), color:'text-white'},
-      {label:'Waiting', count: getStatusCount('CheckedIn'), color:'text-amber-400'},
-      {label:'In Session', count: getStatusCount('InSession'), color:'text-purple-400'},
-      {label:'Completed', count: getStatusCount('Completed'), color:'text-emerald-400'}
+      {label:'الإجمالي', count: total(), color:'text-white', border:'border-white/10'},
+      {label:'في الانتظار', count: getStatusCount('CheckedIn'), color:'text-amber-400', border:'border-amber-500/25'},
+      {label:'قيد الكشف', count: getStatusCount('InSession'), color:'text-purple-400', border:'border-purple-500/25'},
+      {label:'مكتمل', count: getStatusCount('Completed'), color:'text-emerald-400', border:'border-emerald-500/25'}
     ]; track stat.label) {
-      <div class="mq-card-dark p-4">
-        <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">{{ stat.label }}</p>
-        <p [class]="'text-2xl font-black ' + stat.color">{{ stat.count }}</p>
+      <div [class]="'bg-[#09152C] rounded-2xl p-4 sm:p-5 border ' + stat.border">
+        <p class="text-slate-400 text-xs font-bold mb-1.5">{{ stat.label }}</p>
+        <p [class]="'text-2xl sm:text-3xl font-black ' + stat.color">{{ stat.count }}</p>
       </div>
     }
   </div>
 
   <!-- Filter tabs -->
-  <div class="flex gap-1 mb-6 bg-mq-800/50 rounded-xl p-1 w-fit border border-mq-700">
+  <div class="flex gap-1.5 mb-6 bg-[#09152C] rounded-2xl p-1.5 w-fit border border-white/10">
     <button (click)="loadToday()"
             [class]="activeFilter() === 'today'
-              ? 'px-4 py-2 rounded-lg bg-mq-teal text-white text-sm font-semibold transition-all'
-              : 'px-4 py-2 rounded-lg text-mq-s400 hover:text-white text-sm transition-all'">
-      Today
+              ? 'px-5 py-2 rounded-xl bg-teal-500 text-white text-sm font-black shadow-lg shadow-teal-500/25 transition-all'
+              : 'px-5 py-2 rounded-xl text-slate-400 hover:text-white text-sm font-semibold transition-all'">
+      مواعيد اليوم
     </button>
     <button (click)="loadUpcoming()"
             [class]="activeFilter() === 'upcoming'
-              ? 'px-4 py-2 rounded-lg bg-mq-teal text-white text-sm font-semibold transition-all'
-              : 'px-4 py-2 rounded-lg text-mq-s400 hover:text-white text-sm transition-all'">
-      Upcoming (7d)
+              ? 'px-5 py-2 rounded-xl bg-teal-500 text-white text-sm font-black shadow-lg shadow-teal-500/25 transition-all'
+              : 'px-5 py-2 rounded-xl text-slate-400 hover:text-white text-sm font-semibold transition-all'">
+      القادمة (7 أيام)
     </button>
   </div>
 
@@ -48,19 +53,22 @@
   @if (isLoading()) {
     <div class="space-y-3">
       @for (i of [1,2,3,4,5]; track i) {
-        <div class="h-20 rounded-xl bg-mq-800/80 animate-pulse"></div>
+        <div class="h-20 rounded-2xl bg-[#09152C] border border-white/5 animate-pulse"></div>
       }
     </div>
   }
 
   <!-- Empty -->
   @else if (total() === 0) {
-    <div class="flex flex-col items-center justify-center py-24 text-center mq-card-dark">
-      <lucide-icon name="calendar" class="text-mq-s400 mb-4" [size]="40"/>
-      <p class="text-white font-semibold">No appointments found</p>
-      <p class="text-mq-s400 text-sm mt-1 mb-6">Book a new appointment to get started</p>
-      <button (click)="bookAppointment()" class="btn-primary">
-        Book Appointment →
+    <div class="flex flex-col items-center justify-center py-20 text-center bg-[#09152C] border border-white/10 rounded-3xl">
+      <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-4">
+        <lucide-icon name="calendar" class="text-slate-500" [size]="32"/>
+      </div>
+      <p class="text-white font-black text-lg">لا توجد مواعيد في هذه القائمة</p>
+      <p class="text-slate-400 text-sm mt-1 mb-6">ابدأ بحجز موعد جديد للمريض في العيادة</p>
+      <button (click)="bookAppointment()"
+              class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-teal-500 text-white font-black text-sm shadow-lg shadow-teal-500/25 hover:bg-teal-400 transition-all">
+        حجز موعد جديد ←
       </button>
     </div>
   }
@@ -69,53 +77,52 @@
   @else {
     <div class="space-y-3">
       @for (appt of appointments(); track appt.id) {
-        <div class="mq-card-dark p-4 flex items-center gap-4 group cursor-pointer
-                    hover:border-mq-teal/30 border border-mq-700 transition-colors rounded-xl"
+        <div class="bg-[#09152C] p-4 sm:p-5 flex flex-wrap items-center gap-4 group cursor-pointer
+                    hover:border-teal-500/40 border border-white/10 transition-colors rounded-2xl"
              [routerLink]="['/appointments', appt.id]">
 
           <!-- Time -->
-          <div class="w-20 bg-mq-teal/10 border border-mq-teal/20 rounded-xl
+          <div class="w-20 bg-teal-500/10 border border-teal-500/25 rounded-2xl
                       p-3 text-center flex-shrink-0">
-            <p class="text-mq-t400 text-lg font-black leading-none">
+            <p class="text-teal-300 text-lg font-black leading-none" dir="ltr">
               {{ appt.scheduledAt | date:'h:mm' }}
             </p>
-            <p class="text-mq-s400 text-[10px] mt-1">
+            <p class="text-slate-400 text-[10px] mt-1 font-bold">
               {{ appt.scheduledAt | date:'a' }}
             </p>
           </div>
 
           <!-- Info -->
           <div class="flex-1 min-w-0">
-            <p class="text-white font-semibold text-sm truncate">{{ appt.patientName }}</p>
-            <p class="text-mq-s400 text-xs mt-0.5 truncate">{{ appt.doctorName }}</p>
+            <p class="text-white font-black text-sm sm:text-base truncate">{{ appt.patientName }}</p>
+            <p class="text-slate-400 text-xs mt-0.5 truncate">د. {{ appt.doctorName }}</p>
             @if (appt.reason) {
-              <p class="text-mq-s400 text-xs mt-1 truncate italic opacity-70">{{ appt.reason }}</p>
+              <p class="text-slate-500 text-xs mt-1 truncate">{{ appt.reason }}</p>
             }
           </div>
 
           <!-- Status badges -->
-          <div class="flex flex-col items-end gap-2 flex-shrink-0">
-            <span [class]="statusClass(appt.status)">{{ appt.status }}</span>
-            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] bg-mq-700/50 text-mq-s400">
-              {{ appt.type }}
+          <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
+            <span [class]="statusClass(appt.status)">{{ statusLabel(appt.status) }}</span>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-slate-400 border border-white/5">
+              {{ typeLabel(appt.type) }}
             </span>
           </div>
 
-          <!-- Actions on hover (display:none until hover — keeps the info column
-               from being squeezed to nothing on narrow screens) -->
-          <div class="hidden group-hover:flex gap-2 flex-shrink-0 transition-opacity">
-            @if (appt.status === 'CheckedIn' || appt.status === 'InProgress') {
-              <button class="text-xs bg-mq-teal/15 text-mq-t400 px-3 py-1.5
-                             rounded-lg hover:bg-mq-teal/25 transition-colors"
+          <!-- Actions -->
+          <div class="flex gap-2 flex-shrink-0 w-full sm:w-auto justify-end sm:opacity-80 group-hover:opacity-100 transition-opacity">
+            @if (appt.status === 'CheckedIn' || appt.status === 'InProgress' || appt.status === 'InSession') {
+              <button class="text-xs font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30 px-3.5 py-2
+                             rounded-xl hover:bg-teal-500/25 transition-colors"
                       (click)="$event.stopPropagation(); startOrViewVisit(appt)">
-                {{ appt.visitId ? 'View Visit' : 'Start Visit' }}
+                {{ appt.visitId ? 'عرض الزيارة' : 'بدء الكشف' }}
               </button>
             }
             @if (appt.status !== 'Completed' && appt.status !== 'Cancelled') {
-              <button class="text-xs text-rose-400 px-3 py-1.5 rounded-lg
-                             hover:bg-rose-500/10 transition-colors"
+              <button class="text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3.5 py-2 rounded-xl
+                             hover:bg-rose-500/20 transition-colors"
                       (click)="$event.stopPropagation(); cancelAppt(appt.id!)">
-                Cancel
+                إلغاء
               </button>
             }
           </div>

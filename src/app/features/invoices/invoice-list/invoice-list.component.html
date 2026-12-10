@@ -1,68 +1,68 @@
-<div class="page-bg p-6 min-h-screen">
+<div class="page-bg p-4 sm:p-6 min-h-screen font-cairo" dir="rtl">
 
   <!-- Header -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
     <div>
-      <h1 class="text-3xl font-black text-white tracking-tight" data-testid="page-title">Invoices</h1>
-      <p class="text-mq-s400 text-sm mt-1">Billing & payment management</p>
+      <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight font-cairo" data-testid="page-title">الفواتير والمدفوعات</h1>
+      <p class="text-slate-400 text-sm mt-1">إدارة الفواتير، التحصيل، والتقارير المالية للعيادة</p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <button (click)="router.navigate(['/invoices/revenue'])"
               *hasRole="['Admin']"
-              class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-mq-800 hover:bg-mq-700/80 border border-mq-700 text-white rounded-lg transition-colors">
+              class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-[#09152C] hover:bg-white/5 border border-white/10 text-white rounded-xl transition-colors">
         <lucide-icon name="chart-column" [size]="14"/>
-        Revenue Report
+        تقرير الإيرادات
       </button>
-      <button (click)="exportCSV()" class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-mq-800 hover:bg-mq-700/80 border border-mq-700 text-white rounded-lg transition-colors">
+      <button (click)="exportCSV()" class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-[#09152C] hover:bg-white/5 border border-white/10 text-white rounded-xl transition-colors">
         <lucide-icon name="download" [size]="14"/>
-        Export CSV
+        تصدير CSV
       </button>
-      <button (click)="printPDF()" class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-mq-800 hover:bg-mq-700/80 border border-mq-700 text-white rounded-lg transition-colors">
+      <button (click)="printPDF()" class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-[#09152C] hover:bg-white/5 border border-white/10 text-white rounded-xl transition-colors">
         <lucide-icon name="printer" [size]="14"/>
-        Print PDF
+        طباعة PDF
       </button>
       <button (click)="loadInvoices()"
-              class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-mq-800 hover:bg-mq-700/80 border border-mq-700 text-white rounded-lg transition-colors">
+              class="btn-ghost flex items-center gap-2 text-xs py-2 px-3 bg-[#09152C] hover:bg-white/5 border border-white/10 text-white rounded-xl transition-colors">
         <lucide-icon name="refresh-cw" [size]="14" [class.animate-spin]="isLoading()"/>
-        Refresh
+        تحديث
       </button>
       <button (click)="router.navigate(['/invoices/create'])" data-testid="create-invoice-btn"
-              class="btn-primary flex items-center gap-2 text-xs py-2 px-4 rounded-lg transition-colors">
+              class="btn-primary flex items-center gap-2 text-xs py-2.5 px-4 rounded-xl transition-colors">
         <lucide-icon name="plus" [size]="14"/>
-        Create Invoice
+        إنشاء فاتورة جديدة
       </button>
     </div>
   </div>
 
   <!-- Revenue stats -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-    <div class="mq-card-dark p-5 border-l-4 border-emerald-500">
-      <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">Total Collected</p>
-      <p class="text-2xl font-black text-emerald-400">EGP {{ totalRevenue.toLocaleString() }}</p>
+    <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 border-r-4 border-r-emerald-500">
+      <p class="text-slate-400 text-xs font-bold mb-1">إجمالي المحصّل</p>
+      <p class="text-2xl font-black text-emerald-400">{{ totalRevenue.toLocaleString() }} <span class="text-sm">ج.م</span></p>
     </div>
-    <div class="mq-card-dark p-5 border-l-4 border-amber-500">
-      <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">Pending</p>
-      <p class="text-2xl font-black text-amber-400">EGP {{ pendingAmount.toLocaleString() }}</p>
+    <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 border-r-4 border-r-amber-500">
+      <p class="text-slate-400 text-xs font-bold mb-1">فواتير معلقة</p>
+      <p class="text-2xl font-black text-amber-400">{{ pendingAmount.toLocaleString() }} <span class="text-sm">ج.م</span></p>
     </div>
-    <div class="mq-card-dark p-5 border-l-4 border-mq-teal">
-      <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">Total Invoices</p>
+    <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 border-r-4 border-r-teal-500">
+      <p class="text-slate-400 text-xs font-bold mb-1">إجمالي عدد الفواتير</p>
       <p class="text-2xl font-black text-white">{{ total() }}</p>
     </div>
   </div>
 
   <!-- Filter tabs -->
-  <div class="flex gap-1 mb-6 bg-mq-800/50 rounded-xl p-1 w-fit border border-mq-700">
+  <div class="flex gap-1 mb-6 bg-[#09152C] rounded-2xl p-1.5 w-fit border border-white/10">
     @for (tab of [
-      {value: '', label:'All'},
-      {value: '2', label:'Sent'},
-      {value: '3', label:'Paid'},
-      {value: '5', label:'Overdue'},
-      {value: '6', label:'Cancelled'}
+      {value: '', label:'الكل'},
+      {value: '2', label:'مرسلة'},
+      {value: '3', label:'مدفوعة'},
+      {value: '5', label:'متأخرة'},
+      {value: '6', label:'ملغاة'}
     ]; track tab.value) {
       <button (click)="setFilter(tab.value)"
               [class]="(filter()?.toString() ?? '') === tab.value
-                ? 'px-4 py-1.5 rounded-lg bg-mq-teal text-white text-sm font-semibold transition-all'
-                : 'px-4 py-1.5 rounded-lg text-mq-s400 hover:text-white text-sm transition-all'">
+                ? 'px-4 py-1.5 rounded-xl bg-teal-500 text-white text-sm font-bold transition-all'
+                : 'px-4 py-1.5 rounded-xl text-slate-400 hover:text-white text-sm transition-all'">
         {{ tab.label }}
       </button>
     }
@@ -72,59 +72,59 @@
   @if (isLoading()) {
     <div class="space-y-3">
       @for (i of [1,2,3,4,5]; track i) {
-        <div class="h-14 rounded-xl bg-mq-800/80 animate-pulse"></div>
+        <div class="h-14 rounded-2xl bg-[#09152C] animate-pulse"></div>
       }
     </div>
   }
 
   <!-- Empty -->
   @else if (invoices().length === 0) {
-    <div class="flex flex-col items-center justify-center py-20 mq-card-dark text-center">
-      <lucide-icon name="receipt" class="text-mq-s400 mb-3" [size]="36"/>
-      <p class="text-white font-medium">No invoices found</p>
+    <div class="flex flex-col items-center justify-center py-20 bg-[#09152C] border border-white/10 rounded-3xl text-center">
+      <lucide-icon name="receipt" class="text-slate-500 mb-3" [size]="36"/>
+      <p class="text-white font-bold">لا توجد فواتير مطابقة</p>
     </div>
   }
 
   <!-- Table -->
   @else {
-    <div class="mq-card-dark overflow-hidden">
-      <table class="mq-table">
+    <div class="bg-[#09152C] border border-white/10 rounded-2xl overflow-x-auto">
+      <table class="mq-table w-full">
         <thead>
           <tr>
-            <th class="mq-th">Invoice #</th>
-            <th class="mq-th">Patient</th>
-            <th class="mq-th text-right">Amount</th>
-            <th class="mq-th">Status</th>
-            <th class="mq-th">Date</th>
-            <th class="mq-th w-16"></th>
+            <th class="mq-th whitespace-nowrap text-right">رقم الفاتورة</th>
+            <th class="mq-th whitespace-nowrap text-right">المريض</th>
+            <th class="mq-th text-right whitespace-nowrap">المبلغ</th>
+            <th class="mq-th whitespace-nowrap text-right">الحالة</th>
+            <th class="mq-th whitespace-nowrap text-right">التاريخ</th>
+            <th class="mq-th min-w-[120px] whitespace-nowrap"></th>
           </tr>
         </thead>
         <tbody>
           @for (inv of invoices(); track inv.id) {
             <tr class="mq-tr"
                 (click)="router.navigate(['/invoices', inv.id])">
-              <td class="mq-td">
-                <span class="font-mono text-mq-t400 text-xs font-bold">
+              <td class="mq-td whitespace-nowrap">
+                <span class="font-mono text-teal-400 text-xs font-bold" dir="ltr">
                   {{ inv.invoiceNumber }}
                 </span>
               </td>
-              <td class="mq-td text-white text-sm font-medium">{{ inv.patientName }}</td>
-              <td class="mq-td text-right">
-                <span class="text-white font-semibold text-sm font-mono">
-                  EGP {{ (inv.totalAmount ?? 0).toLocaleString() }}
+              <td class="mq-td text-white text-sm font-bold whitespace-nowrap">{{ inv.patientName }}</td>
+              <td class="mq-td text-right whitespace-nowrap">
+                <span class="text-white font-black text-sm">
+                  {{ (inv.totalAmount ?? 0).toLocaleString() }} ج.م
                 </span>
               </td>
-              <td class="mq-td">
-                <span data-testid="invoice-status-badge" [class]="inv.status | invoiceStatus:'badge'">{{ inv.status | invoiceStatus:'label' }}</span>
+              <td class="mq-td whitespace-nowrap">
+                <span data-testid="invoice-status-badge" [class]="inv.status | invoiceStatus:'badge'">{{ inv.status | invoiceStatus:'label-ar' }}</span>
               </td>
-              <td class="mq-td text-mq-s400 text-sm">
+              <td class="mq-td text-slate-400 text-sm whitespace-nowrap" dir="ltr">
                 {{ inv.createdAt | date:'MMM d, y' }}
               </td>
-              <td class="mq-td">
-                <button class="text-xs text-mq-s400 hover:text-mq-t400 transition-colors px-2 py-1
-                               rounded-lg hover:bg-mq-teal/10"
+              <td class="mq-td whitespace-nowrap min-w-[120px] text-left">
+                <button class="text-xs font-bold text-slate-300 hover:text-teal-400 transition-colors px-3 py-1.5
+                               rounded-xl hover:bg-teal-500/10 whitespace-nowrap flex-shrink-0"
                         (click)="$event.stopPropagation(); router.navigate(['/invoices', inv.id])">
-                  View →
+                  عرض التفاصيل ←
                 </button>
               </td>
             </tr>

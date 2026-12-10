@@ -77,7 +77,7 @@ export class AppointmentDetailComponent implements OnInit {
       const result = await firstValueFrom(this.appointmentsClient.appointmentsGET(this.id));
       this.appointment.set(result);
     } catch (err) {
-      this.notify.error('Failed to load appointment');
+      this.notify.error('تعذر تحميل تفاصيل الموعد');
     } finally {
       this.isLoading.set(false);
     }
@@ -92,9 +92,9 @@ export class AppointmentDetailComponent implements OnInit {
     try {
       const result = await firstValueFrom(this.appointmentsClient.confirm(this.id));
       this.appointment.set(result);
-      this.notify.success('Appointment confirmed!');
+      this.notify.success('تم تأكيد الموعد بنجاح!');
     } catch (err: any) {
-      this.notify.error(this.apiError(err, 'Confirm failed'));
+      this.notify.error(this.apiError(err, 'تعذر تأكيد الموعد'));
     }
   }
 
@@ -102,26 +102,21 @@ export class AppointmentDetailComponent implements OnInit {
     try {
       const result = await firstValueFrom(this.appointmentsClient.checkIn(this.id));
       this.appointment.set(result);
-      this.notify.success('Patient checked in!');
+      this.notify.success('تم تسجيل حضور المريض!');
     } catch (err: any) {
-      this.notify.error(this.apiError(err, 'Check-in failed'));
+      this.notify.error(this.apiError(err, 'تعذر تسجيل الحضور'));
     }
   }
 
   async startVisit() {
     const appt = this.appointment();
-    // Lifecycle is Scheduled(1) → Confirmed(2) → CheckedIn(3) → InProgress(4).
-    // "Start Visit" on a CheckedIn appointment must actually START it —
-    // PUT /start transitions to InProgress and creates the clinical visit on
-    // the backend. Previously this only tried to OPEN an existing visit, so the
-    // button was dead (404) for appointments that had no visit yet.
     if (appt && appt.status === AppointmentStatus._3) {
       try {
         const started = await firstValueFrom(this.appointmentsClient.start(this.id));
         this.appointment.set(started);
-        this.notify.success('Visit started');
+        this.notify.success('تم بدء الزيارة الطبية');
       } catch (err: any) {
-        this.notify.error(this.apiError(err, 'Failed to start visit'));
+        this.notify.error(this.apiError(err, 'تعذر بدء الزيارة'));
         return;
       }
     }
@@ -131,7 +126,7 @@ export class AppointmentDetailComponent implements OnInit {
         this.router.navigate(['/clinical-visits', visit.id]);
       }
     } catch (err: any) {
-      this.notify.error('Could not open visit');
+      this.notify.error('تعذر فتح الزيارة الطبية');
     }
   }
 
@@ -146,12 +141,12 @@ export class AppointmentDetailComponent implements OnInit {
           newScheduledAt:  new Date(this.newScheduledAt),
         }),
       ));
-      this.notify.success('Appointment rescheduled');
+      this.notify.success('تم تعديل موعد الزيارة');
       this.showReschedule.set(false);
       this.newScheduledAt = '';
       await this.loadAppointment();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to reschedule');
+      this.notify.error(err?.error?.detail ?? 'تعذر إعادة الجدولة');
     } finally {
       this.isSubmitting.set(false);
     }
@@ -163,8 +158,8 @@ export class AppointmentDetailComponent implements OnInit {
     // VisitType enum: InPerson=1, Telemedicine=2, HomeVisit=3, FollowUp=4,
     // Consultation=5, Procedure=6, Surgery=7
     const names: Record<number, string> = {
-      1: 'In Person', 2: 'Telemedicine', 3: 'Home Visit',
-      4: 'Follow Up', 5: 'Consultation', 6: 'Procedure', 7: 'Surgery',
+      1: 'كشف حضوري', 2: 'استشارة عن بُعد', 3: 'زيارة منزلية',
+      4: 'متابعة', 5: 'استشارة طبية', 6: 'إجراء طبي', 7: 'جراحة',
     };
     return names[type ?? 0] ?? String(type ?? '');
   }
@@ -173,15 +168,15 @@ export class AppointmentDetailComponent implements OnInit {
     // Backend enum: Scheduled=1, Confirmed=2, CheckedIn=3, InProgress=4,
     // Completed=5, Cancelled=6, NoShow=7, Rescheduled=8
     switch (status) {
-      case AppointmentStatus._1: return 'Scheduled';
-      case AppointmentStatus._2: return 'Confirmed';
-      case AppointmentStatus._3: return 'Checked In';
-      case AppointmentStatus._4: return 'In Session';
-      case AppointmentStatus._5: return 'Completed';
-      case AppointmentStatus._6: return 'Cancelled';
-      case AppointmentStatus._7: return 'No Show';
-      case AppointmentStatus._8: return 'Rescheduled';
-      default: return 'Unknown';
+      case AppointmentStatus._1: return 'مجدول';
+      case AppointmentStatus._2: return 'مؤكد';
+      case AppointmentStatus._3: return 'حضر بالانتظار';
+      case AppointmentStatus._4: return 'قيد الكشف';
+      case AppointmentStatus._5: return 'مكتمل';
+      case AppointmentStatus._6: return 'ملغى';
+      case AppointmentStatus._7: return 'لم يحضر';
+      case AppointmentStatus._8: return 'معاد جدولته';
+      default: return 'غير معروف';
     }
   }
 

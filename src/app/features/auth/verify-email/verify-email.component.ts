@@ -10,7 +10,7 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="verify-page">
+    <div class="verify-page font-cairo" dir="rtl">
       <div class="verify-card">
         <!-- Logo mark -->
         <div class="logo-ring">
@@ -27,8 +27,8 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
         @if (state() === 'loading') {
           <div class="state-loading">
             <div class="spinner"></div>
-            <h2>Verifying your email…</h2>
-            <p>Please wait while we confirm your address.</p>
+            <h2>جاري تأكيد البريد الإلكتروني…</h2>
+            <p>يرجى الانتظار قليلاً ريثما نتحقق من بريدك الإلكتروني.</p>
           </div>
         }
 
@@ -41,9 +41,9 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
                 <path d="M20 6L9 17l-5-5"/>
               </svg>
             </div>
-            <h2>Email Verified!</h2>
-            <p>Your email address has been successfully confirmed. You can now log in.</p>
-            <button (click)="goToLogin()" class="btn-primary">Go to Login</button>
+            <h2>تم تأكيد البريد الإلكتروني!</h2>
+            <p>تم تأكيد عنوان بريدك الإلكتروني بنجاح. يمكنك الآن تسجيل الدخول إلى حسابك.</p>
+            <button (click)="goToLogin()" class="btn-primary">الانتقال لتسجيل الدخول</button>
           </div>
         }
 
@@ -58,9 +58,9 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
               </svg>
             </div>
-            <h2>Verification Failed</h2>
+            <h2>فشل التحقق</h2>
             <p>{{ errorMessage() }}</p>
-            <button (click)="goToLogin()" class="btn-secondary">Back to Login</button>
+            <button (click)="goToLogin()" class="btn-secondary">العودة لتسجيل الدخول</button>
           </div>
         }
       </div>
@@ -104,7 +104,7 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
     }
 
     h2 {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Cairo', sans-serif;
       font-size: 1.5rem;
       font-weight: 700;
       color: #f1f5f9;
@@ -186,7 +186,7 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
 export class VerifyEmailComponent implements OnInit {
 
   state        = signal<'loading' | 'success' | 'error'>('loading');
-  errorMessage = signal('An unexpected error occurred. Please try again.');
+  errorMessage = signal('حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.');
 
   private readonly baseUrl: string;
 
@@ -205,7 +205,7 @@ export class VerifyEmailComponent implements OnInit {
       const token  = params['token'];
 
       if (!userId || !token) {
-        this.errorMessage.set('The verification link is missing required parameters.');
+        this.errorMessage.set('رابط التحقق غير مكتمل أو يفتقد إلى البيانات المطلوبة.');
         this.state.set('error');
         return;
       }
@@ -229,7 +229,7 @@ export class VerifyEmailComponent implements OnInit {
           err?.error?.detail ??
           err?.error?.message ??
           (typeof err?.error === 'string' ? err.error : null) ??
-          'The verification link is invalid or has expired.';
+          'رابط التحقق غير صالح أو انتهت صلاحيته.';
         this.errorMessage.set(msg);
         this.state.set('error');
       }

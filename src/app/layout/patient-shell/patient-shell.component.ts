@@ -29,27 +29,24 @@ export class PatientShellComponent implements OnInit, OnDestroy {
 
   collapsed = signal(false);
   sidebarState = computed(() => this.collapsed() ? 'collapsed' : 'expanded');
-  
+
   user = computed(() => this.auth.currentUser());
   role = computed(() => this.auth.userRole());
-  initials = computed(() => this.user()?.name?.[0]?.toUpperCase() || 'P');
-  
+  initials = computed(() => this.user()?.name?.[0]?.toUpperCase() || 'م');
+
   connected = computed(() => this.signalr.connectionState() === 'connected');
   notifCount = computed(() => this.signalr.notificationCount());
   showNotifs = signal(false);
 
-  // Track the URL in a signal — router.url inside a plain computed never
-  // re-evaluates (not a reactive source), so the top-bar title froze on the
-  // first page the user landed on.
   private readonly currentUrl = signal(this.router.url);
 
   pageTitle = computed(() => {
     const url = this.currentUrl();
-    if (url.includes('/my-portal')) return 'Patient Dashboard';
-    if (url.includes('/my-appointments')) return 'My Appointments';
-    if (url.includes('/my-records')) return 'My Medical Records';
-    if (url.includes('/my-invoices')) return 'My Invoices & Payments';
-    return 'Patient Portal';
+    if (url.includes('/my-portal')) return 'لوحة تحكم المريض';
+    if (url.includes('/my-appointments')) return 'مواعيدي والحجوزات';
+    if (url.includes('/my-records')) return 'السجل الطبي الإلكتروني';
+    if (url.includes('/my-invoices')) return 'الفواتير والمدفوعات';
+    return 'بوابة المريض';
   });
 
   constructor() {
@@ -59,10 +56,10 @@ export class PatientShellComponent implements OnInit, OnDestroy {
   }
 
   navItems = [
-    { label: 'Portal Dashboard', path: '/my-portal',      icon: 'layout-dashboard' },
-    { label: 'My Appointments',  path: '/my-appointments',  icon: 'calendar' },
-    { label: 'Medical History',  path: '/my-records',       icon: 'file-text' },
-    { label: 'Invoices & Bills', path: '/my-invoices',      icon: 'receipt' },
+    { label: 'بوابتي الطبية',       path: '/my-portal',       icon: 'layout-dashboard' },
+    { label: 'مواعيدي والحجوزات',   path: '/my-appointments', icon: 'calendar' },
+    { label: 'السجل الطبي',         path: '/my-records',      icon: 'file-text' },
+    { label: 'الفواتير والمدفوعات', path: '/my-invoices',     icon: 'receipt' },
   ];
 
   async ngOnInit() {
@@ -79,6 +76,6 @@ export class PatientShellComponent implements OnInit, OnDestroy {
 
   logout() {
     this.auth.logout();
-    this.router.navigate(['/patient-login']);
+    this.router.navigate(['/auth/patient-login']);
   }
 }

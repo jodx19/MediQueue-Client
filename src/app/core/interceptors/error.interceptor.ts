@@ -12,24 +12,24 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      let errorMessage = 'An unexpected error occurred';
+      let errorMessage = 'حدث خطأ غير متوقع';
 
       if (error.status === 0) {
-        errorMessage = 'Connection failed. Please check your internet connection.';
+        errorMessage = 'فشل الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت.';
         notifications.error(errorMessage);
       } 
       else if (error.status === 401) {
-        errorMessage = 'Session expired. Please login again.';
+        errorMessage = 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.';
         authService.logout();
         router.navigate(['/auth/login'], { queryParams: { returnUrl: router.url } });
         notifications.warning(errorMessage);
       } 
       else if (error.status === 402) {
-        errorMessage = error.error?.detail || error.error || 'Quota limit reached. Please upgrade your plan.';
+        errorMessage = error.error?.detail || error.error || 'تم الوصول للحد الأقصى للباقة. يرجى ترقية اشتراكك.';
         notifications.warning(errorMessage);
       }
       else if (error.status === 403) {
-        errorMessage = 'You do not have permission to perform this action.';
+        errorMessage = 'ليس لديك صلاحية لتنفيذ هذا الإجراء.';
         notifications.error(errorMessage);
       } 
       else if (error.status === 404) {
@@ -37,15 +37,15 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       }
       else if (error.status === 422) {
         // Validation errors
-        const detail = error.error?.detail || 'Validation failed';
+        const detail = error.error?.detail || 'فشل التحقق من صحة البيانات';
         notifications.error(detail);
       } 
       else if (error.status === 429) {
-        errorMessage = 'Too many requests. Please wait a moment.';
+        errorMessage = 'طلبات كثيرة جداً. يرجى الانتظار قليلاً.';
         notifications.warning(errorMessage);
       } 
       else if (error.status >= 500) {
-        errorMessage = 'Server error. Our team has been notified.';
+        errorMessage = 'خطأ في الخادم. تم إبلاغ فريق الدعم الفني.';
         router.navigate(['/server-error'], { skipLocationChange: true });
         notifications.error(errorMessage);
       }

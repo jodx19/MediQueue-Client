@@ -4,15 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SignalRService } from '../../../core/services/signalr.service';
-import { 
-  InvoicesClient, 
-  InvoiceDto, 
-  InvoiceStatus,
-  RecordPaymentCommand,
-  PaymentMethod
+import {
+  InvoicesClient,
+  InvoiceDto,
+  InvoiceStatus
 } from '../../../core/api/mediqueue-api';
 
-// InvoiceStatus numeric enum: 1=Draft, 2=Pending/Unpaid, 3=PartiallyPaid, 4=Paid, 5=Overdue, 6=Cancelled
 const IS = InvoiceStatus;
 
 @Component({
@@ -45,18 +42,9 @@ export class MyInvoicesComponent implements OnInit {
   isSubmitting = signal(false);
   errorMsg = signal('');
   successMsg = signal('');
-
-  paymentForm = {
-    cardHolder: '',
-    cardNumber: '',
-    expiry: '',
-    cvv: ''
-  };
+  noticeMsg = signal('');
 
   private isUnpaid(inv: InvoiceDto): boolean {
-    // Draft(1) counts as needing payment too — auto-billed/issued invoices and
-    // admin drafts both have a balance due; RecordPaymentCommand issues drafts
-    // automatically when the patient pays.
     return inv.status === IS._1 || inv.status === IS._2 || inv.status === IS._3 || inv.status === IS._5;
   }
 
@@ -92,7 +80,15 @@ export class MyInvoicesComponent implements OnInit {
     }).sort((a, b) => new Date(b.dueDate!).getTime() - new Date(a.dueDate!).getTime());
   });
 
-  ngOnInit() { this.loadInvoices(); }
+  ngOnInit() {
+    this.loadInvoices();
+    const paymentResult = new URLSearchParams(window.location.search).get('payment');
+    if (paymentResult === 'success') {
+      this.noticeMsg.set('تم استلام نتيجة الدفع من بوابة الدفع. سيتم تحديث الفاتورة تلقائياً بعد تأكيد العملية.');
+    } else if (paymentResult === 'cancelled') {
+      this.errorMsg.set('تم إلغاء عملية الدفع. يمكنك المحاولة مرة أخرى في أي وقت.');
+    }
+  }
 
   loadInvoices() {
     const patientId = this.auth.currentUser()?.patientId;
@@ -109,7 +105,6 @@ export class MyInvoicesComponent implements OnInit {
 
   openPaymentModal(invoice: InvoiceDto) {
     this.selectedInvoice.set(invoice);
-    this.paymentForm = { cardHolder: '', cardNumber: '', expiry: '', cvv: '' };
     this.errorMsg.set('');
     this.successMsg.set('');
     this.showPayModal.set(true);
@@ -120,12 +115,10 @@ export class MyInvoicesComponent implements OnInit {
     this.selectedInvoice.set(null);
   }
 
-  /** Returns amount still owed for a given invoice */
   getOutstandingAmount(inv: InvoiceDto): number {
     return this.getOutstanding(inv);
   }
 
-  /** Returns true when invoice still needs payment */
   needsPayment(inv: InvoiceDto): boolean {
     return this.isUnpaid(inv);
   }
@@ -134,30 +127,29 @@ export class MyInvoicesComponent implements OnInit {
     const inv = this.selectedInvoice();
     if (!inv?.id) return;
 
-    if (!this.paymentForm.cardHolder.trim() || !this.paymentForm.cardNumber.trim()
-      || !this.paymentForm.expiry.trim() || !this.paymentForm.cvv.trim()) {
-      this.errorMsg.set('Please fill in all credit card details.');
-      return;
-    }
-
     this.isSubmitting.set(true);
     this.errorMsg.set('');
 
-    const command = new RecordPaymentCommand({
-      invoiceId: inv.id,
-      amount: this.getOutstanding(inv),
-      paymentMethod: PaymentMethod._2,
-      referenceNumber: 'TXN-' + Math.floor(Math.random() * 899999 + 100000),
-      notes: 'Digital Portal checkout by patient: ' + this.paymentForm.cardHolder.trim()
-    });
-
-    this.invoicesClient.payments(inv.id, command).subscribe({
-      next: () => {
-        this.successMsg.set('Payment approved! Invoice updated.');
-        setTimeout(() => { this.showPayModal.set(false); this.loadInvoices(); }, 1500);
+    // Patients never post a payment directly (that endpoint is staff-only).
+    // Create a hosted checkout session and let the provider handle card data.
+    const user = this.auth.currentUser();
+    const origin = window.location.origin;
+    this.invoicesClient.createPaymentSession(inv.id, {
+      patientName: user?.name ?? '',
+      patientEmail: user?.email ?? '',
+      successUrl: `${origin}/my-invoices?payment=success&invoice=${inv.id}`,
+      cancelUrl: `${origin}/my-invoices?payment=cancelled&invoice=${inv.id}`
+    }).subscribe({
+      next: (res) => {
+        if (res?.checkoutUrl) {
+          window.location.href = res.checkoutUrl;
+        } else {
+          this.errorMsg.set('تعذر إنشاء جلسة الدفع. يرجى المحاولة مرة أخرى.');
+          this.isSubmitting.set(false);
+        }
       },
       error: (err: any) => {
-        this.errorMsg.set(err?.error?.detail || err?.error || 'Payment failed. Please try again.');
+        this.errorMsg.set(err?.error?.detail || err?.error?.message || 'تعذر بدء عملية الدفع. يرجى المحاولة مرة أخرى.');
         this.isSubmitting.set(false);
       }
     });
@@ -165,13 +157,13 @@ export class MyInvoicesComponent implements OnInit {
 
   getStatusLabel(status: InvoiceStatus | undefined): string {
     switch (status) {
-      case IS._1: return 'Draft';
-      case IS._2: return 'Unpaid';
-      case IS._3: return 'Partial';
-      case IS._4: return 'Paid';
-      case IS._5: return 'Overdue';
-      case IS._6: return 'Cancelled';
-      default: return 'Unknown';
+      case IS._1: return 'مسودة';
+      case IS._2: return 'غير مدفوعة';
+      case IS._3: return 'مدفوعة جزئياً';
+      case IS._4: return 'مدفوعة';
+      case IS._5: return 'متأخرة السداد';
+      case IS._6: return 'ملغاة';
+      default: return 'غير محدد';
     }
   }
 

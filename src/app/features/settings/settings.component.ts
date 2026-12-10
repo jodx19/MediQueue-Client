@@ -1,8 +1,10 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { NotificationService } from '../../core/services/notification.service';
 import { SettingsService } from '../../core/services/settings.service';
 import { ClinicSettingsDto, UpdateSettingsCommand, TenantDto, TenantUsageDto } from '../../core/api/mediqueue-api';
@@ -26,6 +28,7 @@ type Tab = 'general' | 'hours' | 'notifications' | 'appearance' | 'subscription'
 export class SettingsComponent implements OnInit {
   private readonly settingsService     = inject(SettingsService);
   private readonly tenantsClient       = inject(TenantsClient);
+  private readonly http                = inject(HttpClient);
   private readonly notificationService = inject(NotificationService);
   private readonly apiErrorHandler     = inject(ApiErrorHandlerService);
   private readonly fb                 = inject(FormBuilder);
@@ -38,15 +41,48 @@ export class SettingsComponent implements OnInit {
   current   = signal<ClinicSettingsDto | null>(null);
   tenantInfo = signal<TenantDto | null>(null);
   usageInfo  = signal<TenantUsageDto | null>(null);
+  /** Which export is being prepared — '' when idle (set BEFORE the await). */
+  exporting = signal<'' | 'patients' | 'appointments'>('');
+
+  /**
+   * Self-service CSV export: fetch as blob (raw file bytes, bypassing the
+   * JSON envelope interceptor) and trigger the browser download.
+   *
+   * The anchor MUST be attached to the DOM and the object URL MUST survive
+   * the click (revoked a moment later) — some browsers cancel the download
+   * otherwise ("file not saved" bug).
+   */
+  async exportCsv(entity: 'patients' | 'appointments'): Promise<void> {
+    this.exporting.set(entity);
+    try {
+      const blob = await firstValueFrom(
+        this.http.get(`${environment.apiBaseUrl}/api/export/${entity}`, { responseType: 'blob' }));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${entity}-export-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      // Give the browser time to start the download before releasing the URL.
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      this.notificationService.showSuccess(`تم تحميل ملف ${entity === 'patients' ? 'المرضى' : 'المواعيد'} (CSV).`);
+    } catch (e) {
+      this.apiErrorHandler.handle(e);
+    } finally {
+      this.exporting.set('');
+    }
+  }
 
   // Currency options for the selectors — centralised so both General and
   // Appearance tabs stay in sync without a separate source of truth.
   readonly currencies: ReadonlyArray<{ code: string; label: string }> = [
-    { code: 'EGP', label: 'EGP — Egyptian Pound' },
-    { code: 'USD', label: 'USD — US Dollar' },
-    { code: 'EUR', label: 'EUR — Euro' },
-    { code: 'SAR', label: 'SAR — Saudi Riyal' },
-    { code: 'AED', label: 'AED — UAE Dirham' },
+    { code: 'EGP', label: 'EGP — الجنيه المصري' },
+    { code: 'USD', label: 'USD — الدولار الأمريكي' },
+    { code: 'EUR', label: 'EUR — اليورو' },
+    { code: 'SAR', label: 'SAR — الريال السعودي' },
+    { code: 'AED', label: 'AED — الدرهم الإماراتي' },
   ];
 
   // Common Egypt-only timezone list. The server stores IANA / Windows IDs;
@@ -218,17 +254,13 @@ export class SettingsComponent implements OnInit {
   async save() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.notificationService.warning('Please fix the highlighted fields before saving.');
+      this.notificationService.warning('يرجى مراجعة وتصحيح الحقول المحددة قبل الحفظ.');
       return;
     }
 
     this.isSaving.set(true);
     try {
       const v = this.form.getRawValue();
-      // Compose the typed payload sent to PUT /api/settings. Every property
-      // below is backed by an UpdateSettingsCommand field on the server.
-      // NSwag generates UpdateSettingsCommand as a class (not a literal
-      // interface), so we must instantiate it via its constructor.
       const payload = new UpdateSettingsCommand({
         clinicName:    v.clinicName!,
         clinicPhone:   v.clinicPhone!,
@@ -246,7 +278,7 @@ export class SettingsComponent implements OnInit {
 
       const updated = await firstValueFrom(this.settingsService.updateSettings(payload));
       this.current.set(updated);
-      this.notificationService.success('Settings saved successfully ✓');
+      this.notificationService.success('تم حفظ الإعدادات بنجاح ✓');
     } catch (err) {
       this.apiErrorHandler.handle(err);
     } finally {

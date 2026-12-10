@@ -46,18 +46,18 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
-    <div class="p-6 bg-mq-navy min-h-screen">
+    <div class="p-6 bg-mq-navy min-h-screen font-cairo" dir="rtl">
       <div class="max-w-6xl mx-auto space-y-6">
 
         <div class="page-header">
           <div>
             <button (click)="router.navigate(['/invoices'])"
                     class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm transition-colors mb-3">
-              <lucide-icon name="arrow-left" [size]="14"/>
-              Back to Invoices
+              <lucide-icon name="arrow-right" [size]="14"/>
+              العودة للفواتير
             </button>
-            <h1 class="page-title" data-testid="page-title">Create Invoice</h1>
-            <p class="page-sub">Generate a new invoice for a patient</p>
+            <h1 class="page-title" data-testid="page-title">إنشاء فاتورة</h1>
+            <p class="page-sub">إصدار فاتورة جديدة للمريض</p>
           </div>
         </div>
 
@@ -71,16 +71,16 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
         }
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <!-- ── Left column: Patient + Line Items ── -->
+          <!-- ── العمود الأيمن: المريض + البنود ── -->
           <div class="lg:col-span-2 space-y-6">
 
-            <!-- Patient Selector -->
+            <!-- اختيار المريض -->
             <div class="mq-card-dark p-6">
-              <label class="mq-label block mb-3">Patient</label>
+              <label class="mq-label block mb-3">المريض</label>
               @if (selectedPatient()) {
                 <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-mq-teal/10 border border-mq-teal/30">
                   <div class="w-10 h-10 rounded-full bg-mq-teal/20 flex items-center justify-center text-mq-t400 font-bold">
-                    {{ selectedPatient()!.fullName?.[0] || '?' }}
+                    {{ selectedPatient()!.fullName?.[0] || '؟' }}
                   </div>
                   <div class="flex-1 min-w-0">
                     <p class="text-white font-semibold text-sm truncate">{{ selectedPatient()!.fullName }}</p>
@@ -94,15 +94,15 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                 <div class="relative">
                   <input type="text" [ngModel]="patientSearchQuery()"
                          (ngModelChange)="patientSearchQueryChanged($event)"
-                         placeholder="Search by patient name or MRN..."
+                         placeholder="ابحث باسم المريض أو رقم السجل..."
                          class="mq-input w-full"/>
                   @if (patientSearchResults().length > 0) {
                     <div class="absolute z-20 top-full mt-1 left-0 right-0 bg-mq-800 border border-mq-700 rounded-xl shadow-xl overflow-hidden">
                       @for (p of patientSearchResults(); track p.id) {
                         <button (click)="selectPatient(p)"
-                                class="w-full text-left px-4 py-3 hover:bg-mq-teal/10 text-sm text-white border-b border-mq-700/50 last:border-0 transition-colors">
+                                class="w-full text-right px-4 py-3 hover:bg-mq-teal/10 text-sm text-white border-b border-mq-700/50 last:border-0 transition-colors">
                           <span class="font-medium">{{ p.fullName }}</span>
-                          <span class="text-mq-s400 ml-2 text-xs">{{ p.medicalRecordNumber }}</span>
+                          <span class="text-mq-s400 mr-2 text-xs">{{ p.medicalRecordNumber }}</span>
                         </button>
                       }
                     </div>
@@ -111,23 +111,23 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
               }
             </div>
 
-            <!-- Line Items -->
+            <!-- بنود الفاتورة -->
             <div class="mq-card-dark p-6">
               <div class="flex items-center justify-between gap-4 mb-4">
-                <h3 class="text-white font-bold">Line Items</h3>
+                <h3 class="text-white font-bold">بنود الفاتورة</h3>
                 <button (click)="addItem()" class="btn-ghost text-sm flex items-center gap-2 px-3 py-1.5">
                   <lucide-icon name="plus" [size]="14"/>
-                  Add Item
+                  إضافة بند
                 </button>
               </div>
 
               @if (lineItems().length === 0) {
                 <div class="py-10 text-center">
                   <lucide-icon name="receipt" [size]="30" class="mx-auto text-mq-s500 mb-3"/>
-                  <p class="text-mq-s500 text-sm mb-5">No items added yet — add the first item to start billing.</p>
+                  <p class="text-mq-s500 text-sm mb-5">لا توجد بنود بعد — أضف البند الأول لبدء الفوترة.</p>
                   <button (click)="addItem()" class="btn-primary text-sm px-5 py-2.5 inline-flex items-center gap-2 mx-auto">
                     <lucide-icon name="plus" [size]="14"/>
-                    Add Line Item
+                    إضافة بند
                   </button>
                 </div>
               } @else {
@@ -135,10 +135,10 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                   <table class="mq-table">
                     <thead>
                       <tr>
-                        <th class="mq-th">Description</th>
-                        <th class="mq-th w-20 text-center">Qty</th>
-                        <th class="mq-th w-32 text-right">Unit Price</th>
-                        <th class="mq-th w-32 text-right">Total</th>
+                        <th class="mq-th">الوصف</th>
+                        <th class="mq-th w-20 text-center">الكمية</th>
+                        <th class="mq-th w-32 text-left">سعر الوحدة</th>
+                        <th class="mq-th w-32 text-left">الإجمالي</th>
                         <th class="mq-th w-12"></th>
                       </tr>
                     </thead>
@@ -148,7 +148,7 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                           <td class="mq-td">
                             <input type="text" [ngModel]="item.description"
                                    (ngModelChange)="updateItem(idx, 'description', $event)"
-                                   class="mq-input !px-3 !py-2 text-sm" placeholder="Item description"/>
+                                   class="mq-input !px-3 !py-2 text-sm" placeholder="وصف البند"/>
                           </td>
                           <td class="mq-td">
                             <input type="number" [ngModel]="item.quantity"
@@ -156,15 +156,15 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                                    class="mq-input !px-2 !py-2 text-center text-sm" min="1"/>
                           </td>
                           <td class="mq-td">
-                            <div class="flex items-center justify-end gap-1.5">
-                              <span class="text-xs text-mq-s400">EGP</span>
+                            <div class="flex items-center justify-start gap-1.5">
+                              <span class="text-xs text-mq-s400">ج.م</span>
                               <input type="number" [ngModel]="item.unitPrice"
                                      (ngModelChange)="updateItem(idx, 'unitPrice', +$event || 0)"
-                                     class="mq-input !px-2 !py-2 text-right text-sm w-24" min="0" step="0.01"/>
+                                     class="mq-input !px-2 !py-2 text-left text-sm w-24" min="0" step="0.01"/>
                             </div>
                           </td>
-                          <td class="mq-td text-right font-mono text-white font-semibold text-sm">
-                            EGP {{ item.lineTotal.toLocaleString() }}
+                          <td class="mq-td text-left font-mono text-white font-semibold text-sm">
+                            {{ item.lineTotal.toLocaleString() }} ج.م
                           </td>
                           <td class="mq-td text-center">
                             <button (click)="removeItem(idx)" class="text-mq-s400 hover:text-rose-400 p-1">
@@ -180,19 +180,19 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
             </div>
           </div>
 
-          <!-- ── Right column: Summary + meta + actions ── -->
+          <!-- ── العمود الأيسر: الملخص + الإجراءات ── -->
           <div class="space-y-6">
 
-            <!-- Totals -->
+            <!-- الإجماليات -->
             <div class="mq-card-dark p-6">
-              <h3 class="text-white font-bold mb-4">Summary</h3>
+              <h3 class="text-white font-bold mb-4">الملخص</h3>
               <div class="space-y-2.5 text-sm">
                 <div class="flex justify-between">
-                  <span class="text-mq-s400">Subtotal</span>
-                  <span class="text-white font-mono">EGP {{ subtotal().toLocaleString() }}</span>
+                  <span class="text-mq-s400">المجموع الفرعي</span>
+                  <span class="text-white font-mono">{{ subtotal().toLocaleString() }} ج.م</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-mq-s400">Discount</span>
+                  <span class="text-mq-s400">الخصم</span>
                   <div class="flex items-center gap-2">
                     <div class="flex rounded-lg overflow-hidden border border-mq-700 text-xs">
                       <button (click)="discountType.set('percentage')"
@@ -201,42 +201,42 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                       </button>
                       <button (click)="discountType.set('fixed')"
                               [class]="discountType() === 'fixed' ? 'px-2.5 py-1.5 bg-mq-teal text-white font-semibold' : 'px-2.5 py-1.5 bg-mq-800 text-mq-s400'">
-                        EGP
+                        ج.م
                       </button>
                     </div>
                     <input type="number" [ngModel]="discountValue()"
                            (ngModelChange)="discountValue.set(+$event || 0)"
-                           class="mq-input !px-2 !py-1.5 text-right text-sm w-20" min="0"/>
+                           class="mq-input !px-2 !py-1.5 text-left text-sm w-20" min="0"/>
                   </div>
                 </div>
                 @if (discountValue() > 0) {
                   <div class="flex justify-between text-xs text-emerald-400">
                     <span></span>
-                    <span>-EGP {{ discountAmount().toLocaleString() }}</span>
+                    <span>-{{ discountAmount().toLocaleString() }} ج.م</span>
                   </div>
                 }
                 <div class="flex justify-between items-baseline pt-3 mt-1 border-t border-mq-700">
-                  <span class="text-white font-bold">Total</span>
-                  <span class="text-sky-400 font-mono text-xl font-bold">EGP {{ total().toLocaleString() }}</span>
+                  <span class="text-white font-bold">الإجمالي</span>
+                  <span class="text-sky-400 font-mono text-xl font-bold">{{ total().toLocaleString() }} ج.م</span>
                 </div>
               </div>
             </div>
 
-            <!-- Due Date + Notes -->
+            <!-- تاريخ الاستحقاق + الملاحظات -->
             <div class="mq-card-dark p-6 space-y-4">
               <div class="space-y-1.5">
-                <label class="mq-label">Due Date</label>
+                <label class="mq-label">تاريخ الاستحقاق</label>
                 <input type="date" [ngModel]="dueDate()" (ngModelChange)="dueDate.set($event)"
                        class="mq-input w-full"/>
               </div>
               <div class="space-y-1.5">
-                <label class="mq-label">Internal Notes</label>
+                <label class="mq-label">ملاحظات داخلية</label>
                 <textarea [ngModel]="notes()" (ngModelChange)="notes.set($event)"
-                          class="mq-input w-full" rows="3" placeholder="Optional notes..."></textarea>
+                          class="mq-input w-full" rows="3" placeholder="ملاحظات اختيارية..."></textarea>
               </div>
             </div>
 
-            <!-- Actions -->
+            <!-- الإجراءات -->
             <div class="mq-card-dark p-4 space-y-2.5">
               <button (click)="saveAndSend()" [disabled]="isSaving() || !canSave()"
                       class="btn-primary w-full py-2.5 text-sm flex items-center justify-center gap-2">
@@ -244,17 +244,17 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                   <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                 }
                 <lucide-icon name="send" [size]="14"/>
-                Save & Send
+                حفظ وإرسال
               </button>
               <button (click)="saveDraft()" [disabled]="isSaving() || !canSave()"
                       class="btn-ghost w-full py-2.5 text-sm flex items-center justify-center gap-2 border border-mq-700">
                 @if (isSaving()) {
                   <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                 }
-                Save as Draft
+                حفظ كمسودة
               </button>
               <button (click)="router.navigate(['/invoices'])"
-                      class="btn-ghost w-full py-2.5 text-sm">Cancel</button>
+                      class="btn-ghost w-full py-2.5 text-sm">إلغاء</button>
             </div>
           </div>
         </div>
@@ -322,7 +322,7 @@ export class CreateInvoiceComponent implements OnInit {
         const result = await firstValueFrom(this.patientsClient.patientsGET2(patientId));
         this.selectedPatient.set(result as any);
       } catch {
-        this.notify.warning('Could not pre-load patient.');
+        this.notify.warning('تعذر تحميل بيانات المريض المحددة مسبقاً.');
       }
     }
 
@@ -332,17 +332,17 @@ export class CreateInvoiceComponent implements OnInit {
         const procedures = (visit as any)?.procedures ?? [];
         if (procedures.length > 0) {
           const items = procedures.map((p: any) => makeItem({
-            description: p.description || p.cptCode || 'Procedure',
+            description: p.description || p.cptCode || 'إجراء طبي',
             quantity: 1,
             unitPrice: p.fee || 0,
             lineTotal: p.fee || 0,
             source: 'procedure',
           }));
           this.lineItems.update(existing => [...existing, ...items]);
-          this.importBanner.set(`${items.length} procedure(s) imported from visit #${visitId.substring(0, 8)}`);
+          this.importBanner.set(`تم استيراد ${items.length} إجراء/إجراءات من الزيارة #${visitId.substring(0, 8)}`);
         }
       } catch {
-        this.notify.warning('Could not load visit procedures.');
+        this.notify.warning('تعذر تحميل إجراءات الزيارة.');
       }
     }
   }
@@ -416,7 +416,7 @@ export class CreateInvoiceComponent implements OnInit {
           await this.invoiceService.applyDiscount(id, new ApplyDiscountCommand({
             invoiceId: id,
             discountAmount: this.discountAmount(),
-            reason: 'Applied during invoice creation',
+            reason: 'تم التطبيق أثناء إنشاء الفاتورة',
           }));
         } catch { /* discount is best-effort */ }
       }
@@ -433,7 +433,7 @@ export class CreateInvoiceComponent implements OnInit {
   async saveDraft() {
     const id = await this.createInvoice(1);
     if (id) {
-      this.notify.success('Invoice saved as draft.');
+      this.notify.success('تم حفظ الفاتورة كمسودة.');
       this.router.navigate(['/invoices', id]);
     }
   }
@@ -441,7 +441,7 @@ export class CreateInvoiceComponent implements OnInit {
   async saveAndSend() {
     const id = await this.createInvoice(2);
     if (id) {
-      this.notify.success('Invoice sent to patient.');
+      this.notify.success('تم إرسال الفاتورة للمريض.');
       this.router.navigate(['/invoices', id]);
     }
   }

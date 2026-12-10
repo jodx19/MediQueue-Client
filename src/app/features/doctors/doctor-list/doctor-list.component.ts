@@ -54,12 +54,12 @@ export class DoctorListComponent implements OnInit {
   /** MedicalSpecialty enum: GeneralPractice=1 … InternalMedicine=21 */
   specialtyLabel(s?: number): string {
     const names: Record<number, string> = {
-      1: 'General Practice', 2: 'Cardiology', 3: 'Orthopedics', 4: 'Dermatology',
-      5: 'Pediatrics', 6: 'Ophthalmology', 7: 'ENT', 8: 'Neurology',
-      9: 'General Surgery', 10: 'OB/GYN', 11: 'Urology', 12: 'Psychiatry',
-      13: 'Endocrinology', 14: 'Gastroenterology', 15: 'Pulmonology',
-      16: 'Nephrology', 17: 'Oncology', 18: 'Rheumatology', 19: 'Dentistry',
-      20: 'Emergency Medicine', 21: 'Internal Medicine',
+      1: 'طب عام', 2: 'قلب وأوعية دموية', 3: 'عظام', 4: 'جلدية',
+      5: 'أطفال', 6: 'عيون', 7: 'أنف وأذن وحنجرة', 8: 'مخ وأعصاب',
+      9: 'جراحة عامة', 10: 'نساء وتوليد', 11: 'مسالك بولية', 12: 'طب نفسي',
+      13: 'غدد صماء', 14: 'جهاز هضمي', 15: 'صدر وجهاز تنفسي',
+      16: 'كلى', 17: 'أورام', 18: 'روماتيزم', 19: 'طب أسنان',
+      20: 'طب طوارئ', 21: 'باطنة',
     };
     return names[s ?? 0] ?? '—';
   }

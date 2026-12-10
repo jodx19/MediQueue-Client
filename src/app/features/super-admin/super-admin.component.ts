@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
-import { AuthClient, RegisterCommand, TenantsClient, PlatformAnalyticsDto, ExpiringTenantDto, IntegrationStatusDto } from '../../core/api/mediqueue-api';
+import { AuthClient, RegisterCommand, TenantsClient, PlatformAnalyticsDto, IntegrationStatusDto } from '../../core/api/mediqueue-api';
 import { UsersApiService } from '../../core/services/users-api.service';
 import { ApiErrorHandlerService } from '../../core/services/api-error-handler.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -30,7 +30,6 @@ export class SuperAdminComponent implements OnInit {
   isLoading = signal(false);
   isModalOpen = signal(false);
 
-  // ── Platform analytics (Phase 5) ─────────────────────────────────────
   analytics    = signal<PlatformAnalyticsDto | null>(null);
   isAnalyticsLoading = signal(false);
   impersonatingName = signal<string | null>(null);
@@ -38,11 +37,9 @@ export class SuperAdminComponent implements OnInit {
   readonly planEntries = computed(() =>
     Object.entries(this.analytics()?.tenantsByPlan ?? {}));
 
-  /** True when the staff list carries tenant names (platform view). */
   readonly isPlatformStaffView = computed(() =>
     this.staffList().some(s => s.tenantName));
 
-  // ── Real counts derived from the loaded staff list ────────────────────
   readonly totalStaffCount  = computed(() => this.staffList().length);
   readonly activeStaffCount = computed(() =>
     this.staffList().filter(s => s.status === 'Active').length);
@@ -50,7 +47,7 @@ export class SuperAdminComponent implements OnInit {
     this.staffList().filter(s => s.role === 'Doctor').length);
   readonly adminsCount      = computed(() =>
     this.staffList().filter(s => s.role === 'Admin').length);
-  
+
   newStaff = {
     firstName: '',
     lastName: '',
@@ -59,11 +56,25 @@ export class SuperAdminComponent implements OnInit {
     role: 'Admin'
   };
 
-  roles = ['Admin', 'Doctor', 'Receptionist'];
+  roles = [
+    { value: 'Admin', label: 'مدير عيادة (Admin)' },
+    { value: 'Doctor', label: 'طبيب (Doctor)' },
+    { value: 'Receptionist', label: 'استقبال (Receptionist)' },
+  ];
 
   ngOnInit() {
     this.loadStaff();
     this.loadAnalytics();
+  }
+
+  roleLabel(role: string): string {
+    const map: Record<string, string> = {
+      Admin: 'مدير عيادة',
+      Doctor: 'طبيب',
+      Receptionist: 'استقبال',
+      SuperAdmin: 'مدير المنصة',
+    };
+    return map[role] ?? role;
   }
 
   async loadAnalytics() {
@@ -72,14 +83,12 @@ export class SuperAdminComponent implements OnInit {
       const result = await firstValueFrom(this.tenantsClient.getPlatformAnalytics());
       this.analytics.set(result ?? null);
     } catch (err: any) {
-      // SuperAdmin without analytics access shouldn't break the staff tab.
       console.error('[SuperAdmin] loadAnalytics failed:', err);
     } finally {
       this.isAnalyticsLoading.set(false);
     }
   }
 
-  /** True when this provider is a config-driven stub, NOT a real integration. */
   isStub(integration: IntegrationStatusDto | undefined, kind: 'payments' | 'email' | 'sms'): boolean {
     if (!integration) return false;
     return kind === 'payments' ? !integration.paymentsLive
@@ -137,7 +146,7 @@ export class SuperAdminComponent implements OnInit {
       (command as any).role = this.newStaff.role;
 
       await firstValueFrom(this.authClient.register(command));
-      this.notify.success('Staff account created successfully');
+      this.notify.success('تم إنشاء حساب العضو بنجاح');
       this.closeModal();
       await this.loadStaff();
     } catch (err: any) {
@@ -148,11 +157,11 @@ export class SuperAdminComponent implements OnInit {
   }
 
   async deactivateStaff(email: string) {
-    if (!confirm(`Are you sure you want to deactivate ${email}?`)) return;
+    if (!confirm(`هل أنت متأكد من إيقاف حساب ${email}؟`)) return;
     this.isLoading.set(true);
     try {
       await firstValueFrom(this.usersApi.deactivate(email));
-      this.notify.success(`Staff account ${email} deactivated successfully`);
+      this.notify.success(`تم إيقاف الحساب ${email} بنجاح`);
       await this.loadStaff();
     } catch (err: any) {
       this.apiErrorHandler.handle(err);

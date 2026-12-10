@@ -20,8 +20,8 @@ export class MyQueueComponent implements OnInit {
   private readonly appointmentsClient = inject(AppointmentsClient);
   private readonly visitsClient = inject(ClinicalVisitsClient);
   private readonly apiErrorHandler = inject(ApiErrorHandlerService);
-  private readonly auth = inject(AuthService);
-  private readonly signalr = inject(SignalRService);
+  readonly auth = inject(AuthService);
+  readonly signalr = inject(SignalRService);
   private readonly router = inject(Router);
 
   readonly loading = signal(true);
@@ -30,6 +30,26 @@ export class MyQueueComponent implements OnInit {
   readonly appointments = signal<AppointmentListItemDto[]>([]);
 
   readonly waitingCount = computed(() => this.appointments().length);
+
+  readonly checkedInCount = computed(() =>
+    this.appointments().filter(a => String(a.status) === '3' || String(a.status) === 'CheckedIn').length
+  );
+
+  readonly inProgressCount = computed(() =>
+    this.appointments().filter(a => String(a.status) === '4' || String(a.status) === 'InProgress' || String(a.status) === 'InSession').length
+  );
+
+  readonly completedCount = computed(() =>
+    this.appointments().filter(a => String(a.status) === '5' || String(a.status) === 'Completed').length
+  );
+
+  readonly inProgressAppt = computed(() =>
+    this.appointments().find(a => String(a.status) === '4' || String(a.status) === 'InProgress' || String(a.status) === 'InSession') ?? null
+  );
+
+  readonly nextPatient = computed(() =>
+    this.appointments().find(a => this.isStartable(a.status)) ?? null
+  );
 
   constructor() {
     // Automatically reload queue when real-time appointments or slot events occur
@@ -43,7 +63,7 @@ export class MyQueueComponent implements OnInit {
   }
 
   todayLabel(): string {
-    return new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+    return new Date().toLocaleDateString('ar-EG', { weekday: 'long', month: 'long', day: 'numeric' });
   }
 
   async ngOnInit() {
@@ -58,7 +78,7 @@ export class MyQueueComponent implements OnInit {
       const doctorId = this.auth.currentUser()?.doctorId;
       if (!doctorId) {
         this.queueWarning.set(
-          'Doctor profile not linked to your account. Contact your administrator.'
+          'حسابك غير مرتبط بملف طبيب حالياً. يرجى التواصل مع مدير العيادة لربط الحساب.'
         );
         this.appointments.set([]);
         return;
@@ -68,7 +88,7 @@ export class MyQueueComponent implements OnInit {
       this.appointments.set(list ?? []);
     } catch (err) {
       this.apiErrorHandler.handle(err);
-      this.error.set('Failed to load queue');
+      this.error.set('تعذر تحميل قائمة انتظار اليوم. يرجى المحاولة مرة أخرى.');
     } finally {
       this.loading.set(false);
     }
@@ -78,8 +98,7 @@ export class MyQueueComponent implements OnInit {
     if (!appt.id) return;
     try {
       // Lifecycle: CheckedIn(3) → PUT /start → InProgress(4) + the backend
-      // creates the clinical visit. Previously this only tried to OPEN an
-      // existing visit, so it died with a 404 on every first "Start visit".
+      // creates the clinical visit.
       if (String(appt.status) === '3' || String(appt.status) === 'CheckedIn') {
         try {
           await firstValueFrom(this.appointmentsClient.start(appt.id));
@@ -106,32 +125,43 @@ export class MyQueueComponent implements OnInit {
 
   /** InProgress(4) — visit already running, "Continue" instead of "Start". */
   isContinuing(status: any): boolean {
-    return String(status) === '4' || String(status) === 'InProgress';
+    return String(status) === '4' || String(status) === 'InProgress' || String(status) === 'InSession';
+  }
+
+  getTypeLabel(type: any): string {
+    const t = String(type ?? '');
+    const map: Record<string, string> = {
+      '1': 'كشف جديد', 'FirstVisit': 'كشف جديد', 'Initial': 'كشف جديد',
+      '2': 'متابعة / استشارة', 'FollowUp': 'متابعة / استشارة',
+      '3': 'طوارئ', 'Emergency': 'طوارئ',
+      '4': 'استشارة فيديو', 'Telehealth': 'استشارة فيديو',
+      'WalkIn': 'حضور مباشر',
+    };
+    return map[t] ?? (t || 'كشف طبي');
   }
 
   getStatusLabel(status: any): string {
     // Backend enum: Scheduled=1, Confirmed=2, CheckedIn=3, InProgress=4,
-    // Completed=5, Cancelled=6, NoShow=7, Rescheduled=8. The list endpoint
-    // sends strings ("Scheduled"/"CheckedIn") — accept both shapes.
+    // Completed=5, Cancelled=6, NoShow=7, Rescheduled=8.
     const s = String(status);
     const map: Record<string, string> = {
-      '1': 'Scheduled', 'Scheduled': 'Scheduled',
-      '2': 'Confirmed', 'Confirmed': 'Confirmed',
-      '3': 'Checked In', 'CheckedIn': 'Checked In',
-      '4': 'In Session', 'InProgress': 'In Session',
-      '5': 'Completed', 'Completed': 'Completed',
-      '6': 'Cancelled', 'Cancelled': 'Cancelled',
-      '7': 'No Show', 'NoShow': 'No Show',
-      '8': 'Rescheduled', 'Rescheduled': 'Rescheduled',
+      '1': 'مجدول', 'Scheduled': 'مجدول',
+      '2': 'مؤكد', 'Confirmed': 'مؤكد',
+      '3': 'حاضر في الانتظار', 'CheckedIn': 'حاضر في الانتظار',
+      '4': 'في غرفة الكشف الآن', 'InProgress': 'في غرفة الكشف الآن', 'InSession': 'في غرفة الكشف الآن',
+      '5': 'مكتمل', 'Completed': 'مكتمل',
+      '6': 'ملغي', 'Cancelled': 'ملغي',
+      '7': 'لم يحضر', 'NoShow': 'لم يحضر',
+      '8': 'أُعيد جدولته', 'Rescheduled': 'أُعيد جدولته',
     };
-    return map[s] ?? s ?? 'Scheduled';
+    return map[s] ?? s ?? 'مجدول';
   }
 
   getStatusBadgeClass(status: any): string {
     const s = String(status);
     if (s === '2' || s === 'Confirmed') return 'badge-info';
     if (s === '3' || s === 'CheckedIn') return 'badge-warning';
-    if (s === '4' || s === 'InProgress') return 'badge-info animate-pulse';
+    if (s === '4' || s === 'InProgress' || s === 'InSession') return 'badge-info animate-pulse';
     if (s === '5' || s === 'Completed') return 'badge-success';
     if (s === '6' || s === 'Cancelled' || s === '7' || s === 'NoShow') return 'badge-danger';
     return 'badge-info';

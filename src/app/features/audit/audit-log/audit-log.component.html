@@ -1,17 +1,25 @@
-<div class="page-bg p-6 min-h-screen space-y-5">
+<div class="page-bg p-6 min-h-screen space-y-5 font-cairo" dir="rtl">
 
   <div class="page-header">
     <div>
-      <h1 class="page-title">Audit Logs</h1>
-      <p class="page-subtitle">{{ total() }} events recorded</p>
+      <h1 class="page-title">سجلات المراجعة</h1>
+      <p class="page-subtitle">{{ total() }} حدث مسجل</p>
     </div>
   </div>
 
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap gap-3 items-center">
     <input type="date" [(ngModel)]="fromDate" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs"
-      placeholder="Filter by action..." />
+      title="من تاريخ" aria-label="من تاريخ" />
+    <input type="date" [(ngModel)]="toDate" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs"
+      title="إلى تاريخ" aria-label="إلى تاريخ" />
     <input type="text" [(ngModel)]="entityFilter" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs"
-      placeholder="Filter by entity..." />
+      placeholder="تصفية حسب الكيان..." aria-label="تصفية حسب الكيان" />
+    @if (fromDate || toDate || entityFilter) {
+    <button type="button" class="btn-ghost !text-xs !py-2 !px-3" (click)="clearFilters()">
+      <lucide-icon name="x" [size]="14" class="inline" />
+      مسح الفلاتر
+    </button>
+    }
   </div>
 
   @if (isLoading()) {
@@ -22,40 +30,49 @@
   </div>
   } @else if (logs().length === 0) {
   <div class="empty-state mq-card py-20">
-    <h3 class="empty-title">No audit logs found</h3>
-    <p class="empty-desc">Try adjusting your date filters</p>
+    <h3 class="empty-title">لا توجد سجلات مراجعة</h3>
+    <p class="empty-desc">جرّب تعديل فلاتر التاريخ</p>
   </div>
   } @else {
   <div class="mq-table-wrapper">
     <table class="mq-table">
       <thead>
         <tr>
-          <th class="mq-th">Time</th>
-          <th class="mq-th">User</th>
-          <th class="mq-th">Role</th>
-          <th class="mq-th">Action</th>
-          <th class="mq-th">Status</th>
+          <th class="mq-th">الوقت</th>
+          <th class="mq-th">المستخدم</th>
+          <th class="mq-th">منتحِل الشخصية</th>
+          <th class="mq-th">الدور</th>
+          <th class="mq-th">الإجراء</th>
+          <th class="mq-th">الكيان</th>
+          <th class="mq-th">الحالة</th>
         </tr>
       </thead>
       <tbody>
         @for (log of logs(); track log.id) {
         <tr class="mq-tr">
-          <td class="mq-td text-xs text-mq-s400">
-            {{ log.timestamp | date:'MMM d, y HH:mm' }}
+          <td class="mq-td text-xs text-mq-s400" dir="ltr">
+            {{ log.timestamp | date:'d MMM y HH:mm' }}
           </td>
-          <td class="mq-td text-sm">{{ log.userEmail }}</td>
+          <td class="mq-td text-sm" dir="ltr">{{ log.userEmail }}</td>
+          <td class="mq-td text-xs text-amber-400">
+            @if (log.impersonatorEmail) {
+            <span class="badge badge-warning text-[10px]" [title]="'جلسة دعم بواسطة ' + log.impersonatorEmail">
+              {{ log.impersonatorEmail }}
+            </span>
+            }
+          </td>
           <td class="mq-td text-sm">
             @if (log.userRole) {
             <span class="badge badge-neutral text-xs">{{ log.userRole }}</span>
             } @else {
-            <span class="text-xs text-mq-s400">System</span>
+            <span class="text-xs text-mq-s400">النظام</span>
             }
           </td>
-          <td class="mq-td text-sm font-mono text-mq-teal-400">{{ log.action }}</td>
+          <td class="mq-td text-sm font-mono text-mq-teal-400" dir="ltr">{{ log.action }}</td>
           <td class="mq-td text-sm">{{ log.entityName }}</td>
           <td class="mq-td">
             <span [class]="log.isSuccess ? 'badge badge-success' : 'badge badge-neutral'">
-              {{ log.isSuccess ? 'OK' : 'Failed' }}
+              {{ log.isSuccess ? 'ناجح' : 'فشل' }}
             </span>
             @if (log.errorMessage) {
             <div class="text-[10px] text-rose-400 mt-1 max-w-[200px] truncate" [title]="log.errorMessage">

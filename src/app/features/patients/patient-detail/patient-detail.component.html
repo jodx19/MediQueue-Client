@@ -7,15 +7,15 @@
 }
 
 @else if (patient()) {
-  <div class="flex gap-6 min-h-full">
+  <div class="flex gap-6 min-h-full font-cairo" dir="rtl">
 
-    <!-- ══ LEFT SIDEBAR ══ -->
+    <!-- ══ الشريط الجانبي الأيمن ══ -->
     <div class="w-64 flex-shrink-0 space-y-4">
 
-      <!-- Avatar + Name -->
+      <!-- الصورة الرمزية + الاسم -->
       <div class="mq-card p-5 text-center">
         <div class="mq-avatar-xl mx-auto mb-4 text-2xl shadow-teal-glow">
-          {{ (patient()!.fullName ?? 'P')[0].toUpperCase() }}
+          {{ (patient()!.fullName ?? 'م')[0].toUpperCase() }}
         </div>
         <h2 class="text-mq-text font-bold text-base leading-tight">
           {{ patient()!.fullName }}
@@ -31,107 +31,107 @@
         </div>
       </div>
 
-      <!-- Info card -->
+      <!-- بطاقة المعلومات -->
       <div class="mq-card p-5 space-y-3">
-        <h3 class="mq-label">Details</h3>
+        <h3 class="mq-label">البيانات الأساسية</h3>
         @if (patient()!.dateOfBirth) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">Age</p>
-            <p class="text-mq-text text-sm font-medium mt-0.5">{{ getAge(patient()!.dateOfBirth) }} years</p>
+            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">العمر</p>
+            <p class="text-mq-text text-sm font-medium mt-0.5">{{ getAge(patient()!.dateOfBirth) }} سنة</p>
           </div>
         }
         @if (patient()!.phone) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">Phone</p>
-            <p class="text-mq-text text-sm mt-0.5">{{ patient()!.phone }}</p>
+            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">الهاتف</p>
+            <p class="text-mq-text text-sm mt-0.5" dir="ltr">{{ patient()!.phone }}</p>
           </div>
         }
         @if (patient()!.email) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">Email</p>
-            <p class="text-mq-text text-sm truncate mt-0.5">{{ patient()!.email }}</p>
+            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">البريد الإلكتروني</p>
+            <p class="text-mq-text text-sm truncate mt-0.5" dir="ltr">{{ patient()!.email }}</p>
           </div>
         }
         @if (patient()!.nationalId) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">National ID</p>
+            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">الرقم القومي</p>
             <p class="text-mq-text text-sm font-mono mt-0.5">{{ patient()!.nationalId }}</p>
           </div>
         }
         @if (patient()!.street) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">Address</p>
+            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">العنوان</p>
             <p class="text-mq-text text-sm mt-0.5">
-              {{ patient()!.street }}{{ patient()!.city ? ', ' + patient()!.city : '' }}
+              {{ patient()!.street }}{{ patient()!.city ? '، ' + patient()!.city : '' }}
             </p>
           </div>
         }
       </div>
 
-      <!-- Actions -->
+      <!-- الإجراءات -->
       <div class="mq-card p-5 space-y-2.5">
         <button (click)="router.navigate(['/appointments/book'], {queryParams:{patientId:patient()!.id}})"
                 class="btn-primary w-full">
           <lucide-icon name="calendar-plus" [size]="15"/>
-          Book Appointment
+          حجز موعد
         </button>
         <button (click)="startEdit()"
                 *hasRole="['Admin', 'Receptionist']"
                 [disabled]="isEditing()"
                 class="btn-secondary w-full disabled:opacity-50">
           <lucide-icon name="pencil" [size]="15"/>
-          Edit Contact Info
+          تعديل بيانات التواصل
         </button>
         <button (click)="router.navigate(['/patients'])"
                 class="btn-secondary w-full">
-          <lucide-icon name="arrow-left" [size]="15"/>
-          Back to Patients
+          <lucide-icon name="arrow-right" [size]="15"/>
+          العودة للمرضى
         </button>
       </div>
     </div>
 
-    <!-- ══ MAIN CONTENT ══ -->
+    <!-- ══ المحتوى الرئيسي ══ -->
     <div class="flex-1 min-w-0">
 
-      <!-- Tab bar -->
+      <!-- شريط التبويبات -->
       <div class="mq-tabs">
         @for (tab of [
-          {id:'overview',      label:'Overview',       icon:'user'},
-          {id:'medical',       label:'Medical',        icon:'heart-pulse'},
-          {id:'visits',        label:'Medical Visits', icon:'clipboard'},
-          {id:'appointments',  label:'Appointments',   icon:'calendar'},
-          {id:'files',         label:'Medical Files',  icon:'file'}
+          {id:'overview',      label:'نظرة عامة',       icon:'user'},
+          {id:'medical',       label:'السجل الطبي',     icon:'heart-pulse'},
+          {id:'visits',        label:'زيارات العيادة',   icon:'clipboard'},
+          {id:'appointments',  label:'المواعيد',         icon:'calendar'},
+          {id:'files',         label:'الملفات الطبية',  icon:'file'}
         ]; track tab.id) {
           <button (click)="setTab(tab.id)"
                   [class]="'mq-tab' + (activeTab() === tab.id ? ' active' : '')">
-            <lucide-icon [name]="tab.icon" [size]="13" class="mr-1.5"/>
+            <lucide-icon [name]="tab.icon" [size]="13" class="ml-1.5"/>
             {{ tab.label }}
           </button>
         }
       </div>
 
-      <!-- OVERVIEW TAB -->
+      <!-- تبويب: نظرة عامة -->
       @if (activeTab() === 'overview') {
         <div class="grid grid-cols-2 gap-4">
           <div class="mq-card p-5">
             <h3 class="text-sm font-semibold text-mq-text mb-4 pb-3 border-b border-mq-700">
-              Personal Info
+              البيانات الشخصية
             </h3>
             <div class="space-y-3">
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Full Name</span>
+                <span class="text-mq-s400">الاسم الكامل</span>
                 <span class="text-mq-text font-medium">{{ patient()!.fullName }}</span>
               </div>
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Date of Birth</span>
-                <span class="text-mq-s300">{{ patient()!.dateOfBirth | date:'MMMM d, y' }}</span>
+                <span class="text-mq-s400">تاريخ الميلاد</span>
+                <span class="text-mq-s300">{{ patient()!.dateOfBirth | date:'d MMMM y' }}</span>
               </div>
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Gender</span>
+                <span class="text-mq-s400">الجنس</span>
                 <span class="text-mq-s300">{{ genderName(patient()!.gender) }}</span>
               </div>
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Blood Type</span>
+                <span class="text-mq-s400">فصيلة الدم</span>
                 <span class="text-mq-danger font-semibold">{{ bloodTypeName(patient()!.bloodType) }}</span>
               </div>
             </div>
@@ -140,70 +140,68 @@
           <div class="mq-card p-5">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
               <h3 class="text-sm font-semibold text-mq-text">
-                Contact & Insurance
+                التواصل والتأمين
               </h3>
               @if (!isEditing()) {
                 <button (click)="startEdit()"
                         *hasRole="['Admin', 'Receptionist']"
                         class="text-xs text-mq-teal hover:underline flex items-center gap-1">
                   <lucide-icon name="pencil" [size]="12"/>
-                  Edit
+                  تعديل
                 </button>
               }
             </div>
 
             @if (!isEditing()) {
-              <!-- Display mode -->
+              <!-- وضع العرض -->
               <div class="space-y-3">
                 <div class="flex justify-between text-sm">
-                  <span class="text-mq-s400">Phone</span>
-                  <span class="text-mq-s300">{{ patient()!.phone || '—' }}</span>
+                  <span class="text-mq-s400">الهاتف</span>
+                  <span class="text-mq-s300" dir="ltr">{{ patient()!.phone || '—' }}</span>
                 </div>
                 <div class="flex justify-between text-sm">
-                  <span class="text-mq-s400">Email</span>
-                  <span class="text-mq-s300 truncate ml-3">{{ patient()!.email || '—' }}</span>
+                  <span class="text-mq-s400">البريد الإلكتروني</span>
+                  <span class="text-mq-s300 truncate mr-3" dir="ltr">{{ patient()!.email || '—' }}</span>
                 </div>
                 <div class="flex justify-between text-sm">
-                  <span class="text-mq-s400">Status</span>
+                  <span class="text-mq-s400">الحالة</span>
                   <span [class]="patient()!.isActive ? 'badge badge-success' : 'badge badge-neutral'">
-                    {{ patient()!.isActive ? 'Active' : 'Inactive' }}
+                    {{ patient()!.isActive ? 'نشط' : 'غير نشط' }}
                   </span>
                 </div>
               </div>
             } @else {
-              <!-- Edit mode: only phone / email / alternativePhone are backed
-                   by UpdatePatientCommand. Identity fields stay read-only. -->
+              <!-- وضع التعديل -->
               <div class="space-y-4">
                 <div>
-                  <p class="mq-label">Phone</p>
+                  <p class="mq-label">الهاتف</p>
                   <input type="tel" [(ngModel)]="editForm.phone"
-                         class="mq-input"/>
+                         class="mq-input" dir="ltr"/>
                 </div>
                 <div>
-                  <p class="mq-label">Email</p>
+                  <p class="mq-label">البريد الإلكتروني</p>
                   <input type="email" [(ngModel)]="editForm.email"
-                         class="mq-input"/>
+                         class="mq-input" dir="ltr"/>
                 </div>
                 <div>
-                  <p class="mq-label">Alternative Phone</p>
+                  <p class="mq-label">هاتف بديل</p>
                   <input type="tel" [(ngModel)]="editForm.alternativePhone"
-                         class="mq-input"/>
+                         class="mq-input" dir="ltr"/>
                 </div>
                 <p class="text-mq-s500 text-[11px]">
-                  Identity fields (name, DOB, national ID) aren't editable here —
-                  the API doesn't expose an update path for them yet.
+                  بيانات الهوية (الاسم، تاريخ الميلاد، الرقم القومي) غير قابلة للتعديل هنا.
                 </p>
                 <div class="flex gap-3">
                   <button (click)="cancelEdit()"
                           [disabled]="isSubmitting()"
-                          class="btn-secondary flex-1">Cancel</button>
+                          class="btn-secondary flex-1">إلغاء</button>
                   <button (click)="saveEdit()"
                           [disabled]="isSubmitting()"
                           class="btn-primary flex-1 flex items-center justify-center gap-2">
                     @if (isSubmitting()) {
                       <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
                     }
-                    Save Changes
+                    حفظ التغييرات
                   </button>
                 </div>
               </div>
@@ -212,15 +210,15 @@
 
           <div class="mq-card p-5">
             <h3 class="text-sm font-semibold text-mq-text mb-4 pb-3 border-b border-mq-700">
-              Clinical Summary
+              الملخص السريري
             </h3>
             <div class="space-y-3">
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Total Visits</span>
+                <span class="text-mq-s400">إجمالي الزيارات</span>
                 <span class="text-mq-text font-semibold">{{ visits().length }}</span>
               </div>
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Total Appointments</span>
+                <span class="text-mq-s400">إجمالي المواعيد</span>
                 <span class="text-mq-text font-semibold">{{ appointments().length }}</span>
               </div>
             </div>
@@ -228,51 +226,51 @@
         </div>
       }
 
-      <!-- VISITS TAB -->
+      <!-- تبويب: زيارات العيادة -->
       @if (activeTab() === 'visits') {
         @if (visits().length === 0) {
           <div class="empty-state mq-card py-16">
             <div class="empty-icon">
               <lucide-icon name="clipboard" class="text-mq-s400" [size]="26"/>
             </div>
-            <h3 class="empty-title">No visits recorded</h3>
-            <p class="empty-desc">Medical visits will appear here</p>
+            <h3 class="empty-title">لا توجد زيارات مسجلة</h3>
+            <p class="empty-desc">ستظهر الزيارات الطبية هنا</p>
           </div>
         } @else {
           <div class="timeline">
             @for (v of visits(); track v.id) {
               <div class="timeline-item">
                 <div class="timeline-dot"></div>
-                <!-- Visit card -->
+                <!-- بطاقة الزيارة -->
                 <div class="mq-card p-4 cursor-pointer hover:border-mq-teal/30 transition-colors"
                      (click)="toggleVisit(v.id!)">
                   <div class="flex items-center justify-between">
                     <div>
-                      <p class="text-mq-text font-semibold text-sm">Clinical Visit</p>
+                      <p class="text-mq-text font-semibold text-sm">زيارة طبية</p>
                       <p class="text-mq-s400 text-xs mt-0.5">
-                        {{ v.visitDate | date:'MMM d, y · h:mm a' }}
+                        {{ v.visitDate | date:'d MMM y · h:mm a' }}
                       </p>
                     </div>
                     <div class="flex items-center gap-3">
                       <span [class]="visitStatusClass(v.isFinalized ? 'Completed' : 'InProgress')">
-                        {{ v.isFinalized ? 'Completed' : 'In Progress' }}
+                        {{ v.isFinalized ? 'مكتملة' : 'قيد التنفيذ' }}
                       </span>
                       <lucide-icon [name]="expandedVisit() === v.id ? 'chevron-up' : 'chevron-down'"
                                    [size]="14" class="text-mq-s400"/>
                     </div>
                   </div>
-                  <!-- Expandable SOAP -->
+                  <!-- تفاصيل SOAP قابلة للتوسيع -->
                   @if (expandedVisit() === v.id) {
                     <div class="mt-4 pt-4 border-t border-mq-700 grid grid-cols-2 gap-4">
                       @if (v.assessmentNote) {
                         <div>
-                          <p class="mq-label !mb-1">Assessment</p>
+                          <p class="mq-label !mb-1">التقييم</p>
                           <p class="text-mq-s300 text-sm">{{ v.assessmentNote }}</p>
                         </div>
                       }
                       @if (v.planNote) {
                         <div>
-                          <p class="mq-label !mb-1">Plan</p>
+                          <p class="mq-label !mb-1">خطة العلاج</p>
                           <p class="text-mq-s300 text-sm">{{ v.planNote }}</p>
                         </div>
                       }
@@ -285,14 +283,14 @@
         }
       }
 
-      <!-- APPOINTMENTS TAB -->
+      <!-- تبويب: المواعيد -->
       @if (activeTab() === 'appointments') {
         @if (appointments().length === 0) {
           <div class="empty-state mq-card py-16">
             <div class="empty-icon">
               <lucide-icon name="calendar" class="text-mq-s400" [size]="26"/>
             </div>
-            <h3 class="empty-title">No appointments found</h3>
+            <h3 class="empty-title">لا توجد مواعيد</h3>
           </div>
         } @else {
           <div class="space-y-3">
@@ -307,7 +305,7 @@
                 <div class="flex-1 min-w-0">
                   <p class="text-mq-text font-semibold text-sm">{{ a.doctorName }}</p>
                   <p class="text-mq-s400 text-xs mt-0.5">
-                    {{ a.scheduledAt | date:'EEE, MMM d, y' }}
+                    {{ a.scheduledAt | date:'EEE، d MMM y' }}
                   </p>
                 </div>
                 <span [class]="apptStatusClass(a.status?.toString())">{{ a.status }}</span>
@@ -317,13 +315,13 @@
         }
       }
 
-      <!-- MEDICAL FILES TAB -->
+      <!-- تبويب: الملفات الطبية -->
       @if (activeTab() === 'files') {
         <div class="space-y-6">
           <div class="mq-card p-5">
             <h3 class="text-sm font-semibold text-mq-text mb-4 pb-3 border-b border-mq-700 flex items-center gap-2">
               <lucide-icon name="upload" [size]="16" class="text-mq-teal"/>
-              Upload New Files
+              رفع ملفات جديدة
             </h3>
             <app-file-upload
               [patientId]="patientId"
@@ -336,12 +334,12 @@
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
               <h3 class="text-sm font-semibold text-mq-text flex items-center gap-2">
                 <lucide-icon name="file" [size]="16" class="text-mq-teal"/>
-                All Attachments ({{ attachments().length }})
+                جميع المرفقات ({{ attachments().length }})
               </h3>
               <button (click)="loadAttachments()"
                       class="text-xs text-mq-teal hover:underline flex items-center gap-1">
                 <lucide-icon name="refresh-cw" [size]="12"/>
-                Refresh
+                تحديث
               </button>
             </div>
             <app-attachments-list
@@ -352,27 +350,27 @@
         </div>
       }
 
-      <!-- MEDICAL TAB (allergies + chronic conditions) -->
+      <!-- تبويب: السجل الطبي (الحساسية + الأمراض المزمنة) -->
       @if (activeTab() === 'medical') {
         <div class="space-y-6">
 
-          <!-- ALLERGIES -->
+          <!-- الحساسية -->
           <div class="mq-card p-5">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
               <h3 class="text-sm font-semibold text-mq-text flex items-center gap-2">
                 <lucide-icon name="circle-alert" [size]="16" class="text-rose-400"/>
-                Allergies
+                الحساسية
               </h3>
               <button (click)="showAddAllergy.set(true)"
                       *hasRole="['Admin', 'Doctor', 'Receptionist']"
                       class="btn-ghost !py-1 !px-3 !text-xs flex items-center gap-1">
                 <lucide-icon name="plus" [size]="12"/>
-                Add
+                إضافة
               </button>
             </div>
 
             @if ((patient()?.allergies ?? []).length === 0) {
-              <p class="text-mq-s400 text-xs italic py-3">No allergies recorded</p>
+              <p class="text-mq-s400 text-xs italic py-3">لا توجد حساسية مسجلة</p>
             } @else {
               <div class="flex flex-wrap gap-2">
                 @for (a of patient()?.allergies ?? []; track a.id) {
@@ -388,8 +386,8 @@
                     }
                     <button (click)="removeAllergy(a.id!)"
                             *hasRole="['Admin', 'Doctor', 'Receptionist']"
-                            class="ml-0.5 hover:text-white transition-colors"
-                            aria-label="Remove allergy">
+                            class="mr-0.5 hover:text-white transition-colors"
+                            aria-label="حذف الحساسية">
                       <lucide-icon name="x" [size]="11"/>
                     </button>
                   </div>
@@ -398,23 +396,23 @@
             }
           </div>
 
-          <!-- CHRONIC CONDITIONS -->
+          <!-- الأمراض المزمنة -->
           <div class="mq-card p-5">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
               <h3 class="text-sm font-semibold text-mq-text flex items-center gap-2">
                 <lucide-icon name="heart-pulse" [size]="16" class="text-amber-400"/>
-                Chronic Conditions
+                الأمراض المزمنة
               </h3>
               <button (click)="showAddCondition.set(true)"
                       *hasRole="['Admin', 'Doctor', 'Receptionist']"
                       class="btn-ghost !py-1 !px-3 !text-xs flex items-center gap-1">
                 <lucide-icon name="plus" [size]="12"/>
-                Add
+                إضافة
               </button>
             </div>
 
             @if ((patient()?.chronicConditions ?? []).length === 0) {
-              <p class="text-mq-s400 text-xs italic py-3">No chronic conditions recorded</p>
+              <p class="text-mq-s400 text-xs italic py-3">لا توجد أمراض مزمنة مسجلة</p>
             } @else {
               <div class="space-y-2">
                 @for (c of patient()?.chronicConditions ?? []; track c.id) {
@@ -430,7 +428,7 @@
                         }
                         @if (c.diagnosedAt) {
                           <span class="text-mq-s500 text-[11px]">
-                            · Diagnosed {{ c.diagnosedAt | date:'MMM d, y' }}
+                            · تشخيص {{ c.diagnosedAt | date:'d MMM y' }}
                           </span>
                         }
                       </div>
@@ -443,7 +441,7 @@
               </div>
             }
             <p class="text-mq-s500 text-[11px] mt-3 italic">
-              Chronic-condition removal is not yet supported by the API and is intentionally omitted.
+              حذف الأمراض المزمنة غير مدعوم من الـ API حالياً وتم حذفه عمداً.
             </p>
           </div>
         </div>
@@ -453,13 +451,14 @@
   </div>
 }
 
-<!-- ══════ ADD ALLERGY MODAL ══════ -->
+<!-- ══════ مودال إضافة حساسية ══════ -->
 @if (showAddAllergy()) {
   <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
        style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
        (click)="showAddAllergy.set(false)">
-    <div class="mq-card w-full max-w-md p-6 rounded-2xl"
+    <div class="mq-card w-full max-w-md p-6 rounded-2xl font-cairo"
          style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+         dir="rtl"
          (click)="$event.stopPropagation()">
 
       <div class="flex items-center justify-between mb-6">
@@ -467,7 +466,7 @@
           <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
             <lucide-icon name="circle-alert" [size]="18"/>
           </div>
-          <h3 class="text-lg font-bold text-mq-text">Add Allergy</h3>
+          <h3 class="text-lg font-bold text-mq-text">إضافة حساسية</h3>
         </div>
         <button (click)="showAddAllergy.set(false)"
                 class="text-mq-s400 hover:text-mq-text transition-colors">
@@ -477,14 +476,14 @@
 
       <div class="space-y-4">
         <div>
-          <p class="mq-label">Allergen *</p>
+          <p class="mq-label">المادة المسببة للحساسية *</p>
           <input type="text"
                  [(ngModel)]="newAllergy.allergen"
                  class="mq-input"
-                 placeholder="e.g., Penicillin, Peanuts, Latex..."/>
+                 placeholder="مثال: البنسيلين، الفول السوداني، اللاتكس..."/>
         </div>
         <div>
-          <p class="mq-label">Severity</p>
+          <p class="mq-label">شدة التفاعل</p>
           <select [(ngModel)]="newAllergy.severity" class="mq-input">
             @for (s of severityLabels; track s.value) {
               <option [value]="s.value">{{ s.label }}</option>
@@ -492,37 +491,38 @@
           </select>
         </div>
         <div>
-          <p class="mq-label">Reaction (optional)</p>
+          <p class="mq-label">نوع التفاعل (اختياري)</p>
           <input type="text"
                  [(ngModel)]="newAllergy.reaction"
                  class="mq-input"
-                 placeholder="e.g., Hives, Anaphylaxis..."/>
+                 placeholder="مثال: طفح جلدي، صدمة تأقية..."/>
         </div>
       </div>
 
       <div class="flex gap-3 mt-6">
         <button (click)="showAddAllergy.set(false)"
-                class="btn-secondary flex-1">Cancel</button>
+                class="btn-secondary flex-1">إلغاء</button>
         <button (click)="addAllergy()"
                 class="btn-primary flex-1 flex items-center justify-center gap-2"
                 [disabled]="isSubmitting() || !newAllergy.allergen.trim()">
           @if (isSubmitting()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
           }
-          Add Allergy
+          إضافة الحساسية
         </button>
       </div>
     </div>
   </div>
 }
 
-<!-- ══════ ADD CHRONIC CONDITION MODAL ══════ -->
+<!-- ══════ مودال إضافة مرض مزمن ══════ -->
 @if (showAddCondition()) {
   <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
        style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
        (click)="showAddCondition.set(false)">
-    <div class="mq-card w-full max-w-md p-6 rounded-2xl"
+    <div class="mq-card w-full max-w-md p-6 rounded-2xl font-cairo"
          style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+         dir="rtl"
          (click)="$event.stopPropagation()">
 
       <div class="flex items-center justify-between mb-6">
@@ -530,7 +530,7 @@
           <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
             <lucide-icon name="heart-pulse" [size]="18"/>
           </div>
-          <h3 class="text-lg font-bold text-mq-text">Add Chronic Condition</h3>
+          <h3 class="text-lg font-bold text-mq-text">إضافة مرض مزمن</h3>
         </div>
         <button (click)="showAddCondition.set(false)"
                 class="text-mq-s400 hover:text-mq-text transition-colors">
@@ -540,37 +540,37 @@
 
       <div class="space-y-4">
         <div>
-          <p class="mq-label">Condition Name *</p>
+          <p class="mq-label">اسم المرض *</p>
           <input type="text"
                  [(ngModel)]="newCondition.conditionName"
                  class="mq-input"
-                 placeholder="e.g., Type 2 Diabetes, Hypertension..."/>
+                 placeholder="مثال: السكري من النوع الثاني، ارتفاع ضغط الدم..."/>
         </div>
         <div>
-          <p class="mq-label">ICD-10 Code (optional)</p>
+          <p class="mq-label">كود ICD-10 (اختياري)</p>
           <input type="text"
                  [(ngModel)]="newCondition.icD10Code"
                  class="mq-input font-mono"
-                 placeholder="e.g., E11.9, I10..."/>
+                 placeholder="مثال: E11.9، I10..."/>
         </div>
         <div>
-          <p class="mq-label">Notes (optional)</p>
+          <p class="mq-label">ملاحظات (اختياري)</p>
           <textarea [(ngModel)]="newCondition.notes"
                     class="mq-input resize-none h-20"
-                    placeholder="Clinical notes..."></textarea>
+                    placeholder="ملاحظات سريرية..."></textarea>
         </div>
       </div>
 
       <div class="flex gap-3 mt-6">
         <button (click)="showAddCondition.set(false)"
-                class="btn-secondary flex-1">Cancel</button>
+                class="btn-secondary flex-1">إلغاء</button>
         <button (click)="addCondition()"
                 class="btn-primary flex-1 flex items-center justify-center gap-2"
                 [disabled]="isSubmitting() || !newCondition.conditionName.trim()">
           @if (isSubmitting()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
           }
-          Add Condition
+          إضافة المرض
         </button>
       </div>
     </div>
