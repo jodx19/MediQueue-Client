@@ -31,6 +31,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   revenue   = signal<RevenueReportDto | null>(null);
   isLoading = signal(true);
   loadError = signal<string | null>(null);
+  isExporting = signal(false);
 
   private revenueChart?: ChartInstance;
   private pendingChartBuild = false;
@@ -78,7 +79,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       const msg = err?.error?.detail
                ?? err?.error?.message
                ?? err?.message
-               ?? 'Failed to load reports';
+               ?? 'تعذر تحميل التقارير';
       this.loadError.set(msg);
       this.notify.error(msg);
     } finally {
@@ -104,7 +105,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         data: {
           labels,
           datasets: [{
-            label:           'Revenue (EGP)',
+            label:           'الإيرادات (ج.م)',
             data:            values,
             backgroundColor: 'rgba(13,148,136,0.6)',
             borderColor:     '#0D9488',
@@ -119,7 +120,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: (ctx: any) => `EGP ${Number(ctx.parsed.y ?? 0).toLocaleString()}`,
+                label: (ctx: any) => `${Number(ctx.parsed.y ?? 0).toLocaleString()} ج.م`,
               },
             },
           },
@@ -132,13 +133,13 @@ export class ReportsComponent implements OnInit, AfterViewInit {
               grid:  { color: 'rgba(255,255,255,0.04)' },
               ticks: {
                 color: '#94A3B8',
-                callback: (v: any) => `EGP ${(+v / 1000).toFixed(0)}k`,
+                callback: (v: any) => `${(+v / 1000).toFixed(0)}k ج.م`,
               },
             },
           },
         },
       } as any);
-    }).catch(() => this.notify.error('Failed to render chart'));
+    }).catch(() => this.notify.error('تعذر عرض الرسم البياني'));
   }
 
   // ── Export ─────────────────────────────────────────────────────────────
@@ -146,14 +147,20 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     if (!this.revenue()) return;
     const daily = this.revenue()?.dailyRevenue ?? [];
     if (daily.length === 0) {
-      this.notify.warning('No revenue data to export for this range');
+      this.notify.warning('لا توجد بيانات إيرادات لتصديرها في هذا النطاق');
       return;
     }
+    if (this.isExporting()) return;
+    this.isExporting.set(true);
 
     const rows = daily.map(d => ({
-      Date:    this.formatDate(d.date),
-      Revenue: `EGP ${Number(d.amount ?? 0).toLocaleString()}`,
+      'التاريخ':   this.formatDate(d.date),
+      'الإيرادات': `${Number(d.amount ?? 0).toLocaleString()} ج.م`,
     }));
+    const pdfRows = daily.map(d => [
+      this.formatDate(d.date),
+      `EGP ${Number(d.amount ?? 0).toLocaleString()}`,
+    ]);
 
     try {
       if (format === 'excel') {
@@ -161,14 +168,16 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       } else {
         await this.exporter.exportToPDF(
           ['Date', 'Revenue'],
-          rows.map(r => [r.Date, r.Revenue]),
+          pdfRows,
           'Revenue_Report',
           'Revenue Report',
         );
       }
-      this.notify.success('Export ready!');
+      this.notify.success('تم تجهيز ملف التصدير بنجاح!');
     } catch {
-      this.notify.error('Export failed');
+      this.notify.error('فشل تصدير التقرير');
+    } finally {
+      this.isExporting.set(false);
     }
   }
 

@@ -9,6 +9,7 @@ import {
   PatientsClient,
   Gender,
   BloodType,
+  MaritalStatus,
 } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
 import { MedicalValidators } from '../../../core/validators/medical.validators';
@@ -34,18 +35,19 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   mrn       = signal<string | null>(null);
 
   // Expose enums to template
-  readonly Gender    = Gender;
-  readonly BloodType = BloodType;
-  readonly today     = new Date().toISOString().split('T')[0];
+  readonly Gender         = Gender;
+  readonly BloodType      = BloodType;
+  readonly MaritalStatus  = MaritalStatus;
+  readonly today          = new Date().toISOString().split('T')[0];
 
   readonly genderOptions = [
-    { label: 'Male',   value: Gender._1 },
-    { label: 'Female', value: Gender._2 },
-    { label: 'Other',  value: Gender._3 },
+    { label: 'ذكر',  value: Gender._1 },
+    { label: 'أنثى', value: Gender._2 },
+    { label: 'أخرى', value: Gender._3 },
   ];
 
   readonly bloodTypeOptions = [
-    { label: 'Unknown', value: BloodType._0 },
+    { label: 'غير معروفة', value: BloodType._0 },
     { label: 'A+',  value: BloodType._1 }, { label: 'A-',  value: BloodType._2 },
     { label: 'B+',  value: BloodType._3 }, { label: 'B-',  value: BloodType._4 },
     { label: 'AB+', value: BloodType._5 }, { label: 'AB-', value: BloodType._6 },
@@ -53,9 +55,16 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   ];
 
   readonly pregnancyStatusOptions = [
-    { label: 'Not Pregnant', value: 'NotPregnant' },
-    { label: 'Pregnant',     value: 'Pregnant'    },
-    { label: 'Unknown',      value: 'Unknown'     },
+    { label: 'غير حامل',  value: 'NotPregnant' },
+    { label: 'حامل',      value: 'Pregnant'    },
+    { label: 'غير معروف', value: 'Unknown'     },
+  ];
+
+  readonly maritalStatusOptions = [
+    { label: 'أعزب / عزباء',   value: MaritalStatus._1 },
+    { label: 'متزوج / متزوجة',  value: MaritalStatus._2 },
+    { label: 'مطلق / مطلقة',    value: MaritalStatus._3 },
+    { label: 'أرمل / أرملة',    value: MaritalStatus._4 },
   ];
 
   // ── Reactive form ─────────────────────────────────────────────────────────
@@ -71,7 +80,10 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
     // Step 2 — Contact
     phone:            ['', [Validators.required, MedicalValidators.egyptianPhone()]],
     email:            ['', [Validators.email]],
-    address:          [''],
+    street:           ['', [Validators.required]],
+    city:             ['', [Validators.required]],
+    governorate:      ['', [Validators.required]],
+    maritalStatus:    [MaritalStatus._1 as MaritalStatus, [Validators.required]],
     pregnancyStatus:  [{ value: '', disabled: true }],   // enabled only for Female
   });
 
@@ -80,7 +92,7 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
 
   // ── Step validity (checked before allowing navigation) ────────────────────
   private readonly step1Names = ['firstName', 'lastName', 'dateOfBirth', 'nationalId', 'gender'] as const;
-  private readonly step2Names = ['phone', 'email'] as const;
+  private readonly step2Names = ['phone', 'email', 'street', 'city', 'governorate'] as const;
 
   get step1Valid(): boolean {
     return this.step1Names.every(n => !this.c[n].invalid);
@@ -92,6 +104,12 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
 
   isFemale(): boolean {
     return this.c.gender.value === Gender._2;
+  }
+
+  /** Human-readable gender label for the review step (control value is a number). */
+  genderLabel(): string {
+    const g = Number(this.c.gender.value);
+    return this.genderOptions.find(o => o.value === g)?.label ?? String(this.c.gender.value);
   }
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────
@@ -145,14 +163,20 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
     this.isLoading.set(true);
     try {
       const command = new RegisterPatientCommand({
-        firstName:   v.firstName!,
-        lastName:    v.lastName!,
-        dateOfBirth: new Date(v.dateOfBirth!),
-        gender:      v.gender!,
-        nationalId:  v.nationalId!,
-        phone:       v.phone!,
-        email:       v.email || undefined,
-        bloodType:   v.bloodType ?? BloodType._0,
+        firstName:     v.firstName!,
+        lastName:      v.lastName!,
+        dateOfBirth:   new Date(v.dateOfBirth!),
+        // [value] bindings on <option> elements yield strings — coerce back
+        // to the numeric enum values the API expects (otherwise 400).
+        gender:        Number(v.gender) as Gender,
+        nationalId:    v.nationalId!,
+        phone:         v.phone!,
+        email:         v.email || undefined,
+        bloodType:     (Number(v.bloodType) || BloodType._0) as BloodType,
+        street:        v.street!,
+        city:          v.city!,
+        governorate:   v.governorate!,
+        maritalStatus: Number(v.maritalStatus) as MaritalStatus,
       });
       const result = await firstValueFrom(this.patientsClient.patientsPOST(command));
       const mrnVal = (result as any)?.mrn
@@ -161,7 +185,7 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
       this.mrn.set(mrnVal);
       this.step.set(4);
     } catch (err: any) {
-      this.notifications.error(err?.error?.detail ?? 'Failed to register patient.');
+      this.notifications.error(err?.error?.detail ?? 'فشل تسجيل المريض.');
     } finally {
       this.isLoading.set(false);
     }
@@ -170,7 +194,7 @@ export class PatientRegisterComponent implements OnInit, OnDestroy {
   copyMrn(): void {
     if (this.mrn()) {
       navigator.clipboard.writeText(this.mrn()!);
-      this.notifications.success('MRN copied!');
+      this.notifications.success('تم نسخ رقم السجل الطبي!');
     }
   }
 

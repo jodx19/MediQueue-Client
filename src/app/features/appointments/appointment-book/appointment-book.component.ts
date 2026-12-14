@@ -19,117 +19,120 @@ import { pageEnter } from '../../../shared/animations/page-animations';
   imports: [CommonModule, ReactiveFormsModule, PageHeaderComponent, FormErrorComponent],
   animations: [pageEnter],
   template: `
-    <app-page-header title="Book Appointment" subtitle="Schedule a new patient visit">
-      <button class="btn-secondary" (click)="router.navigate(['/appointments'])">Cancel</button>
-    </app-page-header>
+    <div dir="rtl" class="font-cairo">
+      <app-page-header title="حجز موعد" subtitle="جدولة زيارة مريض جديدة">
+        <button class="btn-secondary" (click)="router.navigate(['/appointments'])">إلغاء</button>
+      </app-page-header>
 
-    <div class="form-card" @pageEnter>
-      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-        <div class="form-grid">
+      <div class="form-card" @pageEnter>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form-grid">
 
-          <!-- Patient -->
-          <div class="field-group">
-            <label class="field-label">Patient ID / MRN *</label>
-            <input formControlName="patientId" type="text" class="field-input"
-                   [class.error]="c.patientId.invalid && c.patientId.touched"
-                   placeholder="Enter patient ID…"/>
-            <app-form-error [control]="c.patientId"/>
-          </div>
+            <!-- Patient -->
+            <div class="field-group">
+              <label class="field-label">رقم المريض / MRN *</label>
+              <input formControlName="patientId" type="text" class="field-input"
+                     [class.error]="c.patientId.invalid && c.patientId.touched"
+                     placeholder="أدخل رقم المريض…"/>
+              <app-form-error [control]="c.patientId"/>
+            </div>
 
-          <!-- Doctor -->
-          <div class="field-group">
-            <label class="field-label">Doctor *</label>
-            <select formControlName="doctorId" class="field-input"
-                    [class.error]="c.doctorId.invalid && c.doctorId.touched">
-              <option value="">— Select Doctor —</option>
-              @for (doc of doctors(); track doc.id) {
-                <option [value]="doc.id">
-                  Dr. {{ doc.firstName }} {{ doc.lastName }} — {{ doc.specialization }}
-                </option>
-              }
-            </select>
-            <app-form-error [control]="c.doctorId"/>
-          </div>
+            <!-- Doctor -->
+            <div class="field-group">
+              <label class="field-label">الطبيب *</label>
+              <select formControlName="doctorId" class="field-input"
+                      [class.error]="c.doctorId.invalid && c.doctorId.touched">
+                <option value="">— اختر الطبيب —</option>
+                @for (doc of doctors(); track doc.id) {
+                  <option [value]="doc.id">
+                    د. {{ doc.fullName }} — {{ specialtyLabel(doc.specialty) }}
+                  </option>
+                }
+              </select>
+              <app-form-error [control]="c.doctorId"/>
+            </div>
 
-          <!-- Date -->
-          <div class="field-group">
-            <label class="field-label">Date *</label>
-            <input formControlName="date" type="date" class="field-input"
-                   [class.error]="c.date.invalid && c.date.touched"
-                   [min]="today"
-                   data-testid="date-input"/>
-            <app-form-error [control]="c.date"/>
-          </div>
+            <!-- Date -->
+            <div class="field-group">
+              <label class="field-label">التاريخ *</label>
+              <input formControlName="date" type="date" class="field-input"
+                     [class.error]="c.date.invalid && c.date.touched"
+                     [min]="today"
+                     data-testid="date-input"/>
+              <app-form-error [control]="c.date"/>
+            </div>
 
-          <!-- Type -->
-          <div class="field-group">
-            <label class="field-label">Appointment Type</label>
-            <select formControlName="type" class="field-input">
-              @for (t of typeOptions; track t) { <option [value]="t">{{ t }}</option> }
-            </select>
-          </div>
+            <!-- Type -->
+            <div class="field-group">
+              <label class="field-label">نوع الموعد</label>
+              <select formControlName="type" class="field-input">
+                @for (t of typeOptions; track t) { <option [value]="t">{{ typeLabel(t) }}</option> }
+              </select>
+            </div>
 
-          <!-- Priority -->
-          <div class="field-group">
-            <label class="field-label">Priority</label>
-            <select formControlName="priority" class="field-input">
-              @for (p of priorityOptions; track p) { <option [value]="p">{{ p }}</option> }
-            </select>
-          </div>
+            <!-- Priority -->
+            <div class="field-group">
+              <label class="field-label">الأولوية</label>
+              <select formControlName="priority" class="field-input">
+                @for (p of priorityOptions; track p) { <option [value]="p">{{ priorityLabel(p) }}</option> }
+              </select>
+            </div>
 
-          <!-- Available Slots — full width, shown once doctor + valid date are set -->
-          <div class="field-group field-group--full">
-            @if (isLoadingSlots()) {
-              <div style="display:flex;align-items:center;gap:8px;padding:8px 0">
-                <span class="spinner"></span>
-                <span class="field-label">Loading available slots…</span>
-              </div>
-            } @else if (c.doctorId.value && c.date.value && !c.date.invalid) {
-              <label class="field-label">
-                Available Slot *
-                <span class="text-muted" style="font-weight:400"> — {{ c.date.value | date:'EEEE, MMM d' }}</span>
-              </label>
-              @if (availableSlots().length === 0) {
-                <p class="text-muted" style="font-size:13px;margin-top:8px">
-                  No available slots for this date.
-                </p>
-              } @else {
-                <div class="slots-grid" data-testid="slots-grid">
-                  @for (slot of availableSlots(); track slot.startTime) {
-                    <button type="button"
-                            (click)="selectSlot(slot)"
-                            [class]="isSelectedSlot(slot) ? 'slot-btn slot-btn--active' : 'slot-btn'">
-                      {{ slot.startTime | date:'h:mm a' }}
-                    </button>
-                  }
+            <!-- Available Slots -->
+            <div class="field-group field-group--full">
+              @if (isLoadingSlots()) {
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 0">
+                  <span class="spinner"></span>
+                  <span class="field-label">جاري تحميل المواعيد المتاحة…</span>
                 </div>
+              } @else if (c.doctorId.value && c.date.value && !c.date.invalid) {
+                <label class="field-label">
+                  الميعاد المتاح *
+                  <span class="text-muted" style="font-weight:400"> — {{ c.date.value | date:'EEEE, MMM d' }}</span>
+                </label>
+                @if (availableSlots().length === 0) {
+                  <p class="text-muted" style="font-size:13px;margin-top:8px">
+                    لا توجد مواعيد متاحة لهذا اليوم.
+                  </p>
+                } @else {
+                  <div class="slots-grid" data-testid="slots-grid">
+                    @for (slot of availableSlots(); track slot.startTime) {
+                      <button type="button"
+                              (click)="selectSlot(slot)"
+                              [disabled]="slot.isBooked"
+                              [class]="isSelectedSlot(slot) ? 'slot-btn slot-btn--active' : 'slot-btn'">
+                        {{ slot.label }}
+                      </button>
+                    }
+                  </div>
+                }
+                <app-form-error [control]="c.timeSlot"/>
+              } @else {
+                <p class="text-muted" style="font-size:11px">
+                  اختر الطبيب وتاريخاً صالحاً لعرض المواعيد المتاحة.
+                </p>
               }
-              <app-form-error [control]="c.timeSlot"/>
-            } @else {
-              <p class="text-muted" style="font-size:11px">
-                Select a doctor and a valid future date to see available slots.
-              </p>
-            }
+            </div>
+
+            <!-- Reason -->
+            <div class="field-group field-group--full">
+              <label class="field-label">سبب الزيارة</label>
+              <textarea formControlName="reason" class="field-input field-textarea"
+                        placeholder="اذكر سبب هذا الموعد…" rows="3"></textarea>
+            </div>
+
           </div>
 
-          <!-- Reason -->
-          <div class="field-group field-group--full">
-            <label class="field-label">Reason for Visit</label>
-            <textarea formControlName="reason" class="field-input field-textarea"
-                      placeholder="Describe the reason for this appointment…" rows="3"></textarea>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary"
+                    (click)="router.navigate(['/appointments'])">إلغاء</button>
+            <button type="submit" id="btn-book" class="btn-primary" [disabled]="isLoading()">
+              @if (isLoading()) { <span class="spinner"></span> جاري الحجز… }
+              @else { حجز الموعد }
+            </button>
           </div>
-
-        </div>
-
-        <div class="form-actions">
-          <button type="button" class="btn-secondary"
-                  (click)="router.navigate(['/appointments'])">Cancel</button>
-          <button type="submit" id="btn-book" class="btn-primary" [disabled]="isLoading()">
-            @if (isLoading()) { <span class="spinner"></span> Booking… }
-            @else { Book Appointment }
-          </button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   `,
   styles: [`
@@ -213,6 +216,31 @@ export class AppointmentBookComponent implements OnInit, OnDestroy {
   readonly typeOptions   = ['Regular', 'FollowUp', 'Emergency', 'Consultation', 'CheckUp'];
   readonly priorityOptions = ['Normal', 'Urgent', 'Low'];
 
+  private readonly typeLabels: Record<string, string> = {
+    Regular: 'كشف عادي', FollowUp: 'متابعة', Emergency: 'طوارئ',
+    Consultation: 'استشارة', CheckUp: 'فحص شامل',
+  };
+  private readonly priorityLabels: Record<string, string> = {
+    Normal: 'عادي', Urgent: 'عاجل', Low: 'منخفض',
+  };
+
+  typeLabel(t: string): string { return this.typeLabels[t] ?? t; }
+  priorityLabel(p: string): string { return this.priorityLabels[p] ?? p; }
+
+  /** MedicalSpecialty enum (numeric from API) → Arabic label. */
+  readonly specialtyLabels: Record<number, string> = {
+    1: 'طب عام', 2: 'قلب وأوعية دموية', 3: 'عظام', 4: 'جلدية',
+    5: 'أطفال', 6: 'عيون', 7: 'أنف وأذن وحنجرة', 8: 'مخ وأعصاب',
+    9: 'جراحة عامة', 10: 'نساء وتوليد', 11: 'مسالك بولية', 12: 'طب نفسي',
+    13: 'غدد صماء', 14: 'جهاز هضمي', 15: 'صدر وجهاز تنفسي', 16: 'كلى',
+    17: 'أورام', 18: 'روماتيزم', 19: 'طب أسنان', 20: 'طب طوارئ',
+    21: 'باطنة',
+  };
+  specialtyLabel(value: number | string | undefined): string {
+    const n = Number(value);
+    return this.specialtyLabels[n] ?? 'طب عام';
+  }
+
   private readonly visitTypeMap: Record<string, VisitType> = {
     Regular: VisitType._1, FollowUp: VisitType._2, Emergency: VisitType._3,
     Consultation: VisitType._4, CheckUp: VisitType._5,
@@ -270,7 +298,24 @@ export class AppointmentBookComponent implements OnInit, OnDestroy {
       const avail = await firstValueFrom(
         this.doctorsClient.availability(doctorId, new Date(date))
       );
-      this.availableSlots.set(avail?.slots ?? []);
+      // API returns AvailableSlotDto { time: "HH:mm:ss", isBooked } (TimeOnly) —
+      // normalize to a Date the rest of the form can use. The trailing "Z" makes
+      // JS treat the wall-clock time as-is (no local→UTC shifting), so the API
+      // receives the exact clinic-time slot the user clicked (e.g. 09:20 stays 09:20).
+      // The label is formatted straight from the wall time string — the Angular
+      // date pipe would convert the UTC Date to the browser's timezone and shift it.
+      const slots = (avail?.slots ?? []).map((s: any) => {
+        const t = (s.time ?? '00:00:00').slice(0, 8);
+        const [h, m] = t.split(':').map(Number);
+        const ampm = h >= 12 ? 'م' : 'ص';
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return {
+          startTime: new Date(`${date}T${t}Z`),
+          isBooked: !!s.isBooked,
+          label: `${h12}:${String(m).padStart(2, '0')} ${ampm}`,
+        };
+      });
+      this.availableSlots.set(slots);
     } catch {
       this.availableSlots.set([]);
     } finally {
@@ -306,10 +351,10 @@ export class AppointmentBookComponent implements OnInit, OnDestroy {
         chiefComplaint: v.reason || undefined,
       });
       const result = await firstValueFrom(this.appointmentsClient.appointmentsPOST(command));
-      this.notifications.success('Appointment booked successfully!');
+      this.notifications.success('تم حجز الموعد بنجاح!');
       this.router.navigate(['/appointments', result.id]);
     } catch (err: any) {
-      this.notifications.error(err?.error?.detail ?? 'Booking failed.');
+      this.notifications.error(err?.error?.detail ?? 'فشل حجز الموعد.');
     } finally {
       this.isLoading.set(false);
     }

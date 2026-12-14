@@ -1,0 +1,65 @@
+      <!-- TAB 3: DOCTOR EMR & SOAP -->
+      <div role="tabpanel" id="demo-panel-emr" aria-labelledby="demo-tab-emr" [hidden]="activeDemoTab() !== 'emr'">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 text-right space-y-4">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-purple/15 text-lp-purple-light text-xs font-bold border border-lp-purple/40">
+            {{ t().isAr ? 'ملف طبي إلكتروني EMR' : 'Electronic Medical Record' }}
+          </div>
+          <h3 class="text-2xl font-bold text-lp-text1 font-cairo">
+            {{ t().isAr ? 'ملف طبي إلكتروني وتشخيصات ICD-10 وفحص تفاعلات الأدوية' : 'Electronic EMR, ICD-10 Coding & Drug-Interaction Check' }}
+          </h3>
+          <p class="text-lp-text2 max-w-[62ch]">
+            {{ t().isAr
+            ? 'وثّق الزيارة الطبية، سجّل العلامات الحيوية ورموز التشخيص ICD-10، واستفد من فحص تفاعلات الأدوية المدعوم بالذكاء الاصطناعي كأداة مساعدة للقرار، مع إصدار الفاتورة بالجنيه المصري.'
+            : 'Document clinical visits with vitals and ICD-10 diagnosis codes, use AI-assisted drug-interaction checks for decision support, and issue EGP invoices.' }}
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-lp-text2 pt-2">
+            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-purple-light flex-shrink-0"></lucide-icon> تسجيل رموز التشخيص ICD-10 مع كل تشخيص</li>
+            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-purple-light flex-shrink-0"></lucide-icon> فحص تفاعلات الأدوية كأداة مساعدة للقرار الطبي</li>
+            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-purple-light flex-shrink-0"></lucide-icon> إصدار فواتير الكشف بالجنيه المصري</li>
+          </ul>
+        </div>
+
+        <lp-card variant="panel-3" extra="md:col-span-7">
+          <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <span class="text-sm font-bold text-lp-text1">ملف الكشف الطبي EMR - نموذج عرض</span>
+            <span class="text-xs text-lp-purple-light">ICD-10 + Rx</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-lg bg-white/5">
+              <span class="text-xs text-lp-text3 block">ضغط الدم:</span>
+              <span class="text-xs font-bold text-emerald-400">120 / 80 mmHg</span>
+            </div>
+            <div class="p-2 rounded-lg bg-white/5">
+              <span class="text-xs text-lp-text3 block">النبض:</span>
+              <span class="text-xs font-bold text-lp-text1">74 bpm</span>
+            </div>
+            <div class="p-2 rounded-lg bg-white/5">
+              <span class="text-xs text-lp-text3 block">الوزن:</span>
+              <span class="text-xs font-bold text-lp-text1">78 kg</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] space-y-1.5 text-xs">
+            <span class="font-bold text-lp-purple-light block">الأدوية والتشخيص (نموذج):</span>
+            <div class="flex justify-between items-center text-lp-text2">
+              <span>1. Augmentin 1g Tablets</span>
+              <span class="text-lp-text3 text-xs">كل 12 ساعة</span>
+            </div>
+            <div class="flex justify-between items-center text-lp-text2">
+              <span>2. Panadol Extra 500mg</span>
+              <span class="text-lp-text3 text-xs">عند اللزوم</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-xs text-emerald-400 font-bold">فحص التفاعلات: لا توجد تعارضات ظاهرة</span>
+            <span class="px-3 py-1.5 rounded-lg bg-lp-purple text-lp-text1 text-xs font-bold">
+              معاينة الروشتة
+            </span>
+          </div>
+        </lp-card>
+      </div>
+      </div>

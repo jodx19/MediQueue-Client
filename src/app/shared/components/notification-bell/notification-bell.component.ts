@@ -58,10 +58,10 @@ export class NotificationBellComponent {
 
   timeAgo(date: Date): string {
     const mins = Math.floor((Date.now() - new Date(date).getTime()) / 60000);
-    if (mins < 1) return 'just now';
-    if (mins < 60) return mins + 'm ago';
+    if (mins < 1) return 'الآن';
+    if (mins < 60) return `منذ ${mins} د`;
     const hrs = Math.floor(mins / 60);
-    if (hrs < 24) return hrs + 'h ago';
-    return Math.floor(hrs / 24) + 'd ago';
+    if (hrs < 24) return `منذ ${hrs} س`;
+    return `منذ ${Math.floor(hrs / 24)} ي`;
   }
 }

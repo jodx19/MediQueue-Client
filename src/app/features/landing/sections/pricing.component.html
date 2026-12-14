@@ -1,0 +1,47 @@
+<lp-section sectionId="pricing" tone="bg">
+  <div scrollReveal class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <lp-section-header [title]="t().pricing.title" [subtitle]="t().pricing.subtitle" headingId="pricing-title">
+      <lp-eyebrow tone="teal">
+        <span>{{ t().pricing.badge }}</span>
+      </lp-eyebrow>
+    </lp-section-header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+      @for (plan of pricingPlans(); track plan.id) {
+      <div
+        class="rounded-2xl p-6 transition-colors duration-200 flex flex-col justify-between relative {{ plan.featured ? 'bg-lp-elevated border-2 border-lp-teal-light shadow-lp-dark-20-50' : 'bg-lp-surface border border-white/[0.08] hover:border-white/[0.16]' }}">
+
+        @if (plan.featured) {
+        <div
+          class="absolute -top-3.5 right-1/2 translate-x-1/2 bg-lp-teal text-lp-text1 font-bold text-xs px-4 py-1 rounded-full">
+          {{ t().isAr ? 'الباقة الموصى بها' : 'RECOMMENDED' }}
+        </div>
+        }
+
+        <div>
+          <h3 class="text-xl font-bold text-lp-text1 font-cairo mb-2">{{ plan.name }}</h3>
+          <p class="text-sm text-lp-text3 mb-5 leading-relaxed pb-5 border-b border-white/[0.08]">{{ plan.desc }}</p>
+
+          <ul class="space-y-2.5 mb-6">
+            @for (feature of plan.features; track $index) {
+            <li class="flex items-center gap-2.5 text-sm text-lp-text2">
+              <lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
+              <span>{{ feature }}</span>
+            </li>
+            }
+          </ul>
+        </div>
+
+        <a [routerLink]="plan.ctaRoute"
+          class="w-full py-3 px-5 rounded-xl font-bold text-sm text-center transition-colors flex items-center justify-center gap-2 min-h-[44px] {{ plan.featured ? 'bg-lp-teal hover:bg-lp-teal/90 text-lp-text1' : 'bg-white/10 hover:bg-white/15 text-lp-text1 border border-white/[0.08]' }}">
+          <span>{{ plan.cta }}</span>
+          <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4"></lucide-icon>
+        </a>
+
+      </div>
+      }
+    </div>
+
+  </div>
+</lp-section>

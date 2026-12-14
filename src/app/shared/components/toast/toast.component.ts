@@ -28,9 +28,11 @@ export class ToastComponent {
   readonly toasts = this.notify.toasts;
 
   iconMap: Record<string,string> = {
-    success: 'check-circle',
-    error:   'x-circle',
-    warning: 'alert-triangle',
+    // lucide-angular renamed these icons (aliases dropped in newer versions —
+    // "x-circle" throws "icon has not been provided" and breaks error toasts)
+    success: 'circle-check',
+    error:   'circle-x',
+    warning: 'triangle-alert',
     info:    'info',
   };
   colorMap: Record<string,string> = {

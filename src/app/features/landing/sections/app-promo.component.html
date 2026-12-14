@@ -1,0 +1,83 @@
+<!-- Floating app promo: compact 48px FAB up to xl, pill from xl (1280px) up.
+     Stays in the DOM and is hidden with visibility + inert (never display:none),
+     so focus is never dropped while the FAB is being hidden.
+     NOTE: left-3/sm:left-6 is intentionally physical (fixed bottom-left in both
+     LTR and RTL); this is a deliberate design decision, not a logical start/end offset. -->
+@if (!dismissed()) {
+<div
+  #promoRoot
+  data-promo-banner
+  [attr.aria-hidden]="promoVisible() ? null : 'true'"
+  [attr.inert]="promoVisible() ? null : ''"
+  [class.invisible]="!promoVisible()"
+  [class.pointer-events-none]="!promoVisible()"
+  [class.promo-pop]="promoVisible()"
+  class="fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 xl:p-1">
+  <button type="button" (click)="openAppModal()" data-promo-fab
+    aria-haspopup="dialog"
+    [attr.aria-label]="t().isAr ? 'تطبيق الموبايل: اعرض التفاصيل' : 'Mobile app: open details'"
+    class="w-12 h-12 xl:w-auto xl:h-auto xl:px-3.5 xl:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg">
+    <lucide-icon name="smartphone" aria-hidden="true" class="w-5 h-5 xl:w-4 xl:h-4 flex-shrink-0"></lucide-icon>
+    <span class="hidden xl:inline">{{ t().isAr ? 'تطبيق الموبايل' : 'Mobile App' }}</span>
+  </button>
+  <button type="button" (click)="dismissBanner()"
+    [attr.aria-label]="t().isAr ? 'إغلاق تنبيه تطبيق الموبايل' : 'Dismiss mobile app notice'"
+    class="hidden xl:flex w-11 h-11 rounded-full text-lp-text3 hover:text-lp-text1 hover:bg-white/10 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg">
+    <lucide-icon name="x" aria-hidden="true" class="w-4 h-4"></lucide-icon>
+  </button>
+</div>
+}
+
+<!-- Coming Soon Modal Dialog -->
+@if (showAppModal()) {
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="promo-modal-title"
+    class="bg-lp-elevated border border-white/[0.16] rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-lp-dark-25-80 relative text-right">
+    <button type="button" (click)="closeAppModal()"
+      [attr.aria-label]="t().isAr ? 'إغلاق النافذة' : 'Close dialog'"
+      class="absolute top-3 left-3 w-11 h-11 rounded-xl text-lp-text3 hover:text-lp-text1 hover:bg-white/10 flex items-center justify-center transition-colors">
+      <lucide-icon name="x" class="w-5 h-5"></lucide-icon>
+    </button>
+
+    <div
+      class="w-12 h-12 rounded-xl bg-lp-teal/15 text-lp-teal-light flex items-center justify-center mb-4">
+      <lucide-icon name="smartphone" class="w-6 h-6"></lucide-icon>
+    </div>
+
+    <h3 id="promo-modal-title" class="text-xl font-bold text-lp-text1 font-cairo mb-2">
+      {{ t().isAr ? 'تطبيق MediQueue للهواتف قريباً' : 'MediQueue Mobile App Coming Soon' }}
+    </h3>
+    <p class="text-sm text-lp-text2 leading-relaxed mb-6 max-w-[62ch]">
+      {{ t().isAr
+      ? 'نعمل حالياً على تجهيز تطبيق الموبايل لنظامي iOS وAndroid. أدخل بريدك الإلكتروني لإشعارك عند الإطلاق.'
+      : 'We are preparing our iOS & Android mobile app. Enter your email to be notified when it launches.' }}
+    </p>
+
+    @if (!appWaitlistSubmitted()) {
+    <form (submit)="submitAppWaitlist($event)" class="space-y-3">
+      <input type="text" [ngModel]="appWaitlistInput()" (ngModelChange)="appWaitlistInput.set($event)"
+        name="waitlistInput"
+        [placeholder]="t().isAr ? 'أدخل بريدك الإلكتروني' : 'Enter your email address'"
+        class="w-full bg-lp-surface border border-white/[0.08] rounded-xl px-4 py-3 text-lp-text1 text-sm placeholder-lp-text3 focus:border-lp-teal-light min-h-[44px]">
+      <button type="submit"
+        class="w-full py-3 rounded-xl bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-sm transition-colors min-h-[44px]">
+        {{ t().isAr ? 'سجّل لإشعار الإطلاق' : 'Notify Me on Launch' }}
+      </button>
+    </form>
+    } @else {
+    <div
+      class="p-4 rounded-xl bg-lp-surface border border-lp-teal/40 text-lp-teal-light text-sm font-bold text-center">
+      {{ t().isAr ? 'تم تسجيل طلبك بنجاح.' : 'Your request has been recorded.' }}
+    </div>
+    }
+
+    <button type="button" (click)="dismissPermanently()"
+      class="mt-4 mx-auto block text-xs text-lp-text3 hover:text-lp-text1 underline underline-offset-4 min-h-[44px] px-2">
+      {{ t().isAr ? 'لا تعرض هذا التنبيه مرة أخرى' : "Don't show this notice again" }}
+    </button>
+  </div>
+</div>
+}

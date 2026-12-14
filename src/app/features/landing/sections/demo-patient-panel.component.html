@@ -1,0 +1,69 @@
+      <!-- TAB 1: PATIENT EXPERIENCE -->
+      <div role="tabpanel" id="demo-panel-patient" aria-labelledby="demo-tab-patient" [hidden]="activeDemoTab() !== 'patient'">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 text-right space-y-4">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-teal/15 text-lp-teal-light text-xs font-bold border border-lp-teal/40">
+            {{ t().isAr ? 'حجز مؤكد بدون خطوات معقدة' : 'Confirmed booking in simple steps' }}
+          </div>
+          <h3 class="text-2xl font-bold text-lp-text1 font-cairo">
+            {{ t().isAr ? 'حجز فوري وتذكرة انتظار ذكية في جيب المريض' : 'Instant Booking & Smart Queue Ticket in Pocket'
+            }}
+          </h3>
+          <p class="text-lp-text2 max-w-[62ch]">
+            {{ t().isAr
+            ? 'يختار المريض التخصص والطبيب المناسب ويحجز موعده إلكترونياً، ويحصل على رقم دور حي لمتابعة ترتيب الكشف بوضوح.'
+            : 'Patients select the right specialty and clinic, book online, and follow their real-time queue position.' }}
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-lp-text2 pt-2">
+            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> متابعة عدد المرضى قبلك لحظياً</li>
+            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> استعراض المواعيد والملف الطبي والفواتير من بوابة المريض</li>
+            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> حفظ الروشتات والفحوصات في ملفك الطبي</li>
+          </ul>
+          <a routerLink="/book"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs transition-colors min-h-[44px]">
+            <span>جرب حجز كشف الآن</span>
+            <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4"></lucide-icon>
+          </a>
+        </div>
+
+        <lp-card variant="panel-4" extra="md:col-span-7">
+          <!-- Mock Patient Ticket UI -->
+          <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-lp-teal/15 text-lp-teal-light flex items-center justify-center font-bold">MQ
+              </div>
+              <div>
+                <span class="block text-sm font-bold text-lp-text1">تذكرة حجز كشف طبي</span>
+                <span class="text-xs text-lp-text3">حجز مؤكد (نموذج عرض)</span>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-400 text-xs font-bold">مؤكد ومفعل</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+            <div>
+              <span class="text-xs text-lp-text3 block">الطبيب:</span>
+              <span class="text-xs font-bold text-lp-text1">استشاري عظام (نموذج)</span>
+            </div>
+            <div>
+              <span class="text-xs text-lp-text3 block">العيادة:</span>
+              <span class="text-xs font-bold text-lp-teal-light">عيادة نموذجية - القاهرة</span>
+            </div>
+          </div>
+
+          <div
+            class="p-4 rounded-xl bg-lp-surface border border-lp-teal/40 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-lp-text2 block">رقم دورك في الكشف الآن:</span>
+              <span class="text-2xl font-bold text-lp-teal-light">رقم #07</span>
+            </div>
+            <div class="text-left">
+              <span class="text-xs text-lp-text2 block">الحالة:</span>
+              <span class="text-sm font-bold text-emerald-400">مريض واحد قبلك</span>
+            </div>
+          </div>
+        </lp-card>
+      </div>
+      </div>

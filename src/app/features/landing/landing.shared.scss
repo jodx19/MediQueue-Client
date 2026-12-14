@@ -1,0 +1,18 @@
+/* ══════════════════════════════════
+   SHARED LANDING RULES (Stage 2 / D5)
+   ScrollRevealDirective adds `.revealed` on intersection.
+   Hidden initial state is applied ONLY when reduced motion is not requested.
+   ══════════════════════════════════ */
+
+@media (prefers-reduced-motion: no-preference) {
+  [scrollReveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 400ms ease-out, transform 400ms ease-out;
+
+    &.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

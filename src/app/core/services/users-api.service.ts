@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { UserListItemDto, UserRole } from '../models/user.models';
+import { environment } from '../../../environments/environment';
 
 /**
  * Typed service for the /api/users endpoints.
@@ -14,18 +15,19 @@ import { UserListItemDto, UserRole } from '../models/user.models';
  * @remarks Future methods stubbed below:
  *   getById(id: string): Observable<UserListItemDto>
  *   updateRole(id: string, role: UserRole): Observable<void>
- *   deactivate(id: string): Observable<void>
  */
 @Injectable({ providedIn: 'root' })
 export class UsersApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/users';
+  // Absolute API base (same convention as the NSwag clients) — a relative
+  // '/api/users' hits the Angular dev server and returns index.html.
+  private readonly baseUrl = environment.apiBaseUrl + '/api/users';
 
   getAll(): Observable<UserListItemDto[]> {
     return this.http.get<UserListItemDto[]>(this.baseUrl);
   }
 
   deactivate(email: string): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/${email}/deactivate`, {});
+    return this.http.put<void>(`${this.baseUrl}/${encodeURIComponent(email)}/deactivate`, {});
   }
 }

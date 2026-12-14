@@ -1,0 +1,51 @@
+<section id="search-section"
+  aria-labelledby="hero-title"
+  class="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden flex items-center justify-center scroll-mt-24">
+
+  <!-- Medical Photograph with Subtle Vignette & Single Soft Brand Glow -->
+  <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&auto=format&fit=crop&q=80"
+      [alt]="t().isAr ? 'استشارة طبية داخل عيادة حديثة' : 'Doctor and patient consultation in a modern clinic'"
+      class="w-full h-full object-cover object-[center_35%] opacity-70 filter brightness-105 contrast-105 scale-100">
+    <!-- Gradient Overlays for Readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-lp-bg/90 via-lp-bg/60 to-lp-bg/95"></div>
+    <div class="absolute inset-0 bg-lp-hero-glow"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
+
+    <!-- Top Badge -->
+    <div
+      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lp-elevated border border-lp-teal/40 text-lp-teal-light text-xs sm:text-sm font-bold mb-4">
+      <span>{{ t().hero.badge }}</span>
+    </div>
+
+    <!-- Main Hero Headline -->
+    <h1 id="hero-title"
+      class="text-[clamp(2rem,5vw,3.5rem)] leading-[1.25] font-bold text-lp-text1 font-cairo mb-3 drop-shadow-lp-dark-4-24">
+      {{ t().hero.title1 }}
+      <span class="block sm:inline mt-1 sm:mt-0">
+        {{ t().hero.title2Prefix }}
+        <span class="text-transparent bg-clip-text bg-gradient-to-l from-lp-teal-light to-lp-teal">{{ t().hero.title2Highlight }}</span>
+      </span>
+    </h1>
+
+    <p
+      class="text-base text-lp-text2 font-medium leading-[1.8] max-w-[62ch] mx-auto mb-6 drop-shadow-lp-dark-2-12">
+      {{ t().hero.subtitle }}
+    </p>
+
+  <app-search-panel [t]="t()" [lang]="lang()" />
+
+  <div class="mb-6 flex flex-wrap items-center justify-center gap-3">
+    <a routerLink="/register-clinic"
+      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/[0.16] text-sm font-bold text-lp-text1 transition-colors duration-150 ease-out min-h-[44px]">
+      <span>{{ t().hero.trialCta }}</span>
+      <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4 text-lp-teal-light"></lucide-icon>
+    </a>
+  </div>
+
+  <app-trust-badges [t]="t()" />
+
+  </div>
+</section>

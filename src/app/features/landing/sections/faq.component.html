@@ -1,0 +1,34 @@
+<lp-section sectionId="faq" tone="surface" border="top">
+  <div scrollReveal class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <lp-section-header [title]="t().faq.title" [subtitle]="t().faq.subtitle" headingId="faq-title">
+      <lp-eyebrow tone="teal">
+        <span>{{ t().faq.badge }}</span>
+      </lp-eyebrow>
+    </lp-section-header>
+
+    <div class="max-w-4xl mx-auto space-y-3">
+      @for (item of faqItems(); track item.id; let i = $index) {
+      <div class="rounded-2xl bg-lp-elevated border border-white/[0.08] overflow-hidden transition-colors">
+        <button type="button" (click)="toggleFaq(i)"
+          [id]="'faq-btn-' + i"
+          [attr.aria-expanded]="openFaqIndex() === i"
+          [attr.aria-controls]="'faq-panel-' + i"
+          class="w-full p-4 text-right flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-lp-text1 hover:text-lp-teal-light transition-colors min-h-[44px]">
+          <span class="font-cairo">{{ item.q }}</span>
+          <lucide-icon [name]="openFaqIndex() === i ? 'minus' : 'plus'"
+            class="w-5 h-5 text-lp-teal-light flex-shrink-0"></lucide-icon>
+        </button>
+
+        @if (openFaqIndex() === i) {
+        <div [id]="'faq-panel-' + i" role="region" [attr.aria-labelledby]="'faq-btn-' + i"
+          class="px-4 pb-4 pt-2 text-sm text-lp-text2 leading-relaxed border-t border-white/[0.08] max-w-[62ch]">
+          {{ item.a }}
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+  </div>
+</lp-section>

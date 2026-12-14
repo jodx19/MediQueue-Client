@@ -10,6 +10,7 @@ import {
 } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
 import { ClinicalVisitsClient } from '../../../core/api/mediqueue-api';
+import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-appointment-detail',
@@ -23,6 +24,11 @@ export class AppointmentDetailComponent implements OnInit {
   private readonly notify             = inject(NotificationService);
   private readonly route              = inject(ActivatedRoute);
   public  readonly router             = inject(Router);
+  private readonly auth               = inject(AuthService);
+
+  /** Starting/continuing a clinical visit is a doctor-only action (backend
+   *  PUT /start is DoctorOnly) — hide the button for other roles. */
+  isDoctor = computed(() => this.auth.userRole() === 'Doctor');
 
   appointment     = signal<AppointmentDto | null>(null);
   isLoading       = signal(true);
@@ -54,6 +60,12 @@ export class AppointmentDetailComponent implements OnInit {
     this.appointment()?.status === AppointmentStatus._1
   );
 
+  /** Confirm/Check-In are staff actions (AdminOrReceptionist on the backend). */
+  isStaff = computed(() => {
+    const r = this.auth.userRole();
+    return r === 'Admin' || r === 'Receptionist';
+  });
+
   async ngOnInit() {
     this.id = this.route.snapshot.paramMap.get('id')!;
     await this.loadAppointment();
@@ -65,9 +77,24 @@ export class AppointmentDetailComponent implements OnInit {
       const result = await firstValueFrom(this.appointmentsClient.appointmentsGET(this.id));
       this.appointment.set(result);
     } catch (err) {
-      this.notify.error('Failed to load appointment');
+      this.notify.error('تعذر تحميل تفاصيل الموعد');
     } finally {
       this.isLoading.set(false);
+    }
+  }
+
+  /** First human-readable error from the API envelope { isSuccess, errors[] }. */
+  private apiError(err: any, fallback: string): string {
+    return err?.error?.errors?.[0] ?? err?.error?.detail ?? fallback;
+  }
+
+  async confirmAppointment() {
+    try {
+      const result = await firstValueFrom(this.appointmentsClient.confirm(this.id));
+      this.appointment.set(result);
+      this.notify.success('تم تأكيد الموعد بنجاح!');
+    } catch (err: any) {
+      this.notify.error(this.apiError(err, 'تعذر تأكيد الموعد'));
     }
   }
 
@@ -75,20 +102,31 @@ export class AppointmentDetailComponent implements OnInit {
     try {
       const result = await firstValueFrom(this.appointmentsClient.checkIn(this.id));
       this.appointment.set(result);
-      this.notify.success('Patient checked in!');
+      this.notify.success('تم تسجيل حضور المريض!');
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Check-in failed');
+      this.notify.error(this.apiError(err, 'تعذر تسجيل الحضور'));
     }
   }
 
   async startVisit() {
+    const appt = this.appointment();
+    if (appt && appt.status === AppointmentStatus._3) {
+      try {
+        const started = await firstValueFrom(this.appointmentsClient.start(this.id));
+        this.appointment.set(started);
+        this.notify.success('تم بدء الزيارة الطبية');
+      } catch (err: any) {
+        this.notify.error(this.apiError(err, 'تعذر بدء الزيارة'));
+        return;
+      }
+    }
     try {
       const visit = await firstValueFrom(this.visitsClient.appointment(this.id));
       if (visit?.id) {
         this.router.navigate(['/clinical-visits', visit.id]);
       }
     } catch (err: any) {
-      this.notify.error('Could not open visit');
+      this.notify.error('تعذر فتح الزيارة الطبية');
     }
   }
 
@@ -103,12 +141,12 @@ export class AppointmentDetailComponent implements OnInit {
           newScheduledAt:  new Date(this.newScheduledAt),
         }),
       ));
-      this.notify.success('Appointment rescheduled');
+      this.notify.success('تم تعديل موعد الزيارة');
       this.showReschedule.set(false);
       this.newScheduledAt = '';
       await this.loadAppointment();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to reschedule');
+      this.notify.error(err?.error?.detail ?? 'تعذر إعادة الجدولة');
     } finally {
       this.isSubmitting.set(false);
     }
@@ -116,26 +154,42 @@ export class AppointmentDetailComponent implements OnInit {
 
   AppointmentStatus = AppointmentStatus;
 
+  getVisitTypeName(type?: number): string {
+    // VisitType enum: InPerson=1, Telemedicine=2, HomeVisit=3, FollowUp=4,
+    // Consultation=5, Procedure=6, Surgery=7
+    const names: Record<number, string> = {
+      1: 'كشف حضوري', 2: 'استشارة عن بُعد', 3: 'زيارة منزلية',
+      4: 'متابعة', 5: 'استشارة طبية', 6: 'إجراء طبي', 7: 'جراحة',
+    };
+    return names[type ?? 0] ?? String(type ?? '');
+  }
+
   getStatusName(status?: AppointmentStatus): string {
+    // Backend enum: Scheduled=1, Confirmed=2, CheckedIn=3, InProgress=4,
+    // Completed=5, Cancelled=6, NoShow=7, Rescheduled=8
     switch (status) {
-      case AppointmentStatus._1: return 'Scheduled';
-      case AppointmentStatus._2: return 'Checked In';
-      case AppointmentStatus._3: return 'In Session';
-      case AppointmentStatus._4: return 'Completed';
-      case AppointmentStatus._5: return 'Cancelled';
-      case AppointmentStatus._6: return 'No Show';
-      default: return 'Unknown';
+      case AppointmentStatus._1: return 'مجدول';
+      case AppointmentStatus._2: return 'مؤكد';
+      case AppointmentStatus._3: return 'حضر بالانتظار';
+      case AppointmentStatus._4: return 'قيد الكشف';
+      case AppointmentStatus._5: return 'مكتمل';
+      case AppointmentStatus._6: return 'ملغى';
+      case AppointmentStatus._7: return 'لم يحضر';
+      case AppointmentStatus._8: return 'معاد جدولته';
+      default: return 'غير معروف';
     }
   }
 
   statusClass(status?: AppointmentStatus): string {
     switch (status) {
       case AppointmentStatus._1: return 'px-3 py-1 rounded-full text-sm bg-blue-500/15 text-blue-400 border border-blue-500/30';
-      case AppointmentStatus._2: return 'px-3 py-1 rounded-full text-sm bg-amber-500/15 text-amber-400 border border-amber-500/30';
-      case AppointmentStatus._3: return 'px-3 py-1 rounded-full text-sm bg-purple-500/15 text-purple-400 border border-purple-500/30';
-      case AppointmentStatus._4: return 'px-3 py-1 rounded-full text-sm bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-      case AppointmentStatus._5: return 'px-3 py-1 rounded-full text-sm bg-rose-500/15 text-rose-400 border border-rose-500/30';
-      case AppointmentStatus._6: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
+      case AppointmentStatus._2: return 'px-3 py-1 rounded-full text-sm bg-teal-500/15 text-teal-400 border border-teal-500/30';
+      case AppointmentStatus._3: return 'px-3 py-1 rounded-full text-sm bg-amber-500/15 text-amber-400 border border-amber-500/30';
+      case AppointmentStatus._4: return 'px-3 py-1 rounded-full text-sm bg-purple-500/15 text-purple-400 border border-purple-500/30';
+      case AppointmentStatus._5: return 'px-3 py-1 rounded-full text-sm bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      case AppointmentStatus._6: return 'px-3 py-1 rounded-full text-sm bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      case AppointmentStatus._7: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
+      case AppointmentStatus._8: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
       default: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
     }
   }

@@ -1,22 +1,22 @@
-<div class="space-y-6" [@dashboardEnter]>
+<div class="space-y-6 font-cairo" dir="rtl" [@dashboardEnter]>
 
   <!-- ══ PAGE HEADER ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Dashboard</h1>
+      <h1 class="page-title font-cairo">لوحة تحكم العيادة</h1>
       <p class="page-subtitle flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-mq-success animate-pulse-dot"></span>
-        Live data monitoring
+        مراقبة لحظية لأداء العيادة والطابور اليومي
       </p>
     </div>
     <div class="flex items-center gap-2">
-      <button class="btn-secondary !py-2 !text-xs" (click)="refreshStats()">
+      <button class="btn-secondary !py-2 !text-xs flex items-center gap-1.5" (click)="refreshStats()">
         <lucide-icon name="refresh-cw" [size]="14" [class.animate-spin]="isLoading()"/>
-        Refresh
+        تحديث البيانات
       </button>
-      <button class="btn-primary !py-2 !text-xs" (click)="navigate('/appointments/register')">
+      <button class="btn-primary !py-2 !text-xs flex items-center gap-1.5" (click)="navigate('/appointments/book')">
         <lucide-icon name="calendar-plus" [size]="14"/>
-        New Appointment
+        حجز موعد جديد
       </button>
     </div>
   </div>
@@ -38,21 +38,15 @@
       <!-- ══ METRIC CARDS ══ -->
       @for (stat of metricStats(); track stat.label) {
         <div class="bento-quarter metric-card relative overflow-hidden">
-          <div class="flex items-start justify-between">
-            <div class="icon-box-md rounded-xl flex items-center justify-center"
-                 [style.background]="stat.color + '1a'">
-              <lucide-icon [name]="stat.icon" [style.color]="stat.color" [size]="20"/>
-            </div>
-            <span class="badge" [ngClass]="stat.positive ? 'badge-success' : 'badge-danger'">
-              <lucide-icon [name]="stat.positive ? 'trending-up' : 'trending-down'" [size]="10"/>
-              {{ stat.change }}
-            </span>
+          <div class="icon-box-md rounded-xl flex items-center justify-center mb-3 w-fit"
+               [style.background]="stat.color + '1a'">
+            <lucide-icon [name]="stat.icon" [style.color]="stat.color" [size]="20"/>
           </div>
           <div>
-            <p class="text-3xl font-black text-mq-text tracking-tight animate-count-up leading-none">
+            <p class="text-2xl sm:text-3xl font-black text-mq-text tracking-tight animate-count-up leading-none">
               {{ stat.value }}
             </p>
-            <p class="mq-label mt-1.5">{{ stat.label }}</p>
+            <p class="mq-label mt-2">{{ stat.label }}</p>
           </div>
         </div>
       }
@@ -65,11 +59,11 @@
             <div class="icon-box-sm bg-mq-teal/10 text-mq-teal-400">
               <lucide-icon name="calendar" [size]="16"/>
             </div>
-            <h2 class="text-sm font-semibold text-mq-text">Today's Appointments</h2>
+            <h2 class="text-sm font-bold text-mq-text">مواعيد اليوم</h2>
           </div>
           <button (click)="navigate('/appointments')"
-                  class="text-xs font-semibold text-mq-teal-400 hover:text-mq-teal-300 transition-colors">
-            View all →
+                  class="text-xs font-bold text-mq-teal-400 hover:text-mq-teal-300 transition-colors">
+            عرض الكل ←
           </button>
         </div>
 
@@ -77,8 +71,8 @@
           @if (isLoadingAppointments()) {
             <div class="absolute inset-0 flex flex-col items-center justify-center
                         bg-mq-bg/50 backdrop-blur-sm z-10 rounded-b-2xl">
-              <lucide-icon name="loader-2" class="animate-spin text-mq-teal mb-3" [size]="28"/>
-              <p class="text-mq-s400 text-xs font-medium">Syncing live queue...</p>
+              <lucide-icon name="loader-circle" class="animate-spin text-mq-teal mb-3" [size]="28"/>
+              <p class="text-mq-s400 text-xs font-medium">جاري مزامنة الطابور الحي...</p>
             </div>
           }
           <app-interactive-table
@@ -94,31 +88,31 @@
 
         <!-- Quick Actions -->
         <div class="mq-card p-5">
-          <h3 class="mq-label border-l-2 border-mq-teal pl-3 !mb-4">Quick Actions</h3>
+          <h3 class="mq-label border-r-2 border-mq-teal pr-3 !mb-4">إجراءات سريعة</h3>
           <div class="grid grid-cols-2 gap-3">
             <button (click)="navigate('/patients/register')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
                            hover:border-mq-teal/40 hover:text-mq-teal-400">
               <lucide-icon name="user-plus" [size]="18"/>
-              Add Patient
+              تسجيل مريض
             </button>
             <button (click)="navigate('/invoices')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
                            hover:border-mq-teal/40 hover:text-mq-teal-400">
               <lucide-icon name="receipt" [size]="18"/>
-              Billing
+              الفواتير
             </button>
             <button (click)="navigate('/doctors')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
                            hover:border-mq-teal/40 hover:text-mq-teal-400">
               <lucide-icon name="stethoscope" [size]="18"/>
-              Staff
+              الأطباء
             </button>
-            <button (click)="navigate('/super-admin')"
+            <button (click)="navigate('/settings')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
                            hover:border-mq-teal/40 hover:text-mq-teal-400">
               <lucide-icon name="settings" [size]="18"/>
-              Config
+              إعدادات العيادة
             </button>
           </div>
         </div>
@@ -127,31 +121,37 @@
         <div class="mq-card p-5 flex-1 flex flex-col">
           <div class="flex items-center justify-between mb-5">
             <div>
-              <h3 class="text-sm font-semibold text-mq-text">Revenue Pulse</h3>
-              <p class="text-xs text-mq-s400 mt-0.5">Month-to-date</p>
+              <h3 class="text-sm font-bold text-mq-text">مؤشر الإيرادات</h3>
+              <p class="text-xs text-mq-s400 mt-0.5">من بداية الشهر حتى اليوم</p>
             </div>
             <div class="flex items-center gap-1.5">
               <div class="w-1.5 h-1.5 rounded-full bg-mq-success animate-pulse-dot"></div>
-              <span class="text-[10px] text-mq-s500">Live</span>
+              <span class="text-[10px] text-mq-s500 font-bold">مباشر</span>
             </div>
           </div>
 
           <!-- Mini bar chart -->
           <div class="flex-1 flex items-end gap-1 min-h-[100px] mb-5">
-            @for (bar of revenueBars(); track $index) {
-              <div class="flex-1 rounded-t transition-all duration-500 cursor-pointer"
-                   style="background:rgba(13,148,136,0.25)"
-                   [style.height.%]="bar"
-                   onmouseenter="this.style.background='rgba(13,148,136,0.45)'"
-                   onmouseleave="this.style.background='rgba(13,148,136,0.25)'">
+            @if (revenueBars().length === 0) {
+              <div class="flex-1 flex items-center justify-center h-full">
+                <p class="text-mq-s500 text-[11px]">لم تُسجل إيرادات هذا الشهر حتى الآن</p>
               </div>
+            } @else {
+              @for (bar of revenueBars(); track $index) {
+                <div class="flex-1 rounded-t transition-all duration-500 cursor-pointer"
+                     style="background:rgba(13,148,136,0.25)"
+                     [style.height.%]="bar"
+                     onmouseenter="this.style.background='rgba(13,148,136,0.45)'"
+                     onmouseleave="this.style.background='rgba(13,148,136,0.25)'">
+                </div>
+              }
             }
           </div>
 
           <div class="pt-4 border-t border-mq-700">
-            <p class="mq-label !mb-1">MTD Performance</p>
+            <p class="mq-label !mb-1">إجمالي أداء الشهر</p>
             <p class="text-2xl font-black text-mq-text">
-              EGP {{ (stats()?.revenueMonthToDate ?? 0) | currencyEgp }}
+              {{ (stats()?.revenueMonthToDate ?? 0) | currencyEgp }}
             </p>
           </div>
         </div>

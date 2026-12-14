@@ -1,194 +1,28 @@
 :host {
   display: block;
-  background-color: #060D1A;
+  background-color: var(--lp-bg);
+  color: var(--lp-text1);
+  font-family: 'Cairo', 'Readex Pro', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
-/* ══════════════════════════════════
-   FLOAT ANIMATIONS
-══════════════════════════════════ */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(-1deg); }
-  50%       { transform: translateY(-18px) rotate(1deg); }
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-@keyframes float-fast {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
-}
-
-.animate-float      { animation: float 6s ease-in-out infinite; }
-.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
-.animate-float-fast { animation: float-fast 4s ease-in-out infinite; }
-
-/* ══════════════════════════════════
-   TICKER / MARQUEE
-══════════════════════════════════ */
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.ticker-wrap  { overflow: hidden; white-space: nowrap; }
-.ticker-track {
-  display: inline-flex;
-  animation: ticker 28s linear infinite;
-  &:hover { animation-play-state: paused; }
-}
-
-/* ══════════════════════════════════
-   FADE-UP ANIMATION
-══════════════════════════════════ */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(32px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeUpD1 { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeUpD2 { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeUpD3 { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-
-.animate-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-.animate-fade-up-d1 { animation: fadeUpD1 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both; }
-.animate-fade-up-d2 { animation: fadeUpD2 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.16s both; }
-.animate-fade-up-d3 { animation: fadeUpD3 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.24s both; }
-
-/* ══════════════════════════════════
-   GLOW PULSE
-══════════════════════════════════ */
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(13, 148, 136, 0.25); }
-  50%       { box-shadow: 0 0 60px rgba(13, 148, 136, 0.55); }
-}
-
-/* ══════════════════════════════════
-   SCALE IN
-══════════════════════════════════ */
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.85); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.animate-scale-in { animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-
-/* ══════════════════════════════════
-   HERO WORD (for Angular animation query)
-══════════════════════════════════ */
-.hero-word {
-  display: block;
-  will-change: transform, opacity;
-}
-
-/* ══════════════════════════════════
-   SCROLL REVEAL
-══════════════════════════════════ */
-[scroll-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1),
-              transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
-
-  &.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-[scroll-reveal="delay-1"].is-visible { transition-delay: 100ms; }
-[scroll-reveal="delay-2"].is-visible { transition-delay: 200ms; }
-[scroll-reveal="delay-3"].is-visible { transition-delay: 300ms; }
-
-/* ══════════════════════════════════
-   GRADIENT TEXT HELPER
-══════════════════════════════════ */
-.gradient-text-hero {
-  background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 40%, #818CF8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ══════════════════════════════════
-   GLASS CARD SHADOW
-══════════════════════════════════ */
-.shadow-glass-lg {
-  box-shadow:
-    0 32px 80px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(13, 148, 136, 0.12),
-    0 0 60px rgba(13, 148, 136, 0.08);
-}
-
-/* ══════════════════════════════════
-   TEAL GLOW SHADOWS
-══════════════════════════════════ */
-.shadow-teal-glow    { box-shadow: 0 8px 32px rgba(13, 148, 136, 0.45); }
-.shadow-teal-glow-sm { box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35); }
-
-/* ══════════════════════════════════
-   BUTTON NEON SWEEP
-══════════════════════════════════ */
-.btn-neon-sweep {
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #0D9488, #0891B2);
-    transform: translateX(-101%);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  &:hover::before { transform: translateX(0); }
-  &:hover { color: white; }
-}
-
-/* ══════════════════════════════════
-   PORTAL TAB ACTIVE UNDERLINE
-══════════════════════════════════ */
-.portal-tab-active {
-  background: linear-gradient(135deg, #0D9488, #0891B2);
-  box-shadow: 0 4px 20px rgba(13, 148, 136, 0.4);
-}
-
-/* ══════════════════════════════════
-   CUSTOM SCROLLBAR FOR SECTION
-══════════════════════════════════ */
-section::-webkit-scrollbar       { width: 4px; }
-section::-webkit-scrollbar-track { background: transparent; }
-section::-webkit-scrollbar-thumb {
-  border-radius: 99px;
-  background: rgba(13, 148, 136, 0.35);
-}
-
-/* ══════════════════════════════════
-   SPARKLINE BAR HOVER
-══════════════════════════════════ */
-.sparkbar {
-  transition: opacity 0.2s, transform 0.2s;
-  &:hover { opacity: 1 !important; transform: scaleY(1.05); }
-}
-
-/* ══════════════════════════════════
-   FOOTER LINK HOVER
-══════════════════════════════════ */
-footer a {
-  position: relative;
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #0D9488;
-    transition: width 0.3s ease;
-  }
-  &:hover::after { width: 100%; }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--lp-teal-light);
+  outline-offset: 2px;
+  border-radius: 8px;
 }

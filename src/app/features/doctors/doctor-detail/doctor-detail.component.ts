@@ -6,7 +6,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom } from 'rxjs';
 import {
   DoctorsClient, DoctorDto, WorkingShiftDto,
-  AddWorkingShiftCommand, DayOfWeek,
+  AddWorkingShiftCommand, UpdateDoctorCommand, DayOfWeek,
 } from '../../../core/api/mediqueue-api';
 import { NotificationService } from '../../../core/services/notification.service';
 import { LoadingSkeletonComponent } from '../../../shared/components/loading-skeleton/loading-skeleton.component';
@@ -18,13 +18,13 @@ type Tab = 'profile' | 'schedule';
 // The API exposes DayOfWeek as _0.._6 (Sunday-Saturday) to mirror .NET's
 // System.DayOfWeek — keep this table as the single source of truth.
 const DAY_LABELS: ReadonlyArray<{ value: DayOfWeek; label: string }> = [
-  { value: DayOfWeek._0, label: 'Sunday'    },
-  { value: DayOfWeek._1, label: 'Monday'    },
-  { value: DayOfWeek._2, label: 'Tuesday'   },
-  { value: DayOfWeek._3, label: 'Wednesday' },
-  { value: DayOfWeek._4, label: 'Thursday'  },
-  { value: DayOfWeek._5, label: 'Friday'    },
-  { value: DayOfWeek._6, label: 'Saturday'  },
+  { value: DayOfWeek._0, label: 'الأحد'    },
+  { value: DayOfWeek._1, label: 'الإثنين'  },
+  { value: DayOfWeek._2, label: 'الثلاثاء' },
+  { value: DayOfWeek._3, label: 'الأربعاء' },
+  { value: DayOfWeek._4, label: 'الخميس'   },
+  { value: DayOfWeek._5, label: 'الجمعة'   },
+  { value: DayOfWeek._6, label: 'السبت'    },
 ];
 
 function dayLabel(value: DayOfWeek | undefined): string {
@@ -68,6 +68,17 @@ export class DoctorDetailComponent implements OnInit {
   deleteTarget        = signal<DayOfWeek | null>(null);
   readonly dayLabels  = DAY_LABELS;
 
+  // ── Edit-profile state ────────────────────────────────────────────────
+  // Persisted via doctorsPUT(id, UpdateDoctorCommand): consultation fee,
+  // follow-up fee and availability. Name/specialty/license are identity
+  // fields managed by the backend, so they are not editable here.
+  isEditing  = signal(false);
+  editForm = {
+    consultationFee: 0,
+    followUpFee:     0,
+    isAvailable:     true,
+  };
+
   // ── Add-shift form ────────────────────────────────────────────────────
   newShift = {
     dayOfWeek: DayOfWeek._1, // Monday by default
@@ -75,6 +86,19 @@ export class DoctorDetailComponent implements OnInit {
     endTime:   '16:00',
     slotDurationMinutes: 30,
   };
+
+  /** MedicalSpecialty enum: GeneralPractice=1 … InternalMedicine=21 */
+  specialtyLabel(s?: number): string {
+    const names: Record<number, string> = {
+      1: 'طب عام', 2: 'قلب وأوعية دموية', 3: 'عظام', 4: 'جلدية',
+      5: 'أطفال', 6: 'عيون', 7: 'أنف وأذن وحنجرة', 8: 'مخ وأعصاب',
+      9: 'جراحة عامة', 10: 'نساء وتوليد', 11: 'مسالك بولية', 12: 'طب نفسي',
+      13: 'غدد صماء', 14: 'جهاز هضمي', 15: 'صدر وجهاز تنفسي',
+      16: 'كلى', 17: 'أورام', 18: 'روماتيزم', 19: 'طب أسنان',
+      20: 'طب طوارئ', 21: 'باطنة',
+    };
+    return names[s ?? 0] ?? '—';
+  }
 
   async ngOnInit() {
     this.doctorId = this.route.snapshot.paramMap.get('id')!;
@@ -134,11 +158,11 @@ export class DoctorDetailComponent implements OnInit {
           slotDurationMinutes: this.newShift.slotDurationMinutes,
         }),
       ));
-      this.notify.success('Shift added successfully');
+      this.notify.success('تمت إضافة مناوبة العمل بنجاح');
       this.showAddShift.set(false);
       await this.loadShifts();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to add shift');
+      this.notify.error(err?.error?.detail ?? 'فشل إضافة مناوبة العمل');
     } finally {
       this.isSubmitting.set(false);
     }
@@ -158,11 +182,55 @@ export class DoctorDetailComponent implements OnInit {
     this.isSubmitting.set(true);
     try {
       await firstValueFrom(this.doctorsClient.shiftsDELETE(this.doctorId, day));
-      this.notify.success('Shift removed');
+      this.notify.success('تم حذف المناوبة');
       this.deleteTarget.set(null);
       await this.loadShifts();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to remove shift');
+      this.notify.error(err?.error?.detail ?? 'فشل حذف المناوبة');
+    } finally {
+      this.isSubmitting.set(false);
+    }
+  }
+
+  // ── Edit profile ─────────────────────────────────────────────────────
+  startEdit() {
+    const d = this.doctor();
+    if (!d) return;
+    this.editForm = {
+      consultationFee: d.consultationFee ?? 0,
+      followUpFee:     d.followUpFee ?? 0,
+      isAvailable:     d.isAvailable ?? true,
+    };
+    this.isEditing.set(true);
+  }
+
+  cancelEdit() {
+    this.isEditing.set(false);
+  }
+
+  async saveProfile() {
+    if (!this.doctorId) return;
+    if (this.editForm.consultationFee == null || this.editForm.consultationFee < 0 ||
+        this.editForm.followUpFee == null || this.editForm.followUpFee < 0) {
+      this.notify.error('يجب أن تكون الرسوم أرقاماً موجبة');
+      return;
+    }
+    this.isSubmitting.set(true);
+    try {
+      await firstValueFrom(this.doctorsClient.doctorsPUT(
+        this.doctorId,
+        new UpdateDoctorCommand({
+          consultationFee: this.editForm.consultationFee,
+          followUpFee:     this.editForm.followUpFee,
+          isAvailable:     this.editForm.isAvailable,
+        }),
+      ));
+      this.notify.success('تم تحديث ملف الطبيب بنجاح');
+      this.isEditing.set(false);
+      const result = await firstValueFrom(this.doctorsClient.doctorsGET2(this.doctorId));
+      this.doctor.set(result);
+    } catch (err: any) {
+      this.notify.error(err?.error?.detail ?? 'فشل تحديث ملف الطبيب');
     } finally {
       this.isSubmitting.set(false);
     }

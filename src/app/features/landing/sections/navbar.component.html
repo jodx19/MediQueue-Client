@@ -1,0 +1,100 @@
+<header>
+  <nav
+    [attr.aria-label]="t().isAr ? 'التنقل الرئيسي' : 'Main navigation'"
+    [class]="'fixed top-0 w-full z-50 transition-colors duration-250 ease-out ' +
+                (scrolled() ? 'bg-lp-bg/95 backdrop-blur-xl border-b border-white/[0.08] py-3 shadow-lp-dark-20-50' : 'bg-lp-bg/80 backdrop-blur-md py-4')">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+      <!-- Logo & Brand (Link 1) -->
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a routerLink="/" class="flex items-center gap-3 group whitespace-nowrap min-h-[44px]">
+          <div class="relative w-10 h-10 flex-shrink-0">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+              class="w-full h-full transition-transform duration-150 ease-out group-hover:scale-105">
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop [attr.stop-color]="logoTokens.teal" />
+                  <stop offset="1" [attr.stop-color]="logoTokens.tealLight" />
+                </linearGradient>
+              </defs>
+              <rect width="44" height="44" rx="14" fill="url(#logoGrad)" />
+              <path d="M7 22H14L17 13L22 31L27 18L30 22H37" stroke="#F1F5F9" stroke-width="2.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-lp-text1 font-bold text-xl leading-none block font-cairo">MediQueue</span>
+            <span class="text-lp-teal-light text-xs font-bold leading-none block mt-1 whitespace-nowrap">
+              {{ t().isAr ? 'إدارة العيادات والمواعيد' : 'Clinic Management OS' }}
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation Links (Links 2-4) -->
+      <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-lp-text2">
+        <a href="#demo-section" class="hover:text-lp-teal-light transition-colors duration-150 ease-out whitespace-nowrap py-2 min-h-[44px] inline-flex items-center">{{ t().nav.howItWorks }}</a>
+        <a href="#specialties" class="hover:text-lp-teal-light transition-colors duration-150 ease-out whitespace-nowrap py-2 min-h-[44px] inline-flex items-center">{{ t().nav.specialties }}</a>
+        <a href="#pricing" class="hover:text-lp-teal-light transition-colors duration-150 ease-out whitespace-nowrap py-2 min-h-[44px] inline-flex items-center">{{ t().nav.pricing }}</a>
+      </div>
+
+      <!-- Right Header Actions (Language Toggle + Action Link 5) -->
+      <div class="hidden sm:flex items-center gap-3 flex-shrink-0">
+        <button type="button" (click)="toggleLanguage()"
+          class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/[0.08] text-xs font-bold text-lp-text2 hover:text-lp-text1 flex items-center gap-1.5 transition-colors duration-150 ease-out whitespace-nowrap min-h-[44px]">
+          <lucide-icon name="globe" class="w-4 h-4 text-lp-teal-light"></lucide-icon>
+          <span>{{ t().switchLangText }}</span>
+        </button>
+
+        <a routerLink="/auth/login"
+          class="px-3.5 py-2 text-xs font-bold text-lp-text1 bg-white/10 hover:bg-white/15 border border-white/[0.08] rounded-xl transition-colors duration-150 ease-out flex items-center gap-1.5 whitespace-nowrap min-h-[44px]">
+          <lucide-icon name="building-2" class="w-4 h-4 text-lp-teal-light"></lucide-icon>
+          <span>{{ t().nav.clinicLogin }}</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button & Language Switch -->
+      <div class="flex sm:hidden items-center gap-2">
+        <button type="button" (click)="toggleLanguage()"
+          class="px-3 py-2 rounded-xl bg-white/10 text-xs font-bold text-lp-text1 flex items-center gap-1.5 min-h-[44px]">
+          <lucide-icon name="globe" class="w-4 h-4 text-lp-teal-light"></lucide-icon>
+          <span>{{ t().switchLangText }}</span>
+        </button>
+
+        <button #menuToggleBtn type="button" (click)="toggleMobileMenu()"
+          class="w-11 h-11 flex items-center justify-center text-lp-text2 hover:text-lp-text1 rounded-xl"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          [attr.aria-controls]="mobileMenuOpen() ? 'lp-mobile-drawer' : null"
+          [attr.aria-label]="t().isAr ? (mobileMenuOpen() ? 'إغلاق القائمة' : 'فتح القائمة') : (mobileMenuOpen() ? 'Close menu' : 'Open menu')">
+          <lucide-icon [name]="mobileMenuOpen() ? 'x' : 'menu'" class="w-6 h-6"></lucide-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu (Focus-trapped dialog) -->
+    @if (mobileMenuOpen()) {
+    <div #mobileDrawer id="lp-mobile-drawer"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="t().isAr ? 'قائمة التنقل' : 'Navigation menu'"
+      class="sm:hidden bg-lp-elevated border-b border-white/[0.08] px-6 py-5 space-y-2 shadow-lp-dark-20-50">
+      <div class="flex justify-end pb-1">
+        <button type="button" (click)="closeMobileMenu(true)"
+          [attr.aria-label]="t().isAr ? 'إغلاق القائمة' : 'Close menu'"
+          class="w-11 h-11 flex items-center justify-center text-lp-text2 hover:text-lp-text1 rounded-xl">
+          <lucide-icon name="x" class="w-5 h-5"></lucide-icon>
+        </button>
+      </div>
+      <a href="#demo-section" (click)="closeMobileMenu(false)" class="flex items-center text-lp-text1 font-bold py-2 min-h-[44px]">{{ t().nav.howItWorks }}</a>
+      <a href="#specialties" (click)="closeMobileMenu(false)" class="flex items-center text-lp-text2 font-bold py-2 min-h-[44px]">{{ t().nav.specialties }}</a>
+      <a href="#pricing" (click)="closeMobileMenu(false)" class="flex items-center text-lp-text2 font-bold py-2 min-h-[44px]">{{ t().nav.pricing }}</a>
+      <div class="pt-3 border-t border-white/[0.08] flex flex-col gap-2">
+        <a routerLink="/book" (click)="closeMobileMenu(false)"
+          class="w-full flex items-center justify-center py-3 rounded-xl font-bold bg-white/10 text-lp-text1 min-h-[44px]">{{ t().nav.bookVisit }}</a>
+        <a routerLink="/auth/login" (click)="closeMobileMenu(false)"
+          class="w-full flex items-center justify-center py-3 rounded-xl font-bold bg-lp-teal text-lp-text1 min-h-[44px]">{{ t().nav.clinicLogin }}</a>
+      </div>
+    </div>
+    }
+  </nav>
+</header>

@@ -1,17 +1,24 @@
-<div class="p-6 bg-mq-navy min-h-screen">
+<div class="p-4 sm:p-6 bg-[#060D1A] min-h-screen font-cairo" dir="rtl">
 
-  <!-- Back -->
-  <button (click)="router.navigate(['/invoices'])"
-          class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm
-                 transition-colors mb-6">
-    <lucide-icon name="arrow-left" [size]="14"/>
-    Back to Invoices
-  </button>
+  <!-- Top Bar -->
+  <div class="flex items-center justify-between mb-6 max-w-6xl">
+    <button (click)="router.navigate(['/invoices'])"
+            class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-semibold
+                   transition-colors">
+      <lucide-icon name="arrow-right" [size]="15"/>
+      العودة لقائمة الفواتير
+    </button>
+    <button (click)="downloadPdf()"
+            class="btn-secondary !py-2 !px-4 !text-xs flex items-center gap-2">
+      <lucide-icon name="printer" [size]="14"/>
+      طباعة / PDF
+    </button>
+  </div>
 
   @if (isLoading()) {
-    <div class="space-y-4">
+    <div class="space-y-4 max-w-6xl">
       @for (i of [1,2,3]; track i) {
-        <div class="h-32 rounded-xl bg-mq-800/80 animate-pulse"></div>
+        <div class="h-32 rounded-2xl bg-[#09152C] animate-pulse"></div>
       }
     </div>
   }
@@ -19,46 +26,45 @@
   @else if (invoice()) {
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl">
 
-      <!-- CENTER: Invoice details (col-span-2) -->
+      <!-- CENTER: Invoice details -->
       <div class="lg:col-span-2 space-y-5">
 
-        <!-- Invoice header -->
-        <div class="mq-card-dark p-6">
+        <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6">
           <div class="flex items-start justify-between mb-6">
             <div>
-              <h1 class="text-2xl font-black text-white">
-                Invoice #{{ invoice().invoiceNumber }}
+              <h1 class="text-2xl font-black text-white font-cairo">
+                فاتورة رقم <span class="font-mono text-teal-400" dir="ltr">#{{ invoice().invoiceNumber }}</span>
               </h1>
-              <p class="text-mq-s400 text-sm mt-1">{{ invoice().issuedAt | date:'longDate' }}</p>
-              <p class="text-white font-semibold mt-1">{{ invoice().patientName }}</p>
+              <p class="text-slate-400 text-sm mt-1" dir="ltr">{{ invoice().issuedAt | date:'longDate' }}</p>
+              <p class="text-white font-bold mt-1">{{ invoice().patientName }}</p>
             </div>
             <span [class]="invoice().status | invoiceStatus:'badge'">
-              {{ invoice().status | invoiceStatus:'label' }}
+              {{ invoice().status | invoiceStatus:'label-ar' }}
             </span>
           </div>
 
           <!-- Line items -->
           @if (invoice().items?.length > 0) {
-            <div class="border border-mq-700 rounded-xl overflow-hidden mb-6">
+            <div class="border border-white/10 rounded-2xl overflow-hidden mb-6">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-mq-800/50 border-b border-mq-700">
-                    <th class="text-left px-4 py-3 text-xs text-mq-s400 font-semibold uppercase">Description</th>
-                    <th class="text-center px-4 py-3 text-xs text-mq-s400 font-semibold uppercase">Qty</th>
-                    <th class="text-right px-4 py-3 text-xs text-mq-s400 font-semibold uppercase">Unit Price</th>
-                    <th class="text-right px-4 py-3 text-xs text-mq-s400 font-semibold uppercase">Total</th>
+                  <tr class="bg-[#060D1A] border-b border-white/10">
+                    <th class="text-right px-4 py-3 text-xs text-slate-400 font-bold">البيان / الخدمة</th>
+                    <th class="text-center px-4 py-3 text-xs text-slate-400 font-bold">الكمية</th>
+                    <th class="text-left px-4 py-3 text-xs text-slate-400 font-bold">سعر الوحدة</th>
+                    <th class="text-left px-4 py-3 text-xs text-slate-400 font-bold">الإجمالي</th>
                   </tr>
                 </thead>
                 <tbody>
                   @for (item of invoice().items; track item.id) {
-                    <tr class="border-b border-mq-700/50">
-                      <td class="px-4 py-3 text-white">{{ item.description }}</td>
-                      <td class="px-4 py-3 text-center text-mq-s400">× {{ item.quantity }}</td>
-                      <td class="px-4 py-3 text-right font-mono text-mq-s400 text-xs">
-                        EGP {{ (item.unitPrice ?? 0).toLocaleString() }}
+                    <tr class="border-b border-white/5 last:border-b-0">
+                      <td class="px-4 py-3 text-white font-medium">{{ item.description }}</td>
+                      <td class="px-4 py-3 text-center text-slate-400">× {{ item.quantity }}</td>
+                      <td class="px-4 py-3 text-left text-slate-400 text-xs">
+                        {{ (item.unitPrice ?? 0).toLocaleString() }} ج.م
                       </td>
-                      <td class="px-4 py-3 text-right font-mono text-white font-semibold text-xs">
-                        EGP {{ ((item.unitPrice ?? 0) * (item.quantity ?? 1)).toLocaleString() }}
+                      <td class="px-4 py-3 text-left text-white font-bold text-xs">
+                        {{ ((item.unitPrice ?? 0) * (item.quantity ?? 1)).toLocaleString() }} ج.م
                       </td>
                     </tr>
                   }
@@ -68,30 +74,36 @@
           }
 
           <!-- Totals -->
-          <div class="space-y-2 max-w-xs ml-auto">
+          <div class="space-y-2.5 max-w-xs mr-auto">
             <div class="flex justify-between text-sm">
-              <span class="text-mq-s400">Subtotal</span>
-              <span class="text-white font-mono">EGP {{ (invoice().subtotal ?? 0).toLocaleString() }}</span>
+              <span class="text-slate-400">الإجمالي الفرعي</span>
+              <span class="text-white font-bold">{{ (invoice().subTotal ?? 0).toLocaleString() }} ج.م</span>
             </div>
-            @if (invoice().discountAmount) {
+            @if (invoice().taxAmount) {
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Discount</span>
-                <span class="text-emerald-400 font-mono">-EGP {{ (invoice().discountAmount ?? 0).toLocaleString() }}</span>
+                <span class="text-slate-400">ضريبة القيمة المضافة (14%)</span>
+                <span class="text-slate-300 font-semibold">{{ (invoice().taxAmount ?? 0).toLocaleString() }} ج.م</span>
               </div>
             }
-            <div class="flex justify-between text-base font-bold pt-2 border-t border-mq-700">
-              <span class="text-white">Total Due</span>
-              <span class="text-white font-mono">EGP {{ (invoice().totalAmount ?? 0).toLocaleString() }}</span>
+            @if (invoice().discountAmount) {
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">الخصم</span>
+                <span class="text-emerald-400 font-bold">-{{ (invoice().discountAmount ?? 0).toLocaleString() }} ج.م</span>
+              </div>
+            }
+            <div class="flex justify-between text-base font-black pt-3 border-t border-white/10">
+              <span class="text-white">الإجمالي المستحق</span>
+              <span class="text-white">{{ (invoice().totalAmount ?? 0).toLocaleString() }} ج.م</span>
             </div>
             @if (invoice().paidAmount) {
               <div class="flex justify-between text-sm">
-                <span class="text-mq-s400">Paid</span>
-                <span class="text-emerald-400 font-mono">EGP {{ (invoice().paidAmount ?? 0).toLocaleString() }}</span>
+                <span class="text-slate-400">المدفوع</span>
+                <span class="text-emerald-400 font-bold">{{ (invoice().paidAmount ?? 0).toLocaleString() }} ج.م</span>
               </div>
-              <div class="flex justify-between text-sm font-semibold">
-                <span class="text-rose-400">Balance</span>
-                <span class="text-rose-400 font-mono">
-                  EGP {{ ((invoice().totalAmount ?? 0) - (invoice().paidAmount ?? 0)).toLocaleString() }}
+              <div class="flex justify-between text-sm font-bold">
+                <span class="text-rose-400">المتبقي للسداد</span>
+                <span class="text-rose-400">
+                  {{ ((invoice().totalAmount ?? 0) - (invoice().paidAmount ?? 0)).toLocaleString() }} ج.م
                 </span>
               </div>
             }
@@ -99,28 +111,27 @@
         </div>
       </div>
 
-      <!-- RIGHT: Actions panel -->
+      <!-- Actions panel -->
       <div class="space-y-4">
 
-        <!-- Status Action Buttons -->
-        <div class="mq-card-dark p-5">
-          <h3 class="text-white font-semibold mb-4 text-sm">Actions</h3>
-          <div class="space-y-2">
+        <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
+          <h3 class="text-white font-black mb-4 text-sm">الإجراءات</h3>
+          <div class="space-y-2.5">
             @if (isDraft()) {
               <button (click)="router.navigate(['/invoices/create'], { queryParams: { patientId: invoice().patientId } })"
                       class="btn-ghost w-full text-sm flex items-center justify-center gap-2">
                 <lucide-icon name="pencil" [size]="14"/>
-                Edit
+                تعديل الفاتورة
               </button>
               <button (click)="sendInvoice()"
                       class="btn-primary w-full text-sm flex items-center justify-center gap-2">
                 <lucide-icon name="send" [size]="14"/>
-                Send Invoice
+                إرسال للمريض
               </button>
               <button (click)="cancelInvoice()"
                       class="btn-danger w-full text-sm flex items-center justify-center gap-2">
-                <lucide-icon name="x-circle" [size]="14"/>
-                Cancel Invoice
+                <lucide-icon name="circle-x" [size]="14"/>
+                إلغاء الفاتورة
               </button>
             }
             @if (isSent() || isPartial() || isOverdue()) {
@@ -128,100 +139,100 @@
                       data-testid="record-payment-btn"
                       class="btn-primary w-full text-sm flex items-center justify-center gap-2">
                 <lucide-icon name="credit-card" [size]="14"/>
-                Record Payment
+                تسجيل دفعة / تحصيل
               </button>
             }
             @if (isOverdue()) {
               <button (click)="sendInvoice()"
                       class="btn-ghost w-full text-sm flex items-center justify-center gap-2 border border-amber-500/30">
                 <lucide-icon name="bell" [size]="14"/>
-                Send Reminder
+                إرسال تذكير بالسداد
               </button>
             }
             @if (isPaid()) {
               <button (click)="downloadPdf()"
                       class="btn-ghost w-full text-sm flex items-center justify-center gap-2">
                 <lucide-icon name="file-text" [size]="14"/>
-                Download PDF
+                تحميل / طباعة PDF
               </button>
             }
             @if (isCancelled()) {
-              <div class="text-center text-mq-s500 text-sm py-2">No actions available</div>
+              <div class="text-center text-slate-500 text-sm py-2">الفاتورة ملغاة — لا توجد إجراءات</div>
             }
           </div>
         </div>
 
         <!-- Apply Discount Panel (Draft only) -->
         @if (canApplyDiscount()) {
-          <div class="mq-card-dark p-5">
-            <h3 class="text-white font-semibold mb-4 text-sm">Apply Discount</h3>
+          <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
+            <h3 class="text-white font-black mb-4 text-sm">تطبيق خصم</h3>
             <div class="space-y-3">
               <div>
-                <label class="mq-label">Amount (EGP)</label>
+                <label class="mq-label">قيمة الخصم (ج.م)</label>
                 <input type="number" [(ngModel)]="discountAmount"
                        class="mq-input" placeholder="0.00" min="0"/>
               </div>
               <button (click)="onApplyDiscount()" [disabled]="isApplyingDiscount() || !discountAmount()"
                       class="btn-ghost w-full text-sm flex items-center justify-center gap-2">
                 @if (isApplyingDiscount()) {
-                  <lucide-icon name="loader-2" class="animate-spin" [size]="14"/>
+                  <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                 }
-                Apply Discount
+                اعتماد الخصم
               </button>
             </div>
           </div>
         }
 
-        <!-- Payment Panel (shown when NOT Paid/Cancelled) -->
+        <!-- Payment Panel -->
         @if (canRecordPayment()) {
-          <div class="mq-card-dark p-5">
+          <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
             <button (click)="showPaymentForm.set(!showPaymentForm())"
-                    class="w-full flex items-center justify-between text-white font-semibold text-sm">
-              Record Payment
+                    class="w-full flex items-center justify-between text-white font-black text-sm">
+              تسجيل تحصيل مالي
               <lucide-icon [name]="showPaymentForm() ? 'chevron-up' : 'chevron-down'" [size]="16"/>
             </button>
 
             @if (showPaymentForm()) {
-              <div class="space-y-3 mt-4 pt-4 border-t border-mq-700">
+              <div class="space-y-3 mt-4 pt-4 border-t border-white/10">
                 <div>
-                  <label class="mq-label">Amount (EGP)</label>
+                  <label class="mq-label">المبلغ المحصّل (ج.م)</label>
                   <input type="number" [ngModel]="paymentAmount()"
                          (ngModelChange)="paymentAmount.set(+$event || 0)"
                          class="mq-input" min="0" step="0.01"/>
                 </div>
                 <div>
-                  <label class="mq-label">Payment Method</label>
+                  <label class="mq-label">طريقة الدفع</label>
                   <div class="grid grid-cols-2 gap-2">
                     @for (m of paymentMethodKeys; track m.value) {
                       <button (click)="paymentMethod.set(m.value)"
                               [class]="paymentMethod() === m.value
-                                ? 'py-2 rounded-xl text-xs font-semibold bg-mq-teal text-white border-2 border-mq-teal'
-                                : 'py-2 rounded-xl text-xs font-medium border border-mq-700 text-mq-s400 hover:border-mq-teal/50 hover:text-white transition-all'">
+                                ? 'py-2 rounded-xl text-xs font-bold bg-teal-500 text-white border-2 border-teal-500'
+                                : 'py-2 rounded-xl text-xs font-semibold border border-white/10 text-slate-400 hover:border-teal-500/50 hover:text-white transition-all'">
                         {{ m.label }}
                       </button>
                     }
                   </div>
                 </div>
                 <div>
-                  <label class="mq-label">Date</label>
+                  <label class="mq-label">تاريخ السداد</label>
                   <input type="date" [ngModel]="paymentDate()"
                          (ngModelChange)="paymentDate.set($event)"
-                         class="mq-input"/>
+                         class="mq-input [color-scheme:dark]"/>
                 </div>
                 <div>
-                  <label class="mq-label">Notes</label>
+                  <label class="mq-label">ملاحظات</label>
                   <input type="text" [ngModel]="paymentNote()"
                          (ngModelChange)="paymentNote.set($event)"
-                         class="mq-input" placeholder="Optional notes..."/>
+                         class="mq-input" placeholder="ملاحظات اختيارية..."/>
                 </div>
                 <button (click)="onRecordPayment()"
                         [disabled]="isProcessingPayment() || !paymentAmount()"
                         class="btn-primary w-full flex items-center justify-center gap-2">
                   @if (isProcessingPayment()) {
-                    <lucide-icon name="loader-2" class="animate-spin" [size]="14"/>
+                    <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                   }
                   <lucide-icon name="credit-card" [size]="14"/>
-                  Record Payment
+                  تأكيد التحصيل
                 </button>
               </div>
             }
@@ -229,14 +240,14 @@
         }
 
         @if (isPaid()) {
-          <div class="mq-card-dark p-5 text-center border border-emerald-500/30">
+          <div class="bg-[#09152C] p-5 text-center border border-emerald-500/30 rounded-2xl">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center
                         justify-center mx-auto mb-3">
-              <lucide-icon name="check-circle" class="text-emerald-400" [size]="24"/>
+              <lucide-icon name="circle-check" class="text-emerald-400" [size]="24"/>
             </div>
-            <p class="text-emerald-400 font-bold">Fully Paid</p>
-            <p class="text-mq-s400 text-xs mt-1">
-              EGP {{ (invoice().paidAmount ?? 0).toLocaleString() }} collected
+            <p class="text-emerald-400 font-black">مسددة بالكامل ✓</p>
+            <p class="text-slate-400 text-xs mt-1">
+              تم تحصيل {{ (invoice().paidAmount ?? 0).toLocaleString() }} ج.م
             </p>
           </div>
         }

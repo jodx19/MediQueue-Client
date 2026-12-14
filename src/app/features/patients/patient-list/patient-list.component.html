@@ -1,35 +1,35 @@
-<div class="space-y-5">
+<div class="space-y-5 font-cairo" dir="rtl">
 
-  <!-- ══ PAGE HEADER ══ -->
+  <!-- ══ رأس الصفحة ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Patients</h1>
-      <p class="page-subtitle">{{ total() }} registered patients</p>
+      <h1 class="page-title">المرضى</h1>
+      <p class="page-subtitle">{{ total() }} مريض مسجل</p>
     </div>
     <button (click)="router.navigate(['/patients/register'])"
             class="btn-primary">
       <lucide-icon name="user-plus" [size]="16"/>
-      Register Patient
+      تسجيل مريض جديد
     </button>
   </div>
 
-  <!-- ══ SEARCH + FILTERS ══ -->
+  <!-- ══ بحث وفلترة ══ -->
   <div class="flex flex-wrap gap-3">
     <div class="relative flex-1 min-w-64">
       <lucide-icon name="search"
-                   class="absolute left-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none"
+                   class="absolute right-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none"
                    [size]="15"/>
       <input type="text"
              [value]="searchTerm"
              (input)="onSearchInput(searchInput.value)"
              #searchInput
              (change)="searchTerm = searchInput.value"
-             class="mq-input pl-10"
-             placeholder="Search by name, MRN, phone..."/>
+             class="mq-input pr-10"
+             placeholder="ابحث بالاسم أو رقم الملف أو الهاتف..."/>
     </div>
   </div>
 
-  <!-- ══ LOADING SKELETON ══ -->
+  <!-- ══ شاشة التحميل ══ -->
   @if (isLoading()) {
     <div class="space-y-2">
       @for (i of [1,2,3,4,5,6]; track i) {
@@ -38,37 +38,37 @@
     </div>
   }
 
-  <!-- ══ EMPTY STATE ══ -->
+  <!-- ══ لا يوجد نتائج ══ -->
   @else if (patients().length === 0) {
     <div class="empty-state mq-card py-20">
       <div class="empty-icon">
         <lucide-icon name="users" class="text-mq-s400" [size]="26"/>
       </div>
-      <h3 class="empty-title">No patients found</h3>
+      <h3 class="empty-title">لا يوجد مرضى</h3>
       <p class="empty-desc">
-        {{ searchTerm ? 'Try different search terms' : 'Register your first patient to get started' }}
+        {{ searchTerm ? 'جرّب بحثاً مختلفاً' : 'سجّل أول مريض للبدء' }}
       </p>
       @if (!searchTerm) {
         <button (click)="router.navigate(['/patients/register'])"
                 class="btn-primary">
-          Register Patient →
+          تسجيل مريض ←
         </button>
       }
     </div>
   }
 
-  <!-- ══ TABLE ══ -->
+  <!-- ══ جدول المرضى ══ -->
   @else {
     <div class="mq-table-wrapper">
       <table class="mq-table">
         <thead>
           <tr>
-            <th class="mq-th">Patient</th>
-            <th class="mq-th">MRN</th>
-            <th class="mq-th">Phone</th>
-            <th class="mq-th">Last Visit</th>
-            <th class="mq-th">Status</th>
-            <th class="mq-th w-24"></th>
+            <th class="mq-th">المريض</th>
+            <th class="mq-th">رقم الملف (MRN)</th>
+            <th class="mq-th">الهاتف</th>
+            <th class="mq-th">آخر زيارة</th>
+            <th class="mq-th">الحالة</th>
+            <th class="mq-th min-w-[120px] whitespace-nowrap"></th>
           </tr>
         </thead>
         <tbody>
@@ -76,11 +76,11 @@
             <tr class="mq-tr"
                 (click)="router.navigate(['/patients', p.id])">
 
-              <!-- Patient name + avatar -->
+              <!-- اسم المريض + الصورة الرمزية -->
               <td class="mq-td">
                 <div class="flex items-center gap-3">
                   <div class="mq-avatar-sm text-[11px] flex-shrink-0">
-                    {{ (p.fullName ?? 'P')[0].toUpperCase() }}
+                    {{ (p.fullName ?? 'م')[0].toUpperCase() }}
                   </div>
                   <div>
                     <p class="text-mq-text font-semibold text-sm">{{ p.fullName }}</p>
@@ -89,35 +89,35 @@
                 </div>
               </td>
 
-              <!-- MRN -->
+              <!-- رقم الملف الطبي -->
               <td class="mq-td">
                 <span class="font-mono text-[11px] text-mq-teal-400">
                   {{ p.medicalRecordNumber }}
                 </span>
               </td>
 
-              <!-- Phone -->
-              <td class="mq-td text-xs text-mq-s300">{{ p.phone }}</td>
+              <!-- الهاتف -->
+              <td class="mq-td text-xs text-mq-s300" dir="ltr">{{ p.phone }}</td>
 
-              <!-- Last visit -->
+              <!-- آخر زيارة -->
               <td class="mq-td text-xs text-mq-s400">
-                {{ p.lastVisitDate ? (p.lastVisitDate | date:'MMM d, y') : '—' }}
+                {{ p.lastVisitDate ? (p.lastVisitDate | date:'d MMM y') : '—' }}
               </td>
 
-              <!-- Status badge -->
+              <!-- شارة الحالة -->
               <td class="mq-td">
                 <span [class]="p.isActive ? 'badge badge-success' : 'badge badge-neutral'">
-                  {{ p.isActive ? 'Active' : 'Inactive' }}
+                  {{ p.isActive ? 'نشط' : 'غير نشط' }}
                 </span>
               </td>
 
-              <!-- Row actions -->
-              <td class="mq-td">
-                <div class="row-actions flex gap-1">
+              <!-- إجراءات الصف -->
+              <td class="mq-td whitespace-nowrap min-w-[120px]">
+                <div class="row-actions flex gap-1 whitespace-nowrap flex-shrink-0">
                   <button class="btn-ghost !px-2.5 !py-1 !text-xs !border-0"
                           (click)="$event.stopPropagation();
                                    router.navigate(['/patients', p.id])">
-                    View
+                    عرض
                   </button>
                 </div>
               </td>

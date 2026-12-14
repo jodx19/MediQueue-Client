@@ -39,7 +39,7 @@ export class AppointmentsComponent {
 
   view = signal<'list' | 'calendar'>('list');
   filter = signal<'Today' | 'Upcoming' | 'Past' | 'Cancelled'>('Today');
-  
+
   isBookModalOpen = signal(false);
 
   appointments = signal<AppointmentListItemDto[]>([]);
@@ -51,8 +51,16 @@ export class AppointmentsComponent {
     this.loadAppointments();
   }
 
-  weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  weekDays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
   calendarHours = ['09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'];
+
+  filterLabel(f: string): string {
+    return ({ Today: 'اليوم', Upcoming: 'القادمة', Past: 'السابقة', Cancelled: 'الملغاة' } as Record<string, string>)[f] ?? f;
+  }
+
+  hourLabel(t: string): string {
+    return t.replace('AM', 'ص').replace('PM', 'م');
+  }
 
   setView(v: 'list' | 'calendar') {
     this.view.set(v);

@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-mq-navy flex items-center justify-center py-16 px-6 relative">
+<div class="min-h-screen bg-mq-navy flex items-center justify-center py-16 px-6 relative font-cairo" dir="rtl">
 
   <!-- Grid bg -->
   <div class="absolute inset-0" style="
@@ -13,26 +13,26 @@
     <button (click)="router.navigate(['/patients'])"
             class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm
                    transition-colors mb-8">
-      <lucide-icon name="arrow-left" [size]="14"/>
-      Back to Patients
+      <lucide-icon name="arrow-right" [size]="14"/>
+      العودة لقائمة المرضى
     </button>
 
     <!-- Header -->
     <div class="mb-8">
-      <h1 class="text-3xl font-black text-white tracking-tight">Register Patient</h1>
-      <p class="text-mq-s400 text-sm mt-1">Staff-administered patient registration</p>
+      <h1 class="text-3xl font-black text-white tracking-tight">تسجيل مريض جديد</h1>
+      <p class="text-mq-s400 text-sm mt-1">إنشاء ملف طبي إلكتروني جديد للمريض</p>
     </div>
 
     <!-- Progress bar -->
     @if (!mrn()) {
       <div class="mb-8">
         <div class="flex justify-between text-xs text-mq-s400 mb-2">
-          <span [class]="step() >= 1 ? 'text-mq-t400 font-semibold' : ''">Personal</span>
-          <span [class]="step() >= 2 ? 'text-mq-t400 font-semibold' : ''">Contact</span>
-          <span [class]="step() >= 3 ? 'text-mq-t400 font-semibold' : ''">Review</span>
+          <span [class]="step() >= 1 ? 'text-mq-t400 font-semibold' : ''">البيانات الشخصية</span>
+          <span [class]="step() >= 2 ? 'text-mq-t400 font-semibold' : ''">بيانات التواصل</span>
+          <span [class]="step() >= 3 ? 'text-mq-t400 font-semibold' : ''">المراجعة والتأكيد</span>
         </div>
         <div class="h-1.5 bg-mq-700 rounded-full overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-mq-teal to-mq-t400 rounded-full transition-all duration-500"
+          <div class="h-full bg-gradient-to-l from-mq-teal to-mq-t400 rounded-full transition-all duration-500"
                [style.width]="(step() / 3 * 100) + '%'"></div>
         </div>
       </div>
@@ -41,32 +41,32 @@
     <!-- ═══════════════════════════ FORM ═══════════════════════════ -->
     <form [formGroup]="form" autocomplete="off" novalidate>
 
-      <!-- STEP 1 — Personal Information -->
+      <!-- STEP 1 — البيانات الشخصية -->
       @if (step() === 1 && !mrn()) {
         <div class="mq-card-dark p-8 space-y-5 rounded-2xl">
-          <h2 class="text-white font-bold text-lg mb-2">Personal Information</h2>
+          <h2 class="text-white font-bold text-lg mb-2">البيانات الشخصية</h2>
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="mq-label">First Name *</label>
+              <label class="mq-label">الاسم الأول *</label>
               <input formControlName="firstName"
                      type="text"
                      [class]="inputClass('firstName')"
-                     placeholder="Mohamed"/>
+                     placeholder="محمد"/>
               <app-form-error [control]="c.firstName"/>
             </div>
             <div>
-              <label class="mq-label">Last Name *</label>
+              <label class="mq-label">الاسم الأخير *</label>
               <input formControlName="lastName"
                      type="text"
                      [class]="inputClass('lastName')"
-                     placeholder="Ahmed"/>
+                     placeholder="أحمد"/>
               <app-form-error [control]="c.lastName"/>
             </div>
           </div>
 
           <div>
-            <label class="mq-label">Date of Birth *</label>
+            <label class="mq-label">تاريخ الميلاد *</label>
             <input formControlName="dateOfBirth"
                    type="date"
                    [class]="inputClass('dateOfBirth')"
@@ -76,7 +76,7 @@
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="mq-label">Gender *</label>
+              <label class="mq-label">النوع *</label>
               <select formControlName="gender" [class]="inputClass('gender')">
                 @for (g of genderOptions; track g.value) {
                   <option [value]="g.value">{{ g.label }}</option>
@@ -85,7 +85,7 @@
               <app-form-error [control]="c.gender"/>
             </div>
             <div>
-              <label class="mq-label">Blood Type</label>
+              <label class="mq-label">فصيلة الدم</label>
               <select formControlName="bloodType" class="mq-input">
                 @for (b of bloodTypeOptions; track b.value) {
                   <option [value]="b.value">{{ b.label }}</option>
@@ -95,59 +95,95 @@
           </div>
 
           <div>
-            <label class="mq-label">National ID *</label>
+            <label class="mq-label">الرقم القومي *</label>
             <input formControlName="nationalId"
                    type="text"
+                   dir="ltr"
                    [class]="inputClass('nationalId')"
-                   placeholder="14 digits"
+                   class="text-right"
+                   placeholder="14 رقم"
                    maxlength="14"/>
             <app-form-error [control]="c.nationalId"/>
           </div>
 
           <button type="button"
                   (click)="nextStep1()"
-                  class="btn-primary w-full">
-            Next: Contact Info →
+                  class="btn-primary w-full flex items-center justify-center gap-2">
+            التالي: بيانات التواصل
+            <lucide-icon name="arrow-left" [size]="15"/>
           </button>
         </div>
       }
 
-      <!-- STEP 2 — Contact Information -->
+      <!-- STEP 2 — بيانات التواصل -->
       @if (step() === 2 && !mrn()) {
         <div class="mq-card-dark p-8 space-y-5 rounded-2xl">
-          <h2 class="text-white font-bold text-lg mb-2">Contact Information</h2>
+          <h2 class="text-white font-bold text-lg mb-2">بيانات التواصل</h2>
 
           <div>
-            <label class="mq-label">Phone Number *</label>
+            <label class="mq-label">رقم الهاتف *</label>
             <input formControlName="phone"
                    type="tel"
+                   dir="ltr"
                    [class]="inputClass('phone')"
-                   placeholder="01x-xxxx-xxxx"/>
+                   class="text-right"
+                   placeholder="01xxxxxxxxx"/>
             <app-form-error [control]="c.phone"/>
           </div>
 
           <div>
-            <label class="mq-label">Email (optional)</label>
+            <label class="mq-label">البريد الإلكتروني (اختياري)</label>
             <input formControlName="email"
                    type="email"
+                   dir="ltr"
                    [class]="inputClass('email')"
+                   class="text-right"
                    placeholder="patient@email.com"/>
             <app-form-error [control]="c.email"/>
           </div>
 
-          <div>
-            <label class="mq-label">Address</label>
-            <textarea formControlName="address"
-                      class="mq-input h-20 resize-none"
-                      placeholder="Cairo, Egypt"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="mq-label">الشارع / العنوان *</label>
+              <input formControlName="street"
+                     type="text"
+                     [class]="inputClass('street')"
+                     placeholder="15 شارع النصر، شقة 4"/>
+              <app-form-error [control]="c.street"/>
+            </div>
+            <div>
+              <label class="mq-label">المدينة *</label>
+              <input formControlName="city"
+                     type="text"
+                     [class]="inputClass('city')"
+                     placeholder="القاهرة"/>
+              <app-form-error [control]="c.city"/>
+            </div>
+            <div>
+              <label class="mq-label">المحافظة *</label>
+              <input formControlName="governorate"
+                     type="text"
+                     [class]="inputClass('governorate')"
+                     placeholder="القاهرة"/>
+              <app-form-error [control]="c.governorate"/>
+            </div>
           </div>
 
-          <!-- Conditional: Pregnancy Status — only for Female patients -->
+          <div>
+            <label class="mq-label">الحالة الاجتماعية *</label>
+            <select formControlName="maritalStatus" class="mq-input">
+              @for (m of maritalStatusOptions; track m.value) {
+                <option [value]="m.value">{{ m.label }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- مشروط: حالة الحمل للإناث فقط -->
           @if (isFemale()) {
             <div>
-              <label class="mq-label">Pregnancy Status</label>
+              <label class="mq-label">حالة الحمل</label>
               <select formControlName="pregnancyStatus" class="mq-input">
-                <option value="">-- Select --</option>
+                <option value="">-- اختر --</option>
                 @for (p of pregnancyStatusOptions; track p.value) {
                   <option [value]="p.value">{{ p.label }}</option>
                 }
@@ -156,31 +192,37 @@
           }
 
           <div class="flex gap-3">
-            <button type="button" (click)="step.set(1)" class="btn-ghost flex-1">← Back</button>
+            <button type="button" (click)="step.set(1)" class="btn-ghost flex-1 flex items-center justify-center gap-2">
+              <lucide-icon name="arrow-right" [size]="14"/>
+              السابق
+            </button>
             <button type="button"
                     (click)="nextStep2()"
-                    class="btn-primary flex-1">
-              Review →
+                    class="btn-primary flex-1 flex items-center justify-center gap-2">
+              مراجعة البيانات
+              <lucide-icon name="arrow-left" [size]="14"/>
             </button>
           </div>
         </div>
       }
 
-      <!-- STEP 3 — Review & Submit -->
+      <!-- STEP 3 — المراجعة والتسجيل -->
       @if (step() === 3 && !mrn()) {
         <div class="mq-card-dark p-8 rounded-2xl">
-          <h2 class="text-white font-bold text-lg mb-6">Review & Register</h2>
+          <h2 class="text-white font-bold text-lg mb-6">مراجعة وتأكيد التسجيل</h2>
 
           <div class="space-y-2 mb-8">
             @for (row of [
-              { label: 'First Name',   value: c.firstName.value   },
-              { label: 'Last Name',    value: c.lastName.value    },
-              { label: 'Date of Birth',value: c.dateOfBirth.value },
-              { label: 'Gender',       value: c.gender.value      },
-              { label: 'National ID',  value: c.nationalId.value  },
-              { label: 'Phone',        value: c.phone.value       },
-              { label: 'Email',        value: c.email.value || '—'},
-              { label: 'Address',      value: c.address.value || '—' }
+              { label: 'الاسم الأول',       value: c.firstName.value   },
+              { label: 'الاسم الأخير',      value: c.lastName.value    },
+              { label: 'تاريخ الميلاد',     value: c.dateOfBirth.value },
+              { label: 'النوع',             value: genderLabel()       },
+              { label: 'الرقم القومي',      value: c.nationalId.value  },
+              { label: 'رقم الهاتف',        value: c.phone.value       },
+              { label: 'البريد الإلكتروني', value: c.email.value || '—'},
+              { label: 'العنوان',           value: c.street.value || '—' },
+              { label: 'المدينة',           value: c.city.value || '—'   },
+              { label: 'المحافظة',          value: c.governorate.value || '—' }
             ]; track row.label) {
               <div class="flex justify-between py-2.5 border-b border-mq-700/60 text-sm">
                 <span class="text-mq-s400">{{ row.label }}</span>
@@ -189,14 +231,17 @@
             }
             @if (isFemale() && c.pregnancyStatus.value) {
               <div class="flex justify-between py-2.5 border-b border-mq-700/60 text-sm">
-                <span class="text-mq-s400">Pregnancy Status</span>
+                <span class="text-mq-s400">حالة الحمل</span>
                 <span class="text-white font-medium">{{ c.pregnancyStatus.value }}</span>
               </div>
             }
           </div>
 
           <div class="flex gap-3">
-            <button type="button" (click)="step.set(2)" class="btn-ghost flex-1">← Edit</button>
+            <button type="button" (click)="step.set(2)" class="btn-ghost flex-1 flex items-center justify-center gap-2">
+              <lucide-icon name="arrow-right" [size]="14"/>
+              تعديل
+            </button>
             <button type="button"
                     (click)="onSubmit()"
                     class="btn-primary flex-1 flex items-center justify-center gap-2"
@@ -205,7 +250,7 @@
                 <span class="w-4 h-4 rounded-full border-2 border-white/30
                              border-t-white animate-spin"></span>
               }
-              Register Patient
+              تسجيل المريض
             </button>
           </div>
         </div>
@@ -221,17 +266,17 @@
         <div class="w-16 h-16 rounded-2xl bg-mq-teal/15 flex items-center
                     justify-center mx-auto mb-6"
              style="box-shadow:0 0 40px rgba(13,148,136,.4)">
-          <lucide-icon name="check-circle" class="text-mq-t400" [size]="32"/>
+          <lucide-icon name="circle-check" class="text-mq-t400" [size]="32"/>
         </div>
-        <h2 class="text-2xl font-black text-white mb-2">Patient Registered!</h2>
+        <h2 class="text-2xl font-black text-white mb-2">تم تسجيل المريض بنجاح!</h2>
         <p class="text-mq-s400 text-sm mb-8">
-          Save this MRN — the patient will need it to book appointments.
+          احفظ رقم السجل الطبي (MRN) — سيحتاجه المريض عند حجز المواعيد.
         </p>
 
         <div class="bg-mq-teal/10 border border-mq-teal/30 rounded-2xl p-5 mb-6"
              style="animation:glowPulse 3s ease-in-out infinite">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-2">Medical Record Number</p>
-          <p class="text-3xl font-black text-mq-t400 tracking-wider font-mono">
+          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-2">رقم السجل الطبي (MRN)</p>
+          <p class="text-3xl font-black text-mq-t400 tracking-wider font-mono" dir="ltr">
             {{ mrn() }}
           </p>
         </div>
@@ -240,11 +285,12 @@
           <button (click)="copyMrn()"
                   class="btn-ghost flex-1 flex items-center justify-center gap-2">
             <lucide-icon name="copy" [size]="14"/>
-            Copy MRN
+            نسخ الرقم الطبي
           </button>
           <button (click)="router.navigate(['/patients'])"
-                  class="btn-primary flex-1">
-            → Patients List
+                  class="btn-primary flex-1 flex items-center justify-center gap-2">
+            قائمة المرضى
+            <lucide-icon name="arrow-left" [size]="14"/>
           </button>
         </div>
       </div>

@@ -21,6 +21,7 @@ export class PatientSelfRegisterComponent {
   step = signal<1|2|3>(1);
   isLoading = signal(false);
   result = signal<any>(null);
+  copied = signal(false);
 
   form = {
     // Step 1
@@ -31,8 +32,28 @@ export class PatientSelfRegisterComponent {
     phone: '', email: '', address: '',
   };
 
-  genders    = ['Male','Female'];
-  bloodTypes = ['A+','A-','B+','B-','AB+','AB-','O+','O-','Unknown'];
+  readonly stepDefs = [
+    { num: 1 as const, label: 'البيانات الشخصية' },
+    { num: 2 as const, label: 'بيانات التواصل' },
+    { num: 3 as const, label: 'المراجعة والتأكيد' },
+  ];
+
+  genders = [
+    { value: 'Male', label: 'ذكر' },
+    { value: 'Female', label: 'أنثى' },
+  ];
+
+  bloodTypes = [
+    { value: 'A+', label: 'A+' },
+    { value: 'A-', label: 'A-' },
+    { value: 'B+', label: 'B+' },
+    { value: 'B-', label: 'B-' },
+    { value: 'AB+', label: 'AB+' },
+    { value: 'AB-', label: 'AB-' },
+    { value: 'O+', label: 'O+' },
+    { value: 'O-', label: 'O-' },
+    { value: 'Unknown', label: 'غير معروف' },
+  ];
 
   today = new Date().toISOString().split('T')[0];
 
@@ -50,14 +71,19 @@ export class PatientSelfRegisterComponent {
     'Unknown': BloodType._0
   };
 
-  reviewItems = computed(() => [
-    { label: 'Full Name', value: `${this.form.firstName} ${this.form.lastName}` },
-    { label: 'Date of Birth', value: this.form.dateOfBirth },
-    { label: 'Gender', value: this.form.gender },
-    { label: 'National ID', value: this.form.nationalId },
-    { label: 'Phone', value: this.form.phone },
-    { label: 'Blood Type', value: this.form.bloodType },
-  ]);
+  reviewItems = computed(() => {
+    this.step(); // ensure recalculation when entering step 3
+    const genderLabel = this.form.gender === 'Male' ? 'ذكر' : 'أنثى';
+    const bloodLabel = this.form.bloodType === 'Unknown' ? 'غير معروف' : this.form.bloodType;
+    return [
+      { label: 'الاسم بالكامل', value: `${this.form.firstName} ${this.form.lastName}` },
+      { label: 'تاريخ الميلاد', value: this.form.dateOfBirth },
+      { label: 'النوع', value: genderLabel },
+      { label: 'الرقم القومي', value: this.form.nationalId },
+      { label: 'رقم الموبايل', value: this.form.phone },
+      { label: 'فصيلة الدم', value: bloodLabel },
+    ];
+  });
 
   async submit() {
     this.isLoading.set(true);
@@ -89,6 +115,8 @@ export class PatientSelfRegisterComponent {
   copyMrn() {
     if (this.result()?.medicalRecordNumber) {
       navigator.clipboard.writeText(this.result().medicalRecordNumber);
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 2500);
     }
   }
 }

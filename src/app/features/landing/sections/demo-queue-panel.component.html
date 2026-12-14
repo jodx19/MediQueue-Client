@@ -1,0 +1,56 @@
+<!-- TAB 2: REAL-TIME CLINIC QUEUE -->
+<div role="tabpanel" id="demo-panel-queue" aria-labelledby="demo-tab-queue" [hidden]="activeDemoTab() !== 'queue'">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+  <div class="md:col-span-5 text-right space-y-4">
+    <div
+      class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-teal/15 text-lp-teal-light text-xs font-bold border border-lp-teal/40">
+      {{ t().isAr ? 'تنظيم لحظي لطابور العيادة' : 'Real-Time Queue Updates' }}
+    </div>
+    <h3 class="text-2xl font-bold text-lp-text1 font-cairo">
+      {{ t().isAr ? 'شاشة طابور العيادة المتزامنة لحظياً' : 'Real-Time Synchronized Clinic Queue' }}
+    </h3>
+    <p class="text-lp-text2 max-w-[62ch]">
+      {{ t().isAr
+      ? 'شاشة عرض لترتيب الانتظار تتحدث لحظياً بين الاستقبال وغرفة الطبيب بمجرد استدعاء المريض التالي أو تغيير حالة الكشف.'
+      : 'A synchronized waiting-room queue between reception and the doctor room that updates immediately as visits progress.' }}
+    </p>
+    <ul class="space-y-2 text-xs font-semibold text-lp-text2 pt-2">
+      <li class="flex items-center gap-2"><lucide-icon name="circle-check"
+          class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> تحديث فوري لحالة الدور بدون إعادة تحميل</li>
+      <li class="flex items-center gap-2"><lucide-icon name="circle-check"
+          class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> تحديثات لحظية معزولة لكل عيادة</li>
+      <li class="flex items-center gap-2"><lucide-icon name="circle-check"
+          class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> ربط مباشر بين الاستقبال وغرفة الطبيب</li>
+    </ul>
+  </div>
+
+  <lp-card variant="panel-3" extra="md:col-span-7">
+    <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+      <span class="text-sm font-bold text-lp-text1">
+        شاشة صالة الانتظار - عيادة 3
+      </span>
+      <span class="text-xs text-lp-teal-light font-mono">تزامن لحظي</span>
+    </div>
+
+    <div class="p-4 rounded-xl bg-lp-surface border border-lp-teal/40 flex items-center justify-between">
+      <div>
+        <span class="text-xs text-lp-teal-light block font-bold">المريض الحالي داخل غرفة الكشف:</span>
+        <span class="text-lg font-bold text-lp-text1">كشف رقم #06 (نموذج عرض)</span>
+      </div>
+      <span class="px-3 py-1 rounded-lg bg-emerald-400/15 text-emerald-400 text-xs font-bold">جاري الكشف</span>
+    </div>
+
+    <div class="space-y-2 pt-2">
+      <span class="text-xs text-lp-text3 block">المرضى التاليون في قائمة الانتظار:</span>
+      <div class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 text-xs text-lp-text2">
+        <span>#07 - الدور التالي</span>
+        <span class="text-amber-400 font-bold">جاهز للدخول</span>
+      </div>
+      <div class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 text-xs text-lp-text3">
+        <span>#08 - في الانتظار</span>
+        <span>في القائمة</span>
+      </div>
+    </div>
+  </lp-card>
+</div>
+</div>

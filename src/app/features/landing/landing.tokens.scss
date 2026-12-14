@@ -1,0 +1,42 @@
+// ─────────────────────────────────────────────────────────────
+// MediQueue landing — design tokens (Stage 2)
+//
+// SINGLE SOURCE OF TRUTH: tailwind.config.js → theme.extend → colors.lp.*
+// Consolidated into 3 surfaces, 3 AA-compliant text tiers, border tokens,
+// primary brand teal, and one secondary accent (purple, < 5% of view).
+// ─────────────────────────────────────────────────────────────
+
+// 3 Surface tokens
+$lp-bg:           #060D1A;
+$lp-surface:      #081122;
+$lp-elevated:     #09152C;
+
+// Border tokens
+$lp-border:       rgba(255, 255, 255, 0.08);
+$lp-border-hover: rgba(255, 255, 255, 0.16);
+
+// 3 Text tiers (>= 4.5:1 on all 3 surfaces)
+$lp-text1:        #F1F5F9;
+$lp-text2:        #CBD5E1;
+$lp-text3:        #94A3B8;
+
+// Brand & secondary accent
+$lp-teal:         #0D9488;
+$lp-teal-light:   #2DD4BF;
+$lp-purple:       #8B5CF6;
+$lp-purple-light: #A78BFA;
+
+:host {
+  --lp-bg:           #{$lp-bg};
+  --lp-surface:      #{$lp-surface};
+  --lp-elevated:     #{$lp-elevated};
+  --lp-border:       #{$lp-border};
+  --lp-border-hover: #{$lp-border-hover};
+  --lp-text1:        #{$lp-text1};
+  --lp-text2:        #{$lp-text2};
+  --lp-text3:        #{$lp-text3};
+  --lp-teal:         #{$lp-teal};
+  --lp-teal-light:   #{$lp-teal-light};
+  --lp-purple:       #{$lp-purple};
+  --lp-purple-light: #{$lp-purple-light};
+}

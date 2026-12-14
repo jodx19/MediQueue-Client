@@ -47,6 +47,17 @@ export class PatientDetailComponent implements OnInit {
   activeTab    = signal<Tab>('overview');
   expandedVisit = signal<string | null>(null);
 
+  /** Gender enum: Male=1, Female=2, Other=3 */
+  genderName(g?: number): string {
+    return ({ 1: 'ذكر', 2: 'أنثى', 3: 'أخرى' })[g ?? 0] ?? '—';
+  }
+
+  /** BloodType enum: Unknown=0, A+=1 … O-=8 */
+  bloodTypeName(b?: number): string {
+    const names = ['غير معروفة', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    return (b === null || b === undefined) ? '—' : (names[b] ?? String(b));
+  }
+
   attachments = signal<AttachmentDto[]>([]);
   patientId = '';
 
@@ -81,10 +92,10 @@ export class PatientDetailComponent implements OnInit {
   };
 
   readonly severityLabels: ReadonlyArray<{ value: AllergySeverity; label: string }> = [
-    { value: AllergySeverity._1, label: 'Mild'        },
-    { value: AllergySeverity._2, label: 'Moderate'    },
-    { value: AllergySeverity._3, label: 'Severe'      },
-    { value: AllergySeverity._4, label: 'Life-threatening' },
+    { value: AllergySeverity._1, label: 'بسيطة'          },
+    { value: AllergySeverity._2, label: 'متوسطة'         },
+    { value: AllergySeverity._3, label: 'شديدة'          },
+    { value: AllergySeverity._4, label: 'مهددة للحياة'   },
   ];
 
   // ── Edit mode (Overview tab) ──────────────────────────────────────────
@@ -128,11 +139,11 @@ export class PatientDetailComponent implements OnInit {
           alternativePhone: this.editForm.alternativePhone.trim() || undefined,
         }),
       ));
-      this.notify.success('Patient updated successfully');
+      this.notify.success('تم تحديث بيانات المريض بنجاح');
       this.isEditing.set(false);
       await this.loadPatient();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to update patient');
+      this.notify.error(err?.error?.detail ?? 'فشل تحديث بيانات المريض');
     } finally {
       this.isSubmitting.set(false);
     }
@@ -215,26 +226,26 @@ export class PatientDetailComponent implements OnInit {
           reaction:  this.newAllergy.reaction.trim() || undefined,
         }),
       ));
-      this.notify.success('Allergy added');
+      this.notify.success('تمت إضافة الحساسية بنجاح');
       this.showAddAllergy.set(false);
       this.newAllergy.allergen = '';
       this.newAllergy.reaction = '';
       await this.loadPatient();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to add allergy');
+      this.notify.error(err?.error?.detail ?? 'تعذر إضافة الحساسية');
     } finally {
       this.isSubmitting.set(false);
     }
   }
 
   async removeAllergy(allergyId: string) {
-    if (!confirm('Remove this allergy from the patient record?')) return;
+    if (!confirm('هل تريد إزالة هذه الحساسية من سجل المريض؟')) return;
     try {
       await firstValueFrom(this.patientsClient.allergiesDELETE(this.patientId, allergyId));
-      this.notify.success('Allergy removed');
+      this.notify.success('تمت إزالة الحساسية');
       await this.loadPatient();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to remove allergy');
+      this.notify.error(err?.error?.detail ?? 'تعذر إزالة الحساسية');
     }
   }
 
@@ -254,14 +265,14 @@ export class PatientDetailComponent implements OnInit {
           notes:         this.newCondition.notes.trim()    || undefined,
         }),
       ));
-      this.notify.success('Condition added');
+      this.notify.success('تمت إضافة الحالة المزمنة');
       this.showAddCondition.set(false);
       this.newCondition.conditionName = '';
       this.newCondition.icD10Code     = '';
       this.newCondition.notes         = '';
       await this.loadPatient();
     } catch (err: any) {
-      this.notify.error(err?.error?.detail ?? 'Failed to add condition');
+      this.notify.error(err?.error?.detail ?? 'تعذر إضافة الحالة المزمنة');
     } finally {
       this.isSubmitting.set(false);
     }

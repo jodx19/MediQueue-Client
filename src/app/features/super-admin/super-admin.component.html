@@ -1,74 +1,216 @@
-<div class="page-bg p-6 lg:p-8" @pageEnter>
+<div class="page-bg p-4 sm:p-6 lg:p-8 font-cairo" dir="rtl" @pageEnter>
 
   <!-- ══ HEADER ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Super Admin</h1>
+      <h1 class="page-title font-cairo">إدارة المنصة (Super Admin)</h1>
       <p class="page-subtitle">
-        Manage clinic staff, access control, and tenant subscriptions.
+        إدارة العيادات المشتركة، صلاحيات الطاقم الطبي، وإحصائيات المنصة الشاملة.
       </p>
     </div>
     @if (activeTab() === 'staff') {
       <button (click)="openModal()" class="btn-primary flex items-center gap-2">
         <lucide-icon name="user-plus" [size]="16"/>
-        Add Staff Member
+        إضافة عضو جديد
       </button>
     }
   </div>
 
   <!-- ══ TAB NAVIGATION ══ -->
-  <div class="flex gap-1 mb-8 p-1 bg-mq-800/60 rounded-xl border border-mq-700/40 w-fit">
+  <div class="flex gap-1 mb-8 p-1.5 bg-[#09152C] rounded-2xl border border-white/10 w-fit">
+    <button (click)="activeTab.set('platform')"
+            [class]="activeTab() === 'platform'
+              ? 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30'
+              : 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-colors'">
+      <lucide-icon name="activity" [size]="15"/>
+      المنصة والإحصائيات
+    </button>
     <button (click)="activeTab.set('staff')"
             [class]="activeTab() === 'staff'
-              ? 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-mq-teal/20 text-mq-t400 border border-mq-teal/30'
-              : 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-mq-s400 hover:text-white transition-colors'">
+              ? 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30'
+              : 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-colors'">
       <lucide-icon name="users" [size]="15"/>
-      Staff
+      المستخدمون والطاقم
     </button>
     <button (click)="activeTab.set('tenants')"
             [class]="activeTab() === 'tenants'
-              ? 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-mq-teal/20 text-mq-t400 border border-mq-teal/30'
-              : 'flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-mq-s400 hover:text-white transition-colors'">
+              ? 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30'
+              : 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-colors'">
       <lucide-icon name="building-2" [size]="15"/>
-      Tenants (Clinics)
+      العيادات المشتركة (Tenants)
     </button>
   </div>
+
+  <!-- ══ PLATFORM TAB ══ -->
+  @if (activeTab() === 'platform') {
+    @if (isAnalyticsLoading()) {
+      <p class="text-slate-400 text-sm">جاري تحميل إحصائيات المنصة...</p>
+    }
+    @if (analytics(); as a) {
+      <!-- KPI cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        @for (s of [
+          {label:'العيادات (Tenants)', value: a.tenantsTotal, sub: a.tenantsActive + ' نشطة', icon:'building-2', color:'#2DD4BF', bg:'rgba(13,148,136,.15)'},
+          {label:'الإيراد الشهري MRR', value: (a.mrrEgp | number:'1.0-0') + ' ج.م', sub:'اشتراك شهري متكرر', icon:'banknote', color:'#34D399', bg:'rgba(16,185,129,.15)'},
+          {label:'المستخدمون', value: a.usersTotal, sub: a.doctorsTotal + ' طبيب', icon:'users', color:'#818CF8', bg:'rgba(124,58,237,.15)'},
+          {label:'حجوزات الشهر', value: a.appointmentsThisMonth, sub:'هذا الشهر', icon:'calendar', color:'#FCD34D', bg:'rgba(245,158,11,.15)'}
+        ]; track s.label) {
+          <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                 [style.background]="s.bg">
+              <lucide-icon [name]="s.icon" [size]="20" [style.color]="s.color"/>
+            </div>
+            <div>
+              <p class="text-2xl font-black text-white">{{ s.value }}</p>
+              <p class="text-xs text-slate-400">{{ s.label }} <span class="text-slate-500">· {{ s.sub }}</span></p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Tenant lifecycle + plan mix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
+          <p class="text-sm font-black text-white mb-3">دورة حياة الاشتراكات</p>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between"><span class="text-slate-400">نشطة (تجريبي أو باقة مدفوعة)</span><span class="text-emerald-400 font-bold">{{ a.tenantsActive }}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">في فترة السماح (Grace Period)</span><span class="text-amber-400 font-bold">{{ a.tenantsInGrace }}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">منتهية الصلاحية (محجوبة)</span><span class="text-red-400 font-bold">{{ a.tenantsLapsed }}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">موقوفة مؤقتاً</span><span class="text-slate-300 font-bold">{{ a.tenantsSuspended }}</span></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-2">
+            @for (p of planEntries(); track p[0]) {
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/5 text-slate-300">{{ p[0] }}: {{ p[1] }}</span>
+            }
+          </div>
+        </div>
+
+        <!-- Integrations -->
+        <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
+          <p class="text-sm font-black text-white mb-1">حالة التكاملات والربط (Integrations)</p>
+          <p class="text-xs text-slate-500 mb-3">حالة مزودي الخدمة — علامة STUB تعني وضع الاختبار قبل الربط الحي.</p>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="credit-card" [size]="16" class="text-teal-400"/>
+                <span class="text-slate-300">بوابة الدفع</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-mono">{{ provider(a.integrations, 'payments') }}</span>
+                <span [class]="a.integrations?.paymentsLive
+                  ? 'px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-400'
+                  : 'px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400'">
+                  {{ a.integrations?.paymentsLive ? 'LIVE' : 'STUB' }}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="mail" [size]="16" class="text-cyan-400"/>
+                <span class="text-slate-300">البريد الإلكتروني</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-mono">{{ provider(a.integrations, 'email') }}</span>
+                <span [class]="a.integrations?.emailLive
+                  ? 'px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-400'
+                  : 'px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400'">
+                  {{ a.integrations?.emailLive ? 'LIVE' : 'STUB' }}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="message-square" [size]="16" class="text-indigo-400"/>
+                <span class="text-slate-300">رسائل SMS</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-mono">{{ provider(a.integrations, 'sms') }}</span>
+                <span [class]="a.integrations?.smsLive
+                  ? 'px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-400'
+                  : 'px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400'">
+                  {{ a.integrations?.smsLive ? 'LIVE' : 'STUB' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action tables -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
+          <p class="text-sm font-black text-white mb-3">اشتراكات تنتهي خلال 7 أيام</p>
+          @if (a.expiringSoon?.length) {
+            <div class="space-y-2">
+              @for (t of a.expiringSoon; track t.id) {
+                <div class="flex items-center justify-between gap-3 text-sm p-2.5 rounded-xl bg-white/[0.03]">
+                  <div>
+                    <p class="text-white font-bold">{{ t.name }}</p>
+                    <p class="text-xs text-slate-500 font-mono">{{ t.subdomain }} · {{ t.plan }}</p>
+                  </div>
+                  <span class="text-xs text-amber-400 font-bold">{{ t.state }}</span>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="text-xs text-slate-500">لا توجد عيادات تنتهي صلاحيتها خلال 7 أيام.</p>
+          }
+        </div>
+        <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5">
+          <p class="text-sm font-black text-white mb-3">في فترة السماح حالياً</p>
+          @if (a.graceNow?.length) {
+            <div class="space-y-2">
+              @for (t of a.graceNow; track t.id) {
+                <div class="flex items-center justify-between gap-3 text-sm p-2.5 rounded-xl bg-red-500/10">
+                  <div>
+                    <p class="text-white font-bold">{{ t.name }}</p>
+                    <p class="text-xs text-slate-500 font-mono">{{ t.subdomain }} · {{ t.plan }}</p>
+                  </div>
+                  <span class="text-xs text-red-400 font-bold">{{ t.state }}</span>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="text-xs text-slate-500">لا توجد عيادات في فترة السماح الآن.</p>
+          }
+        </div>
+      </div>
+    }
+  }
 
   <!-- ══ STATS ROW — Staff tab only ══ -->
   @if (activeTab() === 'staff') {
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
     @for (s of [
-      {label:'Total Staff', value: staffList().length, icon:'users', color:'#2DD4BF', bg:'rgba(13,148,136,.15)'},
-      {label:'Active', value: staffList().length, icon:'check-circle', color:'#34D399', bg:'rgba(16,185,129,.15)'},
-      {label:'Doctors', value: staffList().length, icon:'stethoscope', color:'#818CF8', bg:'rgba(124,58,237,.15)'},
-      {label:'Admins', value: 1, icon:'shield', color:'#FCD34D', bg:'rgba(245,158,11,.15)'}
+      {label:'إجمالي الطاقم', value: totalStaffCount(), icon:'users', color:'#2DD4BF', bg:'rgba(13,148,136,.15)'},
+      {label:'نشط', value: activeStaffCount(), icon:'circle-check', color:'#34D399', bg:'rgba(16,185,129,.15)'},
+      {label:'الأطباء', value: doctorsCount(), icon:'stethoscope', color:'#818CF8', bg:'rgba(124,58,237,.15)'},
+      {label:'المديرون', value: adminsCount(), icon:'shield', color:'#FCD34D', bg:'rgba(245,158,11,.15)'}
     ]; track s.label) {
-      <div class="mq-card-dark p-5 flex items-center gap-4">
+      <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 flex items-center gap-4">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
              [style.background]="s.bg">
           <lucide-icon [name]="s.icon" [size]="20" [style.color]="s.color"/>
         </div>
         <div>
           <p class="text-2xl font-black text-white">{{ s.value }}</p>
-          <p class="text-mq-s400 text-xs font-semibold uppercase tracking-wide">{{ s.label }}</p>
+          <p class="text-slate-400 text-xs font-bold">{{ s.label }}</p>
         </div>
       </div>
     }
   </div>
 
   <!-- ══ STAFF TABLE ══ -->
-  <div @fadeSlideIn class="mq-card-dark overflow-hidden">
+  <div @fadeSlideIn class="bg-[#09152C] border border-white/10 rounded-2xl overflow-x-auto">
 
-    <!-- Table header with search -->
-    <div class="flex items-center justify-between px-5 py-4 border-b border-mq-700">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 min-w-[600px]">
       <h2 class="text-white font-bold text-sm flex items-center gap-2">
-        <lucide-icon name="users" [size]="16" class="text-mq-t400"/>
-        All Staff Members
+        <lucide-icon name="users" [size]="16" class="text-teal-400"/>
+        جميع أعضاء الطاقم الطبي والإداري
       </h2>
-      <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-mq-navy/60 border border-mq-700/60
-                  hover:border-mq-teal/30 transition-colors w-48">
-        <lucide-icon name="search" class="text-mq-s400" [size]="14"/>
-        <span class="text-mq-s400 text-xs">Search staff...</span>
+      <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#060D1A] border border-white/10 w-48">
+        <lucide-icon name="search" class="text-slate-400" [size]="14"/>
+        <span class="text-slate-400 text-xs">بحث في الطاقم...</span>
       </div>
     </div>
 
@@ -76,18 +218,20 @@
       <table class="mq-table">
         <thead>
           <tr>
-            <th class="mq-th">Name</th>
-            <th class="mq-th">Email</th>
-            <th class="mq-th">Role</th>
-            <th class="mq-th">Status</th>
-            <th class="mq-th w-24"></th>
+            <th class="mq-th whitespace-nowrap text-right">الاسم</th>
+            <th class="mq-th whitespace-nowrap text-right">البريد الإلكتروني</th>
+            @if (isPlatformStaffView()) {
+              <th class="mq-th whitespace-nowrap text-right">العيادة</th>
+            }
+            <th class="mq-th whitespace-nowrap text-right">الدور الوظيفي</th>
+            <th class="mq-th whitespace-nowrap text-right">الحالة</th>
+            <th class="mq-th min-w-[120px] whitespace-nowrap"></th>
           </tr>
         </thead>
         <tbody>
           @for (staff of staffList(); track staff.email) {
             <tr class="mq-tr group">
 
-              <!-- Name + Avatar -->
               <td class="mq-td">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
@@ -95,52 +239,54 @@
                     {{ staff.firstName[0] }}{{ staff.lastName[0] }}
                   </div>
                   <div>
-                    <p class="text-white font-semibold text-sm">{{ staff.firstName }} {{ staff.lastName }}</p>
-                    <p class="text-mq-s400 text-xs">Staff Member</p>
+                    <p class="text-white font-bold text-sm">{{ staff.firstName }} {{ staff.lastName }}</p>
+                    <p class="text-slate-400 text-xs">عضو فريق العمل</p>
                   </div>
                 </div>
               </td>
 
-              <!-- Email -->
-              <td class="mq-td">{{ staff.email }}</td>
+              <td class="mq-td font-mono text-xs" dir="ltr">{{ staff.email }}</td>
 
-              <!-- Role badge -->
+              @if (isPlatformStaffView()) {
+                <td class="mq-td">
+                  <span class="text-xs text-slate-300">{{ staff.tenantName || '—' }}</span>
+                </td>
+              }
+
               <td class="mq-td">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold"
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold"
                       [class]="staff.role === 'Doctor'
                         ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
                         : staff.role === 'Admin'
                         ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                        : 'bg-mq-teal/15 text-mq-t400 border border-mq-teal/30'">
-                  {{ staff.role }}
+                        : 'bg-teal-500/15 text-teal-400 border border-teal-500/30'">
+                  {{ roleLabel(staff.role) }}
                 </span>
               </td>
 
-              <!-- Status -->
               <td class="mq-td">
                 <div class="flex items-center gap-2">
                   <div class="w-2 h-2 rounded-full"
                        [class]="staff.status === 'Active'
                          ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,.8)]'
-                         : 'bg-mq-700'"></div>
-                  <span class="text-xs font-semibold"
-                        [class]="staff.status === 'Active' ? 'text-emerald-400' : 'text-mq-s400'">
-                    {{ staff.status }}
+                         : 'bg-slate-600'"></div>
+                  <span class="text-xs font-bold"
+                        [class]="staff.status === 'Active' ? 'text-emerald-400' : 'text-slate-400'">
+                    {{ staff.status === 'Active' ? 'نشط' : 'موقوف' }}
                   </span>
                 </div>
               </td>
 
-              <!-- Actions -->
-              <td class="mq-td">
-                <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <td class="mq-td whitespace-nowrap min-w-[120px]">
+                <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex-shrink-0">
                   <button class="w-8 h-8 rounded-lg flex items-center justify-center
-                                 text-mq-s400 hover:text-mq-t400 hover:bg-mq-teal/10 transition-colors"
-                          title="Reset Password">
+                                 text-slate-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"
+                          title="إعادة تعيين كلمة المرور">
                     <lucide-icon name="key" [size]="14"/>
                   </button>
                   <button class="w-8 h-8 rounded-lg flex items-center justify-center
-                                 text-mq-s400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
-                          (click)="deactivateStaff(staff.email)" title="Deactivate">
+                                 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                          (click)="deactivateStaff(staff.email)" title="إيقاف الحساب">
                     <lucide-icon name="power" [size]="14"/>
                   </button>
                 </div>
@@ -152,13 +298,13 @@
             <tr>
               <td colspan="5">
                 <div class="flex flex-col items-center justify-center py-20 text-center">
-                  <div class="w-16 h-16 rounded-2xl bg-mq-teal/10 flex items-center justify-center mb-4">
-                    <lucide-icon name="users" class="text-mq-s400" [size]="28"/>
+                  <div class="w-16 h-16 rounded-2xl bg-teal-500/10 flex items-center justify-center mb-4">
+                    <lucide-icon name="users" class="text-slate-400" [size]="28"/>
                   </div>
-                  <h3 class="text-white font-semibold mb-2">No staff members found</h3>
-                  <p class="text-mq-s400 text-sm mb-6">Add your first staff member to get started</p>
+                  <h3 class="text-white font-bold mb-2">لا يوجد أعضاء مسجلون</h3>
+                  <p class="text-slate-400 text-sm mb-6">أضف أول عضو في طاقم العمل للبدء</p>
                   <button (click)="openModal()" class="btn-primary">
-                    Add Staff Member →
+                    إضافة عضو جديد ←
                   </button>
                 </div>
               </td>
@@ -168,7 +314,7 @@
       </table>
     </div>
   </div>
-  } <!-- end @if (activeTab() === 'staff') -->
+  }
 
   <!-- ══ TENANTS TAB ══ -->
   @if (activeTab() === 'tenants') {
@@ -179,83 +325,76 @@
 
 <!-- ══ ADD STAFF MODAL ══ -->
 @if (isModalOpen()) {
-  <div class="modal-overlay" @fadeSlideIn>
-    <div class="bg-mq-800 border border-mq-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+  <div class="modal-overlay" @fadeSlideIn dir="rtl">
+    <div class="bg-[#09152C] border border-white/15 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden font-cairo">
 
-      <!-- Modal Header -->
-      <div class="px-6 py-5 border-b border-mq-700 flex items-center justify-between">
+      <div class="px-6 py-5 bg-[#060D1A] border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-mq-teal/15 flex items-center justify-center">
-            <lucide-icon name="user-plus" class="text-mq-t400" [size]="18"/>
+          <div class="w-9 h-9 rounded-xl bg-teal-500/15 flex items-center justify-center">
+            <lucide-icon name="user-plus" class="text-teal-400" [size]="18"/>
           </div>
-          <h2 class="text-white font-bold text-lg">Add Staff Member</h2>
+          <h2 class="text-white font-black text-lg">إضافة حساب عضو جديد</h2>
         </div>
         <button (click)="closeModal()"
-                class="w-8 h-8 rounded-lg text-mq-s400 hover:text-rose-400 hover:bg-rose-500/10
+                class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10
                        flex items-center justify-center transition-colors">
           <lucide-icon name="x" [size]="16"/>
         </button>
       </div>
 
-      <!-- Modal Form -->
       <form (ngSubmit)="createAccount()" #staffForm="ngForm" class="p-6 space-y-5">
 
-        <!-- Name Row -->
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="mq-label">First Name *</label>
+            <label class="mq-label">الاسم الأول *</label>
             <input type="text" name="firstName" [(ngModel)]="newStaff.firstName" required
-                   class="mq-input" placeholder="Mohamed"/>
+                   class="mq-input" placeholder="محمد"/>
           </div>
           <div>
-            <label class="mq-label">Last Name *</label>
+            <label class="mq-label">اسم العائلة *</label>
             <input type="text" name="lastName" [(ngModel)]="newStaff.lastName" required
-                   class="mq-input" placeholder="Ahmed"/>
+                   class="mq-input" placeholder="أحمد"/>
           </div>
         </div>
 
-        <!-- Email -->
         <div>
-          <label class="mq-label">Email Address *</label>
-          <input type="email" name="email" [(ngModel)]="newStaff.email" required
-                 class="mq-input" placeholder="doctor@clinic.com"/>
+          <label class="mq-label">البريد الإلكتروني *</label>
+          <input type="email" name="email" [(ngModel)]="newStaff.email" required dir="ltr"
+                 class="mq-input text-right" placeholder="doctor@clinic.com"/>
         </div>
 
-        <!-- Role + Password Row -->
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="mq-label">Role *</label>
-            <select name="role" [(ngModel)]="newStaff.role" required class="mq-input mq-select bg-mq-navy">
-              @for (role of roles; track role) {
-                <option [value]="role">{{ role }}</option>
+            <label class="mq-label">الدور الوظيفي *</label>
+            <select name="role" [(ngModel)]="newStaff.role" required class="mq-input mq-select bg-[#060D1A]">
+              @for (r of roles; track r.value) {
+                <option [value]="r.value">{{ r.label }}</option>
               }
             </select>
           </div>
           <div>
-            <label class="mq-label">Temp Password *</label>
-            <input type="password" name="password" [(ngModel)]="newStaff.password" required minlength="8" pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$"
-                   class="mq-input" placeholder="••••••••"/>
+            <label class="mq-label">كلمة مرور مؤقتة *</label>
+            <input type="password" name="password" [(ngModel)]="newStaff.password" required minlength="8" pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$" dir="ltr"
+                   class="mq-input text-right" placeholder="••••••••"/>
           </div>
         </div>
 
-        <!-- Info note -->
-        <div class="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-mq-teal/5 border border-mq-teal/15 text-xs text-mq-s400">
-          <lucide-icon name="info" [size]="14" class="text-mq-t400 flex-shrink-0 mt-0.5"/>
-          Staff member will receive login credentials by email and must change their password on first login.
+        <div class="flex items-start gap-2 px-3.5 py-3 rounded-xl bg-teal-500/10 border border-teal-500/20 text-xs text-slate-300">
+          <lucide-icon name="info" [size]="14" class="text-teal-400 flex-shrink-0 mt-0.5"/>
+          سيتلقى العضو بيانات الدخول عبر البريد الإلكتروني ويُطلب منه تغيير كلمة المرور عند أول تسجيل دخول.
         </div>
 
-        <!-- Footer Buttons -->
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" (click)="closeModal()" class="btn-ghost">Cancel</button>
+          <button type="button" (click)="closeModal()" class="btn-ghost">إلغاء</button>
           <button type="submit"
                   [disabled]="!staffForm.valid || isLoading()"
                   class="btn-primary flex items-center gap-2">
             @if (isLoading()) {
               <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-              Creating...
+              جاري الإنشاء...
             } @else {
               <lucide-icon name="user-plus" [size]="14"/>
-              Create Account
+              إنشاء الحساب
             }
           </button>
         </div>

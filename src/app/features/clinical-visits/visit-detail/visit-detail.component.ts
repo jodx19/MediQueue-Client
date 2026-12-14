@@ -60,23 +60,23 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
   readonly vital = signal({ type: 'BloodPressure', value: '', unit: 'mmHg' });
 
   readonly tabs = [
-    { key: 'soap' as TabKey, label: 'SOAP Notes', icon: 'file-text' },
-    { key: 'vitals' as TabKey, label: 'Vitals', icon: 'activity' },
-    { key: 'diagnoses' as TabKey, label: 'Diagnoses', icon: 'stethoscope' },
-    { key: 'prescriptions' as TabKey, label: 'Prescriptions', icon: 'pill' },
-    { key: 'labs' as TabKey, label: 'Labs', icon: 'flask-conical' },
-    { key: 'imaging' as TabKey, label: 'Imaging', icon: 'scan' },
-    { key: 'procedures' as TabKey, label: 'Procedures', icon: 'syringe' },
-    { key: 'referrals' as TabKey, label: 'Referrals', icon: 'arrow-right-from-line' },
-    { key: 'history' as TabKey, label: 'History', icon: 'history' },
+    { key: 'soap' as TabKey, label: 'ملاحظات الكشف (SOAP)', icon: 'file-text' },
+    { key: 'vitals' as TabKey, label: 'العلامات الحيوية', icon: 'activity' },
+    { key: 'diagnoses' as TabKey, label: 'التشخيصات', icon: 'stethoscope' },
+    { key: 'prescriptions' as TabKey, label: 'الروشتة الرقمية', icon: 'pill' },
+    { key: 'labs' as TabKey, label: 'التحاليل', icon: 'flask-conical' },
+    { key: 'imaging' as TabKey, label: 'الأشعة', icon: 'scan' },
+    { key: 'procedures' as TabKey, label: 'الإجراءات', icon: 'syringe' },
+    { key: 'referrals' as TabKey, label: 'الإحالات', icon: 'arrow-right-from-line' },
+    { key: 'history' as TabKey, label: 'السجل', icon: 'history' },
   ];
 
   readonly vitalTypes = [
-    { label: 'Blood Pressure', value: 'BloodPressure', unit: 'mmHg' },
-    { label: 'Heart Rate', value: 'HeartRate', unit: 'bpm' },
-    { label: 'Temperature', value: 'Temperature', unit: '°C' },
-    { label: 'Weight', value: 'Weight', unit: 'kg' },
-    { label: 'SpO2', value: 'SpO2', unit: '%' },
+    { label: 'ضغط الدم (Blood Pressure)', value: 'BloodPressure', unit: 'mmHg' },
+    { label: 'معدل نبض القلب (Heart Rate)', value: 'HeartRate', unit: 'bpm' },
+    { label: 'درجة الحرارة (Temperature)', value: 'Temperature', unit: '°C' },
+    { label: 'الوزن (Weight)', value: 'Weight', unit: 'kg' },
+    { label: 'الأكسجين بالدم (SpO2)', value: 'SpO2', unit: '%' },
   ];
 
   constructor() {
@@ -113,7 +113,7 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
 
   canDeactivate(): boolean {
     if (this.soapFormService.isDirty(this.soapForm)) {
-      return confirm('\u0644\u062F\u064A\u0643 \u062A\u063A\u064A\u064A\u0631\u0627\u062A \u063A\u064A\u0631 \u0645\u062D\u0641\u0648\u0638\u0629. \u0647\u0644 \u062A\u0631\u064A\u062F \u0627\u0644\u0645\u063A\u0627\u062F\u0631\u0629\u061F');
+      return confirm('لديك تغييرات غير محفوظة. هل تريد المغادرة؟');
     }
     return true;
   }
@@ -123,7 +123,7 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
       const result = await firstValueFrom(this.visitsClient.clinicalVisitsGET(this.visitId));
       this.visit.set(result);
     } catch (err) {
-      this.notifications.error('Failed to load visit details.');
+      this.notifications.error('تعذر تحميل تفاصيل الزيارة الطبية.');
     } finally {
       this.isLoading.set(false);
     }
@@ -143,7 +143,7 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
       }, 3000);
     } catch (err: any) {
       this.autoSaveStatus.set('error');
-      this.notifications.error('Auto-save failed');
+      this.notifications.error('فشل الحفظ التلقائي للملاحظات');
     } finally {
       this.isSaving.set(false);
     }
@@ -161,11 +161,11 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
         unit: v.unit,
       });
       await firstValueFrom(this.visitsClient.vitalSigns(this.visitId, command));
-      this.notifications.success('Vital sign recorded.');
+      this.notifications.success('تم تسجيل العلامة الحيوية بنجاح.');
       this.vital.set({ type: 'BloodPressure', value: '', unit: 'mmHg' });
       await this.loadVisit();
     } catch (err) {
-      this.notifications.error('Failed to record vital.');
+      this.notifications.error('تعذر تسجيل العلامة الحيوية.');
     }
   }
 
@@ -174,26 +174,26 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
 
     if (this.soapForm.invalid) {
       this.soapForm.markAllAsTouched();
-      this.notifications.warning('Please fill all required SOAP fields before finalizing.');
+      this.notifications.warning('يرجى استكمال كافة حقول ملاحظات الكشف (SOAP) المطلوبة قبل اعتماد الزيارة.');
       return;
     }
 
-    if (!confirm('Finalize this clinical visit? This will lock the records and generate an invoice.')) return;
+    if (!confirm('هل تريد اعتماد هذه الزيارة وإغلاقها؟ سيتم قفل التعديلات وإصدار الفاتورة تلقائياً.')) return;
 
     try {
       this.isSaving.set(true);
       await firstValueFrom(this.visitsClient.finalize(this.visitId));
-      this.notifications.success('Visit finalized successfully.');
+      this.notifications.success('تم اعتماد الزيارة بنجاح.');
       await this.loadVisit();
     } catch (err) {
-      this.notifications.error('Failed to finalize visit.');
+      this.notifications.error('تعذر اعتماد الزيارة.');
     } finally {
       this.isSaving.set(false);
     }
   }
 
   getVitalIcon(type: string): string {
-    switch(type) {
+    switch (type) {
       case 'BloodPressure': return 'heart';
       case 'HeartRate': return 'activity';
       case 'Temperature': return 'thermometer';
@@ -201,6 +201,11 @@ export class VisitDetailComponent implements OnInit, HasUnsavedChanges {
       case 'SpO2': return 'droplets';
       default: return 'activity';
     }
+  }
+
+  vitalLabel(type: string | undefined): string {
+    const found = this.vitalTypes.find(v => v.value === type);
+    return found ? found.label : (type || 'علامة حيوية');
   }
 
   updateVital(key: string, value: any) {

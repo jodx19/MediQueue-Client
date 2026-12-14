@@ -15,22 +15,22 @@ import { NotificationService } from '../../../core/services/notification.service
   standalone: true,
   imports: [CommonModule, LucideAngularModule, FormsModule],
   template: `
-    <div class="space-y-4">
+    <div class="space-y-4 font-cairo" dir="rtl">
       @if (allowCategoryChange()) {
         <div>
-          <label class="mq-label">Category</label>
+          <label class="mq-label">تصنيف الملف</label>
           <div class="flex flex-wrap gap-2 mt-1.5">
             @for (cat of categories; track cat.value) {
               <button
                 type="button"
                 (click)="selectedCategory.set(cat.value)"
-                [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ' + (
+                [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all inline-flex items-center gap-1 ' + (
                   selectedCategory() === cat.value
                     ? 'bg-mq-teal/15 text-mq-teal border-mq-teal/40'
                     : 'bg-mq-800 text-mq-s400 border-mq-700 hover:border-mq-600'
                 )"
               >
-                <lucide-icon [name]="cat.icon" [size]="12" class="mr-1"/>
+                <lucide-icon [name]="cat.icon" [size]="12"/>
                 {{ CATEGORY_LABELS[cat.value] }}
               </button>
             }
@@ -54,9 +54,9 @@ import { NotificationService } from '../../../core/services/notification.service
           (change)="onFilesSelected($event)"
           [multiple]="multiple()"
         />
-        <lucide-icon name="upload" [size]="32" class="text-mq-s400 mb-3"/>
-        <p class="text-mq-text text-sm font-medium">Drop files here or click to browse</p>
-        <p class="text-mq-s400 text-xs mt-1">JPEG, PNG, WebP, PDF — Max 10 MB each</p>
+        <lucide-icon name="upload" [size]="32" class="text-mq-s400 mb-3 mx-auto"/>
+        <p class="text-mq-text text-sm font-medium">اسحب الملفات وأفلتها هنا أو انقر للاختيار</p>
+        <p class="text-mq-s400 text-xs mt-1">JPEG, PNG, WebP, PDF — الحد الأقصى 10 ميجابايت للملف</p>
       </div>
 
       @for (item of queue(); track item.file.name) {
@@ -64,14 +64,14 @@ import { NotificationService } from '../../../core/services/notification.service
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2 min-w-0">
               <lucide-icon
-                [name]="item.state === 'done' ? 'check-circle' : item.state === 'error' ? 'x-circle' : 'file'"
+                [name]="item.state === 'done' ? 'circle-check' : item.state === 'error' ? 'circle-x' : 'file'"
                 [class]="item.state === 'done' ? 'text-emerald-400' : item.state === 'error' ? 'text-rose-400' : 'text-mq-s400'"
                 [size]="16"
               />
               <span class="text-sm text-mq-text truncate">{{ item.file.name }}</span>
             </div>
             @if (item.state === 'error') {
-              <button (click)="retry(item.file)" class="text-xs text-mq-teal hover:underline">Retry</button>
+              <button (click)="retry(item.file)" class="text-xs text-mq-teal hover:underline">إعادة المحاولة</button>
             }
           </div>
           @if (item.state === 'uploading') {
@@ -185,7 +185,7 @@ export class FileUploadComponent implements OnDestroy {
             this.queue.update(q =>
               q.map(i =>
                 i.file.name === file.name
-                  ? { ...i, state: 'error' as const, errorMessage: 'Upload failed' }
+                  ? { ...i, state: 'error' as const, errorMessage: 'فشل رفع الملف' }
                   : i
               )
             );

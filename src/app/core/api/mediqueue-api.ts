@@ -1046,9 +1046,10 @@ export interface IAuditLogsClient {
      * @param userId (optional) 
      * @param from (optional) 
      * @param to (optional) 
+     * @param entityName (optional) 
      * @return OK
      */
-    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined): Observable<void>;
+    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined, entityName?: string | undefined): Observable<void>;
 }
 
 @Injectable()
@@ -1068,9 +1069,10 @@ export class AuditLogsClient implements IAuditLogsClient {
      * @param userId (optional) 
      * @param from (optional) 
      * @param to (optional) 
+     * @param entityName (optional) 
      * @return OK
      */
-    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined): Observable<void> {
+    auditLogs(page?: number | undefined, pageSize?: number | undefined, userId?: string | undefined, from?: Date | undefined, to?: Date | undefined, entityName?: string | undefined): Observable<void> {
         let url_ = this.baseUrl + "/api/audit-logs?";
         if (page === null)
             throw new globalThis.Error("The parameter 'page' cannot be null.");
@@ -1092,6 +1094,12 @@ export class AuditLogsClient implements IAuditLogsClient {
             throw new globalThis.Error("The parameter 'to' cannot be null.");
         else if (to !== undefined)
             url_ += "to=" + encodeURIComponent(to ? "" + to.toISOString() : "") + "&";
+
+        if (entityName === null)
+            throw new globalThis.Error("The parameter 'entityName' cannot be null.");
+        else if (entityName !== undefined)
+            url_ += "entityName=" + encodeURIComponent(entityName) + "&";
+
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -3368,6 +3376,11 @@ export interface IInvoicesClient {
      * @return No Content
      */
     payments(id: string, body?: RecordPaymentCommand | undefined): Observable<void>;
+    /**
+     * Create a hosted payment checkout session for an invoice.
+     * Staff or the owning patient only; returns the provider redirect URL.
+     */
+    createPaymentSession(id: string, body?: CheckoutSessionRequest | undefined): Observable<PaymentSessionResponse>;
 }
 
 @Injectable()
@@ -3947,6 +3960,20 @@ export class InvoicesClient implements IInvoicesClient {
             }));
         }
         return _observableOf(null as any);
+    }
+
+    /**
+     * Manually added — mirrors POST /api/Invoices/{id}/create-payment-session.
+     * Patients must use the gateway checkout instead of recording a payment
+     * directly (that endpoint is staff-only).
+     */
+    createPaymentSession(id: string, body?: CheckoutSessionRequest | undefined): Observable<PaymentSessionResponse> {
+        let url_ = this.baseUrl + "/api/Invoices/{id}/create-payment-session";
+        if (id === undefined || id === null)
+            throw new globalThis.Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.post<PaymentSessionResponse>(url_, body ?? {});
     }
 }
 
@@ -5390,6 +5417,234 @@ export class TenantsClient implements ITenantsClient {
     }
 
     /**
+     * Change a tenant's plan (SuperAdmin only). — manual addition; regenerate from OpenAPI.
+     * @return OK
+     */
+    changePlan(id: string, plan: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/{id}/plan";
+        if (id === undefined || id === null)
+            throw new globalThis.Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ tenantId: id, plan: plan }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /**
+     * Record a paid subscription for a tenant (SuperAdmin only). — manual addition; regenerate from OpenAPI.
+     * @return OK
+     */
+    subscribe(id: string, months: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/{id}/subscribe";
+        if (id === undefined || id === null)
+            throw new globalThis.Error("The parameter 'id' must be defined.");
+        url_ = url_.replace("{id}", encodeURIComponent("" + id));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ tenantId: id, months: months }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /**
+     * Get current tenant details (TenantAdmin+). — manual addition; regenerate from OpenAPI.
+     */
+    getMyTenant(): Observable<TenantDto> {
+        // Manual addition; regenerate from OpenAPI. NOTE: api-response.interceptor
+        // already unwraps the unified envelope, so the body here IS the TenantDto
+        // (isSuccess=false is thrown as ApiError by the interceptor itself).
+        let url_ = this.baseUrl + "/api/tenants/me";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.get<TenantDto>(url_);
+    }
+
+    /**
+     * Change current tenant's plan (TenantAdmin only). — manual addition; regenerate from OpenAPI.
+     */
+    changeMyPlan(plan: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/me/plan";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ plan: plan }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /**
+     * Current usage vs plan quotas for the subscription UI (TenantAdmin+).
+     * — manual addition; regenerate from OpenAPI.
+     * NOTE: api-response.interceptor unwraps the envelope; the body here IS
+     * the TenantUsageDto.
+     */
+    getMyTenantUsage(): Observable<TenantUsageDto> {
+        let url_ = this.baseUrl + "/api/tenants/me/usage";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.get<TenantUsageDto>(url_);
+    }
+
+    /**
+     * Platform analytics (SuperAdmin only) — tenants lifecycle, MRR,
+     * cross-tenant totals, integration status. — manual addition; regenerate
+     * from OpenAPI. NOTE: the interceptor unwraps the envelope.
+     */
+    getPlatformAnalytics(): Observable<PlatformAnalyticsDto> {
+        let url_ = this.baseUrl + "/api/tenants/platform/analytics";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.get<PlatformAnalyticsDto>(url_);
+    }
+
+    /**
+     * Starts a support impersonation session for a tenant (SuperAdmin only).
+     * Returns a short-lived JWT bound to the tenant's admin. — manual
+     * addition; regenerate from OpenAPI.
+     */
+    impersonateTenant(tenantId: string): Observable<ImpersonationTokenDto> {
+        let url_ = this.baseUrl + "/api/tenants/{id}/impersonate";
+        url_ = url_.replace("{id}", encodeURIComponent("" + tenantId));
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.post<ImpersonationTokenDto>(url_, null);
+    }
+
+    /**
+     * Hard-deletes a tenant and ALL of its data (SuperAdmin only). The
+     * 'confirm' value must equal the tenant's subdomain. — manual addition;
+     * regenerate from OpenAPI.
+     */
+    deleteTenant(tenantId: string, confirmSubdomain: string): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/{id}?confirm={confirm}";
+        url_ = url_.replace("{id}", encodeURIComponent("" + tenantId));
+        url_ = url_.replace("{confirm}", encodeURIComponent("" + confirmSubdomain));
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.delete<void>(url_);
+    }
+
+    /**
+     * Starts a paid subscription checkout for the current tenant (TenantAdmin
+     * only). Returns the provider's hosted payment URL. — manual addition;
+     * regenerate from OpenAPI.
+     * NOTE: api-response.interceptor unwraps the envelope; the body here IS
+     * the PaymentSessionResult.
+     */
+    createMySubscriptionCheckout(months: number): Observable<PaymentSessionResultDto> {
+        let url_ = this.baseUrl + "/api/tenants/me/subscription/checkout";
+        url_ = url_.replace(/[?&]$/, "");
+        return this.http.post<PaymentSessionResultDto>(url_, { months: months });
+    }
+
+    /**
+     * Subscribe current tenant (TenantAdmin only). — manual addition; regenerate from OpenAPI.
+     */
+    subscribeMyTenant(months: number): Observable<void> {
+        let url_ = this.baseUrl + "/api/tenants/me/subscribe";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: any = {
+            observe: "response",
+            responseType: "blob",
+            body: JSON.stringify({ months: months }),
+            headers: new HttpHeaders({
+                "Content-Type": "application/json",
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_: any) => {
+            return this.processVoidResponse(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processVoidResponse(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<void>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<void>;
+        }));
+    }
+
+    /** Shared handler for endpoints that return the unified envelope with no payload. */
+    protected processVoidResponse(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200 || status === 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return _observableOf(null as any);
+            }));
+        } else if (status === 400 || status === 401 || status === 403 || status === 404) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result: any = null;
+            let resultData = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result = ProblemDetails.fromJS(resultData);
+            return throwException("Error", status, _responseText, _headers, result);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
      * @return OK
      */
     activate(id: string): Observable<void> {
@@ -5702,6 +5957,10 @@ export class AppointmentDto implements IAppointmentDto {
     status?: AppointmentStatus;
     priority?: AppointmentPriority;
     visitType?: VisitType;
+    // Manual addition (2026-11): backend AppointmentDto now returns the booking
+    // reason. Regenerate this file from the OpenAPI spec to pick it up properly.
+    chiefComplaint?: string | undefined;
+    notes?: string | undefined;
 
     constructor(data?: IAppointmentDto) {
         if (data) {
@@ -5725,6 +5984,8 @@ export class AppointmentDto implements IAppointmentDto {
             this.status = _data["status"];
             this.priority = _data["priority"];
             this.visitType = _data["visitType"];
+            this.chiefComplaint = _data["chiefComplaint"];
+            this.notes = _data["notes"];
         }
     }
 
@@ -5748,6 +6009,8 @@ export class AppointmentDto implements IAppointmentDto {
         data["status"] = this.status;
         data["priority"] = this.priority;
         data["visitType"] = this.visitType;
+        data["chiefComplaint"] = this.chiefComplaint;
+        data["notes"] = this.notes;
         return data;
     }
 }
@@ -5764,6 +6027,8 @@ export interface IAppointmentDto {
     status?: AppointmentStatus;
     priority?: AppointmentPriority;
     visitType?: VisitType;
+    chiefComplaint?: string | undefined;
+    notes?: string | undefined;
 }
 
 export class AppointmentListItemDto implements IAppointmentListItemDto {
@@ -6825,6 +7090,8 @@ export class ClinicalVisitDetailDto implements IClinicalVisitDetailDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    // Manual addition (2026-11): backend now returns the doctor display name.
+    doctorName?: string | undefined;
     status?: string | undefined;
     startedAt?: Date;
     endedAt?: Date | undefined;
@@ -6863,6 +7130,7 @@ export class ClinicalVisitDetailDto implements IClinicalVisitDetailDto {
             this.appointmentId = _data["appointmentId"];
             this.visitDate = _data["visitDate"] ? new Date(_data["visitDate"].toString()) : undefined as any;
             this.isFinalized = _data["isFinalized"];
+            this.doctorName = _data["doctorName"];
             this.status = _data["status"];
             this.startedAt = _data["startedAt"] ? new Date(_data["startedAt"].toString()) : undefined as any;
             this.endedAt = _data["endedAt"] ? new Date(_data["endedAt"].toString()) : undefined as any;
@@ -6941,6 +7209,7 @@ export class ClinicalVisitDetailDto implements IClinicalVisitDetailDto {
         data["appointmentId"] = this.appointmentId;
         data["visitDate"] = this.visitDate ? this.visitDate.toISOString() : undefined as any;
         data["isFinalized"] = this.isFinalized;
+        data["doctorName"] = this.doctorName;
         data["status"] = this.status;
         data["startedAt"] = this.startedAt ? this.startedAt.toISOString() : undefined as any;
         data["endedAt"] = this.endedAt ? this.endedAt.toISOString() : undefined as any;
@@ -7012,6 +7281,7 @@ export interface IClinicalVisitDetailDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
     status?: string | undefined;
     startedAt?: Date;
     endedAt?: Date | undefined;
@@ -7041,6 +7311,8 @@ export class ClinicalVisitDto implements IClinicalVisitDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    // Manual addition (2026-11): backend now returns the doctor display name.
+    doctorName?: string | undefined;
 
     constructor(data?: IClinicalVisitDto) {
         if (data) {
@@ -7059,6 +7331,7 @@ export class ClinicalVisitDto implements IClinicalVisitDto {
             this.appointmentId = _data["appointmentId"];
             this.visitDate = _data["visitDate"] ? new Date(_data["visitDate"].toString()) : undefined as any;
             this.isFinalized = _data["isFinalized"];
+            this.doctorName = _data["doctorName"];
         }
     }
 
@@ -7077,6 +7350,7 @@ export class ClinicalVisitDto implements IClinicalVisitDto {
         data["appointmentId"] = this.appointmentId;
         data["visitDate"] = this.visitDate ? this.visitDate.toISOString() : undefined as any;
         data["isFinalized"] = this.isFinalized;
+        data["doctorName"] = this.doctorName;
         return data;
     }
 }
@@ -7088,6 +7362,7 @@ export interface IClinicalVisitDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
 }
 
 export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
@@ -7097,6 +7372,7 @@ export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
     assessmentNote?: string | undefined;
     planNote?: string | undefined;
     diagnoses?: DiagnosisDto[] | undefined;
@@ -7118,6 +7394,7 @@ export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
             this.appointmentId = _data["appointmentId"];
             this.visitDate = _data["visitDate"] ? new Date(_data["visitDate"].toString()) : undefined as any;
             this.isFinalized = _data["isFinalized"];
+            this.doctorName = _data["doctorName"];
             this.assessmentNote = _data["assessmentNote"];
             this.planNote = _data["planNote"];
             if (Array.isArray(_data["diagnoses"])) {
@@ -7143,6 +7420,7 @@ export class ClinicalVisitSummaryDto implements IClinicalVisitSummaryDto {
         data["appointmentId"] = this.appointmentId;
         data["visitDate"] = this.visitDate ? this.visitDate.toISOString() : undefined as any;
         data["isFinalized"] = this.isFinalized;
+        data["doctorName"] = this.doctorName;
         data["assessmentNote"] = this.assessmentNote;
         data["planNote"] = this.planNote;
         if (Array.isArray(this.diagnoses)) {
@@ -7161,6 +7439,7 @@ export interface IClinicalVisitSummaryDto {
     appointmentId?: string;
     visitDate?: Date;
     isFinalized?: boolean;
+    doctorName?: string | undefined;
     assessmentNote?: string | undefined;
     planNote?: string | undefined;
     diagnoses?: DiagnosisDto[] | undefined;
@@ -8995,6 +9274,11 @@ export class InvoiceDto implements IInvoiceDto {
     issuedAt?: Date;
     dueDate?: Date;
     status?: InvoiceStatus;
+    subTotal?: number;
+    discountAmount?: number;
+    taxAmount?: number;
+    items?: IInvoiceItemDto[] | undefined;
+    payments?: any[] | undefined;
     totalAmount?: number;
     paidAmount?: number;
     remainingAmount?: number;
@@ -9018,6 +9302,11 @@ export class InvoiceDto implements IInvoiceDto {
             this.issuedAt = _data["issuedAt"] ? new Date(_data["issuedAt"].toString()) : undefined as any;
             this.dueDate = _data["dueDate"] ? new Date(_data["dueDate"].toString()) : undefined as any;
             this.status = _data["status"];
+            this.subTotal = _data["subTotal"];
+            this.discountAmount = _data["discountAmount"];
+            this.taxAmount = _data["taxAmount"];
+            this.items = _data["items"];
+            this.payments = _data["payments"];
             this.totalAmount = _data["totalAmount"];
             this.paidAmount = _data["paidAmount"];
             this.remainingAmount = _data["remainingAmount"];
@@ -9041,6 +9330,11 @@ export class InvoiceDto implements IInvoiceDto {
         data["issuedAt"] = this.issuedAt ? this.issuedAt.toISOString() : undefined as any;
         data["dueDate"] = this.dueDate ? formatDate(this.dueDate) : undefined as any;
         data["status"] = this.status;
+        data["subTotal"] = this.subTotal;
+        data["discountAmount"] = this.discountAmount;
+        data["taxAmount"] = this.taxAmount;
+        data["items"] = this.items;
+        data["payments"] = this.payments;
         data["totalAmount"] = this.totalAmount;
         data["paidAmount"] = this.paidAmount;
         data["remainingAmount"] = this.remainingAmount;
@@ -9057,9 +9351,22 @@ export interface IInvoiceDto {
     issuedAt?: Date;
     dueDate?: Date;
     status?: InvoiceStatus;
+    subTotal?: number;
+    discountAmount?: number;
+    taxAmount?: number;
+    items?: IInvoiceItemDto[] | undefined;
+    payments?: any[] | undefined;
     totalAmount?: number;
     paidAmount?: number;
     remainingAmount?: number;
+}
+
+export interface IInvoiceItemDto {
+    id?: string;
+    description?: string | undefined;
+    quantity?: number;
+    unitPrice?: number;
+    totalPrice?: number;
 }
 
 export class InvoiceListItemDto implements IInvoiceListItemDto {
@@ -10412,6 +10719,236 @@ export class CheckSubdomainResponse implements ICheckSubdomainResponse {
 
 export interface ICheckSubdomainResponse {
     available?: boolean;
+}
+
+/** Manual addition — mirrors server CheckoutSessionRequest (POST create-payment-session). */
+export interface CheckoutSessionRequest {
+    currency?: string | undefined;
+    patientName?: string | undefined;
+    patientEmail?: string | undefined;
+    successUrl?: string | undefined;
+    cancelUrl?: string | undefined;
+}
+
+/** Manual addition — mirrors server PaymentSessionResponse (POST create-payment-session). */
+export interface PaymentSessionResponse {
+    checkoutUrl?: string | undefined;
+    sessionId?: string | undefined;
+    invoiceId?: string | undefined;
+}
+
+export interface IPaymentSessionResultDto {
+    isSuccess?: boolean;
+    checkoutUrl?: string | undefined;
+    sessionId?: string | undefined;
+    errorMessage?: string | undefined;
+}
+
+/** Manual addition — mirrors server PaymentSessionResult (regenerate from OpenAPI). */
+export class PaymentSessionResultDto implements IPaymentSessionResultDto {
+    isSuccess?: boolean;
+    checkoutUrl?: string | undefined;
+    sessionId?: string | undefined;
+    errorMessage?: string | undefined;
+
+    constructor(data?: IPaymentSessionResultDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface ITenantUsageItem {
+    used?: number;
+    limit?: number | undefined;
+    unlimited?: boolean;
+    percentUsed?: number;
+    nearLimit?: boolean;
+}
+
+/** Manual addition — mirrors server TenantUsageItem/TenantUsageDto (regenerate from OpenAPI). */
+export class TenantUsageItemDto implements ITenantUsageItem {
+    used?: number;
+    limit?: number | undefined;
+    unlimited?: boolean;
+    percentUsed?: number;
+    nearLimit?: boolean;
+    constructor(data?: ITenantUsageItem) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface ITenantUsageDto {
+    plan?: string | undefined;
+    doctors?: TenantUsageItemDto | undefined;
+    patients?: TenantUsageItemDto | undefined;
+    appointmentsThisMonth?: TenantUsageItemDto | undefined;
+    trialEndsAt?: Date | undefined;
+    subscriptionEndsAt?: Date | undefined;
+    isTrialActive?: boolean;
+    isSubscriptionActive?: boolean;
+    isInGracePeriod?: boolean;
+    gracePeriodEndsAt?: Date | undefined;
+}
+
+/** Manual addition — mirrors server TenantUsageDto (regenerate from OpenAPI). */
+export class TenantUsageDto implements ITenantUsageDto {
+    plan?: string | undefined;
+    doctors?: TenantUsageItemDto | undefined;
+    patients?: TenantUsageItemDto | undefined;
+    appointmentsThisMonth?: TenantUsageItemDto | undefined;
+    trialEndsAt?: Date | undefined;
+    subscriptionEndsAt?: Date | undefined;
+    isTrialActive?: boolean;
+    isSubscriptionActive?: boolean;
+    isInGracePeriod?: boolean;
+    gracePeriodEndsAt?: Date | undefined;
+    constructor(data?: ITenantUsageDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface IIntegrationStatusDto {
+    paymentsLive?: boolean;
+    paymentsProvider?: string | undefined;
+    emailLive?: boolean;
+    emailProvider?: string | undefined;
+    smsLive?: boolean;
+    smsProvider?: string | undefined;
+}
+
+export interface IExpiringTenantDto {
+    id?: string;
+    name?: string | undefined;
+    subdomain?: string | undefined;
+    plan?: string | undefined;
+    endsAt?: Date | undefined;
+    state?: string | undefined;
+}
+
+export interface IPlatformAnalyticsDto {
+    tenantsTotal?: number;
+    tenantsByPlan?: { [key: string]: number; } | undefined;
+    tenantsActive?: number;
+    tenantsInGrace?: number;
+    tenantsLapsed?: number;
+    tenantsSuspended?: number;
+    mrrEgp?: number;
+    usersTotal?: number;
+    doctorsTotal?: number;
+    patientsTotal?: number;
+    appointmentsThisMonth?: number;
+    expiringSoon?: ExpiringTenantDto[] | undefined;
+    graceNow?: ExpiringTenantDto[] | undefined;
+    integrations?: IntegrationStatusDto | undefined;
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class IntegrationStatusDto implements IIntegrationStatusDto {
+    paymentsLive?: boolean;
+    paymentsProvider?: string | undefined;
+    emailLive?: boolean;
+    emailProvider?: string | undefined;
+    smsLive?: boolean;
+    smsProvider?: string | undefined;
+    constructor(data?: IIntegrationStatusDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class ExpiringTenantDto implements IExpiringTenantDto {
+    id?: string;
+    name?: string | undefined;
+    subdomain?: string | undefined;
+    plan?: string | undefined;
+    endsAt?: Date | undefined;
+    state?: string | undefined;
+    constructor(data?: IExpiringTenantDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class PlatformAnalyticsDto implements IPlatformAnalyticsDto {
+    tenantsTotal?: number;
+    tenantsByPlan?: { [key: string]: number; } | undefined;
+    tenantsActive?: number;
+    tenantsInGrace?: number;
+    tenantsLapsed?: number;
+    tenantsSuspended?: number;
+    mrrEgp?: number;
+    usersTotal?: number;
+    doctorsTotal?: number;
+    patientsTotal?: number;
+    appointmentsThisMonth?: number;
+    expiringSoon?: ExpiringTenantDto[] | undefined;
+    graceNow?: ExpiringTenantDto[] | undefined;
+    integrations?: IntegrationStatusDto | undefined;
+    constructor(data?: IPlatformAnalyticsDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+}
+
+export interface IImpersonationTokenDto {
+    token?: string;
+    refreshToken?: string | undefined;
+    username?: string | undefined;
+    role?: string | undefined;
+    expiryTime?: Date | undefined;
+    tenantId?: string;
+    tenantName?: string | undefined;
+    subdomain?: string | undefined;
+    adminEmail?: string | undefined;
+}
+
+/** Manual addition — mirrors server DTOs (regenerate from OpenAPI). */
+export class ImpersonationTokenDto implements IImpersonationTokenDto {
+    token?: string;
+    refreshToken?: string | undefined;
+    username?: string | undefined;
+    role?: string | undefined;
+    expiryTime?: Date | undefined;
+    tenantId?: string;
+    tenantName?: string | undefined;
+    subdomain?: string | undefined;
+    adminEmail?: string | undefined;
+    constructor(data?: IImpersonationTokenDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
 }
 
 export class TenantDto implements ITenantDto {

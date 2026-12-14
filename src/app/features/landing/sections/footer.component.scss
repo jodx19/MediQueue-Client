@@ -1,0 +1,10 @@
+/* ══════════════════════════════════
+   FOOTER HOVER
+══════════════════════════════════ */
+footer a {
+  transition: color 150ms ease-out;
+
+  &:hover {
+    color: var(--lp-teal-light);
+  }
+}

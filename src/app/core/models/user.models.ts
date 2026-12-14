@@ -3,6 +3,7 @@ export enum UserRole {
   Doctor       = 'Doctor',
   Receptionist = 'Receptionist',
   Patient      = 'Patient',
+  SuperAdmin   = 'SuperAdmin',
 }
 
 export interface UserListItemDto {
@@ -13,4 +14,6 @@ export interface UserListItemDto {
   role:      UserRole;
   isActive:  boolean;
   createdAt: string;
+  /** Platform view only (SuperAdmin) — the clinic the user belongs to. */
+  tenantName?: string | null;
 }

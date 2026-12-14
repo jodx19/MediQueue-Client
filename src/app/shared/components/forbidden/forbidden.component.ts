@@ -8,14 +8,14 @@ import { AuthService } from '../../../core/auth/auth.service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <div class="forbidden-container">
+    <div class="forbidden-container" dir="rtl">
       <div class="content" @fadeSlideIn>
         <div class="icon">🚫</div>
-        <h1>Access Denied</h1>
-        <p>You don't have the required permissions to view this page.</p>
+        <h1>ممنوع الوصول</h1>
+        <p>ليس لديك الصلاحيات اللازمة لعرض هذه الصفحة.</p>
         <div class="actions">
-          <button (click)="goHome()" class="btn btn-primary">Go to My Home</button>
-          <button (click)="logout()" class="btn btn-ghost">Sign Out</button>
+          <button (click)="goHome()" class="btn btn-primary">العودة للرئيسية</button>
+          <button (click)="logout()" class="btn btn-ghost">تسجيل الخروج</button>
         </div>
       </div>
     </div>
@@ -29,6 +29,7 @@ import { AuthService } from '../../../core/auth/auth.service';
       background: #0A0F1E;
       text-align: center;
       padding: 24px;
+      font-family: 'Cairo', sans-serif;
     }
     .content {
       max-width: 400px;

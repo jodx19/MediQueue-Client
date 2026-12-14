@@ -1,19 +1,19 @@
-<div class="space-y-5">
+<div class="space-y-5 font-cairo" dir="rtl">
 
   <!-- ══ PAGE HEADER ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Invoices & Billing</h1>
-      <p class="page-subtitle">Manage clinic finances, payments, and billing history.</p>
+      <h1 class="page-title">الفواتير والمدفوعات</h1>
+      <p class="page-subtitle">إدارة مالية العيادة والمدفوعات وسجل الفواتير.</p>
     </div>
     <div class="flex gap-2">
       <button class="btn-secondary">
         <lucide-icon name="download" [size]="15"/>
-        Export
+        تصدير
       </button>
       <button class="btn-primary">
         <lucide-icon name="plus" [size]="15"/>
-        Create Invoice
+        إنشاء فاتورة
       </button>
     </div>
   </div>
@@ -27,10 +27,15 @@
 
       <!-- Filter pills -->
       <div class="flex gap-1.5 flex-wrap">
-        @for (f of ['All', 'Pending', 'Paid', 'Cancelled']; track f) {
-          <button (click)="setFilter($any(f))"
-                  [class]="'filter-pill' + (filter() === f ? ' active' : '')">
-            {{ f }}
+        @for (f of [
+          { key: 'All', label: 'الكل' },
+          { key: 'Pending', label: 'معلقة' },
+          { key: 'Paid', label: 'مدفوعة' },
+          { key: 'Cancelled', label: 'ملغاة' }
+        ]; track f.key) {
+          <button (click)="setFilter($any(f.key))"
+                  [class]="'filter-pill' + (filter() === f.key ? ' active' : '')">
+            {{ f.label }}
           </button>
         }
       </div>
@@ -38,10 +43,10 @@
       <!-- Search -->
       <div class="relative w-full sm:w-64">
         <lucide-icon name="search"
-                     class="absolute left-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none"
+                     class="absolute right-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none"
                      [size]="14"/>
-        <input type="text" placeholder="Search invoice #..."
-               class="mq-input pl-9 !py-2 !text-xs"/>
+        <input type="text" placeholder="ابحث برقم الفاتورة..."
+               class="mq-input pr-9 !py-2 !text-xs"/>
       </div>
     </div>
 
@@ -49,12 +54,12 @@
     <table class="mq-table" @fade>
       <thead>
         <tr>
-          <th class="mq-th">Invoice #</th>
-          <th class="mq-th">Patient</th>
-          <th class="mq-th">Doctor</th>
-          <th class="mq-th">Date</th>
-          <th class="mq-th text-right">Amount</th>
-          <th class="mq-th">Status</th>
+          <th class="mq-th text-right">رقم الفاتورة</th>
+          <th class="mq-th text-right">المريض</th>
+          <th class="mq-th text-right">الطبيب</th>
+          <th class="mq-th text-right">التاريخ</th>
+          <th class="mq-th text-left">المبلغ</th>
+          <th class="mq-th text-right">الحالة</th>
           <th class="mq-th w-28"></th>
         </tr>
       </thead>
@@ -74,7 +79,7 @@
             <!-- Patient -->
             <td class="mq-td">
               <div class="flex items-center gap-2.5">
-                <div class="mq-avatar-sm text-[10px]">{{ inv.patientName ? inv.patientName[0] : 'P' }}</div>
+                <div class="mq-avatar-sm text-[10px]">{{ inv.patientName ? inv.patientName[0] : 'م' }}</div>
                 <span class="text-mq-text text-sm font-medium">{{ inv.patientName }}</span>
               </div>
             </td>
@@ -86,9 +91,9 @@
             <td class="mq-td text-xs text-mq-s400">{{ inv.createdAt | date:'mediumDate' }}</td>
 
             <!-- Amount -->
-            <td class="mq-td text-right">
+            <td class="mq-td text-left">
               <span class="font-mono text-sm font-semibold text-mq-text">
-                EGP {{ inv.totalAmount | number:'1.0-0' }}
+                {{ inv.totalAmount | number:'1.0-0' }} ج.م
               </span>
             </td>
 
@@ -99,24 +104,24 @@
                              inv.status === 'Cancelled' ? 'badge badge-neutral' :
                                                           'badge badge-info'">
                 @if (inv.status === 'Paid') {
-                  <lucide-icon name="check-circle" [size]="10"/>
+                  <lucide-icon name="circle-check" [size]="10"/>
                 } @else if (inv.status === 'Pending') {
                   <lucide-icon name="clock" [size]="10"/>
                 }
-                {{ inv.status }}
+                {{ inv.status === 'Paid' ? 'مدفوعة' : inv.status === 'Pending' ? 'معلقة' : inv.status === 'Cancelled' ? 'ملغاة' : inv.status }}
               </span>
             </td>
 
             <!-- Actions -->
             <td class="mq-td">
               <div class="row-actions flex items-center justify-end gap-1.5">
-                <button class="btn-icon !w-7 !h-7 !border-0" title="Print">
+                <button class="btn-icon !w-7 !h-7 !border-0" title="طباعة">
                   <lucide-icon name="printer" [size]="13"/>
                 </button>
                 @if (inv.status === 'Pending') {
-                  <button class="btn-primary !py-1 !px-3 !text-xs">Pay</button>
+                  <button class="btn-primary !py-1 !px-3 !text-xs">سداد</button>
                 }
-                <button class="btn-secondary !py-1 !px-3 !text-xs">View</button>
+                <button class="btn-secondary !py-1 !px-3 !text-xs">عرض</button>
               </div>
             </td>
           </tr>
@@ -129,8 +134,8 @@
                 <div class="empty-icon">
                   <lucide-icon name="receipt" class="text-mq-s400" [size]="26"/>
                 </div>
-                <h3 class="empty-title">No invoices found</h3>
-                <p class="empty-desc">No invoices match the selected filter.</p>
+                <h3 class="empty-title">لا توجد فواتير</h3>
+                <p class="empty-desc">لا توجد فواتير مطابقة للتصفية المحددة.</p>
               </div>
             </td>
           </tr>
@@ -141,12 +146,12 @@
     <!-- Pagination placeholder -->
     <div class="mq-pagination">
       <p class="text-xs text-mq-s400">
-        Showing {{ filteredInvoices.length }} invoice{{ filteredInvoices.length !== 1 ? 's' : '' }}
+        عرض {{ filteredInvoices.length }} فاتورة
       </p>
       <div class="flex items-center gap-1.5">
-        <button class="mq-page-btn" disabled>← Prev</button>
+        <button class="mq-page-btn" disabled>→ السابق</button>
         <span class="mq-page-btn-active">1</span>
-        <button class="mq-page-btn" disabled>Next →</button>
+        <button class="mq-page-btn" disabled>التالي ←</button>
       </div>
     </div>
   </div>

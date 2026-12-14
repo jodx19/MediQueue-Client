@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { LucideAngularModule, ArrowLeft, ArrowRight, AlertCircle, CheckCircle } from 'lucide-angular';
+import { LucideAngularModule } from 'lucide-angular';
 import { environment } from '../../../../environments/environment';
 
 @Component({
@@ -13,13 +13,11 @@ import { environment } from '../../../../environments/environment';
   templateUrl: './reset-password.component.html'
 })
 export class ResetPasswordComponent implements OnInit {
-  readonly LucideIcons = { ArrowLeft, ArrowRight, AlertCircle, CheckCircle };
-
   email = '';
   token = '';
   newPassword = '';
   confirmPassword = '';
-  
+
   showPass = false;
   showConfirm = false;
 
@@ -46,12 +44,12 @@ export class ResetPasswordComponent implements OnInit {
     if (!this.email || !this.token || !this.newPassword) return;
 
     if (this.newPassword !== this.confirmPassword) {
-      this.error.set('Passwords do not match.');
+      this.error.set('كلمتا المرور غير متطابقتين.');
       return;
     }
 
     if (this.newPassword.length < 8) {
-      this.error.set('Password must be at least 8 characters long.');
+      this.error.set('يجب أن لا تقل كلمة المرور عن 8 أحرف.');
       return;
     }
 
@@ -72,9 +70,9 @@ export class ResetPasswordComponent implements OnInit {
           this.router.navigate(['/auth/login']);
         }, 3000);
       },
-      error: (err) => {
+      error: () => {
         this.isLoading.set(false);
-        this.error.set('Failed to reset password. The PIN code may be invalid or expired.');
+        this.error.set('تعذر تغيير كلمة المرور. قد يكون رمز التحقق غير صحيح أو منتهي الصلاحية.');
       }
     });
   }

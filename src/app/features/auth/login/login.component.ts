@@ -16,7 +16,6 @@ export class LoginComponent {
   private router = inject(Router);
   private route  = inject(ActivatedRoute);
 
-  // عادية مش getters
   email    = '';
   password = '';
   showPass = false;
@@ -25,10 +24,10 @@ export class LoginComponent {
   error     = signal<string|null>(null);
 
   features = [
-    { icon:'shield-check', text:'Role-based secure access' },
-    { icon:'activity',     text:'Real-time clinic monitoring' },
-    { icon:'zap',          text:'Instant billing & invoicing' },
-    { icon:'users',        text:'Full patient management' },
+    { icon: 'shield-check', text: 'صلاحيات وصول آمنة حسب الدور الوظيفي' },
+    { icon: 'activity',     text: 'متابعة لحظية لطابور الانتظار والعيادة' },
+    { icon: 'zap',          text: 'إصدار فوري للروشتات والفواتير الرقمية' },
+    { icon: 'users',        text: 'إدارة متكاملة لملفات المرضى والـ EMR' },
   ];
 
   async submit() {
@@ -45,9 +44,10 @@ export class LoginComponent {
         Patient:      '/my-portal',            // H-3: was missing → fell to /dashboard
         SuperAdmin:   '/super-admin/tenants',  // H-3: was missing → fell to /dashboard
       };
-      await this.router.navigateByUrl(ret || map[this.auth.userRole()??''] || '/dashboard');
-    } catch(e:any) {
-      this.error.set(e?.error?.detail ?? 'Invalid email or password');
+      await this.router.navigateByUrl(ret || map[this.auth.userRole() ?? ''] || '/dashboard');
+    } catch (e: any) {
+      console.error('Login failed:', e);
+      this.error.set(e?.error?.detail ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة');
     } finally {
       this.isLoading.set(false);
     }
