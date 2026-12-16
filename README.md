@@ -419,6 +419,6 @@ The Angular development server runs at `http://localhost:4200`.
 
 ## Author
 
-**Mahmoud El Safi** — Built as an ITI Graduation Project.
+**Mahmoud El Safi**
 
 Backend repository: [jodx19/MediQueue-Server](https://github.com/jodx19/MediQueue-Server)
