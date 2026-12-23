@@ -65,11 +65,8 @@ describe('authGuard', () => {
     router.createUrlTree.mockReturnValue(urlTree);
     const targetState = { url: '/appointments/create' } as RouterStateSnapshot;
     runGuard(targetState);
-    expect(router.createUrlTree).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({
-        queryParams: { returnUrl: '/appointments/create' },
-      }),
-    );
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/auth/login'], {
+      queryParams: { returnUrl: '/appointments/create' },
+    });
   });
 });
