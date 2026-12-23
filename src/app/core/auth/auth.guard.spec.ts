@@ -1,5 +1,8 @@
+import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { authGuard } from './auth.guard';
 import { AuthService } from './auth.service';
+import { jest } from '@jest/globals';
 
 describe('authGuard', () => {
   let authService: jest.Mocked<AuthService>;
@@ -16,35 +19,41 @@ describe('authGuard', () => {
     } as any;
     route = {} as ActivatedRouteSnapshot;
     state = { url: '/dashboard' } as RouterStateSnapshot;
+
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: authService },
+        { provide: Router, useValue: router },
+      ],
+    });
   });
+
+  const runGuard = (s: RouterStateSnapshot) =>
+    TestBed.runInInjectionContext(() => authGuard(route, s));
 
   it('should allow activation when user is authenticated', () => {
     authService.isLoggedIn.mockReturnValue(true);
-    const { authGuard } = jest.requireActual('./auth.guard');
-    const result = authGuard(route, state);
-    expect(result).toBe(true);
+    expect(runGuard(state)).toBe(true);
   });
 
   it('should redirect to /auth/login when not authenticated for non-patient route', () => {
     authService.isLoggedIn.mockReturnValue(false);
     const urlTree = {} as UrlTree;
     router.createUrlTree.mockReturnValue(urlTree);
-    const { authGuard } = jest.requireActual('./auth.guard');
-    const result = authGuard(route, state);
+    const result = runGuard(state);
     expect(router.createUrlTree).toHaveBeenCalledWith(['/auth/login'], {
       queryParams: { returnUrl: '/dashboard' },
     });
     expect(result).toBe(urlTree);
   });
 
-  it('should redirect to /patient-login for patient portal URLs', () => {
+  it('should redirect to /auth/patient-login for patient portal URLs', () => {
     authService.isLoggedIn.mockReturnValue(false);
     const urlTree = {} as UrlTree;
     router.createUrlTree.mockReturnValue(urlTree);
     const patientState = { url: '/my-portal' } as RouterStateSnapshot;
-    const { authGuard } = jest.requireActual('./auth.guard');
-    const result = authGuard(route, patientState);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/patient-login'], {
+    const result = runGuard(patientState);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/auth/patient-login'], {
       queryParams: { returnUrl: '/my-portal' },
     });
     expect(result).toBe(urlTree);
@@ -55,13 +64,9 @@ describe('authGuard', () => {
     const urlTree = {} as UrlTree;
     router.createUrlTree.mockReturnValue(urlTree);
     const targetState = { url: '/appointments/create' } as RouterStateSnapshot;
-    const { authGuard } = jest.requireActual('./auth.guard');
-    authGuard(route, targetState);
-    expect(router.createUrlTree).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({
-        queryParams: { returnUrl: '/appointments/create' },
-      }),
-    );
+    runGuard(targetState);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/auth/login'], {
+      queryParams: { returnUrl: '/appointments/create' },
+    });
   });
 });

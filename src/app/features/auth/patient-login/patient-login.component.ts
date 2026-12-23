@@ -21,6 +21,7 @@ export class PatientLoginComponent implements OnInit {
 
   mrn = '';
   dateOfBirth = '';
+  clinicSubdomain = '';
   isLoading = signal(false);
   errorMsg = signal('');
 
@@ -36,6 +37,10 @@ export class PatientLoginComponent implements OnInit {
     if (prefilledMrn) {
       this.mrn = prefilledMrn;
     }
+    const prefilledClinic = this.route.snapshot.queryParamMap.get('clinic');
+    if (prefilledClinic) {
+      this.clinicSubdomain = prefilledClinic.trim().toLowerCase();
+    }
   }
 
   async onSubmit() {
@@ -49,8 +54,17 @@ export class PatientLoginComponent implements OnInit {
       // Backend binds DateOnly — it only accepts "yyyy-MM-dd". Sending a JS
       // Date object (plain literal, no PatientLoginCommand.toJSON) produced a
       // full ISO timestamp "…T00:00:00.000Z" and the request 400'd.
+      const payload: { mrn: string; dateOfBirth: string; clinicSubdomain?: string } = {
+        mrn: this.mrn.trim(),
+        dateOfBirth: this.dateOfBirth,
+      };
+      const slug = this.clinicSubdomain.trim().toLowerCase();
+      if (slug) {
+        payload.clinicSubdomain = slug;
+      }
+
       const response = await firstValueFrom(
-        this.authClient.patientLogin({ mrn: this.mrn.trim(), dateOfBirth: this.dateOfBirth } as any)
+        this.authClient.patientLogin(payload as any)
       );
       // Manually build session from response
       await this.authService.loginFromResponse(response as AuthResponseDto);

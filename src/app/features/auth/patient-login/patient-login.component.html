@@ -121,6 +121,28 @@
           </div>
         </div>
 
+        <!-- Clinic Subdomain (required on shared-hosting domains) -->
+        <div>
+          <label class="mq-label">
+            معرّف العيادة <span class="text-ds-ink-3 font-normal">(مطلوب على الرابط العام)</span>
+          </label>
+          <div class="relative">
+            <lucide-icon name="building-2" [size]="17"
+                         class="absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-ink-3 pointer-events-none">
+            </lucide-icon>
+            <input
+              id="clinic-subdomain-input"
+              data-testid="clinic-subdomain"
+              type="text"
+              name="clinicSubdomain"
+              [(ngModel)]="clinicSubdomain"
+              placeholder="مثال: al-amal"
+              autocomplete="off"
+              dir="ltr"
+              class="mq-input pr-11 font-mono tracking-wide text-left"/>
+          </div>
+        </div>
+
         <!-- Submit -->
         <button
           id="patient-login-btn"
