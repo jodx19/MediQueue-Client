@@ -285,21 +285,21 @@ export class PatientDetailComponent implements OnInit {
 
   visitStatusClass(status: string | undefined): string {
     const map: Record<string, string> = {
-      'InProgress': 'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-amber-500/15 text-amber-400 border border-amber-500/30',
-      'Completed':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-      'Cancelled':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-rose-500/15 text-rose-400 border border-rose-500/30',
+      'InProgress': 'ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink',
+      'Completed':  'ds-pill bg-ds-st-done-bg text-ds-st-done-ink',
+      'Cancelled':  'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink',
     };
-    return map[status ?? ''] ?? 'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-mq-700 text-mq-s400';
+    return map[status ?? ''] ?? 'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink';
   }
 
   apptStatusClass(status: string | undefined): string {
     const map: Record<string, string> = {
-      'Scheduled':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-blue-500/15 text-blue-400 border border-blue-500/30',
-      'CheckedIn':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-amber-500/15 text-amber-400 border border-amber-500/30',
-      'InSession':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-purple-500/15 text-purple-400 border border-purple-500/30',
-      'Completed':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-      'Cancelled':  'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-rose-500/15 text-rose-400 border border-rose-500/30',
+      'Scheduled':  'ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink',
+      'CheckedIn':  'ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink',
+      'InSession':  'ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink',
+      'Completed':  'ds-pill bg-ds-st-done-bg text-ds-st-done-ink',
+      'Cancelled':  'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink',
     };
-    return map[status ?? ''] ?? 'inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-mq-700 text-mq-s400';
+    return map[status ?? ''] ?? 'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink';
   }
 }

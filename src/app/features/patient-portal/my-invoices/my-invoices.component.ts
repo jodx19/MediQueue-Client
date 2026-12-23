@@ -169,12 +169,12 @@ export class MyInvoicesComponent implements OnInit {
 
   getSeverityClass(status: InvoiceStatus | undefined): string {
     switch (status) {
-      case IS._4: return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-      case IS._3: return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
-      case IS._2:
-      case IS._5: return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
-      case IS._6: return 'bg-mq-700/50 text-mq-s400 border border-mq-700';
-      default: return 'bg-mq-700 text-mq-s300';
+      case IS._4: return 'bg-ds-st-done-bg text-ds-st-done-ink';
+      case IS._3: return 'bg-ds-st-part-bg text-ds-st-part-ink';
+      case IS._2: return 'bg-ds-st-sched-bg text-ds-st-sched-ink';
+      case IS._5: return 'bg-ds-st-late-bg text-ds-st-late-ink';
+      case IS._6: return 'bg-ds-st-muted-bg text-ds-st-muted-ink';
+      default: return 'bg-ds-st-muted-bg text-ds-st-muted-ink';
     }
   }
 }

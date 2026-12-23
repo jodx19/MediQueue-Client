@@ -1,38 +1,39 @@
-    <!-- Compact Search Strip linking to /book -->
-    <div class="max-w-4xl mx-auto mb-5 text-right">
+    <!-- Compact Direct Booking Strip linking cleanly to /book -->
+    <div class="text-right">
       <form (submit)="onSearchSubmit($event)"
-        class="bg-lp-elevated p-3 sm:p-4 rounded-2xl border border-white/[0.08] shadow-lp-dark-25-80 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+        class="bg-ds-surface p-3 sm:p-4 rounded-2xl border border-ds-line shadow-lp-dark-20-50 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
 
         <!-- Specialty -->
         <div
-          class="md:col-span-3 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-colors rounded-xl px-3.5 py-2 border border-white/[0.08] flex items-center gap-2.5">
-          <lucide-icon name="stethoscope" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
-          <div class="flex-1 min-w-0 text-right">
-            <label for="lp-search-specialty" class="block text-xs font-bold text-lp-text2">
+          class="md:col-span-3 bg-ds-canvas hover:bg-ds-sunken focus-within:bg-ds-surface focus-within:border-ds-primary transition-colors rounded-xl px-3.5 py-2 border border-ds-line flex items-center gap-2.5">
+          <lucide-icon name="stethoscope" class="w-4 h-4 text-ds-primary flex-shrink-0"></lucide-icon>
+          <div class="flex-1 min-w-0">
+            <label for="lp-search-specialty" class="block text-[11px] font-semibold text-ds-ink-3">
               {{ t().hero.specialtyLabel }}
             </label>
-            <select id="lp-search-specialty" [ngModel]="searchSpecialty()" (ngModelChange)="searchSpecialty.set($event)" name="specialty"
-              class="w-full bg-transparent text-lp-text1 text-sm font-bold cursor-pointer min-h-[36px]">
-              <option value="all" class="bg-lp-elevated text-lp-text1">{{ t().hero.specialtyAll }}</option>
+            <select id="lp-search-specialty" [ngModel]="searchSpecialty()" (ngModelChange)="searchSpecialty.set($event)"
+              name="specialty"
+              class="w-full bg-transparent text-ds-ink text-[13px] font-semibold cursor-pointer min-h-[32px] focus:outline-none">
+              <option value="all" class="bg-ds-surface text-ds-ink">{{ t().hero.specialtyAll }}</option>
               @for (spec of specialties(); track spec.id) {
-              <option [value]="spec.id" class="bg-lp-elevated text-lp-text1">{{ spec.name }}</option>
+              <option [value]="spec.id" class="bg-ds-surface text-ds-ink">{{ spec.name }}</option>
               }
             </select>
           </div>
         </div>
 
-        <!-- City -->
+        <!-- Booking Entry Path -->
         <div
-          class="md:col-span-3 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-colors rounded-xl px-3.5 py-2 border border-white/[0.08] flex items-center gap-2.5">
-          <lucide-icon name="map-pin" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
-          <div class="flex-1 min-w-0 text-right">
-            <label for="lp-search-city" class="block text-xs font-bold text-lp-text2">
+          class="md:col-span-3 bg-ds-canvas hover:bg-ds-sunken focus-within:bg-ds-surface focus-within:border-ds-primary transition-colors rounded-xl px-3.5 py-2 border border-ds-line flex items-center gap-2.5">
+          <lucide-icon name="circle-user" class="w-4 h-4 text-ds-primary flex-shrink-0"></lucide-icon>
+          <div class="flex-1 min-w-0">
+            <label for="lp-search-entry" class="block text-[11px] font-semibold text-ds-ink-3">
               {{ t().hero.cityLabel }}
             </label>
-            <select id="lp-search-city" [ngModel]="searchCity()" (ngModelChange)="searchCity.set($event)" name="city"
-              class="w-full bg-transparent text-lp-text1 text-sm font-bold cursor-pointer min-h-[36px]">
-              @for (city of cities(); track city.id) {
-              <option [value]="city.id" class="bg-lp-elevated text-lp-text1">{{ city.name }}</option>
+            <select id="lp-search-entry" [ngModel]="bookingEntry()" (ngModelChange)="bookingEntry.set($event)" name="entryMode"
+              class="w-full bg-transparent text-ds-ink text-[13px] font-semibold cursor-pointer min-h-[32px] focus:outline-none">
+              @for (mode of entryModes(); track mode.id) {
+              <option [value]="mode.id" class="bg-ds-surface text-ds-ink">{{ mode.name }}</option>
               }
             </select>
           </div>
@@ -40,15 +41,15 @@
 
         <!-- Doctor / Clinic Query -->
         <div
-          class="md:col-span-3 bg-white/10 hover:bg-white/15 focus-within:bg-white/15 transition-colors rounded-xl px-3.5 py-2 border border-white/[0.08] flex items-center gap-2.5">
-          <lucide-icon name="search" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
-          <div class="flex-1 min-w-0 text-right">
-            <label for="lp-search-query" class="block text-xs font-bold text-lp-text2">
+          class="md:col-span-3 bg-ds-canvas hover:bg-ds-sunken focus-within:bg-ds-surface focus-within:border-ds-primary transition-colors rounded-xl px-3.5 py-2 border border-ds-line flex items-center gap-2.5">
+          <lucide-icon name="search" class="w-4 h-4 text-ds-primary flex-shrink-0"></lucide-icon>
+          <div class="flex-1 min-w-0">
+            <label for="lp-search-query" class="block text-[11px] font-semibold text-ds-ink-3">
               {{ t().hero.searchLabel }}
             </label>
-            <input id="lp-search-query" type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="searchQuery"
-              [placeholder]="t().hero.searchPlaceholder"
-              class="w-full bg-transparent text-lp-text1 text-sm font-semibold placeholder-lp-text3 min-h-[36px]">
+            <input id="lp-search-query" type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+              name="searchQuery" [placeholder]="t().hero.searchPlaceholder"
+              class="w-full bg-transparent text-ds-ink text-[13px] font-medium placeholder-ds-ink-4 min-h-[32px] focus:outline-none">
           </div>
         </div>
 
@@ -60,5 +61,5 @@
           </lp-button>
         </div>
 
-      </form>
-    </div>
+  </form>
+</div>

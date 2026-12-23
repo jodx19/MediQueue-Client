@@ -148,14 +148,15 @@ export class AppointmentListComponent implements OnInit {
   statusClass(status: any): string {
     const s = String(status ?? '');
     const map: Record<string, string> = {
-      'Scheduled':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30',
-      'Confirmed':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30',
-      'CheckedIn':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30',
-      'InSession':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30',
-      'InProgress': 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30',
-      'Completed':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-      'Cancelled':  'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30',
+      'Scheduled':  'ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink',
+      'Confirmed':  'ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink',
+      'CheckedIn':  'ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink',
+      'InSession':  'ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink',
+      'InProgress': 'ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink',
+      'Completed':  'ds-pill bg-ds-st-done-bg text-ds-st-done-ink',
+      'NoShow':     'ds-pill bg-ds-st-late-bg text-ds-st-late-ink',
+      'Cancelled':  'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink',
     };
-    return map[s] ?? 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/10 text-slate-300';
+    return map[s] ?? 'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink';
   }
 }

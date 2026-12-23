@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-type Tone = 'bg' | 'surface';
+type Tone = 'bg' | 'surface' | 'tint' | 'rail';
 type Border = 'none' | 'top' | 'bottom' | 'y';
 
 /**
- * Section shell primitive. Unified py-16 md:py-24 spacing and scroll-mt-24 anchor offset.
+ * Section shell primitive enforcing unified spacing and PDF surface tones.
  */
 @Component({
   selector: 'lp-section',
@@ -20,25 +20,38 @@ export class LpSectionComponent {
   readonly overflow = input(false);
 
   private static readonly TONE = {
-    bg: 'bg-lp-bg',
-    surface: 'bg-lp-surface',
+    bg: 'bg-ds-canvas text-ds-ink',
+    surface: 'bg-ds-surface text-ds-ink',
+    tint: 'bg-ds-primary-tint text-ds-ink',
+    rail: 'bg-ds-rail text-white',
   } as const;
 
-  private static readonly BORDER = {
-    none: '',
-    top: 'border-t border-white/[0.08]',
-    bottom: 'border-b border-white/[0.08]',
-    y: 'border-y border-white/[0.08]',
-  } as const;
+    private static readonly BORDER_LIGHT = {
+      none: '',
+      top: 'border-t border-ds-line',
+      bottom: 'border-b border-ds-line',
+      y: 'border-y border-ds-line',
+    } as const;
 
-  readonly classes = computed(() => {
-    const parts: string[] = [
-      'py-16 md:py-24 scroll-mt-24 relative',
-      LpSectionComponent.TONE[this.tone()],
-    ];
-    const border = LpSectionComponent.BORDER[this.border()];
-    if (border) parts.push(border);
-    if (this.overflow()) parts.push('overflow-hidden');
-    return parts.join(' ');
-  });
-}
+    private static readonly BORDER_DARK = {
+      none: '',
+      top: 'border-t border-ds-rail-hover',
+      bottom: 'border-b border-ds-rail-hover',
+      y: 'border-y border-ds-rail-hover',
+    } as const;
+
+    readonly classes = computed(() => {
+      const tone = this.tone();
+      const parts: string[] = [
+        'py-16 md:py-20 scroll-mt-24 relative',
+        LpSectionComponent.TONE[tone],
+      ];
+      const borderMap = tone === 'rail'
+        ? LpSectionComponent.BORDER_DARK
+        : LpSectionComponent.BORDER_LIGHT;
+      const border = borderMap[this.border()];
+      if (border) parts.push(border);
+      if (this.overflow()) parts.push('overflow-hidden');
+      return parts.join(' ');
+    });
+  }

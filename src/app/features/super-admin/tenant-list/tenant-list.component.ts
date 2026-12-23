@@ -14,16 +14,16 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
-    <div class="space-y-6 font-cairo" dir="rtl">
+    <div class="space-y-6" dir="rtl">
       <!-- Page Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-black text-white tracking-tight">إدارة العيادات المشتركة</h2>
-          <p class="text-mq-s400 text-sm mt-1">{{ tenants().length }} عيادة مسجلة على المنصة</p>
+          <h2 class="text-2xl font-semibold text-ds-ink tracking-tight">إدارة العيادات المشتركة</h2>
+          <p class="text-ds-mute text-sm mt-1"><bdi class="tabular-nums">{{ tenants().length }}</bdi> عيادة مسجلة على المنصة</p>
         </div>
         <div class="flex items-center gap-2">
           <div class="relative">
-            <lucide-icon name="search" class="absolute right-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none" [size]="15"/>
+            <lucide-icon name="search" class="absolute right-3 top-1/2 -translate-y-1/2 text-ds-subtle pointer-events-none" [size]="15"/>
             <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="filterTenants()"
                    placeholder="بحث بالاسم أو الرابط..."
                    class="mq-input !pr-10 !w-56 text-sm" />
@@ -36,17 +36,17 @@ import { Router } from '@angular/router';
 
       <!-- Stats Row -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="mq-card p-4 border-r-4 border-emerald-500">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">العيادات النشطة</p>
-          <p class="text-2xl font-black text-emerald-400">{{ activeCount() }}</p>
+        <div class="mq-card p-4 border-s-4 border-ds-st-done-ink">
+          <p class="text-ds-mute text-xs mb-1">العيادات النشطة</p>
+          <p class="text-2xl font-semibold text-ds-st-done-ink tabular-nums"><bdi>{{ activeCount() }}</bdi></p>
         </div>
-        <div class="mq-card p-4 border-r-4 border-amber-500">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">عيادات تجريبية</p>
-          <p class="text-2xl font-black text-amber-400">{{ trialCount() }}</p>
+        <div class="mq-card p-4 border-s-4 border-ds-st-wait-ink">
+          <p class="text-ds-mute text-xs mb-1">عيادات تجريبية</p>
+          <p class="text-2xl font-semibold text-ds-st-wait-ink tabular-nums"><bdi>{{ trialCount() }}</bdi></p>
         </div>
-        <div class="mq-card p-4 border-r-4 border-rose-500">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">موقوفة</p>
-          <p class="text-2xl font-black text-rose-400">{{ suspendedCount() }}</p>
+        <div class="mq-card p-4 border-s-4 border-ds-st-late-ink">
+          <p class="text-ds-mute text-xs mb-1">موقوفة</p>
+          <p class="text-2xl font-semibold text-ds-st-late-ink tabular-nums"><bdi>{{ suspendedCount() }}</bdi></p>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ import { Router } from '@angular/router';
       @if (isLoading()) {
         <div class="space-y-2">
           @for (i of [1,2,3,4]; track i) {
-            <div class="h-16 rounded-xl bg-mq-800/60 animate-pulse"></div>
+            <div class="h-16 rounded-xl bg-ds-sunken animate-pulse"></div>
           }
         </div>
       }
@@ -62,15 +62,15 @@ import { Router } from '@angular/router';
       <!-- Empty State -->
       @else if (filtered().length === 0) {
         <div class="mq-card py-16 text-center">
-          <lucide-icon name="building-2" class="text-mq-s500 mx-auto mb-3" [size]="40"/>
-          <p class="text-white font-semibold">لا توجد عيادات مطابقة</p>
-          <p class="text-mq-s400 text-sm mt-1">{{ searchQuery ? 'جرب كلمات بحث مختلفة' : 'لم يتم تسجيل أي عيادة بعد' }}</p>
+          <lucide-icon name="building-2" class="text-ds-subtle mx-auto mb-3" [size]="40"/>
+          <p class="text-ds-ink font-semibold">لا توجد عيادات مطابقة</p>
+          <p class="text-ds-mute text-sm mt-1">{{ searchQuery ? 'جرب كلمات بحث مختلفة' : 'لم يتم تسجيل أي عيادة بعد' }}</p>
         </div>
       }
 
       <!-- Table -->
       @else {
-        <div class="mq-card overflow-x-auto">
+        <div class="mq-table-wrapper overflow-x-auto">
           <table class="mq-table w-full">
             <thead>
               <tr>
@@ -89,13 +89,13 @@ import { Router } from '@angular/router';
                   <!-- Name -->
                   <td class="mq-td">
                     <div class="flex items-center gap-3">
-                      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mq-teal to-emerald-600
-                                  flex items-center justify-center text-white font-black text-sm flex-shrink-0">
+                      <div class="w-9 h-9 rounded-xl bg-ds-primary-tint text-ds-primary border border-ds-primary/20
+                                  flex items-center justify-center font-semibold text-sm flex-shrink-0">
                         {{ (tenant.name || 'C')[0].toUpperCase() }}
                       </div>
                       <div>
-                        <p class="text-white font-semibold text-sm">{{ tenant.name }}</p>
-                        <p class="text-mq-s500 text-[11px] font-mono">{{ tenant.createdAt | date:'mediumDate' }}</p>
+                        <p class="text-ds-ink font-semibold text-sm">{{ tenant.name }}</p>
+                        <p class="text-ds-mute text-[11px] font-mono tabular-nums"><bdi>{{ tenant.createdAt | date:'mediumDate' }}</bdi></p>
                       </div>
                     </div>
                   </td>
@@ -103,18 +103,18 @@ import { Router } from '@angular/router';
                   <!-- Subdomain -->
                   <td class="mq-td hidden md:table-cell">
                     <a [href]="'https://' + tenant.subdomain + '.mediqueue.com'" target="_blank"
-                       class="text-mq-teal-400 hover:text-mq-teal-300 text-xs font-mono hover:underline flex items-center gap-1" dir="ltr">
+                       class="text-ds-primary hover:underline text-xs font-mono flex items-center gap-1" dir="ltr">
                        {{ tenant.subdomain }}.mediqueue.com
                       <lucide-icon name="external-link" [size]="11"/>
                     </a>
                   </td>
 
                   <!-- Admin Email -->
-                  <td class="mq-td hidden lg:table-cell text-mq-s300 text-xs">{{ tenant.adminEmail }}</td>
+                  <td class="mq-td hidden lg:table-cell text-ds-ink-2 text-xs">{{ tenant.adminEmail }}</td>
 
                   <!-- Plan Badge -->
                   <td class="mq-td">
-                    <span [class]="planBadge(tenant.plan)" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold">
+                    <span [class]="planBadge(tenant.plan)" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold">
                       {{ tenant.plan }}
                     </span>
                   </td>
@@ -131,9 +131,9 @@ import { Router } from '@angular/router';
                   <!-- Subscription -->
                   <td class="mq-td hidden lg:table-cell text-xs">
                     @if (tenant.subscriptionEndsAt) {
-                      <span class="text-emerald-400">اشتراك حتى: {{ tenant.subscriptionEndsAt | date:'shortDate' }}</span>
+                      <span class="text-ds-st-done-ink tabular-nums">اشتراك حتى: <bdi>{{ tenant.subscriptionEndsAt | date:'shortDate' }}</bdi></span>
                     } @else {
-                      <span class="text-amber-400">تجريبي حتى: {{ tenant.trialEndsAt | date:'shortDate' }}</span>
+                      <span class="text-ds-st-wait-ink tabular-nums">تجريبي حتى: <bdi>{{ tenant.trialEndsAt | date:'shortDate' }}</bdi></span>
                     }
                   </td>
 
@@ -142,7 +142,7 @@ import { Router } from '@angular/router';
                     <div class="flex items-center gap-2 whitespace-nowrap flex-shrink-0">
                       @if (tenant.isActive) {
                         <button (click)="impersonateTenant(tenant)"
-                                class="btn-secondary !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 !border-mq-teal/40 !text-mq-t400 hover:!bg-mq-teal/10"
+                                class="btn-secondary !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0"
                                 title="الدخول لمساحة عمل هذه العيادة كمدير (جلسة دعم)">
                           <lucide-icon name="log-in" [size]="12"/>
                           دخول كإدارة
@@ -154,7 +154,7 @@ import { Router } from '@angular/router';
                         </button>
                       } @else {
                         <button (click)="activateTenant(tenant.id!)"
-                                class="btn-secondary !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 !border-emerald-500/40 !text-emerald-400 hover:!bg-emerald-500/10">
+                                class="btn-secondary !py-1.5 !px-3 !text-xs inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 !border-ds-st-done-ink/30 !text-ds-st-done-ink hover:!bg-ds-st-done-bg">
                           <lucide-icon name="circle-play" [size]="12"/>
                           تفعيل
                         </button>
@@ -162,7 +162,7 @@ import { Router } from '@angular/router';
                       <!-- IRREVERSIBLE: deletes the tenant and every row of its data.
                            Guarded by a double confirm requiring the exact subdomain. -->
                       <button (click)="deleteTenant(tenant)"
-                              class="btn-ghost !py-1.5 !px-2 !text-xs !text-rose-400 hover:!bg-rose-500/10 whitespace-nowrap flex-shrink-0"
+                              class="btn-ghost !py-1.5 !px-2 !text-xs !text-ds-st-late-ink hover:!bg-ds-st-late-bg whitespace-nowrap flex-shrink-0"
                               title="حذف نهائي — يمسح كل بيانات العيادة نهائيًا">
                         <lucide-icon name="trash-2" [size]="13"/>
                       </button>
@@ -231,9 +231,9 @@ export class TenantListComponent implements OnInit {
 
   planBadge(plan: any): string {
     const p = String(plan || '').toLowerCase();
-    if (p.includes('3') || p.toLowerCase() === 'enterprise') return 'bg-purple-500/15 text-purple-300 border border-purple-500/30';
-    if (p.includes('2') || p.toLowerCase() === 'pro') return 'bg-mq-teal/15 text-mq-teal-300 border border-mq-teal/30';
-    return 'bg-mq-800 text-mq-s300 border border-mq-700';
+    if (p.includes('3') || p.toLowerCase() === 'enterprise') return 'bg-ds-st-part-bg text-ds-st-part-ink border border-ds-st-part-ink/20';
+    if (p.includes('2') || p.toLowerCase() === 'pro') return 'bg-ds-primary-tint text-ds-primary border border-ds-primary/20';
+    return 'bg-ds-sunken text-ds-ink-2 border border-ds-line';
   }
 
   async suspendTenant(id: string) {

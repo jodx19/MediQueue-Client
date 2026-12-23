@@ -1,130 +1,109 @@
 <!-- ══════════════════════════════════════════════════════
-     PATIENT SELF-REGISTER — ARABIC RTL REDESIGN
+     PATIENT SELF-REGISTER — UNIFIED DESIGN SYSTEM v1.0
      MediQueue New Patient Onboarding (3 Steps)
 ══════════════════════════════════════════════════════ -->
-<div class="min-h-screen bg-[#060D1A] relative overflow-hidden flex flex-col font-cairo" dir="rtl">
+<div class="min-h-screen bg-ds-canvas flex flex-col" dir="rtl">
 
-  <!-- Background Grid + Ambient Orbs -->
-  <div class="absolute inset-0 pointer-events-none">
-    <div class="absolute inset-0" style="
-      background-image:
-        linear-gradient(rgba(13,148,136,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(13,148,136,.035) 1px, transparent 1px);
-      background-size: 56px 56px"></div>
-    <div class="absolute top-0 right-10 w-[450px] h-[450px] rounded-full opacity-10"
-         style="background: radial-gradient(circle, #0D9488, transparent 70%); filter: blur(90px)"></div>
-    <div class="absolute bottom-0 left-10 w-[400px] h-[400px] rounded-full opacity-10"
-         style="background: radial-gradient(circle, #0EA5E9, transparent 70%); filter: blur(90px)"></div>
-  </div>
-
-  <!-- Top Navbar -->
-  <nav class="relative z-10 border-b border-white/5 bg-[#060D1A]/80 backdrop-blur-xl px-4 sm:px-8 py-4">
+  <!-- Top Navbar (White Surface) -->
+  <nav class="border-b border-ds-line bg-ds-surface px-4 sm:px-8 py-4">
     <div class="max-w-3xl mx-auto flex items-center justify-between">
       <a routerLink="/"
-         class="flex items-center gap-2 text-slate-400 hover:text-teal-400 transition-colors text-sm font-semibold group">
+         class="flex items-center gap-2 text-ds-ink-2 hover:text-ds-primary transition-colors text-sm font-medium group">
         <lucide-icon name="arrow-right" [size]="16" class="group-hover:translate-x-0.5 transition-transform"></lucide-icon>
         العودة للرئيسية
       </a>
 
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center">
-          <lucide-icon name="heart-pulse" [size]="16" class="text-white"></lucide-icon>
+        <div class="w-8 h-8 rounded-xl bg-ds-primary flex items-center justify-center text-white">
+          <lucide-icon name="heart-pulse" [size]="16"></lucide-icon>
         </div>
-        <span class="text-white font-black text-lg">MediQueue</span>
+        <span class="text-ds-ink font-semibold text-base">MediQueue</span>
       </div>
 
       <a routerLink="/auth/patient-login"
-         class="text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors">
+         class="text-xs font-semibold text-ds-primary hover:underline">
         لديك حساب؟ دخول ←
       </a>
     </div>
   </nav>
 
   <!-- Main Container -->
-  <div class="relative z-10 flex-1 flex items-center justify-center py-10 px-4 sm:px-6">
+  <div class="flex-1 flex items-center justify-center py-9 px-4 sm:px-6">
     <div class="w-full max-w-xl">
 
       <!-- Header -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ds-primary-tint border border-ds-primary/20 text-ds-primary text-xs font-medium mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></span>
           إنشاء ملف طبي موحد مجاناً
         </div>
-        <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight font-cairo">
+        <h1 class="text-2xl sm:text-3xl font-semibold text-ds-ink tracking-tight">
           تسجيل ملف مريض جديد
         </h1>
-        <p class="text-slate-400 text-sm sm:text-base mt-2">
-          احصل على رقمك الطبي (MRN) في دقيقة واحدة واحجز لدى أي عيادة بضغطة زر
+        <p class="text-ds-ink-3 text-sm mt-1.5">
+          احصل على رقمك الطبي (MRN) في دقيقة واحدة واحجز لدى العيادة مباشرة
         </p>
       </div>
 
       <!-- Progress Stepper -->
       @if (!result()) {
-        <div class="mb-8 px-2">
-          <div class="flex justify-between text-xs mb-2.5">
+        <div class="mb-7 px-1">
+          <div class="flex justify-between text-xs mb-2">
             @for (s of stepDefs; track s.num) {
-              <span [class]="step() >= s.num ? 'text-teal-400 font-bold' : 'text-slate-600 font-semibold'">
+              <span [class]="step() >= s.num ? 'text-ds-primary font-semibold' : 'text-ds-ink-3 font-medium'">
                 {{ s.num }}. {{ s.label }}
               </span>
             }
           </div>
-          <div class="h-2 bg-white/10 rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-l from-teal-500 to-cyan-400 rounded-full transition-all duration-500 shadow-lg shadow-teal-500/40"
+          <div class="h-1.5 bg-ds-sunken rounded-full overflow-hidden">
+            <div class="h-full bg-ds-primary rounded-full transition-all duration-500"
                  [style.width]="(step()/3*100)+'%'"></div>
           </div>
         </div>
       }
 
-      <!-- ══════════════════════════════════════════════════
-           STEP 1: PERSONAL INFORMATION
-      ══════════════════════════════════════════════════ -->
+      <!-- STEP 1: PERSONAL INFORMATION -->
       @if (step()===1 && !result()) {
-        <div class="bg-[#09152C] border border-white/10 p-6 sm:p-8 space-y-5 rounded-3xl shadow-2xl">
-          <div class="flex items-center gap-3 pb-2 border-b border-white/5">
-            <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center flex-shrink-0">
-              <lucide-icon name="user-plus" [size]="20" class="text-teal-400"></lucide-icon>
+        <div class="mq-card p-6 sm:p-8 space-y-5 shadow-lp-dark-20-50">
+          <div class="flex items-center gap-3 pb-3 border-b border-ds-line">
+            <div class="w-10 h-10 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center flex-shrink-0">
+              <lucide-icon name="user-plus" [size]="18"></lucide-icon>
             </div>
             <div>
-              <h2 class="text-white font-black text-lg font-cairo">البيانات الشخصية</h2>
-              <p class="text-slate-500 text-xs">تُستخدم لفتح ملفك الطبي المعتمد في العيادات</p>
+              <h2 class="text-ds-ink font-semibold text-base">البيانات الشخصية</h2>
+              <p class="text-ds-ink-3 text-xs">تُستخدم لفتح ملفك الطبي المعتمد في العيادة</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1.5">الاسم الأول *</label>
-              <input type="text" [(ngModel)]="form.firstName"
-                     class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 transition-all"
-                     placeholder="مثال: أحمد"/>
+              <label class="mq-label">الاسم الأول *</label>
+              <input type="text" [(ngModel)]="form.firstName" class="mq-input" placeholder="مثال: أحمد"/>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1.5">اسم العائلة *</label>
-              <input type="text" [(ngModel)]="form.lastName"
-                     class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 transition-all"
-                     placeholder="مثال: محمد"/>
+              <label class="mq-label">اسم العائلة *</label>
+              <input type="text" [(ngModel)]="form.lastName" class="mq-input" placeholder="مثال: محمد"/>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">تاريخ الميلاد *</label>
-            <input type="date" [(ngModel)]="form.dateOfBirth" [max]="today"
-                   class="w-full bg-white/5 border border-white/10 text-white rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 transition-all [color-scheme:dark]"/>
+            <label class="mq-label">تاريخ الميلاد *</label>
+            <input type="date" [(ngModel)]="form.dateOfBirth" [max]="today" dir="ltr"
+                   class="mq-input text-left tabular-nums [color-scheme:light]"/>
           </div>
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1.5">النوع *</label>
-              <select [(ngModel)]="form.gender"
-                      class="w-full bg-[#0D1A35] border border-white/10 text-white rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 transition-all">
+              <label class="mq-label">النوع *</label>
+              <select [(ngModel)]="form.gender" class="mq-select">
                 @for (g of genders; track g.value) {
                   <option [value]="g.value">{{ g.label }}</option>
                 }
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1.5">فصيلة الدم</label>
-              <select [(ngModel)]="form.bloodType"
-                      class="w-full bg-[#0D1A35] border border-white/10 text-white rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 transition-all">
+              <label class="mq-label">فصيلة الدم</label>
+              <select [(ngModel)]="form.bloodType" class="mq-select">
                 @for (b of bloodTypes; track b.value) {
                   <option [value]="b.value">{{ b.label }}</option>
                 }
@@ -133,15 +112,15 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">الرقم القومي *</label>
+            <label class="mq-label">الرقم القومي *</label>
             <input type="text" [(ngModel)]="form.nationalId" maxlength="14" dir="ltr"
-                   class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3 text-sm font-mono text-right focus:outline-none focus:border-teal-500 transition-all"
+                   class="mq-input font-mono text-left tabular-nums"
                    placeholder="14 رقماً (مثال: 29501011234567)"/>
           </div>
 
           <button type="button"
                   (click)="step.set(2)"
-                  class="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-teal-500 to-cyan-500 text-white font-black text-sm shadow-lg shadow-teal-500/30 hover:opacity-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  class="btn-primary w-full !py-3.5"
                   [disabled]="!form.firstName||!form.lastName||!form.dateOfBirth||!form.nationalId">
             التالي: بيانات التواصل
             <lucide-icon name="arrow-left" [size]="16"></lucide-icon>
@@ -149,50 +128,46 @@
         </div>
       }
 
-      <!-- ══════════════════════════════════════════════════
-           STEP 2: CONTACT INFORMATION
-      ══════════════════════════════════════════════════ -->
+      <!-- STEP 2: CONTACT INFORMATION -->
       @if (step()===2 && !result()) {
-        <div class="bg-[#09152C] border border-white/10 p-6 sm:p-8 space-y-5 rounded-3xl shadow-2xl">
-          <div class="flex items-center gap-3 pb-2 border-b border-white/5">
-            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center flex-shrink-0">
-              <lucide-icon name="phone" [size]="20" class="text-cyan-400"></lucide-icon>
+        <div class="mq-card p-6 sm:p-8 space-y-5 shadow-lp-dark-20-50">
+          <div class="flex items-center gap-3 pb-3 border-b border-ds-line">
+            <div class="w-10 h-10 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center flex-shrink-0">
+              <lucide-icon name="phone" [size]="18"></lucide-icon>
             </div>
             <div>
-              <h2 class="text-white font-black text-lg font-cairo">بيانات التواصل</h2>
-              <p class="text-slate-500 text-xs">لإرسال تأكيد الموعد وتنبيهات دورك في الطابور</p>
+              <h2 class="text-ds-ink font-semibold text-base">بيانات التواصل</h2>
+              <p class="text-ds-ink-3 text-xs">لإرسال تأكيد الموعد وتنبيهات دورك في الطابور</p>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">رقم الموبايل *</label>
+            <label class="mq-label">رقم الموبايل *</label>
             <input type="tel" [(ngModel)]="form.phone" dir="ltr"
-                   class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3 text-sm font-mono text-right focus:outline-none focus:border-teal-500 transition-all"
+                   class="mq-input font-mono text-left tabular-nums"
                    placeholder="01012345678"/>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">البريد الإلكتروني (اختياري)</label>
+            <label class="mq-label">البريد الإلكتروني (اختياري)</label>
             <input type="email" [(ngModel)]="form.email" dir="ltr"
-                   class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3 text-sm text-right focus:outline-none focus:border-teal-500 transition-all"
+                   class="mq-input text-left"
                    placeholder="name@example.com"/>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">العنوان (اختياري)</label>
-            <textarea [(ngModel)]="form.address" rows="2"
-                      class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 transition-all resize-none"
+            <label class="mq-label">العنوان (اختياري)</label>
+            <textarea [(ngModel)]="form.address" rows="2" class="mq-textarea"
                       placeholder="المحافظة، الحي، الشارع..."></textarea>
           </div>
 
           <div class="flex gap-3 pt-2">
-            <button type="button" (click)="step.set(1)"
-                    class="flex-1 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-400 hover:text-white font-semibold text-sm transition-all">
+            <button type="button" (click)="step.set(1)" class="btn-ghost flex-1">
               <lucide-icon name="arrow-right" [size]="15"></lucide-icon>
               السابق
             </button>
             <button type="button" (click)="step.set(3)"
-                    class="flex-[2] flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-teal-500 to-cyan-500 text-white font-black text-sm shadow-lg shadow-teal-500/30 hover:opacity-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    class="btn-primary flex-[2]"
                     [disabled]="!form.phone">
               مراجعة البيانات
               <lucide-icon name="arrow-left" [size]="15"></lucide-icon>
@@ -201,38 +176,35 @@
         </div>
       }
 
-      <!-- ══════════════════════════════════════════════════
-           STEP 3: REVIEW & SUBMIT
-      ══════════════════════════════════════════════════ -->
+      <!-- STEP 3: REVIEW & SUBMIT -->
       @if (step()===3 && !result()) {
-        <div class="bg-[#09152C] border border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl">
-          <div class="flex items-center gap-3 pb-4 mb-5 border-b border-white/5">
-            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
-              <lucide-icon name="clipboard-check" [size]="20" class="text-purple-400"></lucide-icon>
+        <div class="mq-card p-6 sm:p-8 shadow-lp-dark-20-50">
+          <div class="flex items-center gap-3 pb-4 mb-5 border-b border-ds-line">
+            <div class="w-10 h-10 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center flex-shrink-0">
+              <lucide-icon name="clipboard-check" [size]="18"></lucide-icon>
             </div>
             <div>
-              <h2 class="text-white font-black text-lg font-cairo">مراجعة وتأكيد التسجيل</h2>
-              <p class="text-slate-500 text-xs">تأكد من صحة بياناتك قبل إصدار رقم الملف الطبي</p>
+              <h2 class="text-ds-ink font-semibold text-base">مراجعة وتأكيد التسجيل</h2>
+              <p class="text-ds-ink-3 text-xs">تأكد من صحة بياناتك قبل إصدار رقم الملف الطبي</p>
             </div>
           </div>
 
-          <div class="rounded-2xl overflow-hidden border border-white/8 mb-7">
+          <div class="rounded-xl overflow-hidden border border-ds-line divide-y divide-ds-line mb-6">
             @for (item of reviewItems(); track item.label) {
-              <div class="flex justify-between items-center py-3 px-4 bg-white/[0.02] border-b border-white/5 last:border-b-0 text-sm">
-                <span class="text-slate-400">{{ item.label }}</span>
-                <span class="text-white font-bold">{{ item.value }}</span>
+              <div class="flex justify-between items-center py-3 px-4 bg-ds-canvas even:bg-ds-surface text-sm">
+                <span class="text-ds-ink-3">{{ item.label }}</span>
+                <span class="text-ds-ink font-semibold tabular-nums">{{ item.value }}</span>
               </div>
             }
           </div>
 
           <div class="flex gap-3">
-            <button type="button" (click)="step.set(2)"
-                    class="flex-1 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-400 hover:text-white font-semibold text-sm transition-all">
+            <button type="button" (click)="step.set(2)" class="btn-ghost flex-1">
               <lucide-icon name="pencil" [size]="15"></lucide-icon>
               تعديل
             </button>
             <button type="button" (click)="submit()"
-                    class="flex-[2] flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-teal-500 to-emerald-500 text-white font-black text-sm shadow-xl shadow-teal-500/30 hover:opacity-95 transition-all disabled:opacity-40"
+                    class="btn-primary flex-[2]"
                     [disabled]="isLoading()">
               @if (isLoading()) {
                 <span class="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin"></span>
@@ -246,48 +218,41 @@
         </div>
       }
 
-      <!-- ══════════════════════════════════════════════════
-           SUCCESS: MRN CARD
-      ══════════════════════════════════════════════════ -->
+      <!-- SUCCESS: MRN CARD -->
       @if (result()) {
-        <div class="bg-[#09152C] border border-emerald-500/30 p-8 sm:p-10 text-center rounded-3xl shadow-2xl"
-             style="animation:scaleIn .6s cubic-bezier(0.34,1.56,0.64,1) both">
-          <div class="w-16 h-16 rounded-full bg-teal-500/15 flex items-center justify-center mx-auto mb-6"
-               style="box-shadow:0 0 50px rgba(13,148,136,.4)">
-            <lucide-icon name="user-check" class="text-teal-400" [size]="30"/>
+        <div class="mq-card p-8 sm:p-10 text-center shadow-lp-dark-20-50 border-ds-st-done-ink/30">
+          <div class="w-16 h-16 rounded-full bg-ds-st-done-bg text-ds-st-done-ink flex items-center justify-center mx-auto mb-5">
+            <lucide-icon name="user-check" [size]="28"/>
           </div>
-          <h2 class="text-2xl font-black text-white mb-2 font-cairo">
-            أهلاً بك في MediQueue! 🎉
+          <h2 class="text-2xl font-semibold text-ds-ink mb-2">
+            أهلاً بك في MediQueue!
           </h2>
-          <p class="text-slate-400 text-sm mb-8">
+          <p class="text-ds-ink-3 text-sm mb-7">
             تم إنشاء ملفك الطبي بنجاح. احتفظ برقمك الطبي للدخول وحجز مواعيدك.
           </p>
 
           <!-- MRN Card -->
-          <div class="bg-[#060D1A] border-2 border-teal-500/40 rounded-2xl p-6 mb-6"
-               style="box-shadow:0 0 30px rgba(13,148,136,.2)">
-            <p class="text-slate-400 text-xs font-bold mb-2">
+          <div class="bg-ds-canvas border-2 border-ds-primary/40 rounded-2xl p-6 mb-6">
+            <p class="text-ds-ink-3 text-xs font-semibold mb-2">
               رقمك الطبي الشخصي (MRN)
             </p>
-            <p class="text-3xl font-black text-teal-400 font-mono tracking-wider" dir="ltr">
-              {{ result().medicalRecordNumber }}
+            <p class="text-3xl font-semibold text-ds-primary font-mono tracking-wider tabular-nums" dir="ltr">
+              <bdi>{{ result().medicalRecordNumber }}</bdi>
             </p>
             <button (click)="copyMrn()"
-                    class="mt-4 inline-flex items-center gap-2 mx-auto text-xs font-bold
-                           text-slate-400 hover:text-teal-400 transition-colors">
+                    class="mt-4 inline-flex items-center gap-2 mx-auto text-xs font-semibold
+                           text-ds-ink-2 hover:text-ds-primary transition-colors">
               <lucide-icon [name]="copied() ? 'check' : 'copy'" [size]="13"/>
-              {{ copied() ? 'تم النسخ بنجاح ✓' : 'نسخ الرقم الطبي' }}
+              {{ copied() ? 'تم النسخ بنجاح' : 'نسخ الرقم الطبي' }}
             </button>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <a routerLink="/book"
-               class="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-teal-500 text-white font-black text-sm shadow-lg shadow-teal-500/30 hover:bg-teal-400 transition-all">
+            <a routerLink="/book" class="btn-primary flex-1">
               احجز موعدك الآن
               <lucide-icon name="arrow-left" [size]="15"></lucide-icon>
             </a>
-            <a routerLink="/"
-               class="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-400 hover:text-white font-semibold text-sm transition-all">
+            <a routerLink="/" class="btn-secondary flex-1">
               الرئيسية
             </a>
           </div>

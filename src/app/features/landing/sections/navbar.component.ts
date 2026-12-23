@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnDestroy, input, output, signal, viewChild } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnDestroy, PLATFORM_ID, inject, input, output, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import type { LandingCopy } from '../data/landing.copy';
+import { LpLogoComponent } from '../ui/lp-logo.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, LucideAngularModule],
+  imports: [RouterLink, LucideAngularModule, LpLogoComponent],
   templateUrl: './navbar.component.html',
   styles: [':host { display: contents; }'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,8 +17,8 @@ export class NavbarComponent implements OnDestroy {
   readonly t = input.required<LandingCopy>();
   readonly langToggle = output<void>();
 
-  // Inline SVG logo gradient stops. Values mirror tailwind lp.teal / lp.teal-light.
-  readonly logoTokens = { teal: '#0D9488', tealLight: '#2DD4BF' };
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private scrollFrame = 0;
 
   readonly scrolled = signal(false);
   readonly mobileMenuOpen = signal(false);
@@ -58,7 +60,11 @@ export class NavbarComponent implements OnDestroy {
 
   @HostListener('window:scroll')
   onScroll() {
-    this.scrolled.set(window.scrollY > 60);
+    if (!this.isBrowser || this.scrollFrame) return;
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      this.scrolled.set(window.scrollY > 24);
+    });
   }
 
   @HostListener('document:keydown', ['$event'])
@@ -86,6 +92,10 @@ export class NavbarComponent implements OnDestroy {
   }
 
   ngOnDestroy() {
+    if (this.scrollFrame && this.isBrowser) {
+      cancelAnimationFrame(this.scrollFrame);
+      this.scrollFrame = 0;
+    }
     this.releaseScrollLock();
   }
 

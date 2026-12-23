@@ -1,64 +1,107 @@
-<lp-section sectionId="demo-section" tone="surface" border="bottom" [overflow]="true">
-  <div scrollReveal class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <lp-section sectionId="demo-section" tone="rail" border="y" [overflow]="true">
+      <div scrollReveal class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" (mouseenter)="pauseAutoPlay()">
 
-    <lp-section-header [title]="t().demo.title" [subtitle]="t().demo.subtitle" headingId="demo-section-title">
-      <lp-eyebrow tone="teal">
-        <lucide-icon name="sparkles" class="w-4 h-4"></lucide-icon>
-        <span>{{ t().demo.badge }}</span>
-      </lp-eyebrow>
-    </lp-section-header>
+        <!-- Split Dark Showcase Header + Animated Tour Tabs (PDF Page 4/5 Dark Band) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-    <!-- Interactive Tabs Switcher -->
-    <div
-      role="tablist"
-      [attr.aria-label]="t().demo.title"
-      class="flex items-center justify-center gap-2 sm:gap-4 mb-8 max-w-2xl mx-auto p-1.5 bg-lp-bg rounded-2xl border border-white/[0.08]">
-      <button #tabBtn type="button" role="tab" id="demo-tab-patient"
-        aria-controls="demo-panel-patient"
-        [attr.aria-selected]="activeDemoTab() === 'patient'"
-        [attr.tabindex]="activeDemoTab() === 'patient' ? 0 : -1"
-        (click)="setDemoTab('patient')"
-        (keydown)="onTabKeydown($event, 'patient')"
-        [class]="'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-colors text-center flex items-center justify-center gap-2 min-h-[44px] ' +
-                       (activeDemoTab() === 'patient' ? 'bg-lp-teal text-lp-text1' : 'text-lp-text3 hover:text-lp-text1')">
-        <lucide-icon name="user-check" class="w-4 h-4"></lucide-icon>
-        <span>{{ t().demo.tabPatient }}</span>
-      </button>
+            <!-- Info Column (Right in RTL — PDF Page 4 "النظام كله في شاشة واحدة") -->
+            <div class="lg:col-span-5 space-y-5">
+              <lp-eyebrow tone="rail">
+                <span class="w-2 h-2 rounded-full bg-ds-primary-soft lp-pulse-ring"></span>
+                <span>{{ t().demo.badge }}</span>
+              </lp-eyebrow>
 
-      <button #tabBtn type="button" role="tab" id="demo-tab-queue"
-        aria-controls="demo-panel-queue"
-        [attr.aria-selected]="activeDemoTab() === 'queue'"
-        [attr.tabindex]="activeDemoTab() === 'queue' ? 0 : -1"
-        (click)="setDemoTab('queue')"
-        (keydown)="onTabKeydown($event, 'queue')"
-        [class]="'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-colors text-center flex items-center justify-center gap-2 min-h-[44px] ' +
-                       (activeDemoTab() === 'queue' ? 'bg-lp-teal text-lp-text1' : 'text-lp-text3 hover:text-lp-text1')">
-        <lucide-icon name="list-ordered" class="w-4 h-4"></lucide-icon>
-        <span>{{ t().demo.tabQueue }}</span>
-      </button>
+              <h2 id="demo-section-title" class="text-[26px] sm:text-[32px] leading-[1.3] font-semibold text-white">
+                {{ t().demo.title }}
+              </h2>
 
-      <button #tabBtn type="button" role="tab" id="demo-tab-emr"
-        aria-controls="demo-panel-emr"
-        [attr.aria-selected]="activeDemoTab() === 'emr'"
-        [attr.tabindex]="activeDemoTab() === 'emr' ? 0 : -1"
-        (click)="setDemoTab('emr')"
-        (keydown)="onTabKeydown($event, 'emr')"
-        [class]="'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-colors text-center flex items-center justify-center gap-2 min-h-[44px] ' +
-                       (activeDemoTab() === 'emr' ? 'bg-lp-purple text-lp-text1' : 'text-lp-text3 hover:text-lp-text1')">
-        <lucide-icon name="clipboard-check" class="w-4 h-4"></lucide-icon>
-        <span>{{ t().demo.tabEmr }}</span>
-      </button>
-    </div>
+            <p class="text-[14px] leading-[1.7] text-ds-rail-ink max-w-[52ch]">
+              {{ t().demo.subtitle }}
+            </p>
 
-    <!-- Interactive Preview Screen Stage -->
-    <div
-      class="max-w-5xl mx-auto bg-lp-elevated rounded-2xl p-6 sm:p-8 border border-white/[0.08] shadow-lp-dark-20-70 relative">
+              <ul class="space-y-3 pt-1">
+                @for (highlight of t().demo.highlights; track highlight) {
+                <li class="flex items-start gap-2.5 text-[13px] text-ds-rail-ink leading-relaxed">
+                  <lucide-icon name="circle-check"
+                    class="w-4 h-4 text-ds-primary-soft flex-shrink-0 mt-1"></lucide-icon>
+                  <span>{{ highlight }}</span>
+                </li>
+                }
+              </ul>
 
-      <app-demo-patient-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
-      <app-demo-queue-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
-      <app-demo-emr-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+              <!-- 4 Tour Tabs Switcher -->
+              <div role="tablist" [attr.aria-label]="t().demo.title" class="grid grid-cols-2 gap-2 pt-3">
+                <button #tabBtn type="button" role="tab" id="demo-tab-patient" aria-controls="demo-panel-patient"
+                  [attr.aria-selected]="activeDemoTab() === 'patient'"
+                  [attr.tabindex]="activeDemoTab() === 'patient' ? 0 : -1" (click)="setDemoTab('patient')"
+                  (keydown)="onTabKeydown($event, 'patient')"
+                  [class]="'px-3.5 py-2.5 rounded-xl text-[12px] font-semibold border transition-colors flex items-center gap-2 min-h-[44px] ' +
+              (activeDemoTab() === 'patient' ? 'bg-ds-primary border-ds-primary text-white' : 'bg-ds-rail-hover/70 border-white/10 text-ds-rail-ink hover:text-white')">
+                  <lucide-icon name="layout-dashboard" class="w-4 h-4 flex-shrink-0"></lucide-icon>
+                  <span class="truncate">{{ t().demo.tabDashboard }}</span>
+                </button>
 
-    </div>
+                <button #tabBtn type="button" role="tab" id="demo-tab-queue" aria-controls="demo-panel-queue"
+                  [attr.aria-selected]="activeDemoTab() === 'queue'"
+                  [attr.tabindex]="activeDemoTab() === 'queue' ? 0 : -1" (click)="setDemoTab('queue')"
+                  (keydown)="onTabKeydown($event, 'queue')"
+                  [class]="'px-3.5 py-2.5 rounded-xl text-[12px] font-semibold border transition-colors flex items-center gap-2 min-h-[44px] ' +
+              (activeDemoTab() === 'queue' ? 'bg-ds-primary border-ds-primary text-white' : 'bg-ds-rail-hover/70 border-white/10 text-ds-rail-ink hover:text-white')">
+                  <lucide-icon name="list-ordered" class="w-4 h-4 flex-shrink-0"></lucide-icon>
+                  <span class="truncate">{{ t().demo.tabQueue }}</span>
+                </button>
 
-  </div>
-</lp-section>
+                <button #tabBtn type="button" role="tab" id="demo-tab-emr" aria-controls="demo-panel-emr"
+                  [attr.aria-selected]="activeDemoTab() === 'emr'" [attr.tabindex]="activeDemoTab() === 'emr' ? 0 : -1"
+                  (click)="setDemoTab('emr')" (keydown)="onTabKeydown($event, 'emr')"
+                  [class]="'px-3.5 py-2.5 rounded-xl text-[12px] font-semibold border transition-colors flex items-center gap-2 min-h-[44px] ' +
+              (activeDemoTab() === 'emr' ? 'bg-ds-primary border-ds-primary text-white' : 'bg-ds-rail-hover/70 border-white/10 text-ds-rail-ink hover:text-white')">
+                  <lucide-icon name="clipboard-check" class="w-4 h-4 flex-shrink-0"></lucide-icon>
+                  <span class="truncate">{{ t().demo.tabEmr }}</span>
+                </button>
+
+                <button #tabBtn type="button" role="tab" id="demo-tab-billing" aria-controls="demo-panel-billing"
+                  [attr.aria-selected]="activeDemoTab() === 'billing'"
+                  [attr.tabindex]="activeDemoTab() === 'billing' ? 0 : -1" (click)="setDemoTab('billing')"
+                  (keydown)="onTabKeydown($event, 'billing')"
+                  [class]="'px-3.5 py-2.5 rounded-xl text-[12px] font-semibold border transition-colors flex items-center gap-2 min-h-[44px] ' +
+              (activeDemoTab() === 'billing' ? 'bg-ds-primary border-ds-primary text-white' : 'bg-ds-rail-hover/70 border-white/10 text-ds-rail-ink hover:text-white')">
+                  <lucide-icon name="receipt" class="w-4 h-4 flex-shrink-0"></lucide-icon>
+                  <span class="truncate">{{ t().demo.tabBilling }}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive App Stage Preview (Left in RTL — Light Surface inside Dark Band like PDF Page 4) -->
+            <div class="lg:col-span-7">
+              <div
+                class="rounded-2xl bg-ds-surface text-ds-ink border border-white/15 shadow-lp-dark-20-70 overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-ds-canvas border-b border-ds-line">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 rounded-full bg-ds-line-strong"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-ds-line-strong"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-ds-line-strong"></span>
+                  </div>
+                  <span class="text-[11px] font-mono text-ds-ink-3" dir="ltr">
+                    <bdi>app.mediqueue.cloud/{{ activeDemoTab() === 'patient' ? 'dashboard' : activeDemoTab() ===
+                      'queue' ? 'my-queue' : activeDemoTab() === 'emr' ? 'clinical-visits' : 'my-portal' }}</bdi>
+                  </span>
+                  <span class="text-[11px] font-semibold text-ds-primary">
+                    {{ autoPlay() ? (t().isAr ? 'عرض تلقائي' : 'Auto Tour') : (t().isAr ? 'معاينة يدوية' :
+                    'Interactive') }}
+                  </span>
+                </div>
+
+                <div class="p-4 sm:p-6 bg-ds-canvas">
+                  <app-demo-patient-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+                  <app-demo-queue-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+                  <app-demo-emr-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+                  <app-demo-billing-panel [t]="t()" [activeDemoTab]="activeDemoTab()" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+    </lp-section>

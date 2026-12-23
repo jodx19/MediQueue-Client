@@ -1,4 +1,4 @@
-<div class="page-bg p-6 lg:p-8 font-cairo" dir="rtl">
+<div class="space-y-6" dir="rtl">
   <div class="max-w-7xl mx-auto space-y-6">
 
     <!-- ══ HEADER ══ -->
@@ -12,12 +12,12 @@
     </div>
 
     <!-- ══ DATE RANGE + ACTIONS ══ -->
-    <div class="mq-card-dark p-4 flex flex-wrap items-end gap-4">
+    <div class="mq-card p-4 flex flex-wrap items-end gap-4">
       <div class="flex flex-col gap-1.5">
         <label class="mq-label" for="date-from">من تاريخ</label>
         <input id="date-from"
                type="date"
-               class="mq-input"
+               class="mq-input [color-scheme:light]"
                [value]="dateFrom()"
                (input)="dateFrom.set($any($event.target).value)"/>
       </div>
@@ -25,7 +25,7 @@
         <label class="mq-label" for="date-to">إلى تاريخ</label>
         <input id="date-to"
                type="date"
-               class="mq-input"
+               class="mq-input [color-scheme:light]"
                [value]="dateTo()"
                (input)="dateTo.set($any($event.target).value)"/>
       </div>
@@ -35,12 +35,12 @@
         <lucide-icon name="refresh-cw" [size]="15" [class.animate-spin]="isLoading()"/>
         تحميل البيانات
       </button>
-      <div class="flex gap-2 ml-auto">
+      <div class="flex gap-2 me-auto">
         <button (click)="exportRevenue('excel')"
                 [disabled]="isLoading() || isExporting() || !revenue()"
-                class="btn-ghost flex items-center gap-2 text-xs px-3 py-2 bg-mq-800 hover:bg-mq-700 border border-mq-700 text-white rounded-lg disabled:opacity-50">
+                class="btn-secondary flex items-center gap-2 text-xs px-3 py-2 disabled:opacity-50">
           @if (isExporting()) {
-            <span class="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+            <span class="w-3.5 h-3.5 border-2 border-ds-primary/30 border-t-ds-primary rounded-full animate-spin"></span>
           } @else {
             <lucide-icon name="download" [size]="14"/>
           }
@@ -48,9 +48,9 @@
         </button>
         <button (click)="exportRevenue('pdf')"
                 [disabled]="isLoading() || isExporting() || !revenue()"
-                class="btn-ghost flex items-center gap-2 text-xs px-3 py-2 bg-mq-800 hover:bg-mq-700 border border-mq-700 text-white rounded-lg disabled:opacity-50">
+                class="btn-secondary flex items-center gap-2 text-xs px-3 py-2 disabled:opacity-50">
           @if (isExporting()) {
-            <span class="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+            <span class="w-3.5 h-3.5 border-2 border-ds-primary/30 border-t-ds-primary rounded-full animate-spin"></span>
           } @else {
             <lucide-icon name="printer" [size]="14"/>
           }
@@ -63,18 +63,18 @@
     @if (isLoading()) {
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         @for (i of [1,2,3,4]; track i) {
-          <div class="mq-card-dark p-5 h-28 animate-pulse"></div>
+          <div class="mq-card p-5 h-28 animate-pulse bg-ds-sunken"></div>
         }
       </div>
-      <div class="mq-card-dark p-6 h-80 animate-pulse"></div>
+      <div class="mq-card p-6 h-80 animate-pulse bg-ds-sunken"></div>
     }
 
     <!-- ══ ERROR ══ -->
     @else if (loadError()) {
-      <div class="mq-card-dark p-8 flex flex-col items-center text-center">
-        <lucide-icon name="triangle-alert" class="text-rose-400 mb-3" [size]="32"/>
-        <p class="text-white font-semibold mb-1">فشل تحميل التقارير</p>
-        <p class="text-mq-s400 text-sm">{{ loadError() }}</p>
+      <div class="mq-card p-8 flex flex-col items-center text-center">
+        <lucide-icon name="triangle-alert" class="text-ds-st-late-ink mb-3" [size]="32"/>
+        <p class="text-ds-ink font-semibold mb-1">فشل تحميل التقارير</p>
+        <p class="text-ds-mute text-sm">{{ loadError() }}</p>
         <button (click)="loadData()" class="btn-primary mt-4">إعادة المحاولة</button>
       </div>
     }
@@ -83,39 +83,39 @@
     @else {
       <!-- Summary cards -->
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="mq-card-dark p-5 border-l-4 border-mq-teal">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">إجمالي الإيرادات</p>
-          <p class="text-2xl font-black text-mq-t400">
-            EGP {{ totalRevenue().toLocaleString() }}
+        <div class="mq-card p-5 border-s-4 border-ds-primary">
+          <p class="text-ds-mute text-xs mb-1">إجمالي الإيرادات</p>
+          <p class="text-2xl font-semibold text-ds-primary tabular-nums">
+            <bdi>{{ totalRevenue().toLocaleString('en-US') }}</bdi> ج.م
           </p>
         </div>
-        <div class="mq-card-dark p-5 border-l-4 border-violet-500">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">متوسط يومي</p>
-          <p class="text-2xl font-black text-violet-400">
-            EGP {{ dailyAvg().toLocaleString(undefined, { maximumFractionDigits: 0 }) }}
+        <div class="mq-card p-5 border-s-4 border-ds-st-part-ink">
+          <p class="text-ds-mute text-xs mb-1">متوسط يومي</p>
+          <p class="text-2xl font-semibold text-ds-st-part-ink tabular-nums">
+            <bdi>{{ dailyAvg().toLocaleString('en-US', { maximumFractionDigits: 0 }) }}</bdi> ج.م
           </p>
         </div>
-        <div class="mq-card-dark p-5 border-l-4 border-amber-500">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">الفترة الأعلى نشاطاً</p>
-          <p class="text-2xl font-black text-amber-400">{{ peakPeriod() }}</p>
+        <div class="mq-card p-5 border-s-4 border-ds-st-wait-ink">
+          <p class="text-ds-mute text-xs mb-1">الفترة الأعلى نشاطاً</p>
+          <p class="text-2xl font-semibold text-ds-st-wait-ink tabular-nums"><bdi>{{ peakPeriod() }}</bdi></p>
         </div>
-        <div class="mq-card-dark p-5 border-l-4 border-emerald-500">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">إجمالي المرضى</p>
-          <p class="text-2xl font-black text-emerald-400">{{ totalPatients() }}</p>
+        <div class="mq-card p-5 border-s-4 border-ds-st-done-ink">
+          <p class="text-ds-mute text-xs mb-1">إجمالي المرضى</p>
+          <p class="text-2xl font-semibold text-ds-st-done-ink tabular-nums"><bdi>{{ totalPatients().toLocaleString('en-US') }}</bdi></p>
         </div>
       </div>
 
       <!-- Revenue chart -->
-      <div class="mq-card-dark p-6">
+      <div class="mq-card p-6">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-lg font-bold text-white">اتجاه الإيرادات</h2>
-            <p class="text-mq-s400 text-xs">
-              {{ dateFrom() }} → {{ dateTo() }}
+            <h2 class="text-lg font-semibold text-ds-ink">اتجاه الإيرادات</h2>
+            <p class="text-ds-mute text-xs tabular-nums">
+              <bdi>{{ dateFrom() }}</bdi> → <bdi>{{ dateTo() }}</bdi>
             </p>
           </div>
-          <div class="flex items-center gap-2 text-xs text-mq-s400">
-            <span class="inline-block w-3 h-3 rounded-sm bg-mq-teal/60"></span>
+          <div class="flex items-center gap-2 text-xs text-ds-mute">
+            <span class="inline-block w-3 h-3 rounded-sm bg-ds-primary"></span>
             الإيرادات اليومية (جنيه)
           </div>
         </div>
@@ -126,8 +126,8 @@
           </div>
         } @else {
           <div class="py-12 flex flex-col items-center text-center">
-            <lucide-icon name="chart-column" class="text-mq-s400 mb-2" [size]="28"/>
-            <p class="text-mq-s400 text-sm">لا توجد إيرادات مسجلة في هذه الفترة</p>
+            <lucide-icon name="chart-column" class="text-ds-subtle mb-2" [size]="28"/>
+            <p class="text-ds-mute text-sm">لا توجد إيرادات مسجلة في هذه الفترة</p>
           </div>
         }
       </div>
@@ -135,22 +135,22 @@
       <!-- Clinic snapshot -->
       @if (stats()) {
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="mq-card-dark p-4">
-            <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">الأطباء</p>
-            <p class="text-xl font-black text-white">{{ stats()?.totalDoctors ?? 0 }}</p>
+          <div class="mq-card p-4">
+            <p class="text-ds-mute text-xs mb-1">الأطباء</p>
+            <p class="text-xl font-semibold text-ds-ink tabular-nums"><bdi>{{ stats()?.totalDoctors ?? 0 }}</bdi></p>
           </div>
-          <div class="mq-card-dark p-4">
-            <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">مواعيد اليوم</p>
-            <p class="text-xl font-black text-white">{{ stats()?.appointmentsToday ?? 0 }}</p>
+          <div class="mq-card p-4">
+            <p class="text-ds-mute text-xs mb-1">مواعيد اليوم</p>
+            <p class="text-xl font-semibold text-ds-ink tabular-nums"><bdi>{{ stats()?.appointmentsToday ?? 0 }}</bdi></p>
           </div>
-          <div class="mq-card-dark p-4">
-            <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">فواتير معلّقة</p>
-            <p class="text-xl font-black text-white">{{ stats()?.pendingInvoices ?? 0 }}</p>
+          <div class="mq-card p-4">
+            <p class="text-ds-mute text-xs mb-1">فواتير معلّقة</p>
+            <p class="text-xl font-semibold text-ds-ink tabular-nums"><bdi>{{ stats()?.pendingInvoices ?? 0 }}</bdi></p>
           </div>
-          <div class="mq-card-dark p-4">
-            <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">إيرادات الشهر</p>
-            <p class="text-xl font-black text-mq-t400">
-              EGP {{ (stats()?.revenueMonthToDate ?? 0).toLocaleString() }}
+          <div class="mq-card p-4">
+            <p class="text-ds-mute text-xs mb-1">إيرادات الشهر</p>
+            <p class="text-xl font-semibold text-ds-primary tabular-nums">
+              <bdi>{{ (stats()?.revenueMonthToDate ?? 0).toLocaleString('en-US') }}</bdi> ج.م
             </p>
           </div>
         </div>

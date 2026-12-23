@@ -246,9 +246,9 @@ export class SettingsComponent implements OnInit {
 
   planBadgeClass(plan: any): string {
     const p = this.planValue(plan);
-    if (p === 3) return 'bg-purple-500/15 text-purple-300 border border-purple-500/30';
-    if (p === 2) return 'bg-mq-teal/15 text-mq-teal-300 border border-mq-teal/30';
-    return 'bg-mq-800 text-mq-s300 border border-mq-700';
+    if (p === 3) return 'bg-ds-st-part-bg text-ds-st-part-ink border border-ds-st-part-ink/20';
+    if (p === 2) return 'bg-ds-primary-tint text-ds-primary border border-ds-primary/20';
+    return 'bg-ds-sunken text-ds-ink-2 border border-ds-line';
   }
 
   async save() {

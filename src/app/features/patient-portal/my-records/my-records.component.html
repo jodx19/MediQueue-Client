@@ -1,371 +1,375 @@
-<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto font-cairo" dir="rtl">
+<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto" dir="rtl">
 
   <!-- Header Section -->
-  <div class="border-b border-white/10 pb-6">
-    <h2 class="text-white font-black text-2xl sm:text-3xl tracking-tight font-cairo">السجل الطبي الإلكتروني (EMR)</h2>
-    <p class="text-slate-400 text-sm mt-1">تصفح تاريخ زياراتك الطبية، التشخيصات، الروشتات المعتمدة، وطلبات التحاليل والأشعة.</p>
+  <div class="border-b border-ds-line pb-5">
+    <h2 class="text-ds-ink font-semibold text-2xl tracking-tight">السجل الطبي الإلكتروني (EMR)</h2>
+    <p class="text-ds-ink-3 text-sm mt-1">تصفح تاريخ زياراتك الطبية، التشخيصات، الروشتات المعتمدة، وطلبات التحاليل
+      والأشعة.</p>
   </div>
 
   @if (isLoading()) {
-    <div class="space-y-6 animate-pulse">
-      <div class="h-10 w-48 bg-[#09152C] rounded-xl"></div>
-      <div class="space-y-4">
-        <div class="h-28 bg-[#09152C] rounded-2xl"></div>
-        <div class="h-28 bg-[#09152C] rounded-2xl"></div>
-      </div>
+  <div class="space-y-6 animate-pulse">
+    <div class="h-10 w-48 bg-ds-surface rounded-xl border border-ds-line"></div>
+    <div class="space-y-4">
+      <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
+      <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
     </div>
+  </div>
   } @else {
 
-    @if (visits().length === 0) {
-      <div class="flex flex-col items-center justify-center py-20 bg-[#09152C] rounded-3xl border border-white/10 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-[#060D1A] border border-white/10 flex items-center justify-center text-slate-500 mb-4">
-          <lucide-icon name="file-text" [size]="28"/>
-        </div>
-        <h4 class="text-white font-bold text-base">لا توجد زيارات طبية مسجلة حتى الآن</h4>
-        <p class="text-slate-400 text-xs mt-1.5 max-w-sm leading-relaxed">
-          سجلك الطبي الإلكتروني فارغ حالياً. بمجرد توثيق الطبيب لزيارتك الطبية ستظهر كافة التفاصيل هنا فوراً.
-        </p>
+  @if (visits().length === 0) {
+  <div
+    class="flex flex-col items-center justify-center py-16 bg-ds-surface rounded-2xl border border-ds-line text-center">
+    <div
+      class="w-14 h-14 rounded-2xl bg-ds-canvas border border-ds-line flex items-center justify-center text-ds-ink-3 mb-4">
+      <lucide-icon name="file-text" [size]="24" />
+    </div>
+    <h4 class="text-ds-ink font-semibold text-base">لا توجد زيارات طبية مسجلة حتى الآن</h4>
+    <p class="text-ds-ink-3 text-xs mt-1.5 max-w-sm leading-relaxed">
+      سجلك الطبي الإلكتروني فارغ حالياً. بمجرد توثيق الطبيب لزيارتك الطبية ستظهر كافة التفاصيل هنا فوراً.
+    </p>
+  </div>
+  } @else {
+
+  <!-- Timeline layout (RTL: line on the right) -->
+  <div
+    class="relative pr-6 sm:pr-8 space-y-6 before:absolute before:top-2 before:bottom-2 before:right-3 before:w-0.5 before:bg-ds-line">
+
+    @for (visit of visits(); track visit.id; let idx = $index) {
+
+    <div class="relative animate-fade-in" [style.animation-delay.ms]="idx * 60">
+
+      <!-- Timeline node indicator -->
+      <div
+        class="absolute -right-[29px] top-1.5 w-4 h-4 rounded-full bg-ds-surface border-2 border-ds-primary flex items-center justify-center shadow-sm">
+        <div class="w-1.5 h-1.5 rounded-full bg-ds-primary"></div>
       </div>
-    } @else {
 
-      <!-- Timeline layout (RTL: line on the right) -->
-      <div class="relative pr-6 sm:pr-8 space-y-8 before:absolute before:top-2 before:bottom-2 before:right-3 before:w-0.5 before:bg-white/10">
-
-        @for (visit of visits(); track visit.id; let idx = $index) {
-
-          <div class="relative animate-fade-in" [style.animation-delay.ms]="idx * 80">
-
-            <!-- Timeline node indicator -->
-            <div class="absolute -right-[29px] top-1.5 w-4 h-4 rounded-full bg-[#060D1A] border-2 border-emerald-400 flex items-center justify-center shadow-md">
-              <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
-            </div>
-
-            <!-- EMR Timeline Card -->
-            <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 hover:border-teal-500/30 transition-all shadow-sm">
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-white/8 pb-3 mb-4">
-                <div>
-                  <span class="text-xs text-emerald-400 font-bold block" dir="ltr">
-                    {{ visit.visitDate | date:'EEEE, MMMM d, y' }}
-                  </span>
-                  <h3 class="text-white font-black text-base mt-1 font-cairo">جلسة كشف واستشارة</h3>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs text-slate-300 bg-[#060D1A] border border-white/10 px-3.5 py-1 rounded-full font-semibold">
-                    د. {{ visit.doctorName || 'طبيب متخصص' }}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Main notes summary -->
-              <div class="space-y-3">
-                @if (visit.assessmentNote) {
-                  <p class="text-slate-300 text-sm leading-relaxed">
-                    <strong class="text-teal-400 font-bold">تقييم وملاحظات الطبيب:</strong> {{ visit.assessmentNote }}
-                  </p>
-                }
-
-                @if (visit.planNote) {
-                  <p class="text-slate-300 text-sm leading-relaxed">
-                    <strong class="text-teal-400 font-bold">خطة العلاج:</strong> {{ visit.planNote }}
-                  </p>
-                }
-
-                @if (visit.diagnoses && visit.diagnoses.length > 0) {
-                  <div class="flex flex-wrap items-center gap-2 pt-2">
-                    <span class="text-xs text-slate-400 font-bold block ml-1">التشخيص الطبي:</span>
-                    @for (diag of visit.diagnoses; track diag.icD10Code) {
-                      <span class="px-2.5 py-0.5 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-500/20 text-xs font-semibold">
-                        {{ diag.icD10Code }} - {{ diag.codeDescription }}
-                      </span>
-                    }
-                  </div>
-                }
-              </div>
-
-              <!-- Action Link -->
-              <div class="flex items-center justify-end mt-4 pt-3 border-t border-white/8">
-                <button (click)="viewDetails(visit.id!)"
-                        class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 transition-colors">
-                  <lucide-icon name="file-text" [size]="14"/>
-                  عرض التقرير الطبي الكامل ←
-                </button>
-              </div>
-            </div>
-
+      <!-- EMR Timeline Card -->
+      <div class="mq-card p-5 hover:border-ds-primary/40">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-ds-line pb-3 mb-4">
+          <div>
+            <span class="text-xs text-ds-primary font-semibold block tabular-nums" dir="ltr">
+              <bdi>{{ visit.visitDate | date:'EEEE, MMMM d, y' }}</bdi>
+            </span>
+            <h3 class="text-ds-ink font-semibold text-base mt-1">جلسة كشف واستشارة</h3>
           </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-ds-ink-2 bg-ds-canvas border border-ds-line px-3 py-1 rounded-full font-medium">
+              د. {{ visit.doctorName || 'طبيب متخصص' }}
+            </span>
+          </div>
+        </div>
 
-        }
+        <!-- Main notes summary -->
+        <div class="space-y-2.5">
+          @if (visit.assessmentNote) {
+          <p class="text-ds-ink-2 text-sm leading-relaxed">
+            <strong class="text-ds-primary font-semibold">تقييم وملاحظات الطبيب:</strong> {{ visit.assessmentNote }}
+          </p>
+          }
 
+          @if (visit.planNote) {
+          <p class="text-ds-ink-2 text-sm leading-relaxed">
+            <strong class="text-ds-primary font-semibold">خطة العلاج:</strong> {{ visit.planNote }}
+          </p>
+          }
+
+          @if (visit.diagnoses && visit.diagnoses.length > 0) {
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <span class="text-xs text-ds-ink-3 font-semibold block ml-1">التشخيص الطبي:</span>
+            @for (diag of visit.diagnoses; track diag.icD10Code) {
+            <span
+              class="px-2.5 py-0.5 rounded-lg bg-ds-primary-tint text-ds-primary border border-ds-primary/20 text-xs font-semibold">
+              <bdi>{{ diag.icD10Code }}</bdi> - {{ diag.codeDescription }}
+            </span>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Action Link -->
+        <div class="flex items-center justify-end mt-4 pt-3 border-t border-ds-line">
+          <button (click)="viewDetails(visit.id!)"
+            class="text-xs font-semibold text-ds-primary hover:underline flex items-center gap-1.5 transition-colors">
+            <lucide-icon name="file-text" [size]="14" />
+            عرض التقرير الطبي الكامل ←
+          </button>
+        </div>
       </div>
+
+    </div>
 
     }
+
+  </div>
+
+  }
 
   }
 
   <!-- Detail EMR Modal -->
   @if (showDetailModal()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-      <div class="w-full max-w-3xl bg-[#09152C] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] animate-slide-in">
+  <div class="modal-overlay animate-fade-in">
+    <div class="modal-panel max-w-3xl overflow-hidden flex flex-col max-h-[85vh] animate-slide-in">
 
-        <!-- Modal Header -->
-        <div class="px-6 py-5 bg-[#060D1A] border-b border-white/10 flex items-center justify-between">
-          <div>
-            <span class="text-emerald-400 text-xs font-bold block">ملخص السجل الطبي المعتمد</span>
-            <h3 class="text-white font-black text-lg mt-0.5 font-cairo">تقرير الكشف الطبي</h3>
-          </div>
-          <button (click)="closeDetailModal()" class="text-slate-400 hover:text-white transition-colors">
-            <lucide-icon name="x" [size]="20"/>
-          </button>
+      <!-- Modal Header -->
+      <div class="modal-header bg-ds-canvas">
+        <div>
+          <span class="text-ds-primary text-xs font-semibold block">ملخص السجل الطبي المعتمد</span>
+          <h3 class="modal-title mt-0.5">تقرير الكشف الطبي</h3>
         </div>
+        <button (click)="closeDetailModal()" class="text-ds-ink-3 hover:text-ds-ink transition-colors"
+          aria-label="إغلاق">
+          <lucide-icon name="x" [size]="20" />
+        </button>
+      </div>
 
-        @if (isLoadingDetail() || !selectedVisit()) {
-          <div class="flex flex-col items-center justify-center py-24 space-y-4">
-            <div class="w-8 h-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin"></div>
-            <p class="text-slate-400 text-xs font-semibold">جاري استرجاع بيانات الملف الطبي...</p>
-          </div>
-        } @else {
+      @if (isLoadingDetail() || !selectedVisit()) {
+      <div class="flex flex-col items-center justify-center py-20 space-y-4">
+        <div class="w-8 h-8 rounded-full border-2 border-ds-primary border-t-transparent animate-spin"></div>
+        <p class="text-ds-ink-3 text-xs font-medium">جاري استرجاع بيانات الملف الطبي...</p>
+      </div>
+      } @else {
 
-          <!-- Tab Navigation inside Modal -->
-          <div class="flex items-center gap-1 px-6 bg-[#060D1A] border-b border-white/10 overflow-x-auto">
-            <button (click)="activeTab.set('summary')"
-                    [class]="activeTab() === 'summary' ? 'border-b-2 border-emerald-400 text-white font-bold' : 'text-slate-400 hover:text-white'"
-                    class="px-4 py-3 text-xs transition-all whitespace-nowrap">
-              ملخص الزيارة
-            </button>
-            <button (click)="activeTab.set('vitals')"
-                    [class]="activeTab() === 'vitals' ? 'border-b-2 border-emerald-400 text-white font-bold' : 'text-slate-400 hover:text-white'"
-                    class="px-4 py-3 text-xs transition-all whitespace-nowrap">
-              العلامات الحيوية
-            </button>
-            <button (click)="activeTab.set('prescriptions')"
-                    [class]="activeTab() === 'prescriptions' ? 'border-b-2 border-emerald-400 text-white font-bold' : 'text-slate-400 hover:text-white'"
-                    class="px-4 py-3 text-xs transition-all whitespace-nowrap">
-              الروشتة والأدوية
-            </button>
-            <button (click)="activeTab.set('orders')"
-                    [class]="activeTab() === 'orders' ? 'border-b-2 border-emerald-400 text-white font-bold' : 'text-slate-400 hover:text-white'"
-                    class="px-4 py-3 text-xs transition-all whitespace-nowrap">
-              التحاليل والأشعة
-            </button>
-            <button (click)="activeTab.set('attachments')"
-                    [class]="activeTab() === 'attachments' ? 'border-b-2 border-emerald-400 text-white font-bold' : 'text-slate-400 hover:text-white'"
-                    class="px-4 py-3 text-xs transition-all whitespace-nowrap">
-              المرفقات والتقارير
-            </button>
-          </div>
+      <!-- Tab Navigation inside Modal -->
+      <div class="flex items-center gap-1 px-6 bg-ds-surface border-b border-ds-line overflow-x-auto">
+        <button (click)="activeTab.set('summary')" class="mq-tab" [class.active]="activeTab() === 'summary'">
+          ملخص الزيارة
+        </button>
+        <button (click)="activeTab.set('vitals')" class="mq-tab" [class.active]="activeTab() === 'vitals'">
+          العلامات الحيوية
+        </button>
+        <button (click)="activeTab.set('prescriptions')" class="mq-tab"
+          [class.active]="activeTab() === 'prescriptions'">
+          الروشتة والأدوية
+        </button>
+        <button (click)="activeTab.set('orders')" class="mq-tab" [class.active]="activeTab() === 'orders'">
+          التحاليل والأشعة
+        </button>
+        <button (click)="activeTab.set('attachments')" class="mq-tab" [class.active]="activeTab() === 'attachments'">
+          المرفقات والتقارير
+        </button>
+      </div>
 
-          <!-- Tab Content Scrollable Area -->
-          <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-1 bg-[#060D1A]/30">
+      <!-- Tab Content Scrollable Area -->
+      <div class="p-6 overflow-y-auto space-y-5 custom-scrollbar flex-1 bg-ds-canvas/60">
 
-            <!-- TAB 1: Summary -->
-            @if (activeTab() === 'summary') {
-              <div class="space-y-4">
+        <!-- TAB 1: Summary -->
+        @if (activeTab() === 'summary') {
+        <div class="space-y-4">
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#060D1A] p-4 border border-white/10 rounded-2xl">
-                  <div>
-                    <span class="text-[10px] text-slate-400 font-bold block">تاريخ الزيارة</span>
-                    <span class="text-white text-sm font-bold mt-0.5 block" dir="ltr">{{ selectedVisit()?.visitDate | date:'MMM d, y, h:mm a' }}</span>
-                  </div>
-                  <div>
-                    <span class="text-[10px] text-slate-400 font-bold block">الطبيب المعالج</span>
-                    <span class="text-white text-sm font-bold mt-0.5 block">د. {{ selectedVisit()?.doctorName || 'طبيب متخصص' }}</span>
-                  </div>
-                </div>
-
-                @if (selectedVisit()?.subjective) {
-                  <div>
-                    <h4 class="text-white font-bold text-sm mb-1.5 border-r-2 border-emerald-400 pr-2.5">الشكوى والأعراض (Subjective)</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed bg-[#060D1A]/60 p-3.5 rounded-xl border border-white/8">{{ selectedVisit()?.subjective }}</p>
-                  </div>
-                }
-
-                @if (selectedVisit()?.assessment) {
-                  <div>
-                    <h4 class="text-white font-bold text-sm mb-1.5 border-r-2 border-emerald-400 pr-2.5">تقييم الطبيب والتشخيص (Assessment)</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed bg-[#060D1A]/60 p-3.5 rounded-xl border border-white/8">{{ selectedVisit()?.assessment }}</p>
-                  </div>
-                }
-
-                @if (selectedVisit()?.plan) {
-                  <div>
-                    <h4 class="text-white font-bold text-sm mb-1.5 border-r-2 border-emerald-400 pr-2.5">خطة العلاج والمتابعة (Plan)</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed bg-[#060D1A]/60 p-3.5 rounded-xl border border-white/8">{{ selectedVisit()?.plan }}</p>
-                  </div>
-                }
-
-              </div>
-            }
-
-            <!-- TAB 2: Vital Signs -->
-            @if (activeTab() === 'vitals') {
-              <div class="space-y-4">
-                @if (!selectedVisit()?.vitalSigns || selectedVisit()!.vitalSigns!.length === 0) {
-                  <p class="text-slate-400 text-xs text-center py-6">لم تُسجل علامات حيوية في هذه الزيارة.</p>
-                } @else {
-                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    @for (vital of selectedVisit()?.vitalSigns; track vital.recordedAt) {
-                      <div class="bg-[#060D1A] p-4 border border-white/10 rounded-2xl">
-                        <span class="text-[10px] text-slate-400 font-bold block mb-1">{{ vital.type || 'علامة حيوية' }}</span>
-                        <span class="text-white font-black text-base" dir="ltr">{{ vital.value }} {{ vital.unit }}</span>
-                        <span class="text-[10px] text-emerald-400 block mt-1">سُجلت: {{ vital.recordedAt | date:'shortTime' }}</span>
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
-            }
-
-            <!-- TAB 3: Prescriptions Rx -->
-            @if (activeTab() === 'prescriptions') {
-              <div class="space-y-4">
-                @if (!selectedVisit()?.prescriptions || selectedVisit()!.prescriptions!.length === 0) {
-                  <p class="text-slate-400 text-xs text-center py-6">لم تصدر روشتة أدوية في هذه الزيارة.</p>
-                } @else {
-                  <div class="space-y-4">
-                    @for (rx of selectedVisit()?.prescriptions; track rx.id) {
-                      <div class="p-4 rounded-2xl bg-[#060D1A] border border-white/10">
-                        <div class="border-b border-white/8 pb-2 mb-3 flex items-center justify-between">
-                          <span class="text-[10px] text-slate-400 font-bold">رقم الروشتة</span>
-                          <span class="text-teal-400 text-xs font-bold font-mono" dir="ltr">{{ rx.prescriptionNumber || rx.id?.substring(0,8) }}</span>
-                        </div>
-
-                        @if (rx.items && rx.items.length > 0) {
-                          <div class="space-y-3">
-                            @for (item of rx.items; track item.medicationName) {
-                              <div class="bg-[#09152C] p-3.5 rounded-xl border border-white/8">
-                                <h5 class="text-white font-bold text-sm flex items-center gap-2">
-                                  <lucide-icon name="pill" class="text-emerald-400" [size]="14"/>
-                                  {{ item.medicationName }} ({{ item.dosage || '—' }})
-                                </h5>
-                                @if (item.instructions) {
-                                  <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">
-                                    <strong class="text-teal-400 font-semibold">تعليمات الاستخدام:</strong> {{ item.instructions }}
-                                  </p>
-                                }
-                                <div class="flex flex-wrap items-center gap-4 mt-2 text-[11px] text-slate-400">
-                                  <span>التكرار: <strong class="text-white">{{ item.frequency || '—' }}</strong></span>
-                                  <span>المدة: <strong class="text-white">{{ item.duration || '—' }}</strong></span>
-                                  <span>إعادة الصرف: <strong class="text-white">{{ item.refills ?? 0 }}</strong></span>
-                                </div>
-                              </div>
-                            }
-                          </div>
-                        }
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
-            }
-
-            <!-- TAB 4: Lab & Imaging Orders -->
-            @if (activeTab() === 'orders') {
-              <div class="space-y-5">
-
-                <!-- Lab requests -->
-                <div>
-                  <h4 class="text-white font-bold text-sm mb-2.5 flex items-center gap-1.5">
-                    <lucide-icon name="flask-conical" class="text-teal-400" [size]="15"/>
-                    طلبات التحاليل الطبية
-                  </h4>
-                  @if (!selectedVisit()?.labRequests || selectedVisit()!.labRequests!.length === 0) {
-                    <p class="text-slate-400 text-xs bg-[#060D1A]/60 p-3 rounded-xl border border-white/8">لا توجد تحاليل مطلوبة في هذه الزيارة.</p>
-                  } @else {
-                    <div class="space-y-2">
-                      @for (lab of selectedVisit()?.labRequests; track lab.testName) {
-                        <div class="p-3.5 bg-[#060D1A] border border-white/8 rounded-xl flex items-center justify-between">
-                          <div>
-                            <span class="text-white font-bold text-xs block">{{ lab.testName }}</span>
-                            @if (lab.instructions) {
-                              <span class="text-[10px] text-slate-400 block mt-0.5">{{ lab.instructions }}</span>
-                            }
-                          </div>
-                          <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-400">
-                            {{ lab.status || 'قيد الانتظار' }}
-                          </span>
-                        </div>
-                      }
-                    </div>
-                  }
-                </div>
-
-                <!-- Imaging requests -->
-                <div>
-                  <h4 class="text-white font-bold text-sm mb-2.5 flex items-center gap-1.5">
-                    <lucide-icon name="image" class="text-teal-400" [size]="15"/>
-                    طلبات الأشعة والتصوير الطبي
-                  </h4>
-                  @if (!selectedVisit()?.imagingRequests || selectedVisit()!.imagingRequests!.length === 0) {
-                    <p class="text-slate-400 text-xs bg-[#060D1A]/60 p-3 rounded-xl border border-white/8">لا توجد فحوصات أشعة مطلوبة.</p>
-                  } @else {
-                    <div class="space-y-2">
-                      @for (img of selectedVisit()?.imagingRequests; track img.imagingType) {
-                        <div class="p-3.5 bg-[#060D1A] border border-white/8 rounded-xl flex items-center justify-between">
-                          <div>
-                            <span class="text-white font-bold text-xs block">{{ img.imagingType }}</span>
-                            <span class="text-[10px] text-slate-400 block mt-0.5">المنطقة: {{ img.bodyPart || 'عام' }}</span>
-                          </div>
-                          <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-400">
-                            {{ img.status || 'قيد الانتظار' }}
-                          </span>
-                        </div>
-                      }
-                    </div>
-                  }
-                </div>
-
-              </div>
-            }
-
-            <!-- TAB 5: Attachments -->
-            @if (activeTab() === 'attachments') {
-              <div class="space-y-5">
-                <div>
-                  <h4 class="text-white font-bold text-sm mb-3 flex items-center gap-1.5">
-                    <lucide-icon name="upload" class="text-teal-400" [size]="15"/>
-                    رفع ملفات أو نتائج لهذه الزيارة
-                  </h4>
-                  @if (selectedVisit()?.patientId) {
-                    <app-file-upload
-                      [patientId]="selectedVisit()!.patientId!"
-                      [clinicalVisitId]="selectedVisit()!.id"
-                      [allowCategoryChange]="true"
-                    />
-                  }
-                </div>
-                <div>
-                  <h4 class="text-white font-bold text-sm mb-3 flex items-center gap-1.5">
-                    <lucide-icon name="file" class="text-teal-400" [size]="15"/>
-                    الملفات المرفقة
-                  </h4>
-                  @if (!selectedVisit()?.attachments || selectedVisit()!.attachments!.length === 0) {
-                    <p class="text-slate-400 text-xs bg-[#060D1A]/60 p-3 rounded-xl border border-white/8">
-                      لا توجد ملفات مرفقة بهذه الزيارة.
-                    </p>
-                  } @else {
-                    <app-attachments-list
-                      [attachments]="selectedVisit()?.attachments ?? []"
-                      [showDelete]="false"
-                    />
-                  }
-                </div>
-              </div>
-            }
-
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-ds-surface p-4 border border-ds-line rounded-xl">
+            <div>
+              <span class="text-[11px] text-ds-ink-3 font-semibold block">تاريخ الزيارة</span>
+              <span class="text-ds-ink text-sm font-semibold mt-0.5 block tabular-nums" dir="ltr"><bdi>{{
+                  selectedVisit()?.visitDate | date:'MMM d, y, h:mm a' }}</bdi></span>
+            </div>
+            <div>
+              <span class="text-[11px] text-ds-ink-3 font-semibold block">الطبيب المعالج</span>
+              <span class="text-ds-ink text-sm font-semibold mt-0.5 block">د. {{ selectedVisit()?.doctorName || 'طبيب
+                متخصص' }}</span>
+            </div>
           </div>
 
-          <!-- Modal Footer -->
-          <div class="px-6 py-4 bg-[#060D1A] border-t border-white/10 flex items-center justify-end">
-            <button (click)="closeDetailModal()"
-                    class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs rounded-xl shadow-md transition-all">
-              إغلاق التقرير
-            </button>
+          @if (selectedVisit()?.subjective) {
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-1.5 border-r-2 border-ds-primary pr-2.5">الشكوى والأعراض
+              (Subjective)</h4>
+            <p class="text-ds-ink-2 text-xs leading-relaxed bg-ds-surface p-3.5 rounded-xl border border-ds-line">{{
+              selectedVisit()?.subjective }}</p>
+          </div>
+          }
+
+          @if (selectedVisit()?.assessment) {
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-1.5 border-r-2 border-ds-primary pr-2.5">تقييم الطبيب
+              والتشخيص (Assessment)</h4>
+            <p class="text-ds-ink-2 text-xs leading-relaxed bg-ds-surface p-3.5 rounded-xl border border-ds-line">{{
+              selectedVisit()?.assessment }}</p>
+          </div>
+          }
+
+          @if (selectedVisit()?.plan) {
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-1.5 border-r-2 border-ds-primary pr-2.5">خطة العلاج
+              والمتابعة (Plan)</h4>
+            <p class="text-ds-ink-2 text-xs leading-relaxed bg-ds-surface p-3.5 rounded-xl border border-ds-line">{{
+              selectedVisit()?.plan }}</p>
+          </div>
+          }
+
+        </div>
+        }
+
+        <!-- TAB 2: Vital Signs -->
+        @if (activeTab() === 'vitals') {
+        <div class="space-y-4">
+          @if (!selectedVisit()?.vitalSigns || selectedVisit()!.vitalSigns!.length === 0) {
+          <p class="text-ds-ink-3 text-xs text-center py-6">لم تُسجل علامات حيوية في هذه الزيارة.</p>
+          } @else {
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            @for (vital of selectedVisit()?.vitalSigns; track vital.recordedAt) {
+            <div class="bg-ds-surface p-4 border border-ds-line rounded-xl">
+              <span class="text-[11px] text-ds-ink-3 font-semibold block mb-1">{{ vital.type || 'علامة حيوية' }}</span>
+              <span class="text-ds-ink font-semibold text-base tabular-nums" dir="ltr"><bdi>{{ vital.value }} {{
+                  vital.unit }}</bdi></span>
+              <span class="text-[11px] text-ds-primary block mt-1 tabular-nums">سُجلت: <bdi>{{ vital.recordedAt |
+                  date:'shortTime' }}</bdi></span>
+            </div>
+            }
+          </div>
+          }
+        </div>
+        }
+
+        <!-- TAB 3: Prescriptions Rx -->
+        @if (activeTab() === 'prescriptions') {
+        <div class="space-y-4">
+          @if (!selectedVisit()?.prescriptions || selectedVisit()!.prescriptions!.length === 0) {
+          <p class="text-ds-ink-3 text-xs text-center py-6">لم تصدر روشتة أدوية في هذه الزيارة.</p>
+          } @else {
+          <div class="space-y-4">
+            @for (rx of selectedVisit()?.prescriptions; track rx.id) {
+            <div class="p-4 rounded-xl bg-ds-surface border border-ds-line">
+              <div class="border-b border-ds-line pb-2 mb-3 flex items-center justify-between">
+                <span class="text-[11px] text-ds-ink-3 font-semibold">رقم الروشتة</span>
+                <span class="text-ds-primary text-xs font-semibold font-mono tabular-nums" dir="ltr"><bdi>{{
+                    rx.prescriptionNumber || rx.id?.substring(0,8) }}</bdi></span>
+              </div>
+
+              @if (rx.items && rx.items.length > 0) {
+              <div class="space-y-3">
+                @for (item of rx.items; track item.medicationName) {
+                <div class="bg-ds-canvas p-3.5 rounded-xl border border-ds-line">
+                  <h5 class="text-ds-ink font-semibold text-sm flex items-center gap-2">
+                    <lucide-icon name="pill" class="text-ds-primary" [size]="14" />
+                    {{ item.medicationName }} ({{ item.dosage || '—' }})
+                  </h5>
+                  @if (item.instructions) {
+                  <p class="text-ds-ink-2 text-xs mt-1.5 leading-relaxed">
+                    <strong class="text-ds-primary font-semibold">تعليمات الاستخدام:</strong> {{ item.instructions }}
+                  </p>
+                  }
+                  <div class="flex flex-wrap items-center gap-4 mt-2 text-xs text-ds-ink-3">
+                    <span>التكرار: <strong class="text-ds-ink">{{ item.frequency || '—' }}</strong></span>
+                    <span>المدة: <strong class="text-ds-ink">{{ item.duration || '—' }}</strong></span>
+                    <span>إعادة الصرف: <strong class="text-ds-ink tabular-nums">{{ item.refills ?? 0 }}</strong></span>
+                  </div>
+                </div>
+                }
+              </div>
+              }
+            </div>
+            }
+          </div>
+          }
+        </div>
+        }
+
+        <!-- TAB 4: Lab & Imaging Orders -->
+        @if (activeTab() === 'orders') {
+        <div class="space-y-5">
+
+          <!-- Lab requests -->
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-2.5 flex items-center gap-1.5">
+              <lucide-icon name="flask-conical" class="text-ds-primary" [size]="15" />
+              طلبات التحاليل الطبية
+            </h4>
+            @if (!selectedVisit()?.labRequests || selectedVisit()!.labRequests!.length === 0) {
+            <p class="text-ds-ink-3 text-xs bg-ds-surface p-3 rounded-xl border border-ds-line">لا توجد تحاليل مطلوبة في
+              هذه الزيارة.</p>
+            } @else {
+            <div class="space-y-2">
+              @for (lab of selectedVisit()?.labRequests; track lab.testName) {
+              <div class="p-3.5 bg-ds-surface border border-ds-line rounded-xl flex items-center justify-between">
+                <div>
+                  <span class="text-ds-ink font-semibold text-xs block">{{ lab.testName }}</span>
+                  @if (lab.instructions) {
+                  <span class="text-[11px] text-ds-ink-3 block mt-0.5">{{ lab.instructions }}</span>
+                  }
+                </div>
+                <span class="ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink">
+                  {{ lab.status || 'في الانتظار' }}
+                </span>
+              </div>
+              }
+            </div>
+            }
           </div>
 
+          <!-- Imaging requests -->
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-2.5 flex items-center gap-1.5">
+              <lucide-icon name="image" class="text-ds-primary" [size]="15" />
+              طلبات الأشعة والتصوير الطبي
+            </h4>
+            @if (!selectedVisit()?.imagingRequests || selectedVisit()!.imagingRequests!.length === 0) {
+            <p class="text-ds-ink-3 text-xs bg-ds-surface p-3 rounded-xl border border-ds-line">لا توجد فحوصات أشعة
+              مطلوبة.</p>
+            } @else {
+            <div class="space-y-2">
+              @for (img of selectedVisit()?.imagingRequests; track img.imagingType) {
+              <div class="p-3.5 bg-ds-surface border border-ds-line rounded-xl flex items-center justify-between">
+                <div>
+                  <span class="text-ds-ink font-semibold text-xs block">{{ img.imagingType }}</span>
+                  <span class="text-[11px] text-ds-ink-3 block mt-0.5">المنطقة: {{ img.bodyPart || 'عام' }}</span>
+                </div>
+                <span class="ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink">
+                  {{ img.status || 'في الانتظار' }}
+                </span>
+              </div>
+              }
+            </div>
+            }
+          </div>
+
+        </div>
+        }
+
+        <!-- TAB 5: Attachments -->
+        @if (activeTab() === 'attachments') {
+        <div class="space-y-5">
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-3 flex items-center gap-1.5">
+              <lucide-icon name="upload" class="text-ds-primary" [size]="15" />
+              رفع ملفات أو نتائج لهذه الزيارة
+            </h4>
+            @if (selectedVisit()?.patientId) {
+            <app-file-upload [patientId]="selectedVisit()!.patientId!" [clinicalVisitId]="selectedVisit()!.id"
+              [allowCategoryChange]="true" />
+            }
+          </div>
+          <div>
+            <h4 class="text-ds-ink font-semibold text-sm mb-3 flex items-center gap-1.5">
+              <lucide-icon name="file" class="text-ds-primary" [size]="15" />
+              الملفات المرفقة
+            </h4>
+            @if (!selectedVisit()?.attachments || selectedVisit()!.attachments!.length === 0) {
+            <p class="text-ds-ink-3 text-xs bg-ds-surface p-3 rounded-xl border border-ds-line">
+              لا توجد ملفات مرفقة بهذه الزيارة.
+            </p>
+            } @else {
+            <app-attachments-list [attachments]="selectedVisit()?.attachments ?? []" [showDelete]="false" />
+            }
+          </div>
+        </div>
         }
 
       </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer bg-ds-canvas">
+        <button (click)="closeDetailModal()" class="btn-primary !py-2 !px-5 !text-xs">
+          إغلاق التقرير
+        </button>
+      </div>
+
+      }
+
     </div>
+  </div>
   }
 
 </div>

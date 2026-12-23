@@ -107,8 +107,8 @@ export class ReportsComponent implements OnInit, AfterViewInit {
           datasets: [{
             label:           'الإيرادات (ج.م)',
             data:            values,
-            backgroundColor: 'rgba(13,148,136,0.6)',
-            borderColor:     '#0D9488',
+            backgroundColor: 'rgba(11,107,93,0.75)',
+            borderColor:     '#0B6B5D',
             borderWidth:     1.5,
             borderRadius:    6,
           }],
@@ -126,13 +126,13 @@ export class ReportsComponent implements OnInit, AfterViewInit {
           },
           scales: {
             x: {
-              grid:  { color: 'rgba(255,255,255,0.04)' },
-              ticks: { color: '#94A3B8', font: { size: 11 } },
+              grid:  { color: '#EDF1F3' },
+              ticks: { color: '#6B7A85', font: { size: 11 } },
             },
             y: {
-              grid:  { color: 'rgba(255,255,255,0.04)' },
+              grid:  { color: '#EDF1F3' },
               ticks: {
-                color: '#94A3B8',
+                color: '#6B7A85',
                 callback: (v: any) => `${(+v / 1000).toFixed(0)}k ج.م`,
               },
             },

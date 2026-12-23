@@ -1,4 +1,4 @@
-<div class="space-y-5 font-cairo" dir="rtl">
+<div class="space-y-5" dir="rtl">
 
   <!-- ══ HEADER ══ -->
   <div class="page-header">
@@ -8,19 +8,19 @@
     </div>
     <div class="flex items-center gap-2">
       <!-- View toggle -->
-      <div class="bg-mq-800 border border-mq-700 p-1 rounded-xl flex gap-1">
+      <div class="bg-ds-surface border border-ds-line p-1 rounded-xl flex gap-1">
         <button (click)="setView('list')"
                 [class]="view() === 'list'
-                  ? 'px-4 py-1.5 rounded-lg bg-mq-teal text-white text-xs font-semibold transition-all'
-                  : 'px-4 py-1.5 rounded-lg text-mq-s400 hover:text-white text-xs font-medium transition-all'">
+                  ? 'px-4 py-1.5 rounded-lg bg-ds-primary text-white text-xs font-semibold transition-colors'
+                  : 'px-4 py-1.5 rounded-lg text-ds-ink-3 hover:text-ds-ink text-xs font-medium transition-colors'">
           <span class="flex items-center gap-1.5">
             <lucide-icon name="list" [size]="13"/>قائمة
           </span>
         </button>
         <button (click)="setView('calendar')"
                 [class]="view() === 'calendar'
-                  ? 'px-4 py-1.5 rounded-lg bg-mq-teal text-white text-xs font-semibold transition-all'
-                  : 'px-4 py-1.5 rounded-lg text-mq-s400 hover:text-white text-xs font-medium transition-all'">
+                  ? 'px-4 py-1.5 rounded-lg bg-ds-primary text-white text-xs font-semibold transition-colors'
+                  : 'px-4 py-1.5 rounded-lg text-ds-ink-3 hover:text-ds-ink text-xs font-medium transition-colors'">
           <span class="flex items-center gap-1.5">
             <lucide-icon name="calendar" [size]="13"/>التقويم
           </span>
@@ -37,7 +37,7 @@
   @if (view() === 'list') {
     <div @fade class="mq-card overflow-hidden">
       <!-- Filter tabs -->
-      <div class="mq-tabs !mb-0 px-2 bg-mq-navy/40 overflow-x-auto">
+      <div class="mq-tabs !mb-0 px-3 bg-ds-canvas overflow-x-auto">
         @for (tab of ['Today', 'Upcoming', 'Past', 'Cancelled']; track tab) {
           <button (click)="setFilter($any(tab))"
                   [class]="'mq-tab' + (filter() === tab ? ' active' : '')">
@@ -53,15 +53,18 @@
             <!-- Time + status -->
             <div class="flex justify-between items-start mb-4">
               <div class="flex items-center gap-2">
-                <div class="icon-box-sm bg-mq-teal/10 text-mq-teal-400">
+                <div class="icon-box-sm bg-ds-primary-tint text-ds-primary">
                   <lucide-icon name="clock" [size]="14"/>
                 </div>
-                <span class="font-bold text-mq-text font-mono">{{ apt.scheduledAt | date:'shortTime' }}</span>
+                <span class="font-semibold text-ds-ink font-mono tabular-nums" dir="ltr"><bdi>{{ apt.scheduledAt | date:'shortTime' }}</bdi></span>
               </div>
               <span [class]="apt.status === 'Completed' ? 'badge badge-success' :
-                             apt.status === 'Cancelled'  ? 'badge badge-danger'  :
-                                                           'badge badge-neutral'">
-                {{ apt.status === 'Completed' ? 'مكتمل' : apt.status === 'Cancelled' ? 'ملغى' : apt.status === 'Scheduled' ? 'مجدول' : apt.status }}
+                             apt.status === 'Cancelled'  ? 'badge badge-neutral'  :
+                             apt.status === 'CheckedIn'  ? 'badge badge-warning'  :
+                             apt.status === 'InProgress' ? 'badge badge-teal'     :
+                                                           'badge badge-info'">
+                <span class="ds-pill-dot bg-current"></span>
+                {{ apt.status === 'Completed' ? 'مكتمل' : apt.status === 'Cancelled' ? 'ملغي' : apt.status === 'Scheduled' ? 'مجدول' : apt.status === 'CheckedIn' ? 'في الانتظار' : apt.status === 'InProgress' ? 'داخل العيادة' : apt.status }}
               </span>
             </div>
 
@@ -71,20 +74,19 @@
                 {{ apt.patientName ? apt.patientName[0] : 'م' }}
               </div>
               <div>
-                <p class="font-semibold text-mq-text text-sm">{{ apt.patientName }}</p>
-                <p class="text-xs text-mq-s400 mt-0.5">
+                <p class="font-semibold text-ds-ink text-sm">{{ apt.patientName }}</p>
+                <p class="text-xs text-ds-ink-3 mt-0.5">
                   {{ apt.doctorName }} •
-                  <span class="text-mq-teal-400">{{ apt.type }}</span>
+                  <span class="text-ds-primary font-medium">{{ apt.type }}</span>
                 </p>
               </div>
             </div>
 
             <!-- Actions -->
-            <div class="pt-3.5 border-t border-mq-700/50 flex justify-end gap-2
-                        opacity-0 group-hover:opacity-100 transition-opacity">
+            <div class="pt-3.5 border-t border-ds-line flex justify-end gap-2">
               <button class="btn-danger !py-1.5 !px-3 !text-xs">إلغاء</button>
               <button class="btn-ghost !py-1.5 !px-3 !text-xs">تعديل الموعد</button>
-              <button class="btn-primary !py-1.5 !px-3 !text-xs flex items-center gap-1">
+              <button class="btn-primary !py-1.5 !px-3 !text-xs">
                 بدء الزيارة
                 <lucide-icon name="arrow-left" [size]="12"/>
               </button>
@@ -96,11 +98,11 @@
           <div class="col-span-2">
             <div class="empty-state">
               <div class="empty-icon">
-                <lucide-icon name="calendar" class="text-mq-s400" [size]="26"/>
+                <lucide-icon name="calendar" [size]="26"/>
               </div>
               <h3 class="empty-title">لا توجد مواعيد</h3>
               <p class="empty-desc">احجز موعداً جديداً للبدء</p>
-              <button (click)="openBookModal()" class="btn-primary flex items-center gap-1.5 mx-auto">
+              <button (click)="openBookModal()" class="btn-primary mx-auto">
                 حجز موعد
                 <lucide-icon name="arrow-left" [size]="14"/>
               </button>
@@ -114,9 +116,8 @@
   <!-- ══ CALENDAR VIEW ══ -->
   @if (view() === 'calendar') {
     <div @fade class="mq-card overflow-hidden flex flex-col min-h-[600px]">
-      <!-- Calendar header -->
-      <div class="px-5 py-4 border-b border-mq-700 flex justify-between items-center">
-        <div class="font-semibold text-mq-text flex items-center gap-3">
+      <div class="px-5 py-4 border-b border-ds-line flex justify-between items-center bg-ds-surface">
+        <div class="font-semibold text-ds-ink flex items-center gap-3 tabular-nums">
           <button class="btn-icon !border-0">
             <lucide-icon name="chevron-right" [size]="16"/>
           </button>
@@ -128,52 +129,49 @@
         <button class="btn-secondary !py-1.5 !px-4 !text-xs">اليوم</button>
       </div>
 
-      <!-- Calendar grid -->
       <div class="flex-1 overflow-auto">
         <div class="min-w-[800px]">
-          <!-- Day headers -->
-          <div class="grid grid-cols-8 border-b border-mq-700 sticky top-0 bg-mq-navy z-10">
-            <div class="p-3 text-center border-l border-mq-700/50">
-              <div class="text-[10px] text-mq-s500 font-semibold uppercase">الوقت</div>
+          <div class="grid grid-cols-8 border-b border-ds-line sticky top-0 bg-ds-sunken z-10">
+            <div class="p-3 text-center border-l border-ds-line">
+              <div class="text-[11px] text-ds-ink-3 font-semibold">الوقت</div>
             </div>
             @for (day of weekDays; track day; let i = $index) {
-              <div class="p-3 text-center border-l border-mq-700/50">
-                <div class="text-[10px] text-mq-s400 font-semibold uppercase">{{ day }}</div>
-                <div class="text-lg font-bold mt-0.5"
-                     [class]="i === 1 ? 'text-mq-teal-400' : 'text-mq-text'">
+              <div class="p-3 text-center border-l border-ds-line">
+                <div class="text-[11px] text-ds-ink-3 font-semibold">{{ day }}</div>
+                <div class="text-base font-semibold mt-0.5 tabular-nums"
+                     [class]="i === 1 ? 'text-ds-primary' : 'text-ds-ink'">
                   {{ 10 + i }}
                 </div>
               </div>
             }
           </div>
 
-          <!-- Time slots -->
           @for (time of calendarHours; track time) {
-            <div class="grid grid-cols-8 border-b border-mq-700/30">
-              <div class="p-2 text-left border-l border-mq-700/50
-                          text-[10px] font-medium text-mq-s500 bg-mq-navy/20">
+            <div class="grid grid-cols-8 border-b border-ds-line">
+              <div class="p-2 text-left border-l border-ds-line tabular-nums
+                          text-[11px] font-medium text-ds-ink-3 bg-ds-canvas">
                 {{ hourLabel(time) }}
               </div>
               @for (day of weekDays; track day; let i = $index) {
-                <div class="p-1 border-l border-mq-700/30 min-h-[52px] relative
-                            hover:bg-mq-teal/5 transition-colors cursor-pointer group/cell"
+                <div class="p-1 border-l border-ds-line min-h-[52px] relative
+                            hover:bg-ds-primary-tint/35 transition-colors cursor-pointer group/cell"
                      (click)="openBookModal()">
                   <div class="absolute inset-0 opacity-0 group-hover/cell:opacity-100
                               flex items-center justify-center transition-opacity">
-                    <lucide-icon name="plus" [size]="14" class="text-mq-teal-400"/>
+                    <lucide-icon name="plus" [size]="14" class="text-ds-primary"/>
                   </div>
                   @if (time === '10:00 AM' && i === 1) {
-                    <div class="absolute inset-1 bg-mq-teal/15 border border-mq-teal/30
-                                rounded-lg p-1.5 z-10 hover:bg-mq-teal/25 transition-colors">
-                      <div class="text-[10px] font-bold text-mq-teal-400 leading-tight truncate">عمر طارق</div>
-                      <div class="text-[9px] text-mq-s400 truncate">د. سامي</div>
+                    <div class="absolute inset-1 bg-ds-primary-tint border border-ds-primary/30
+                                rounded-lg p-1.5 z-10">
+                      <div class="text-[11px] font-semibold text-ds-primary leading-tight truncate">عمر طارق</div>
+                      <div class="text-[10px] text-ds-ink-2 truncate">د. سامي</div>
                     </div>
                   }
                   @if (time === '01:00 PM' && i === 3) {
-                    <div class="absolute inset-1 bg-mq-purple/15 border border-mq-purple/30
-                                rounded-lg p-1.5 z-10 hover:bg-mq-purple/25 transition-colors">
-                      <div class="text-[10px] font-bold text-mq-purple leading-tight truncate">منى زكي</div>
-                      <div class="text-[9px] text-mq-s400 truncate">د. طارق</div>
+                    <div class="absolute inset-1 bg-ds-st-part-bg border border-ds-st-part-ink/25
+                                rounded-lg p-1.5 z-10">
+                      <div class="text-[11px] font-semibold text-ds-st-part-ink leading-tight truncate">منى زكي</div>
+                      <div class="text-[10px] text-ds-ink-2 truncate">د. طارق</div>
                     </div>
                   }
                 </div>
@@ -189,34 +187,29 @@
 
 <!-- ══ BOOK APPOINTMENT MODAL ══ -->
 @if (isBookModalOpen()) {
-  <div class="modal-overlay font-cairo" dir="rtl" (click)="closeBookModal()"
-       style="animation:scaleIn .2s ease both">
-    <div class="modal-panel max-w-lg"
-         (click)="$event.stopPropagation()"
-         style="animation:scaleIn .25s cubic-bezier(0.34,1.56,0.64,1) both">
+  <div class="modal-overlay" dir="rtl" (click)="closeBookModal()">
+    <div class="modal-panel max-w-lg" (click)="$event.stopPropagation()">
 
-      <!-- Header -->
-      <div class="modal-header">
+      <div class="modal-header bg-ds-canvas">
         <div class="flex items-center gap-3">
-          <div class="icon-box-md bg-mq-teal/10">
-            <lucide-icon name="calendar-plus" class="text-mq-teal-400" [size]="18"/>
+          <div class="icon-box-md bg-ds-primary-tint text-ds-primary">
+            <lucide-icon name="calendar-plus" [size]="18"/>
           </div>
           <h3 class="modal-title">موعد جديد</h3>
         </div>
-        <button (click)="closeBookModal()" class="btn-icon !border-0 hover:text-mq-danger">
+        <button (click)="closeBookModal()" class="btn-icon !border-0 hover:text-ds-st-late-ink">
           <lucide-icon name="x" [size]="16"/>
         </button>
       </div>
 
-      <!-- Body -->
       <div class="modal-body space-y-5 overflow-y-auto max-h-[65vh]">
         <div>
           <label class="mq-label">اسم المريض / الرقم الطبي</label>
           <div class="relative">
             <lucide-icon name="search"
-                         class="absolute right-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none"
+                         class="absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-ink-3 pointer-events-none"
                          [size]="14"/>
-            <input type="text" placeholder="ابحث عن مريض..." class="mq-input pr-9"/>
+            <input type="text" placeholder="ابحث عن مريض..." class="mq-input pr-10"/>
           </div>
         </div>
 
@@ -231,7 +224,7 @@
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="mq-label">التاريخ</label>
-            <input type="date" class="mq-input [color-scheme:dark]"/>
+            <input type="date" dir="ltr" class="mq-input text-left tabular-nums [color-scheme:light]"/>
           </div>
           <div>
             <label class="mq-label">الوقت</label>
@@ -254,20 +247,19 @@
         <div>
           <label class="mq-label">الأولوية</label>
           <div class="flex gap-5 mt-2">
-            <label class="flex items-center gap-2 text-sm text-mq-s400 cursor-pointer">
-              <input type="radio" name="priority" checked class="accent-teal-500"> عادي
+            <label class="flex items-center gap-2 text-sm text-ds-ink-2 cursor-pointer">
+              <input type="radio" name="priority" checked class="accent-ds-primary"> عادي
             </label>
-            <label class="flex items-center gap-2 text-sm text-mq-danger cursor-pointer">
-              <input type="radio" name="priority" class="accent-red-500"> طارئ
+            <label class="flex items-center gap-2 text-sm text-ds-st-late-ink font-semibold cursor-pointer">
+              <input type="radio" name="priority" class="accent-red-600"> طارئ
             </label>
           </div>
         </div>
       </div>
 
-      <!-- Footer -->
-      <div class="modal-footer">
+      <div class="modal-footer bg-ds-canvas">
         <button (click)="closeBookModal()" class="btn-secondary">إلغاء</button>
-        <button class="btn-primary flex items-center gap-1.5">
+        <button class="btn-primary">
           تأكيد الحجز
           <lucide-icon name="arrow-left" [size]="14"/>
         </button>

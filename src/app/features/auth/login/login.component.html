@@ -1,51 +1,38 @@
 <!-- ══════════════════════════════════════════════════════
-     CLINIC STAFF & DOCTOR LOGIN — ARABIC RTL REDESIGN
-     MediQueue Cloud EMR Access
+     CLINIC STAFF & DOCTOR LOGIN — UNIFIED DESIGN SYSTEM v1.0
+     Dark #0E1F26 brand column + Light #F4F6F7/#FFFFFF form card
 ══════════════════════════════════════════════════════ -->
-<div class="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#060D1A] font-cairo" dir="rtl">
+<div class="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-ds-canvas" dir="rtl">
 
-  <!-- RIGHT (Visual First in RTL): Brand Panel -->
-  <div class="hidden lg:flex flex-col justify-center items-center relative overflow-hidden p-16 border-l border-white/5"
-       style="background:#060D1A;
-              background-image:
-                linear-gradient(rgba(13,148,136,.04) 1px,transparent 1px),
-                linear-gradient(90deg,rgba(13,148,136,.04) 1px,transparent 1px);
-              background-size:60px 60px">
-
-    <div class="absolute w-[500px] h-[500px] -top-32 -right-32 pointer-events-none"
-         style="border-radius:50%;filter:blur(80px);
-                background:radial-gradient(circle,rgba(13,148,136,.22),transparent 70%)">
-    </div>
-
-    <div class="relative z-10 text-center max-w-md animate-fade-up">
-      <div class="w-20 h-20 rounded-3xl mx-auto mb-8 flex items-center justify-center"
-           style="background:linear-gradient(135deg,#0D9488,#0891B2);
-                  box-shadow:0 0 60px rgba(13,148,136,.45)">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"
-             stroke="white" stroke-width="2.2" stroke-linecap="round">
+  <!-- RIGHT (Visual First in RTL): Dark Structural Brand Panel (#0E1F26) -->
+  <div class="hidden lg:flex flex-col justify-center items-center relative overflow-hidden p-14 bg-ds-rail border-l border-ds-rail-hover">
+    <div class="relative z-10 text-center max-w-md">
+      <div class="w-16 h-16 rounded-2xl mx-auto mb-7 bg-ds-primary flex items-center justify-center text-white shadow-soft">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
         </svg>
       </div>
 
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold mb-4">
-        <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ds-rail-hover border border-white/10 text-ds-primary-soft text-xs font-medium mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-ds-primary-soft animate-pulse"></span>
         منظومة إدارة العيادات السحابية (0% عمولة)
       </div>
 
-      <h1 class="text-4xl font-black text-white mb-3 tracking-tight font-cairo">
+      <h1 class="text-3xl font-semibold text-white mb-3 tracking-tight">
         MediQueue EMR
       </h1>
-      <p class="text-slate-400 text-base leading-relaxed mb-10">
+      <p class="text-ds-rail-ink text-sm leading-relaxed mb-9">
         بيئة العمل الطبية المتكاملة للأطباء، موظفي الاستقبال، ومديري العيادات والمراكز الطبية.
       </p>
 
       <div class="space-y-3 text-right">
         @for (f of features; track f.text) {
-          <div class="flex items-center gap-3.5 p-3.5 bg-[#09152C]/80 border border-white/8 rounded-2xl">
-            <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center flex-shrink-0">
-              <lucide-icon [name]="f.icon" class="text-teal-400" [size]="16"/>
+          <div class="flex items-center gap-3.5 p-3.5 bg-ds-rail-hover/85 border border-white/10 rounded-xl">
+            <div class="w-9 h-9 rounded-lg bg-ds-primary/25 flex items-center justify-center flex-shrink-0 text-ds-primary-soft">
+              <lucide-icon [name]="f.icon" [size]="16"/>
             </div>
-            <span class="text-slate-200 text-sm font-semibold">{{ f.text }}</span>
+            <span class="text-white text-sm font-medium">{{ f.text }}</span>
           </div>
         }
       </div>
@@ -53,65 +40,73 @@
   </div>
 
   <!-- LEFT (Form Panel in RTL) -->
-  <div class="flex flex-col justify-center items-center bg-[#081122] p-6 sm:p-10 lg:p-16">
-    <div class="w-full max-w-md bg-[#09152C] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl animate-scale-in">
+  <div class="flex flex-col justify-center items-center bg-ds-canvas p-5 sm:p-10 lg:p-14">
+    <!-- Mobile Logo -->
+    <div class="lg:hidden flex items-center gap-2.5 mb-6">
+      <div class="w-9 h-9 rounded-xl bg-ds-primary flex items-center justify-center text-white">
+        <lucide-icon name="activity" [size]="18"/>
+      </div>
+      <span class="text-ds-ink font-semibold text-lg">MediQueue EMR</span>
+    </div>
+
+    <div class="w-full max-w-md bg-ds-surface border border-ds-line rounded-2xl p-7 sm:p-8 shadow-lp-dark-20-50 animate-scale-in">
 
       <a routerLink="/"
-         class="inline-flex items-center gap-2 text-slate-400 hover:text-teal-400 text-sm font-semibold mb-8 group transition-colors">
+         class="inline-flex items-center gap-2 text-ds-ink-3 hover:text-ds-primary text-sm font-medium mb-7 group transition-colors">
         <lucide-icon name="arrow-right" [size]="16"
                      class="group-hover:translate-x-0.5 transition-transform"/>
         العودة للرئيسية
       </a>
 
-      <h2 class="text-2xl sm:text-3xl font-black text-white mb-1.5 tracking-tight font-cairo">
-        دخول طاقم العيادة 👋
+      <h2 class="text-2xl font-semibold text-ds-ink mb-1.5 tracking-tight">
+        دخول طاقم العيادة
       </h2>
-      <p class="text-slate-400 text-sm mb-7 leading-relaxed">
-        سجّل دخولك للوصول إلى لوحة التحكم، الطابور الحي، والملف الطبي EMR
+      <p class="text-ds-ink-3 text-sm mb-6 leading-relaxed">
+        سجّل دخولك للوصول إلى لوحة اليوم، الطابور الحي، والملف الطبي EMR
       </p>
 
       @if (error()) {
-        <div data-testid="error-msg" class="flex items-start gap-3 px-4 py-3.5 rounded-2xl mb-6
-                    bg-rose-500/10 border border-rose-500/25 text-rose-400
+        <div data-testid="error-msg" class="flex items-start gap-3 px-4 py-3.5 rounded-xl mb-5
+                    bg-ds-st-late-bg border border-ds-st-late-ink/25 text-ds-st-late-ink
                     text-sm animate-scale-in">
           <lucide-icon name="circle-alert" [size]="16" class="flex-shrink-0 mt-0.5"/>
           <span>{{ error() }}</span>
         </div>
       }
 
-      <form (ngSubmit)="submit()" class="space-y-5">
+      <form (ngSubmit)="submit()" class="space-y-4">
         <div>
-          <label class="block text-slate-400 text-xs font-bold mb-2">البريد الإلكتروني</label>
-           <input type="email" name="email" [(ngModel)]="email" dir="ltr"
-                  class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl px-4 py-3.5 text-sm text-right focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all"
-                  placeholder="doctor@mediqueue.com"
-                  autocomplete="email" required data-testid="email"/>
+          <label class="mq-label">البريد الإلكتروني</label>
+          <input type="email" name="email" [(ngModel)]="email" dir="ltr"
+                 class="mq-input text-left"
+                 placeholder="doctor@mediqueue.com"
+                 autocomplete="email" required data-testid="email"/>
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <label class="text-slate-400 text-xs font-bold">كلمة المرور</label>
-            <a routerLink="/auth/forgot-password" class="text-xs text-teal-400 font-bold hover:underline">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-ds-ink-2">كلمة المرور</label>
+            <a routerLink="/auth/forgot-password" class="text-xs text-ds-primary font-medium hover:underline">
               نسيت كلمة المرور؟
             </a>
           </div>
           <div class="relative">
-             <input [type]="showPass ? 'text' : 'password'"
-                    name="password" [(ngModel)]="password" dir="ltr"
-                    class="w-full bg-white/5 border border-white/10 text-white placeholder-slate-600 rounded-2xl pr-4 pl-16 py-3.5 text-sm text-right focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all"
-                    placeholder="••••••••"
-                    autocomplete="current-password" required data-testid="password"/>
+            <input [type]="showPass ? 'text' : 'password'"
+                   name="password" [(ngModel)]="password" dir="ltr"
+                   class="mq-input pl-16 text-left"
+                   placeholder="••••••••"
+                   autocomplete="current-password" required data-testid="password"/>
             <button type="button" (click)="showPass = !showPass"
-                    class="absolute left-4 top-1/2 -translate-y-1/2
-                           text-slate-400 hover:text-teal-400 text-xs
-                           font-bold transition-colors">
+                    class="absolute left-3.5 top-1/2 -translate-y-1/2
+                           text-ds-ink-3 hover:text-ds-primary text-xs
+                           font-semibold transition-colors">
               {{ showPass ? 'إخفاء' : 'إظهار' }}
             </button>
           </div>
         </div>
 
         <button type="submit" data-testid="login-btn"
-                class="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-l from-teal-500 to-cyan-500 text-white font-black text-sm shadow-xl shadow-teal-500/25 hover:opacity-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                class="btn-primary w-full !py-3.5 mt-2"
                 [disabled]="isLoading() || !email || !password">
           @if (isLoading()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
@@ -123,28 +118,26 @@
         </button>
       </form>
 
-      <div class="text-center space-y-3 mt-7">
-        <p class="text-slate-400 text-sm">
+      <div class="text-center space-y-2.5 mt-6">
+        <p class="text-ds-ink-2 text-sm">
           هل أنت مريض؟
           <a routerLink="/register"
-             class="text-teal-400 font-bold hover:underline mr-1">
+             class="text-ds-primary font-semibold hover:underline mr-1">
             أنشئ ملفك الطبي هنا
           </a>
         </p>
         <p>
           <a routerLink="/auth/patient-login"
-             class="text-slate-400 text-xs hover:text-teal-400 transition-colors">
+             class="text-ds-ink-3 text-xs hover:text-ds-primary transition-colors">
             بوابة دخول المرضى (بالرقم الطبي MRN) ←
           </a>
         </p>
       </div>
 
-      <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-center gap-3 text-[11px] text-slate-500">
-        <span class="flex items-center gap-1.5"><lucide-icon name="shield-check" [size]="13" class="text-teal-400"/> تشفير 256-Bit SSL</span>
+      <div class="mt-6 pt-4 border-t border-ds-line flex items-center justify-center gap-3 text-[11px] text-ds-ink-3">
+        <span class="flex items-center gap-1"><lucide-icon name="shield-check" [size]="13" class="text-ds-primary"/> تشفير SSL</span>
         <span>·</span>
-        <span class="flex items-center gap-1.5"><lucide-icon name="lock" [size]="13" class="text-teal-400"/> توافق HIPAA</span>
-        <span>·</span>
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> متصل 99.9%</span>
+        <span class="flex items-center gap-1"><lucide-icon name="lock" [size]="13" class="text-ds-primary"/> عزل بيانات العيادة</span>
       </div>
     </div>
   </div>

@@ -1,51 +1,35 @@
 <!-- ══════════════════════════════════════════════════════
-     PATIENT LOGIN — ARABIC RTL REDESIGN
-     MediQueue Patient Portal Access
+     PATIENT LOGIN — UNIFIED DESIGN SYSTEM v1.0
+     Dark #0E1F26 brand panel + Light #F4F6F7/#FFFFFF form card
 ══════════════════════════════════════════════════════ -->
-<div class="min-h-screen bg-[#060D1A] grid grid-cols-1 lg:grid-cols-2 font-cairo" dir="rtl">
+<div class="min-h-screen bg-ds-canvas grid grid-cols-1 lg:grid-cols-2" dir="rtl">
 
-  <!-- RIGHT (Visual First in RTL): Medical Brand & Features Panel -->
-  <div class="hidden lg:flex flex-col justify-center items-center relative overflow-hidden p-16 border-l border-white/5"
-       style="background: radial-gradient(ellipse at 40% 50%, rgba(13,148,136,0.14) 0%, #060D1A 75%)">
-
-    <!-- Subtle Medical Grid -->
-    <div class="absolute inset-0 pointer-events-none" style="
-      background-image:
-        linear-gradient(rgba(13,148,136,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(13,148,136,.04) 1px, transparent 1px);
-      background-size: 56px 56px"></div>
-
-    <!-- Ambient Orbs -->
-    <div class="absolute top-20 right-16 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-20 left-12 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+  <!-- RIGHT (Visual First in RTL): Dark Structural Brand Panel (#0E1F26) -->
+  <div class="hidden lg:flex flex-col justify-center items-center relative overflow-hidden p-14 bg-ds-rail border-l border-ds-rail-hover">
     <div class="relative z-10 text-center max-w-md">
-      <!-- Logo Mark -->
-      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-teal-500 to-cyan-500
-                  flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-teal-500/30">
-        <lucide-icon name="heart-pulse" [size]="38" class="text-white"></lucide-icon>
+      <div class="w-16 h-16 rounded-2xl bg-ds-primary flex items-center justify-center mx-auto mb-7 text-white shadow-soft">
+        <lucide-icon name="heart-pulse" [size]="32"></lucide-icon>
       </div>
 
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold mb-5">
-        <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
-        ملفك الطبي في جيبك
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ds-rail-hover border border-white/10 text-ds-primary-soft text-xs font-medium mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-ds-primary-soft animate-pulse"></span>
+        ملفك الطبي في مكان واحد
       </div>
 
-      <h1 class="text-4xl font-black text-white mb-4 leading-tight font-cairo">
-        بوابة <span class="text-transparent bg-clip-text bg-gradient-to-l from-teal-300 to-cyan-400">المريض الذكية</span>
+      <h1 class="text-3xl font-semibold text-white mb-3 leading-tight">
+        بوابة <span class="text-ds-primary-soft">المريض الذكية</span>
       </h1>
-      <p class="text-slate-400 text-base leading-relaxed mb-10">
-        تابع مواعيدك، رقم دورك اللحظي في العيادة، روشتاتك الطبية، وفواتيرك المعتمدة — في مكان واحد آمن ومجاني.
+      <p class="text-ds-rail-ink text-sm leading-relaxed mb-9">
+        تابع مواعيدك، رقم دورك اللحظي في العيادة، روشتاتك الطبية، وفواتيرك المعتمدة — في مكان واحد آمن.
       </p>
 
-      <!-- Feature Cards -->
       <div class="space-y-3 text-right">
         @for (feat of features; track feat.label) {
-          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#09152C]/80 border border-white/8 backdrop-blur-md">
-            <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center flex-shrink-0">
-              <lucide-icon [name]="feat.icon" [size]="16" class="text-teal-400"></lucide-icon>
+          <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-ds-rail-hover/85 border border-white/10">
+            <div class="w-9 h-9 rounded-lg bg-ds-primary/25 flex items-center justify-center flex-shrink-0 text-ds-primary-soft">
+              <lucide-icon [name]="feat.icon" [size]="16"></lucide-icon>
             </div>
-            <span class="text-slate-200 text-sm font-semibold">{{ feat.label }}</span>
+            <span class="text-white text-sm font-medium">{{ feat.label }}</span>
           </div>
         }
       </div>
@@ -53,54 +37,54 @@
   </div>
 
   <!-- LEFT (Form Panel in RTL) -->
-  <div class="flex flex-col justify-center items-center bg-[#081122] p-6 sm:p-10 lg:p-16 relative">
+  <div class="flex flex-col justify-center items-center bg-ds-canvas p-5 sm:p-10 lg:p-14">
 
     <!-- Mobile Logo -->
-    <div class="lg:hidden flex items-center gap-2.5 mb-8">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-teal-500/20">
-        <lucide-icon name="heart-pulse" [size]="18" class="text-white"></lucide-icon>
+    <div class="lg:hidden flex items-center gap-2.5 mb-6">
+      <div class="w-9 h-9 rounded-xl bg-ds-primary flex items-center justify-center text-white">
+        <lucide-icon name="heart-pulse" [size]="18"></lucide-icon>
       </div>
-      <span class="text-white font-black text-xl">MediQueue</span>
+      <span class="text-ds-ink font-semibold text-lg">MediQueue</span>
     </div>
 
-    <div class="w-full max-w-md bg-[#09152C] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl">
+    <div class="w-full max-w-md bg-ds-surface border border-ds-line rounded-2xl p-7 sm:p-8 shadow-lp-dark-20-50">
 
       <!-- Top Bar -->
-      <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center justify-between mb-7">
         <a routerLink="/"
-           class="flex items-center gap-2 text-slate-400 hover:text-teal-400 text-sm font-semibold transition-colors group">
+           class="flex items-center gap-2 text-ds-ink-3 hover:text-ds-primary text-sm font-medium transition-colors group">
           <lucide-icon name="arrow-right" [size]="16"
                        class="group-hover:translate-x-0.5 transition-transform"></lucide-icon>
           العودة للرئيسية
         </a>
-        <a routerLink="/book" class="text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors">
+        <a routerLink="/book" class="text-xs font-semibold text-ds-primary hover:underline">
           حجز كشف سريع ←
         </a>
       </div>
 
-      <h2 class="text-2xl sm:text-3xl font-black text-white mb-1.5 font-cairo">مرحباً بك مجدداً 👋</h2>
-      <p class="text-slate-400 text-sm mb-7">سجّل دخولك باستخدام الرقم الطبي (MRN) وتاريخ الميلاد</p>
+      <h2 class="text-2xl font-semibold text-ds-ink mb-1.5">مرحباً بك مجدداً</h2>
+      <p class="text-ds-ink-3 text-sm mb-6">سجّل دخولك باستخدام الرقم الطبي (MRN) وتاريخ الميلاد</p>
 
       <!-- Error Message -->
       @if (errorMsg()) {
-        <div class="flex items-start gap-3 px-4 py-3.5 rounded-2xl
-                    bg-rose-500/10 border border-rose-500/30 text-rose-400
-                    text-sm mb-6">
+        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl
+                    bg-ds-st-late-bg border border-ds-st-late-ink/25 text-ds-st-late-ink
+                    text-sm mb-5">
           <lucide-icon name="circle-alert" [size]="17" class="flex-shrink-0 mt-0.5"></lucide-icon>
           <span>{{ errorMsg() }}</span>
         </div>
       }
 
-      <form (ngSubmit)="onSubmit()" class="space-y-5" #f="ngForm">
+      <form (ngSubmit)="onSubmit()" class="space-y-4" #f="ngForm">
 
         <!-- MRN -->
         <div>
-          <label class="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <label class="mq-label">
             الرقم الطبي للمريض (MRN)
           </label>
           <div class="relative">
             <lucide-icon name="id-card" [size]="17"
-                         class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+                         class="absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-ink-3 pointer-events-none">
             </lucide-icon>
             <input
               id="mrn-input"
@@ -112,21 +96,18 @@
               required
               autocomplete="off"
               dir="ltr"
-              class="w-full bg-white/5 border border-white/10 rounded-2xl pr-11 pl-4 py-3.5
-                     text-white placeholder-slate-600 font-mono tracking-wide text-sm text-right
-                     focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20
-                     transition-all"/>
+              class="mq-input pr-11 font-mono tracking-wide text-left tabular-nums"/>
           </div>
         </div>
 
         <!-- Date of Birth -->
         <div>
-          <label class="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <label class="mq-label">
             تاريخ الميلاد
           </label>
           <div class="relative">
             <lucide-icon name="calendar" [size]="17"
-                         class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+                         class="absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-ink-3 pointer-events-none">
             </lucide-icon>
             <input
               id="dob-input"
@@ -135,10 +116,8 @@
               name="dateOfBirth"
               [(ngModel)]="dateOfBirth"
               required
-              class="w-full bg-white/5 border border-white/10 rounded-2xl pr-11 pl-4 py-3.5
-                     text-white text-sm
-                     focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20
-                     transition-all [color-scheme:dark]"/>
+              dir="ltr"
+              class="mq-input pr-11 text-left tabular-nums [color-scheme:light]"/>
           </div>
         </div>
 
@@ -148,11 +127,7 @@
           data-testid="login-btn"
           type="submit"
           [disabled]="isLoading() || !mrn || !dateOfBirth"
-          class="w-full bg-gradient-to-l from-teal-500 to-cyan-500 text-white font-black
-                 rounded-2xl py-4 flex items-center justify-center gap-2.5 text-sm
-                 hover:opacity-95 active:scale-[0.98] transition-all
-                 disabled:opacity-40 disabled:cursor-not-allowed mt-2
-                 shadow-xl shadow-teal-500/25">
+          class="btn-primary w-full !py-3.5 mt-2">
           @if (isLoading()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
             جاري التحقق والدخول...
@@ -164,24 +139,24 @@
       </form>
 
       <!-- Divider -->
-      <div class="flex items-center gap-3 my-7">
-        <div class="flex-1 h-px bg-white/10"></div>
-        <span class="text-slate-600 text-xs font-bold">أو</span>
-        <div class="flex-1 h-px bg-white/10"></div>
+      <div class="flex items-center gap-3 my-6">
+        <div class="flex-1 h-px bg-ds-line"></div>
+        <span class="text-ds-ink-3 text-xs font-medium">أو</span>
+        <div class="flex-1 h-px bg-ds-line"></div>
       </div>
 
       <!-- Links -->
-      <div class="text-center space-y-3">
-        <p class="text-slate-400 text-sm">
+      <div class="text-center space-y-2.5">
+        <p class="text-ds-ink-2 text-sm">
           ليس لديك رقم طبي (MRN)؟
-          <a routerLink="/register" class="text-teal-400 font-bold hover:text-teal-300 hover:underline mr-1 transition-colors">
+          <a routerLink="/register" class="text-ds-primary font-semibold hover:underline mr-1 transition-colors">
             أنشئ ملفك مجاناً الآن
           </a>
         </p>
         <p class="pt-1">
-          <a routerLink="/auth/login" class="inline-flex items-center gap-1.5 text-slate-500 text-xs hover:text-teal-400 transition-colors">
+          <a routerLink="/auth/login" class="inline-flex items-center gap-1.5 text-ds-ink-3 text-xs hover:text-ds-primary transition-colors">
             <lucide-icon name="stethoscope" [size]="13"></lucide-icon>
-            دخول الأطباء وطاقم العيادة (Staff Login) ←
+            دخول الأطباء وطاقم العيادة ←
           </a>
         </p>
       </div>

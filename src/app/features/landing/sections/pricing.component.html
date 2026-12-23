@@ -7,34 +7,77 @@
       </lp-eyebrow>
     </lp-section-header>
 
+    <!-- Attention callout with downward arrow pointing to pricing plans -->
+    <div class="flex flex-col items-center text-center mb-9 -mt-2">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2.5 rounded-2xl bg-ds-st-wait-bg border border-ds-st-wait-ink/30 shadow-soft">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ds-st-wait-ink text-white text-xs font-semibold">
+          <lucide-icon name="triangle-alert" class="w-3.5 h-3.5"></lucide-icon>
+          <span>{{ t().isAr ? 'انتبه' : 'Heads up' }}</span>
+        </span>
+        <span class="text-[13px] font-medium text-ds-ink">
+          {{ t().isAr
+            ? 'جميع الأسعار بالجنيه المصري بعد فترة تجربة مجانية 14 يوماً بدون بطاقة بنكية.'
+            : 'All prices are in EGP after a 14-day free trial with no credit card required.' }}
+        </span>
+      </div>
+
+      <div aria-hidden="true" class="pricing-pointer-nudge mt-2 flex flex-col items-center text-ds-st-wait-ink">
+        <svg width="32" height="34" viewBox="0 0 32 34" fill="none">
+          <path d="M16 2v26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+          <path d="M8 21l8 9 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
       @for (plan of pricingPlans(); track plan.id) {
       <div
-        class="rounded-2xl p-6 transition-colors duration-200 flex flex-col justify-between relative {{ plan.featured ? 'bg-lp-elevated border-2 border-lp-teal-light shadow-lp-dark-20-50' : 'bg-lp-surface border border-white/[0.08] hover:border-white/[0.16]' }}">
+        class="rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between relative {{ plan.featured ? 'bg-ds-surface border-2 border-ds-primary shadow-lp-dark-20-50' : 'bg-ds-surface border border-ds-line hover:border-ds-line-strong' }}">
 
         @if (plan.featured) {
         <div
-          class="absolute -top-3.5 right-1/2 translate-x-1/2 bg-lp-teal text-lp-text1 font-bold text-xs px-4 py-1 rounded-full">
-          {{ t().isAr ? 'الباقة الموصى بها' : 'RECOMMENDED' }}
+          class="absolute -top-3.5 right-1/2 translate-x-1/2 bg-ds-primary text-white font-medium text-xs px-4 py-1 rounded-full">
+          {{ t().isAr ? 'الموصى بها للعيادات' : 'RECOMMENDED' }}
         </div>
         }
 
         <div>
-          <h3 class="text-xl font-bold text-lp-text1 font-cairo mb-2">{{ plan.name }}</h3>
-          <p class="text-sm text-lp-text3 mb-5 leading-relaxed pb-5 border-b border-white/[0.08]">{{ plan.desc }}</p>
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-[20px] leading-[1.35] font-semibold text-ds-ink">{{ plan.name }}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ds-primary-tint text-ds-primary whitespace-nowrap">
+              {{ t().isAr ? '14 يوماً مجاناً' : '14d Free Trial' }}
+            </span>
+          </div>
+
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-[24px] font-semibold text-ds-ink tabular-nums"><bdi>{{ plan.priceLabel }}</bdi></span>
+            <span class="text-[12px] text-ds-ink-3">{{ plan.periodLabel }}</span>
+          </div>
+
+          <p class="text-[13px] text-ds-ink-3 mb-4 leading-[1.65]">{{ plan.desc }}</p>
+
+          <!-- Real Quota Strip -->
+          <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-ds-canvas border border-ds-line mb-5 text-center">
+            @for (q of plan.quotas; track q.label) {
+            <div>
+              <span class="block text-[14px] font-semibold text-ds-ink tabular-nums" dir="ltr"><bdi>{{ q.value }}</bdi></span>
+              <span class="block text-[10px] text-ds-ink-3">{{ q.label }}</span>
+            </div>
+            }
+          </div>
 
           <ul class="space-y-2.5 mb-6">
             @for (feature of plan.features; track $index) {
-            <li class="flex items-center gap-2.5 text-sm text-lp-text2">
-              <lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon>
+            <li class="flex items-center gap-2.5 text-[13px] text-ds-ink-2">
+              <lucide-icon name="circle-check" class="w-4 h-4 text-ds-primary flex-shrink-0"></lucide-icon>
               <span>{{ feature }}</span>
             </li>
             }
           </ul>
         </div>
 
-        <a [routerLink]="plan.ctaRoute"
-          class="w-full py-3 px-5 rounded-xl font-bold text-sm text-center transition-colors flex items-center justify-center gap-2 min-h-[44px] {{ plan.featured ? 'bg-lp-teal hover:bg-lp-teal/90 text-lp-text1' : 'bg-white/10 hover:bg-white/15 text-lp-text1 border border-white/[0.08]' }}">
+        <a [routerLink]="plan.ctaRoute" [queryParams]="{ plan: plan.id }"
+          class="w-full py-3 px-5 rounded-xl font-medium text-sm text-center transition-colors flex items-center justify-center gap-2 min-h-[44px] {{ plan.featured ? 'bg-ds-primary hover:bg-ds-primary-hover text-white' : 'bg-ds-canvas hover:bg-ds-sunken text-ds-ink border border-ds-line-strong' }}">
           <span>{{ plan.cta }}</span>
           <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4"></lucide-icon>
         </a>

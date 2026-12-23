@@ -159,11 +159,12 @@ export class MyQueueComponent implements OnInit {
 
   getStatusBadgeClass(status: any): string {
     const s = String(status);
-    if (s === '2' || s === 'Confirmed') return 'badge-info';
+    if (s === '2' || s === 'Confirmed' || s === '1' || s === 'Scheduled') return 'badge-info';
     if (s === '3' || s === 'CheckedIn') return 'badge-warning';
-    if (s === '4' || s === 'InProgress' || s === 'InSession') return 'badge-info animate-pulse';
+    if (s === '4' || s === 'InProgress' || s === 'InSession') return 'badge-teal';
     if (s === '5' || s === 'Completed') return 'badge-success';
-    if (s === '6' || s === 'Cancelled' || s === '7' || s === 'NoShow') return 'badge-danger';
+    if (s === '6' || s === 'Cancelled') return 'badge-neutral';
+    if (s === '7' || s === 'NoShow') return 'badge-danger';
     return 'badge-info';
   }
 }

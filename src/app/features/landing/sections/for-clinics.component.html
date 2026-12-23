@@ -1,47 +1,51 @@
 <section id="for-clinics"
   aria-labelledby="for-clinics-title"
-  class="py-16 md:py-24 bg-lp-surface border-y border-white/[0.08] relative scroll-mt-24">
+  class="py-16 md:py-24 bg-ds-surface border-y border-ds-line relative scroll-mt-24">
   <div scrollReveal class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div
-      class="bg-lp-elevated rounded-2xl p-6 sm:p-10 border border-white/[0.08] shadow-lp-dark-20-50 flex flex-col lg:flex-row items-center justify-between gap-8">
+      class="bg-ds-canvas rounded-2xl p-6 sm:p-10 border border-ds-line shadow-lp-dark-20-50 flex flex-col lg:flex-row items-center justify-between gap-8">
 
-      <div class="max-w-2xl text-right space-y-4">
+      <div class="max-w-2xl text-start space-y-4">
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-lp-teal/15 text-lp-teal-light text-xs font-bold border border-lp-teal/40">
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ds-primary-tint text-ds-primary text-xs font-medium border border-ds-primary/20">
           <lucide-icon name="shield-check" class="w-4 h-4"></lucide-icon>
           <span>{{ t().b2b.badge }}</span>
         </div>
-        <h2 id="for-clinics-title" class="text-lp-text1 font-bold font-cairo">
+        <h2 id="for-clinics-title" class="text-[24px] sm:text-[28px] leading-[1.3] text-ds-ink font-semibold">
           {{ t().b2b.title1 }}
-          <span class="text-lp-teal-light block mt-1">{{ t().b2b.title2 }}</span>
+          <span class="text-ds-primary block mt-1">{{ t().b2b.title2 }}</span>
         </h2>
-        <p class="text-lp-text2 max-w-[62ch]">
+        <p class="text-[14px] leading-[1.65] text-ds-ink-2 max-w-[62ch]">
           {{ t().b2b.subtitle }}
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-          <div class="p-3 rounded-2xl bg-lp-surface border border-white/[0.08] text-center">
-            <span class="block text-base font-bold text-lp-teal-light">حجز مباشر</span>
-            <span class="text-xs text-lp-text3">حجز إلكتروني خاص بعيادتك</span>
+          <div class="p-3.5 rounded-xl bg-ds-surface border border-ds-line text-center">
+            <span class="block text-sm font-semibold text-ds-primary">{{ t().isAr ? 'حجز مباشر' : 'Direct Booking' }}</span>
+            <span class="text-xs text-ds-ink-3 mt-0.5 block">{{ t().isAr ? 'حجز إلكتروني خاص بعيادتك' : 'Branded clinic online booking' }}</span>
           </div>
-          <div class="p-3 rounded-2xl bg-lp-surface border border-white/[0.08] text-center">
-            <span class="block text-base font-bold text-lp-teal-light">عزل البيانات</span>
-            <span class="text-xs text-lp-text3">فصل تام لبيانات وتحديثات كل عيادة</span>
+          <div class="p-3.5 rounded-xl bg-ds-surface border border-ds-line text-center">
+            <span class="block text-sm font-semibold text-ds-primary">{{ t().isAr ? 'عزل البيانات' : 'Tenant Isolation' }}</span>
+            <span class="text-xs text-ds-ink-3 mt-0.5 block">{{ t().isAr ? 'فصل تام لبيانات وتحديثات كل عيادة' : 'Strict per-clinic data & live stream separation' }}</span>
           </div>
-          <div class="p-3 rounded-2xl bg-lp-surface border border-white/[0.08] text-center">
-            <span class="block text-base font-bold text-lp-teal-light">صلاحيات ومراجعة</span>
-            <span class="text-xs text-lp-text3">تحكم بالأدوار وسجل لعمليات التعديل</span>
+          <div class="p-3.5 rounded-xl bg-ds-surface border border-ds-line text-center">
+            <span class="block text-sm font-semibold text-ds-primary">{{ t().isAr ? 'صلاحيات ومراجعة' : 'RBAC & Audit' }}</span>
+            <span class="text-xs text-ds-ink-3 mt-0.5 block">{{ t().isAr ? 'تحكم بالأدوار وسجل لعمليات التعديل' : '5 staff roles + full write audit log' }}</span>
           </div>
         </div>
       </div>
 
       <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto flex-shrink-0 text-center">
         <a routerLink="/register-clinic"
-          class="px-6 py-3 rounded-xl font-bold text-base text-lp-text1 bg-lp-teal hover:bg-lp-teal/90 transition-colors flex items-center justify-center gap-2 min-h-[44px]">
+          class="px-6 py-3 rounded-xl font-medium text-sm text-white bg-ds-primary hover:bg-ds-primary-hover transition-colors flex items-center justify-center gap-2 min-h-[44px]">
           <span>{{ t().b2b.trialCta }}</span>
-          <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-5 h-5"></lucide-icon>
+          <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4"></lucide-icon>
         </a>
-        <span class="text-xs text-lp-text3">{{ t().b2b.trialDisclaimer }}</span>
+        <a routerLink="/auth/patient-login"
+          class="px-6 py-2.5 rounded-xl font-medium text-sm text-ds-ink bg-ds-surface border border-ds-line-strong hover:bg-ds-sunken transition-colors flex items-center justify-center gap-2 min-h-[44px]">
+          <span>{{ t().isAr ? 'بوابة المريض الخاصة' : 'Patient Portal' }}</span>
+        </a>
+        <span class="text-xs text-ds-ink-3">{{ t().b2b.trialDisclaimer }}</span>
       </div>
 
     </div>

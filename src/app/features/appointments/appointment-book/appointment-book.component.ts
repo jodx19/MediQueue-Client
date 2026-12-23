@@ -137,59 +137,62 @@ import { pageEnter } from '../../../shared/animations/page-animations';
   `,
   styles: [`
     .form-card {
-      background: #1E293B; border: 1px solid rgba(148,163,184,0.12);
-      border-radius: 20px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.30);
+      background: #FFFFFF; border: 1px solid #E1E6E9;
+      border-radius: 16px; padding: 28px; box-shadow: 0 1px 3px rgba(14,26,32,0.06);
     }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
     .field-group { display: flex; flex-direction: column; }
     .field-group--full { grid-column: 1 / -1; }
     .field-label {
-      font-size: 13px; font-weight: 500;
-      color: #F1F5F9; margin-bottom: 8px;
+      font-size: 13px; font-weight: 600;
+      color: #0E1A20; margin-bottom: 8px;
     }
-    .text-muted { color: #94A3B8; }
+    .text-muted { color: #6B7A85; }
     .field-input {
-      padding: 12px 16px; border: 1px solid rgba(148,163,184,0.20);
-      border-radius: 10px; font-size: 13px; font-family: 'Inter', system-ui, sans-serif;
-      color: #F1F5F9; background: #1E293B; outline: none;
+      padding: 10px 14px; border: 1px solid #CDD5DA;
+      border-radius: 10px; font-size: 13px; font-family: inherit;
+      color: #0E1A20; background: #FFFFFF; outline: none;
       transition: border-color 150ms;
     }
-    .field-input:focus  { border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.15); }
-    .field-input.error  { border-color: #EF4444; }
+    .field-input:focus  { border-color: #0B6B5D; box-shadow: 0 0 0 3px rgba(11,107,93,0.12); }
+    .field-input.error  { border-color: #B42318; }
     .field-textarea { resize: vertical; }
     .slots-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
       gap: 8px; margin-top: 8px;
     }
     .slot-btn {
-      padding: 8px 12px; border-radius: 10px;
-      font-size: 11px; font-weight: 500; cursor: pointer;
-      border: 1px solid rgba(148,163,184,0.20); color: #94A3B8;
-      background: #1E293B; transition: all 150ms;
+      padding: 8px 12px; border-radius: 10px; font-variant-numeric: tabular-nums;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      border: 1px solid #CDD5DA; color: #3F4E58;
+      background: #F4F6F7; transition: all 150ms;
     }
-    .slot-btn:hover { border-color: #0D9488; color: #F1F5F9; }
+    .slot-btn:hover { border-color: #0B6B5D; color: #0B6B5D; }
     .slot-btn--active {
-      border-color: #0D9488; background: rgba(13,148,136,0.15);
-      color: #0D9488; font-weight: 600;
+      border-color: #0B6B5D; background: #E6F2EF;
+      color: #0B6B5D; font-weight: 600;
     }
     .form-actions {
       display: flex; justify-content: flex-end; gap: 12px;
-      padding-top: 24px; border-top: 1px solid rgba(148,163,184,0.12);
+      padding-top: 20px; border-top: 1px solid #E1E6E9;
       margin-top: 24px;
     }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
-      background: #0D9488; color: white; border: none;
-      border-radius: 10px; padding: 12px 24px;
-      font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', system-ui, sans-serif;
+      background: #0B6B5D; color: white; border: none;
+      border-radius: 10px; padding: 10px 22px;
+      font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
     }
+    .btn-primary:hover:not(:disabled) { background: #085A4E; }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary {
-      background: #293548; color: #F1F5F9;
-      border: 1px solid rgba(148,163,184,0.12); border-radius: 10px;
-      padding: 12px 20px; font-size: 13px;
-      cursor: pointer; font-family: 'Inter', system-ui, sans-serif;
+      background: #FFFFFF; color: #0E1A20;
+      border: 1px solid #CDD5DA; border-radius: 10px;
+      padding: 10px 18px; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
     }
+    .btn-secondary:hover { background: #F4F6F7; }
     .spinner {
       width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3);
       border-top-color: white; border-radius: 50%;

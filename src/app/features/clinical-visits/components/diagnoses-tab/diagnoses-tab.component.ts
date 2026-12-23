@@ -18,15 +18,15 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
-    <div class="space-y-6 font-cairo" dir="rtl">
+    <div class="space-y-5" dir="rtl">
       <div class="flex items-center justify-between">
-        <h3 class="text-white font-bold text-base flex items-center gap-2">
-          <lucide-icon name="stethoscope" class="text-purple-400" [size]="18"/>
+        <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+          <lucide-icon name="stethoscope" class="text-ds-st-part-ink" [size]="18"/>
           التشخيصات الطبية (ICD-10)
         </h3>
         @if (!readonly) {
           <button (click)="isAdding.set(!isAdding())"
-                  class="btn-primary text-sm flex items-center gap-2 px-4 py-2">
+                  class="btn-primary text-xs px-4 py-2">
             <lucide-icon name="plus" [size]="14"/>
             إضافة تشخيص
           </button>
@@ -40,21 +40,21 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
                          description="أضف التشخيص الأول لهذه الزيارة."/>
       } @else {
         @if (isAdding()) {
-          <div class="mq-card-dark p-6 border-r-4 border-purple-500 space-y-4">
+          <div class="mq-card p-6 border-r-4 border-r-ds-st-part-ink space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="space-y-1.5">
-                <label class="mq-label">كود ICD-10 <span class="text-rose-400">*</span></label>
+                <label class="mq-label">كود ICD-10 <span class="text-ds-st-late-ink">*</span></label>
                 <input type="text" [(ngModel)]="form.icdCode" dir="ltr" class="mq-input text-left font-mono" placeholder="R51.0"/>
               </div>
               <div class="space-y-1.5 sm:col-span-2">
-                <label class="mq-label">وصف التشخيص <span class="text-rose-400">*</span></label>
+                <label class="mq-label">وصف التشخيص <span class="text-ds-st-late-ink">*</span></label>
                 <input type="text" [(ngModel)]="form.description" class="mq-input" placeholder="وصف التشخيص الطبي"/>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
                 <label class="mq-label">النوع</label>
-                <select [(ngModel)]="form.type" class="mq-input mq-select">
+                <select [(ngModel)]="form.type" class="mq-select">
                   <option [value]="DT._1">أساسي</option>
                   <option [value]="DT._2">ثانوي</option>
                   <option [value]="DT._3">تفريقي</option>
@@ -69,40 +69,40 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
             </div>
             <div class="flex items-center gap-3 pt-2">
               <button (click)="confirmAdd()" [disabled]="!form.description.trim()"
-                      class="btn-primary px-5 py-2.5 text-sm">حفظ</button>
-              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2.5 text-sm">إلغاء</button>
+                      class="btn-primary px-5 py-2 text-xs">حفظ</button>
+              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2 text-xs">إلغاء</button>
             </div>
           </div>
         }
 
         <div class="space-y-3">
           @for (d of diagnoses(); track d.id) {
-            <div class="flex items-start justify-between p-4 mq-card-dark border-r-2 border-purple-500/50 list-item">
+            <div class="flex items-start justify-between p-4 mq-card border-r-4 border-r-ds-st-part-ink/70 list-item">
               <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 flex-wrap">
                   @if (d.icD10Code) {
-                    <span class="font-mono text-purple-400 text-xs font-bold px-2 py-0.5 rounded bg-purple-500/10" dir="ltr">{{ d.icD10Code }}</span>
+                    <span class="font-mono text-ds-st-part-ink text-xs font-semibold px-2.5 py-0.5 rounded-md bg-ds-st-part-bg tabular-nums" dir="ltr"><bdi>{{ d.icD10Code }}</bdi></span>
                   }
-                  <span class="text-white font-medium text-sm">{{ d.codeDescription }}</span>
+                  <span class="text-ds-ink font-semibold text-sm">{{ d.codeDescription }}</span>
                 </div>
                 @if (d.type) {
-                  <span class="text-mq-s400 text-[11px] mt-1 block">{{ typeLabel(d.type) }}</span>
+                  <span class="text-ds-ink-3 text-xs mt-1 block">{{ typeLabel(d.type) }}</span>
                 }
                 @if (d.notes) {
-                  <p class="text-mq-s400 text-xs mt-1">{{ d.notes }}</p>
+                  <p class="text-ds-ink-2 text-xs mt-1">{{ d.notes }}</p>
                 }
               </div>
               @if (!readonly && d.id) {
                 <div class="flex-shrink-0 mr-4">
                   @if (deletingId() === d.id) {
                     <div class="flex items-center gap-2">
-                      <span class="text-xs text-rose-400 font-semibold">تأكيد؟</span>
-                      <button (click)="deleteDiagnosis(d.id!)" class="text-xs text-rose-400 hover:text-rose-300 font-bold">نعم</button>
-                      <button (click)="deletingId.set(null)" class="text-xs text-mq-s400 hover:text-white">لا</button>
+                      <span class="text-xs text-ds-st-late-ink font-semibold">تأكيد؟</span>
+                      <button (click)="deleteDiagnosis(d.id!)" class="text-xs text-ds-st-late-ink hover:underline font-semibold">نعم</button>
+                      <button (click)="deletingId.set(null)" class="text-xs text-ds-ink-3 hover:text-ds-ink">لا</button>
                     </div>
                   } @else {
                     <button (click)="deletingId.set(d.id!)"
-                            class="text-mq-s400 hover:text-rose-400 transition-colors p-1">
+                            class="text-ds-ink-3 hover:text-ds-st-late-ink transition-colors p-1">
                       <lucide-icon name="trash-2" [size]="14"/>
                     </button>
                   }

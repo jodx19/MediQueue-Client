@@ -1,53 +1,53 @@
-<div class="min-h-screen bg-[#060D1A] font-cairo" dir="rtl">
+<div class="min-h-screen bg-ds-canvas" dir="rtl">
 
-  <!-- WORKSPACE HEADER -->
-  <header class="h-20 bg-[#09152C]/90 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-    <div class="flex items-center gap-4">
-      <button class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
-              (click)="router.navigate(['/my-queue'])" title="العودة للطابور">
-        <lucide-icon name="arrow-right" size="20"></lucide-icon>
+  <!-- WORKSPACE HEADER (White Crisp Topbar) -->
+  <header class="h-20 bg-ds-surface border-b border-ds-line px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-3.5">
+      <button class="btn-icon"
+              (click)="router.navigate(['/my-queue'])" title="العودة للطابور" aria-label="العودة للطابور">
+        <lucide-icon name="arrow-right" size="18"></lucide-icon>
       </button>
       <div>
-        <h1 class="text-lg sm:text-xl font-black text-white flex items-center gap-3 font-cairo">
+        <h1 class="text-base sm:text-lg font-semibold text-ds-ink flex items-center gap-2.5 flex-wrap">
           {{ visit()?.patientName }}
-          <span class="badge-info text-[10px] font-mono tracking-wider" dir="ltr">{{ visit()?.patientMrn }}</span>
+          <span class="badge-info text-[11px] font-mono tracking-wider tabular-nums" dir="ltr"><bdi>{{ visit()?.patientMrn }}</bdi></span>
         </h1>
-        <div class="flex items-center gap-3 text-xs text-slate-400 mt-0.5">
+        <div class="flex items-center gap-3 text-xs text-ds-ink-3 mt-0.5 tabular-nums">
           <span class="flex items-center gap-1" dir="ltr">
             <lucide-icon name="calendar" size="12"></lucide-icon>
-            {{ visit()?.startedAt | date:'mediumDate' }}
+            <bdi>{{ visit()?.startedAt | date:'mediumDate' }}</bdi>
           </span>
-          <span class="w-1 h-1 rounded-full bg-white/20"></span>
-          <span class="font-mono" dir="ltr">زيارة #{{ visitId.substring(0, 8) }}</span>
+          <span class="w-1 h-1 rounded-full bg-ds-line-strong"></span>
+          <span class="font-mono" dir="ltr"><bdi>زيارة #{{ visitId.substring(0, 8) }}</bdi></span>
         </div>
       </div>
     </div>
 
     <div class="flex items-center gap-3 sm:gap-4">
-      <div class="hidden md:flex items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
+      <div class="hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-ds-canvas border border-ds-line">
         @if (isSaving()) {
-          <div class="flex items-center gap-2 text-[11px] font-bold text-teal-400">
+          <div class="flex items-center gap-2 text-xs font-semibold text-ds-primary">
             <lucide-icon name="loader-circle" class="animate-spin" size="14"></lucide-icon>
             جاري الحفظ...
           </div>
         } @else if (lastSaved()) {
-          <div class="flex items-center gap-2 text-[11px] font-bold text-emerald-400">
+          <div class="flex items-center gap-2 text-xs font-semibold text-ds-st-done-ink tabular-nums">
             <lucide-icon name="check" size="14"></lucide-icon>
-            حُفظ {{ lastSaved() | date:'HH:mm' }}
+            حُفظ <bdi dir="ltr">{{ lastSaved() | date:'HH:mm' }}</bdi>
           </div>
         } @else {
-          <div class="text-[11px] font-bold text-slate-500">مسودة</div>
+          <div class="text-xs font-medium text-ds-ink-3">مسودة</div>
         }
       </div>
 
       @if (visit()?.status !== 'Finalized') {
-        <button class="bg-rose-500 hover:bg-rose-600 text-white px-5 sm:px-7 py-3 rounded-2xl font-black text-xs sm:text-sm transition-all shadow-lg shadow-rose-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+        <button class="bg-ds-st-late-ink hover:opacity-90 text-white px-4 sm:px-6 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-opacity active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                 (click)="finalizeVisit()"
                 [disabled]="isSaving()">
           اعتماد الزيارة وإصدار الفاتورة
         </button>
       } @else {
-        <div class="badge-success px-5 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2">
+        <div class="badge-success px-4 py-2 text-xs sm:text-sm font-semibold flex items-center gap-2">
           <lucide-icon name="lock" size="15"></lucide-icon>
           سجل معتمد ومغلق
         </div>
@@ -56,58 +56,61 @@
   </header>
 
   <div class="max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8">
-    <div class="grid grid-cols-12 gap-6 lg:gap-8">
+    <div class="grid grid-cols-12 gap-6 lg:gap-7">
 
       <!-- PATIENT INFO SIDEBAR -->
-      <aside class="col-span-12 lg:col-span-3 space-y-6">
-        <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 overflow-hidden relative shadow-xl">
-          <div class="absolute -top-10 -left-10 w-32 h-32 bg-teal-500/5 rounded-full blur-2xl"></div>
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-xl font-black flex-shrink-0">
+      <aside class="col-span-12 lg:col-span-3 space-y-5">
+        <div class="mq-card p-5">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-ds-primary flex items-center justify-center text-white text-lg font-semibold flex-shrink-0">
               {{ visit()?.patientName?.[0] }}
             </div>
-            <div>
-              <p class="text-xs font-bold text-teal-400 mb-1">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ds-primary mb-0.5">
                 {{ visit()?.status === 'Finalized' ? 'تم اعتماد الزيارة' : 'جاري الكشف الآن' }}
               </p>
-              <h3 class="text-white font-black">{{ visit()?.patientName }}</h3>
+              <h3 class="text-ds-ink font-semibold truncate">{{ visit()?.patientName }}</h3>
             </div>
           </div>
-          <div class="space-y-4">
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-[#060D1A] p-3 rounded-2xl border border-white/8">
-                <p class="text-[10px] text-slate-400 font-bold mb-1">فصيلة الدم</p>
-                <p class="text-white font-black text-sm">{{ visit()?.bloodType || 'غير معروفة' }}</p>
+
+          <div class="space-y-3.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-ds-canvas p-3 rounded-xl border border-ds-line">
+                <p class="text-[11px] text-ds-ink-3 font-medium mb-1">فصيلة الدم</p>
+                <p class="text-ds-ink font-semibold text-sm">{{ visit()?.bloodType || 'غير معروفة' }}</p>
               </div>
-              <div class="bg-[#060D1A] p-3 rounded-2xl border border-white/8">
-                <p class="text-[10px] text-slate-400 font-bold mb-1">الرقم الطبي</p>
-                <p class="text-white font-bold font-mono text-xs" dir="ltr">{{ visit()?.patientMrn || '—' }}</p>
+              <div class="bg-ds-canvas p-3 rounded-xl border border-ds-line">
+                <p class="text-[11px] text-ds-ink-3 font-medium mb-1">الرقم الطبي</p>
+                <p class="text-ds-primary font-semibold font-mono text-xs tabular-nums" dir="ltr"><bdi>{{ visit()?.patientMrn || '—' }}</bdi></p>
               </div>
             </div>
-            <div class="bg-rose-500/5 p-4 rounded-2xl border border-rose-500/20">
-              <p class="text-xs text-rose-400 font-bold mb-2 flex items-center gap-2">
+
+            <!-- Allergy Alert Box pinned in clinical view (PDF Page 7) -->
+            <div class="bg-ds-st-late-bg p-3.5 rounded-xl border border-ds-st-late-ink/25">
+              <p class="text-xs text-ds-st-late-ink font-semibold mb-2 flex items-center gap-1.5">
                 <lucide-icon name="triangle-alert" size="13"></lucide-icon>
                 الحساسية الدوائية والغذائية
               </p>
               @if (visit()?.allergies?.length) {
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-1.5">
                   @for (a of visit()?.allergies; track a) {
-                    <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-400 text-[11px] font-bold">{{ a }}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-ds-surface border border-ds-st-late-ink/25 text-ds-st-late-ink text-[11px] font-semibold">{{ a }}</span>
                   }
                 </div>
               } @else {
-                <p class="text-slate-500 text-xs">لا توجد حساسية مسجلة</p>
+                <p class="text-ds-ink-3 text-xs">لا توجد حساسية مسجلة</p>
               }
             </div>
+
             @if (visit()?.chronicConditions?.length) {
-              <div class="bg-amber-500/5 p-4 rounded-2xl border border-amber-500/20">
-                <p class="text-xs text-amber-400 font-bold mb-2 flex items-center gap-2">
+              <div class="bg-ds-st-wait-bg p-3.5 rounded-xl border border-ds-st-wait-ink/25">
+                <p class="text-xs text-ds-st-wait-ink font-semibold mb-2 flex items-center gap-1.5">
                   <lucide-icon name="activity" size="13"></lucide-icon>
                   الأمراض المزمنة
                 </p>
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-1.5">
                   @for (c of visit()?.chronicConditions; track c) {
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 text-[11px] font-bold">{{ c }}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-ds-surface border border-ds-st-wait-ink/25 text-ds-st-wait-ink text-[11px] font-semibold">{{ c }}</span>
                   }
                 </div>
               </div>
@@ -115,19 +118,19 @@
           </div>
         </div>
 
-        <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 shadow-xl">
-          <div class="flex items-center justify-between mb-5">
-            <h3 class="text-white font-bold text-sm">ملخص العلامات الحيوية</h3>
-            <button (click)="activeTab.set('vitals')" class="text-teal-400 text-xs font-bold hover:underline">عرض الكل</button>
+        <div class="mq-card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-ds-ink font-semibold text-sm">ملخص العلامات الحيوية</h3>
+            <button (click)="activeTab.set('vitals')" class="text-ds-primary text-xs font-semibold hover:underline">عرض الكل</button>
           </div>
-          <div class="space-y-3">
+          <div class="space-y-2.5">
             @for (v of visit()?.vitalSigns?.slice(0, 3); track v.id) {
-              <div class="flex items-center justify-between p-3 rounded-2xl bg-[#060D1A] border border-white/8">
-                <div class="flex items-center gap-2.5">
-                  <lucide-icon [name]="getVitalIcon(v.type || '')" class="text-teal-400" size="14"></lucide-icon>
-                  <span class="text-xs text-slate-300 font-semibold">{{ vitalLabel(v.type) }}</span>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-ds-canvas border border-ds-line">
+                <div class="flex items-center gap-2">
+                  <lucide-icon [name]="getVitalIcon(v.type || '')" class="text-ds-primary" size="14"></lucide-icon>
+                  <span class="text-xs text-ds-ink-2 font-medium">{{ vitalLabel(v.type) }}</span>
                 </div>
-                <span class="text-xs text-white font-black" dir="ltr">{{ v.value }} <small class="text-slate-500">{{ v.unit }}</small></span>
+                <span class="text-xs text-ds-ink font-semibold tabular-nums" dir="ltr"><bdi>{{ v.value }} <small class="text-ds-ink-3">{{ v.unit }}</small></bdi></span>
               </div>
             }
           </div>
@@ -135,13 +138,13 @@
       </aside>
 
       <!-- MAIN WORKSPACE -->
-      <div class="col-span-12 lg:col-span-9 space-y-6">
-        <div class="bg-[#09152C] p-1.5 rounded-2xl flex items-center gap-1 border border-white/10 overflow-x-auto">
+      <div class="col-span-12 lg:col-span-9 space-y-5">
+        <div class="bg-ds-surface p-1.5 rounded-2xl flex items-center gap-1 border border-ds-line overflow-x-auto shadow-sm">
           @for (tab of tabs; track tab.key) {
             <button (click)="activeTab.set(tab.key)"
-                    [class]="activeTab() === tab.key ? 'flex-1 bg-teal-500 text-white shadow-lg' : 'flex-1 text-slate-400 hover:text-white'"
-                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs font-bold transition-all whitespace-nowrap">
-              <lucide-icon [name]="tab.icon" [size]="16"></lucide-icon>
+                    [class]="activeTab() === tab.key ? 'flex-1 bg-ds-primary text-white font-semibold' : 'flex-1 text-ds-ink-2 hover:text-ds-ink hover:bg-ds-canvas font-medium'"
+                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs transition-colors whitespace-nowrap">
+              <lucide-icon [name]="tab.icon" [size]="15"></lucide-icon>
               <span class="hidden sm:inline">{{ tab.label }}</span>
             </button>
           }
@@ -149,58 +152,61 @@
 
         <div class="min-h-[600px] relative">
           @if (activeTab() === 'soap') {
-            <div class="relative" [formGroup]="soapForm">
-              <div class="auto-save-indicator">
+            <div class="relative space-y-4" [formGroup]="soapForm">
+              <div class="flex justify-end">
                 @switch (autoSaveStatus()) {
-                  @case ('saving') { <span class="badge-warning">جاري الحفظ...</span> }
-                  @case ('saved')  { <span class="badge-success">تم الحفظ ✓</span> }
-                  @case ('error')  { <span class="badge-danger">فشل الحفظ</span> }
+                  @case ('saving') { <span class="badge badge-warning">جاري الحفظ...</span> }
+                  @case ('saved')  { <span class="badge badge-success">تم الحفظ</span> }
+                  @case ('error')  { <span class="badge badge-danger">فشل الحفظ</span> }
                 }
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 transition-colors">
-                  <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-8 rounded-lg bg-teal-500/15 text-teal-400 flex items-center justify-center font-black text-xs">S</div>
-                    <h3 class="text-white font-bold">الشكوى والأعراض (Subjective)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="mq-card p-6">
+                  <div class="flex items-center gap-3 mb-3.5 pb-3 border-b border-ds-line">
+                    <div class="w-8 h-8 rounded-lg bg-ds-primary-tint text-ds-primary flex items-center justify-center font-semibold text-xs">S</div>
+                    <h3 class="text-ds-ink font-semibold text-sm">الشكوى والأعراض (Subjective)</h3>
                   </div>
                   <textarea formControlName="subjective"
-                            class="w-full bg-transparent border-none focus:ring-0 text-slate-200 placeholder-slate-600 text-sm leading-relaxed min-h-[180px]"
+                            class="w-full bg-transparent border-none focus:ring-0 text-ds-ink placeholder:text-ds-ink-4 text-sm leading-relaxed min-h-[170px]"
                             placeholder="سجّل شكوى المريض وتاريخ المرض الحالي..."></textarea>
                   @if (soapForm.controls.subjective.invalid && soapForm.controls.subjective.touched) {
-                    <p class="form-error">هذا الحقل مطلوب ويجب أن لا يقل عن 10 أحرف</p>
+                    <p class="field-error">هذا الحقل مطلوب ويجب أن لا يقل عن 10 أحرف</p>
                   }
                 </div>
-                <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 transition-colors">
-                  <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-black text-xs">O</div>
-                    <h3 class="text-white font-bold">الفحص السريري (Objective)</h3>
+
+                <div class="mq-card p-6">
+                  <div class="flex items-center gap-3 mb-3.5 pb-3 border-b border-ds-line">
+                    <div class="w-8 h-8 rounded-lg bg-ds-st-sched-bg text-ds-st-sched-ink flex items-center justify-center font-semibold text-xs">O</div>
+                    <h3 class="text-ds-ink font-semibold text-sm">الفحص السريري (Objective)</h3>
                   </div>
                   <textarea formControlName="objective"
-                            class="w-full bg-transparent border-none focus:ring-0 text-slate-200 placeholder-slate-600 text-sm leading-relaxed min-h-[180px]"
+                            class="w-full bg-transparent border-none focus:ring-0 text-ds-ink placeholder:text-ds-ink-4 text-sm leading-relaxed min-h-[170px]"
                             placeholder="نتائج الفحص الإكلينيكي والملاحظات السريرية..."></textarea>
                 </div>
-                <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 transition-colors">
-                  <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center font-black text-xs">A</div>
-                    <h3 class="text-white font-bold">التقييم والتشخيص (Assessment)</h3>
+
+                <div class="mq-card p-6">
+                  <div class="flex items-center gap-3 mb-3.5 pb-3 border-b border-ds-line">
+                    <div class="w-8 h-8 rounded-lg bg-ds-st-part-bg text-ds-st-part-ink flex items-center justify-center font-semibold text-xs">A</div>
+                    <h3 class="text-ds-ink font-semibold text-sm">التقييم والتشخيص (Assessment)</h3>
                   </div>
                   <textarea formControlName="assessment"
-                            class="w-full bg-transparent border-none focus:ring-0 text-slate-200 placeholder-slate-600 text-sm leading-relaxed min-h-[180px]"
+                            class="w-full bg-transparent border-none focus:ring-0 text-ds-ink placeholder:text-ds-ink-4 text-sm leading-relaxed min-h-[170px]"
                             placeholder="التشخيص الأولي والتفريقي..."></textarea>
                   @if (soapForm.controls.assessment.invalid && soapForm.controls.assessment.touched) {
-                    <p class="form-error">هذا الحقل مطلوب ويجب أن لا يقل عن 5 أحرف</p>
+                    <p class="field-error">هذا الحقل مطلوب ويجب أن لا يقل عن 5 أحرف</p>
                   }
                 </div>
-                <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 transition-colors">
-                  <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-black text-xs">P</div>
-                    <h3 class="text-white font-bold">خطة العلاج (Plan)</h3>
+
+                <div class="mq-card p-6">
+                  <div class="flex items-center gap-3 mb-3.5 pb-3 border-b border-ds-line">
+                    <div class="w-8 h-8 rounded-lg bg-ds-st-done-bg text-ds-st-done-ink flex items-center justify-center font-semibold text-xs">P</div>
+                    <h3 class="text-ds-ink font-semibold text-sm">خطة العلاج (Plan)</h3>
                   </div>
                   <textarea formControlName="plan"
-                            class="w-full bg-transparent border-none focus:ring-0 text-slate-200 placeholder-slate-600 text-sm leading-relaxed min-h-[180px]"
+                            class="w-full bg-transparent border-none focus:ring-0 text-ds-ink placeholder:text-ds-ink-4 text-sm leading-relaxed min-h-[170px]"
                             placeholder="خطة العلاج، التعليمات، وموعد المتابعة..."></textarea>
                   @if (soapForm.controls.plan.invalid && soapForm.controls.plan.touched) {
-                    <p class="form-error">هذا الحقل مطلوب ويجب أن لا يقل عن 5 أحرف</p>
+                    <p class="field-error">هذا الحقل مطلوب ويجب أن لا يقل عن 5 أحرف</p>
                   }
                 </div>
               </div>
@@ -208,34 +214,34 @@
           }
 
           @if (activeTab() === 'vitals') {
-            <div class="space-y-8">
-              <div class="bg-[#09152C] border border-white/10 rounded-3xl p-6 sm:p-8 border-r-4 border-r-teal-500">
-                <h3 class="text-white font-black mb-6">تسجيل علامة حيوية جديدة</h3>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-                  <div class="space-y-2">
+            <div class="space-y-6">
+              <div class="mq-card p-6 border-r-4 border-r-ds-primary">
+                <h3 class="text-ds-ink font-semibold text-base mb-5">تسجيل علامة حيوية جديدة</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div>
                     <label class="mq-label">نوع القياس</label>
-                    <select class="mq-input bg-[#060D1A]" [ngModel]="vital().type" (ngModelChange)="updateVital('type', $event)">
+                    <select class="mq-select" [ngModel]="vital().type" (ngModelChange)="updateVital('type', $event)">
                       @for (vt of vitalTypes; track vt.value) { <option [value]="vt.value">{{ vt.label }}</option> }
                     </select>
                   </div>
-                  <div class="space-y-2">
+                  <div>
                     <label class="mq-label">القيمة</label>
-                    <input type="text" class="mq-input" [ngModel]="vital().value" (ngModelChange)="updateVital('value', $event)" placeholder="مثال: 120">
+                    <input type="text" dir="ltr" class="mq-input text-left tabular-nums" [ngModel]="vital().value" (ngModelChange)="updateVital('value', $event)" placeholder="120">
                   </div>
-                  <div class="space-y-2">
+                  <div>
                     <label class="mq-label">الوحدة</label>
-                    <input type="text" class="mq-input" [ngModel]="vital().unit" (ngModelChange)="updateVital('unit', $event)">
+                    <input type="text" dir="ltr" class="mq-input text-left" [ngModel]="vital().unit" (ngModelChange)="updateVital('unit', $event)">
                   </div>
                   <div class="flex items-end">
-                    <button class="btn-primary w-full !py-3.5" (click)="addVital()">تسجيل القياس</button>
+                    <button class="btn-primary w-full !py-2.5" (click)="addVital()">تسجيل القياس</button>
                   </div>
                 </div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @for (v of visit()?.vitalSigns; track v.id) {
-                  <div class="bg-[#09152C] border border-white/10 rounded-2xl p-6 list-item">
-                    <p class="text-xs text-slate-400 font-bold mb-1">{{ vitalLabel(v.type) }}</p>
-                    <p class="text-2xl text-white font-black" dir="ltr">{{ v.value }} <span class="text-xs text-teal-400">{{ v.unit }}</span></p>
+                  <div class="mq-card p-5 list-item">
+                    <p class="text-xs text-ds-ink-3 font-semibold mb-1">{{ vitalLabel(v.type) }}</p>
+                    <p class="f-num text-ds-ink tabular-nums" dir="ltr"><bdi>{{ v.value }} <span class="text-xs text-ds-primary font-medium">{{ v.unit }}</span></bdi></p>
                   </div>
                 }
               </div>

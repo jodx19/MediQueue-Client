@@ -46,13 +46,13 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
-    <div class="p-6 bg-mq-navy min-h-screen font-cairo" dir="rtl">
+    <div class="space-y-6" dir="rtl">
       <div class="max-w-6xl mx-auto space-y-6">
 
         <div class="page-header">
           <div>
             <button (click)="router.navigate(['/invoices'])"
-                    class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm transition-colors mb-3">
+                    class="flex items-center gap-2 text-ds-ink-2 hover:text-ds-primary text-sm font-medium transition-colors mb-3">
               <lucide-icon name="arrow-right" [size]="14"/>
               العودة للفواتير
             </button>
@@ -62,9 +62,9 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
         </div>
 
         @if (importBanner()) {
-          <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
-            <span class="text-indigo-300 text-sm font-medium">{{ importBanner() }}</span>
-            <button (click)="importBanner.set('')" class="text-indigo-400 hover:text-indigo-200 p-1">
+          <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-ds-st-sched-bg border border-ds-st-sched-ink/25">
+            <span class="text-ds-st-sched-ink text-sm font-medium">{{ importBanner() }}</span>
+            <button (click)="importBanner.set('')" class="text-ds-st-sched-ink hover:opacity-75 p-1">
               <lucide-icon name="x" [size]="16"/>
             </button>
           </div>
@@ -75,18 +75,18 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
           <div class="lg:col-span-2 space-y-6">
 
             <!-- اختيار المريض -->
-            <div class="mq-card-dark p-6">
+            <div class="mq-card p-6">
               <label class="mq-label block mb-3">المريض</label>
               @if (selectedPatient()) {
-                <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-mq-teal/10 border border-mq-teal/30">
-                  <div class="w-10 h-10 rounded-full bg-mq-teal/20 flex items-center justify-center text-mq-t400 font-bold">
+                <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ds-primary-tint border border-ds-primary/25">
+                  <div class="w-10 h-10 rounded-full bg-ds-primary flex items-center justify-center text-white font-semibold">
                     {{ selectedPatient()!.fullName?.[0] || '؟' }}
                   </div>
                   <div class="flex-1 min-w-0">
-                    <p class="text-white font-semibold text-sm truncate">{{ selectedPatient()!.fullName }}</p>
-                    <p class="text-xs text-mq-s400">{{ selectedPatient()!.medicalRecordNumber }}</p>
+                    <p class="text-ds-ink font-semibold text-sm truncate">{{ selectedPatient()!.fullName }}</p>
+                    <p class="text-xs text-ds-primary font-mono tabular-nums">{{ selectedPatient()!.medicalRecordNumber }}</p>
                   </div>
-                  <button (click)="clearPatient()" class="text-mq-s400 hover:text-rose-400 p-1">
+                  <button (click)="clearPatient()" class="text-ds-ink-3 hover:text-ds-st-late-ink p-1">
                     <lucide-icon name="x" [size]="18"/>
                   </button>
                 </div>
@@ -97,12 +97,12 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                          placeholder="ابحث باسم المريض أو رقم السجل..."
                          class="mq-input w-full"/>
                   @if (patientSearchResults().length > 0) {
-                    <div class="absolute z-20 top-full mt-1 left-0 right-0 bg-mq-800 border border-mq-700 rounded-xl shadow-xl overflow-hidden">
+                    <div class="absolute z-20 top-full mt-1 left-0 right-0 bg-ds-surface border border-ds-line rounded-xl shadow-lg overflow-hidden">
                       @for (p of patientSearchResults(); track p.id) {
                         <button (click)="selectPatient(p)"
-                                class="w-full text-right px-4 py-3 hover:bg-mq-teal/10 text-sm text-white border-b border-mq-700/50 last:border-0 transition-colors">
+                                class="w-full text-right px-4 py-3 hover:bg-ds-primary-tint/50 text-sm text-ds-ink border-b border-ds-line last:border-0 transition-colors">
                           <span class="font-medium">{{ p.fullName }}</span>
-                          <span class="text-mq-s400 mr-2 text-xs">{{ p.medicalRecordNumber }}</span>
+                          <span class="text-ds-ink-3 mr-2 text-xs font-mono">{{ p.medicalRecordNumber }}</span>
                         </button>
                       }
                     </div>
@@ -112,10 +112,10 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
             </div>
 
             <!-- بنود الفاتورة -->
-            <div class="mq-card-dark p-6">
+            <div class="mq-card p-6">
               <div class="flex items-center justify-between gap-4 mb-4">
-                <h3 class="text-white font-bold">بنود الفاتورة</h3>
-                <button (click)="addItem()" class="btn-ghost text-sm flex items-center gap-2 px-3 py-1.5">
+                <h3 class="text-ds-ink font-semibold">بنود الفاتورة</h3>
+                <button (click)="addItem()" class="btn-ghost text-xs px-3 py-1.5">
                   <lucide-icon name="plus" [size]="14"/>
                   إضافة بند
                 </button>
@@ -123,9 +123,9 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
 
               @if (lineItems().length === 0) {
                 <div class="py-10 text-center">
-                  <lucide-icon name="receipt" [size]="30" class="mx-auto text-mq-s500 mb-3"/>
-                  <p class="text-mq-s500 text-sm mb-5">لا توجد بنود بعد — أضف البند الأول لبدء الفوترة.</p>
-                  <button (click)="addItem()" class="btn-primary text-sm px-5 py-2.5 inline-flex items-center gap-2 mx-auto">
+                  <lucide-icon name="receipt" [size]="30" class="mx-auto text-ds-ink-4 mb-3"/>
+                  <p class="text-ds-ink-3 text-sm mb-5">لا توجد بنود بعد — أضف البند الأول لبدء الفوترة.</p>
+                  <button (click)="addItem()" class="btn-primary text-xs px-5 py-2.5 mx-auto">
                     <lucide-icon name="plus" [size]="14"/>
                     إضافة بند
                   </button>
@@ -153,21 +153,23 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                           <td class="mq-td">
                             <input type="number" [ngModel]="item.quantity"
                                    (ngModelChange)="updateItem(idx, 'quantity', +$event || 1)"
-                                   class="mq-input !px-2 !py-2 text-center text-sm" min="1"/>
+                                   dir="ltr"
+                                   class="mq-input !px-2 !py-2 text-center text-sm tabular-nums" min="1"/>
                           </td>
                           <td class="mq-td">
                             <div class="flex items-center justify-start gap-1.5">
-                              <span class="text-xs text-mq-s400">ج.م</span>
+                              <span class="text-xs text-ds-ink-3">ج.م</span>
                               <input type="number" [ngModel]="item.unitPrice"
                                      (ngModelChange)="updateItem(idx, 'unitPrice', +$event || 0)"
-                                     class="mq-input !px-2 !py-2 text-left text-sm w-24" min="0" step="0.01"/>
+                                     dir="ltr"
+                                     class="mq-input !px-2 !py-2 text-left text-sm w-24 tabular-nums" min="0" step="0.01"/>
                             </div>
                           </td>
-                          <td class="mq-td text-left font-mono text-white font-semibold text-sm">
-                            {{ item.lineTotal.toLocaleString() }} ج.م
+                          <td class="mq-td text-left font-mono text-ds-ink font-semibold text-sm tabular-nums">
+                            <bdi>{{ item.lineTotal.toLocaleString('en-US') }}</bdi> ج.م
                           </td>
                           <td class="mq-td text-center">
-                            <button (click)="removeItem(idx)" class="text-mq-s400 hover:text-rose-400 p-1">
+                            <button (click)="removeItem(idx)" class="text-ds-ink-3 hover:text-ds-st-late-ink p-1">
                               <lucide-icon name="trash-2" [size]="14"/>
                             </button>
                           </td>
@@ -181,65 +183,66 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
           </div>
 
           <!-- ── العمود الأيسر: الملخص + الإجراءات ── -->
-          <div class="space-y-6">
+          <div class="space-y-5">
 
             <!-- الإجماليات -->
-            <div class="mq-card-dark p-6">
-              <h3 class="text-white font-bold mb-4">الملخص</h3>
-              <div class="space-y-2.5 text-sm">
+            <div class="mq-card p-6">
+              <h3 class="text-ds-ink font-semibold mb-4">الملخص</h3>
+              <div class="space-y-3 text-sm">
                 <div class="flex justify-between">
-                  <span class="text-mq-s400">المجموع الفرعي</span>
-                  <span class="text-white font-mono">{{ subtotal().toLocaleString() }} ج.م</span>
+                  <span class="text-ds-ink-3">المجموع الفرعي</span>
+                  <span class="text-ds-ink font-mono font-semibold tabular-nums"><bdi>{{ subtotal().toLocaleString('en-US') }}</bdi> ج.م</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-mq-s400">الخصم</span>
+                  <span class="text-ds-ink-3">الخصم</span>
                   <div class="flex items-center gap-2">
-                    <div class="flex rounded-lg overflow-hidden border border-mq-700 text-xs">
+                    <div class="flex rounded-lg overflow-hidden border border-ds-line-strong text-xs">
                       <button (click)="discountType.set('percentage')"
-                              [class]="discountType() === 'percentage' ? 'px-2.5 py-1.5 bg-mq-teal text-white font-semibold' : 'px-2.5 py-1.5 bg-mq-800 text-mq-s400'">
+                              [class]="discountType() === 'percentage' ? 'px-2.5 py-1.5 bg-ds-primary text-white font-semibold' : 'px-2.5 py-1.5 bg-ds-sunken text-ds-ink-2'">
                         %
                       </button>
                       <button (click)="discountType.set('fixed')"
-                              [class]="discountType() === 'fixed' ? 'px-2.5 py-1.5 bg-mq-teal text-white font-semibold' : 'px-2.5 py-1.5 bg-mq-800 text-mq-s400'">
+                              [class]="discountType() === 'fixed' ? 'px-2.5 py-1.5 bg-ds-primary text-white font-semibold' : 'px-2.5 py-1.5 bg-ds-sunken text-ds-ink-2'">
                         ج.م
                       </button>
                     </div>
                     <input type="number" [ngModel]="discountValue()"
                            (ngModelChange)="discountValue.set(+$event || 0)"
-                           class="mq-input !px-2 !py-1.5 text-left text-sm w-20" min="0"/>
+                           dir="ltr"
+                           class="mq-input !px-2 !py-1.5 text-left text-sm w-20 tabular-nums" min="0"/>
                   </div>
                 </div>
                 @if (discountValue() > 0) {
-                  <div class="flex justify-between text-xs text-emerald-400">
+                  <div class="flex justify-between text-xs text-ds-st-done-ink">
                     <span></span>
-                    <span>-{{ discountAmount().toLocaleString() }} ج.م</span>
+                    <span class="tabular-nums">-<bdi>{{ discountAmount().toLocaleString('en-US') }}</bdi> ج.م</span>
                   </div>
                 }
-                <div class="flex justify-between items-baseline pt-3 mt-1 border-t border-mq-700">
-                  <span class="text-white font-bold">الإجمالي</span>
-                  <span class="text-sky-400 font-mono text-xl font-bold">{{ total().toLocaleString() }} ج.م</span>
+                <div class="flex justify-between items-baseline pt-3 mt-1 border-t border-ds-line">
+                  <span class="text-ds-ink font-semibold">الإجمالي</span>
+                  <span class="text-ds-primary font-mono text-xl font-semibold tabular-nums"><bdi>{{ total().toLocaleString('en-US') }}</bdi> ج.م</span>
                 </div>
               </div>
             </div>
 
             <!-- تاريخ الاستحقاق + الملاحظات -->
-            <div class="mq-card-dark p-6 space-y-4">
+            <div class="mq-card p-6 space-y-4">
               <div class="space-y-1.5">
                 <label class="mq-label">تاريخ الاستحقاق</label>
                 <input type="date" [ngModel]="dueDate()" (ngModelChange)="dueDate.set($event)"
-                       class="mq-input w-full"/>
+                       dir="ltr" class="mq-input w-full text-left tabular-nums [color-scheme:light]"/>
               </div>
               <div class="space-y-1.5">
                 <label class="mq-label">ملاحظات داخلية</label>
                 <textarea [ngModel]="notes()" (ngModelChange)="notes.set($event)"
-                          class="mq-input w-full" rows="3" placeholder="ملاحظات اختيارية..."></textarea>
+                          class="mq-textarea w-full" rows="3" placeholder="ملاحظات اختيارية..."></textarea>
               </div>
             </div>
 
             <!-- الإجراءات -->
-            <div class="mq-card-dark p-4 space-y-2.5">
+            <div class="mq-card p-4 space-y-2.5">
               <button (click)="saveAndSend()" [disabled]="isSaving() || !canSave()"
-                      class="btn-primary w-full py-2.5 text-sm flex items-center justify-center gap-2">
+                      class="btn-primary w-full py-2.5 text-sm">
                 @if (isSaving()) {
                   <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                 }
@@ -247,7 +250,7 @@ function makeItem(overrides?: Partial<InvoiceLineItemForm>): InvoiceLineItemForm
                 حفظ وإرسال
               </button>
               <button (click)="saveDraft()" [disabled]="isSaving() || !canSave()"
-                      class="btn-ghost w-full py-2.5 text-sm flex items-center justify-center gap-2 border border-mq-700">
+                      class="btn-secondary w-full py-2.5 text-sm">
                 @if (isSaving()) {
                   <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
                 }

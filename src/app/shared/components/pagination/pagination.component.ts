@@ -10,17 +10,16 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: `
     @if (totalPages() > 1) {
-      <div class="flex items-center justify-between
-                  px-4 py-3 border-t border-mq-700 font-cairo" dir="rtl">
+      <div class="mq-pagination" dir="rtl">
 
         <!-- Info -->
-        <p class="text-xs text-mq-s400">
+        <p class="text-xs text-ds-ink-3 tabular-nums">
           عرض
-          <span class="text-mq-text font-medium">
-            {{ from() }}–{{ to() }}
+          <span class="text-ds-ink font-semibold">
+            <bdi>{{ from() }}–{{ to() }}</bdi>
           </span>
           من
-          <span class="text-mq-text font-medium">{{ total() }}</span>
+          <span class="text-ds-ink font-semibold"><bdi>{{ total() }}</bdi></span>
         </p>
 
         <!-- Controls -->
@@ -32,20 +31,21 @@ import { CommonModule } from '@angular/common';
             [disabled]="currentPage() === 1"
             class="mq-page-btn"
             aria-label="الصفحة السابقة">
-            → السابق
+            السابق
           </button>
 
           <!-- Page numbers (max 5 visible) -->
           @for (page of visiblePages(); track page) {
             @if (page === -1) {
-              <span class="px-2 text-mq-s400 text-xs">...</span>
+              <span class="px-2 text-ds-ink-3 text-xs">...</span>
             } @else {
               <button
                 (click)="onPageChange(page)"
+                class="tabular-nums"
                 [class]="page === currentPage()
                   ? 'mq-page-btn-active'
                   : 'mq-page-btn'">
-                {{ page }}
+                <bdi>{{ page }}</bdi>
               </button>
             }
           }
@@ -56,7 +56,7 @@ import { CommonModule } from '@angular/common';
             [disabled]="currentPage() === totalPages()"
             class="mq-page-btn"
             aria-label="الصفحة التالية">
-            التالي ←
+            التالي
           </button>
         </div>
       </div>

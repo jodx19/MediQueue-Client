@@ -12,22 +12,22 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
   standalone: true,
   imports: [CommonModule, LucideAngularModule, FileSizePipe],
   template: `
-    <div class="space-y-4 font-cairo" dir="rtl">
+    <div class="space-y-4" dir="rtl">
       <!-- Filter chips -->
       <div class="flex flex-wrap gap-2">
         <button
           (click)="filter.set(null)"
-          [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ' + (
-            !filter() ? 'bg-mq-teal/15 text-mq-teal border-mq-teal/40' : 'bg-mq-800 text-mq-s400 border-mq-700'
+          [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ' + (
+            !filter() ? 'bg-ds-primary-tint text-ds-primary border-ds-primary/30' : 'bg-ds-surface text-ds-ink-2 border-ds-line hover:bg-ds-canvas'
           )"
         >
-          الكل ({{ attachments().length }})
+          الكل (<bdi class="tabular-nums">{{ attachments().length }}</bdi>)
         </button>
         @for (cat of categories; track cat.value) {
           <button
             (click)="filter.set(cat.value)"
-            [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ' + (
-              filter() === cat.value ? 'bg-mq-teal/15 text-mq-teal border-mq-teal/40' : 'bg-mq-800 text-mq-s400 border-mq-700'
+            [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ' + (
+              filter() === cat.value ? 'bg-ds-primary-tint text-ds-primary border-ds-primary/30' : 'bg-ds-surface text-ds-ink-2 border-ds-line hover:bg-ds-canvas'
             )"
           >
             {{ cat.label }}
@@ -37,39 +37,39 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
 
       <!-- Grid -->
       @if (filtered().length === 0) {
-        <div class="flex flex-col items-center justify-center py-16 text-center">
-          <lucide-icon name="file" class="text-mq-s400 mb-3" [size]="28"/>
-          <p class="text-mq-s400 text-sm">لا توجد مرفقات</p>
+        <div class="flex flex-col items-center justify-center py-14 text-center">
+          <lucide-icon name="file" class="text-ds-ink-3 mb-3" [size]="28"/>
+          <p class="text-ds-ink-3 text-sm">لا توجد مرفقات</p>
         </div>
       } @else {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           @for (att of filtered(); track att.id) {
-            <div class="bg-mq-800 border border-mq-700 rounded-xl p-4 hover:border-mq-600 transition-all group">
+            <div class="bg-ds-surface border border-ds-line rounded-xl p-4 hover:border-ds-line-strong transition-colors group">
               <!-- Header -->
               <div class="flex items-start justify-between mb-3">
                 <div class="flex items-center gap-2 min-w-0">
-                  <div class="w-8 h-8 rounded-lg bg-mq-teal/10 flex items-center justify-center flex-shrink-0">
-                    <lucide-icon [name]="getIcon(att)" [size]="14" class="text-mq-teal"/>
+                  <div class="w-8 h-8 rounded-lg bg-ds-primary-tint flex items-center justify-center flex-shrink-0">
+                    <lucide-icon [name]="getIcon(att)" [size]="14" class="text-ds-primary"/>
                   </div>
                   <div class="min-w-0">
-                    <p class="text-sm text-mq-text font-medium truncate">{{ att.fileName }}</p>
-                    <p class="text-xs text-mq-s400">{{ att.fileSize | fileSize }}</p>
+                    <p class="text-sm text-ds-ink font-medium truncate">{{ att.fileName }}</p>
+                    <p class="text-xs text-ds-ink-3 tabular-nums">{{ att.fileSize | fileSize }}</p>
                   </div>
                 </div>
                 @if (showDelete()) {
                   @if (confirmingDeleteId() === att.id) {
                     <!-- Inline delete confirmation -->
                     <div class="flex items-center gap-1 flex-shrink-0">
-                      <span class="text-xs text-rose-400">حذف؟</span>
+                      <span class="text-xs text-ds-st-late-ink">حذف؟</span>
                       <button
                         (click)="confirmDelete(att.id!)"
-                        class="text-xs text-rose-400 hover:text-rose-300 font-semibold px-1"
+                        class="text-xs text-ds-st-late-ink hover:underline font-semibold px-1"
                       >
                         نعم
                       </button>
                       <button
                         (click)="cancelDelete()"
-                        class="text-xs text-mq-s400 hover:text-white px-1"
+                        class="text-xs text-ds-ink-3 hover:text-ds-ink px-1"
                       >
                         لا
                       </button>
@@ -77,7 +77,7 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
                   } @else {
                     <button
                       (click)="requestDelete(att.id!)"
-                      class="opacity-0 group-hover:opacity-100 transition-opacity text-mq-s400 hover:text-rose-400"
+                      class="opacity-0 group-hover:opacity-100 transition-opacity text-ds-ink-3 hover:text-ds-st-late-ink"
                     >
                       <lucide-icon name="trash-2" [size]="14"/>
                     </button>
@@ -86,21 +86,21 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
               </div>
 
               <!-- Meta -->
-              <div class="flex items-center justify-between text-xs text-mq-s400">
+              <div class="flex items-center justify-between text-xs text-ds-ink-3">
                 <span>{{ getCategoryLabel(att.type) }}</span>
-                <span>{{ att.uploadedAt | date:'MMM d, y' }}</span>
+                <span class="tabular-nums" dir="ltr"><bdi>{{ att.uploadedAt | date:'MMM d, y' }}</bdi></span>
               </div>
 
               @if (att.description) {
-                <p class="text-xs text-mq-s400 mt-2 truncate">{{ att.description }}</p>
+                <p class="text-xs text-ds-ink-3 mt-2 truncate">{{ att.description }}</p>
               }
 
               <!-- Actions -->
-              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-mq-700">
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-ds-line">
                 <a
                   [href]="attachmentService.getFileUrl(att)"
                   target="_blank"
-                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-mq-teal/10 text-mq-teal hover:bg-mq-teal/20 transition-all inline-flex items-center justify-center gap-1"
+                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-ds-primary-tint text-ds-primary hover:bg-ds-primary hover:text-white transition-colors inline-flex items-center justify-center gap-1"
                 >
                   <lucide-icon name="eye" [size]="12"/>
                   معاينة
@@ -108,7 +108,7 @@ import { FileSizePipe } from '../../pipes/file-size.pipe';
                 <a
                   [href]="attachmentService.getFileUrl(att)"
                   download="{{ att.fileName }}"
-                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-mq-700 text-mq-s300 hover:text-mq-text transition-all inline-flex items-center justify-center gap-1"
+                  class="flex-1 text-center py-1.5 rounded-lg text-xs font-medium bg-ds-sunken text-ds-ink-2 hover:text-ds-ink transition-colors inline-flex items-center justify-center gap-1"
                 >
                   <lucide-icon name="download" [size]="12"/>
                   تحميل

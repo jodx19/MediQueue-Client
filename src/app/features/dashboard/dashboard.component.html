@@ -1,15 +1,15 @@
-<div class="space-y-6 font-cairo" dir="rtl" [@dashboardEnter]>
+<div class="space-y-6" dir="rtl" [@dashboardEnter]>
 
   <!-- ══ PAGE HEADER ══ -->
   <div class="page-header">
     <div>
-      <h1 class="page-title font-cairo">لوحة تحكم العيادة</h1>
+      <h1 class="page-title">لوحة اليوم</h1>
       <p class="page-subtitle flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-mq-success animate-pulse-dot"></span>
+        <span class="w-2 h-2 rounded-full bg-ds-primary animate-pulse-dot"></span>
         مراقبة لحظية لأداء العيادة والطابور اليومي
       </p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2.5">
       <button class="btn-secondary !py-2 !text-xs flex items-center gap-1.5" (click)="refreshStats()">
         <lucide-icon name="refresh-cw" [size]="14" [class.animate-spin]="isLoading()"/>
         تحديث البيانات
@@ -25,7 +25,7 @@
   @if (isLoading()) {
     <div class="bento">
       @for (i of [1,2,3,4]; track i) {
-        <div class="bento-quarter h-32 skeleton"></div>
+        <div class="bento-quarter h-28 skeleton"></div>
       }
       <div class="bento-wide h-72 skeleton"></div>
       <div class="bento-narrow h-72 skeleton"></div>
@@ -35,18 +35,18 @@
   @else {
     <div class="bento stagger-item">
 
-      <!-- ══ METRIC CARDS ══ -->
+      <!-- ══ METRIC CARDS (PDF Page 6/11 Light Cards) ══ -->
       @for (stat of metricStats(); track stat.label) {
-        <div class="bento-quarter metric-card relative overflow-hidden">
+        <div class="col-span-6 lg:col-span-3 mq-card p-5 relative overflow-hidden">
           <div class="icon-box-md rounded-xl flex items-center justify-center mb-3 w-fit"
-               [style.background]="stat.color + '1a'">
+               [style.background]="stat.glowColor">
             <lucide-icon [name]="stat.icon" [style.color]="stat.color" [size]="20"/>
           </div>
           <div>
-            <p class="text-2xl sm:text-3xl font-black text-mq-text tracking-tight animate-count-up leading-none">
-              {{ stat.value }}
+            <p class="f-num text-ds-ink tracking-tight animate-count-up leading-none tabular-nums">
+              <bdi>{{ stat.value }}</bdi>
             </p>
-            <p class="mq-label mt-2">{{ stat.label }}</p>
+            <p class="text-xs font-medium text-ds-ink-3 mt-2">{{ stat.label }}</p>
           </div>
         </div>
       }
@@ -54,15 +54,15 @@
       <!-- ══ TODAY'S APPOINTMENTS — wide ══ -->
       <div class="bento-wide mq-card min-h-[400px]">
         <div class="flex items-center justify-between px-5 pt-5 pb-4
-                    border-b border-mq-700">
+                    border-b border-ds-line">
           <div class="flex items-center gap-3">
-            <div class="icon-box-sm bg-mq-teal/10 text-mq-teal-400">
+            <div class="icon-box-sm bg-ds-primary-tint text-ds-primary">
               <lucide-icon name="calendar" [size]="16"/>
             </div>
-            <h2 class="text-sm font-bold text-mq-text">مواعيد اليوم</h2>
+            <h2 class="text-sm font-semibold text-ds-ink">مواعيد اليوم</h2>
           </div>
           <button (click)="navigate('/appointments')"
-                  class="text-xs font-bold text-mq-teal-400 hover:text-mq-teal-300 transition-colors">
+                  class="text-xs font-semibold text-ds-primary hover:underline transition-colors">
             عرض الكل ←
           </button>
         </div>
@@ -70,9 +70,9 @@
         <div class="relative p-5">
           @if (isLoadingAppointments()) {
             <div class="absolute inset-0 flex flex-col items-center justify-center
-                        bg-mq-bg/50 backdrop-blur-sm z-10 rounded-b-2xl">
-              <lucide-icon name="loader-circle" class="animate-spin text-mq-teal mb-3" [size]="28"/>
-              <p class="text-mq-s400 text-xs font-medium">جاري مزامنة الطابور الحي...</p>
+                        bg-ds-surface/75 backdrop-blur-sm z-10 rounded-b-2xl">
+              <lucide-icon name="loader-circle" class="animate-spin text-ds-primary mb-3" [size]="28"/>
+              <p class="text-ds-ink-3 text-xs font-medium">جاري مزامنة الطابور الحي...</p>
             </div>
           }
           <app-interactive-table
@@ -88,29 +88,29 @@
 
         <!-- Quick Actions -->
         <div class="mq-card p-5">
-          <h3 class="mq-label border-r-2 border-mq-teal pr-3 !mb-4">إجراءات سريعة</h3>
+          <h3 class="text-xs font-semibold text-ds-ink border-r-2 border-ds-primary pr-3 mb-4">إجراءات سريعة</h3>
           <div class="grid grid-cols-2 gap-3">
             <button (click)="navigate('/patients/register')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
-                           hover:border-mq-teal/40 hover:text-mq-teal-400">
+                           hover:border-ds-primary/40 hover:text-ds-primary">
               <lucide-icon name="user-plus" [size]="18"/>
               تسجيل مريض
             </button>
             <button (click)="navigate('/invoices')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
-                           hover:border-mq-teal/40 hover:text-mq-teal-400">
+                           hover:border-ds-primary/40 hover:text-ds-primary">
               <lucide-icon name="receipt" [size]="18"/>
               الفواتير
             </button>
             <button (click)="navigate('/doctors')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
-                           hover:border-mq-teal/40 hover:text-mq-teal-400">
+                           hover:border-ds-primary/40 hover:text-ds-primary">
               <lucide-icon name="stethoscope" [size]="18"/>
               الأطباء
             </button>
             <button (click)="navigate('/settings')"
                     class="btn-ghost !px-3 !py-3 flex-col gap-2 h-auto !text-xs
-                           hover:border-mq-teal/40 hover:text-mq-teal-400">
+                           hover:border-ds-primary/40 hover:text-ds-primary">
               <lucide-icon name="settings" [size]="18"/>
               إعدادات العيادة
             </button>
@@ -121,37 +121,34 @@
         <div class="mq-card p-5 flex-1 flex flex-col">
           <div class="flex items-center justify-between mb-5">
             <div>
-              <h3 class="text-sm font-bold text-mq-text">مؤشر الإيرادات</h3>
-              <p class="text-xs text-mq-s400 mt-0.5">من بداية الشهر حتى اليوم</p>
+              <h3 class="text-sm font-semibold text-ds-ink">مؤشر الإيرادات</h3>
+              <p class="text-xs text-ds-ink-3 mt-0.5">من بداية الشهر حتى اليوم</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <div class="w-1.5 h-1.5 rounded-full bg-mq-success animate-pulse-dot"></div>
-              <span class="text-[10px] text-mq-s500 font-bold">مباشر</span>
+              <div class="w-2 h-2 rounded-full bg-ds-primary animate-pulse-dot"></div>
+              <span class="text-[11px] text-ds-primary font-semibold">مباشر</span>
             </div>
           </div>
 
           <!-- Mini bar chart -->
-          <div class="flex-1 flex items-end gap-1 min-h-[100px] mb-5">
+          <div class="flex-1 flex items-end gap-1.5 min-h-[100px] mb-5">
             @if (revenueBars().length === 0) {
               <div class="flex-1 flex items-center justify-center h-full">
-                <p class="text-mq-s500 text-[11px]">لم تُسجل إيرادات هذا الشهر حتى الآن</p>
+                <p class="text-ds-ink-3 text-xs">لم تُسجل إيرادات هذا الشهر حتى الآن</p>
               </div>
             } @else {
               @for (bar of revenueBars(); track $index) {
-                <div class="flex-1 rounded-t transition-all duration-500 cursor-pointer"
-                     style="background:rgba(13,148,136,0.25)"
-                     [style.height.%]="bar"
-                     onmouseenter="this.style.background='rgba(13,148,136,0.45)'"
-                     onmouseleave="this.style.background='rgba(13,148,136,0.25)'">
+                <div class="flex-1 rounded-t bg-ds-primary/30 hover:bg-ds-primary transition-colors duration-200 cursor-pointer"
+                     [style.height.%]="bar">
                 </div>
               }
             }
           </div>
 
-          <div class="pt-4 border-t border-mq-700">
-            <p class="mq-label !mb-1">إجمالي أداء الشهر</p>
-            <p class="text-2xl font-black text-mq-text">
-              {{ (stats()?.revenueMonthToDate ?? 0) | currencyEgp }}
+          <div class="pt-4 border-t border-ds-line">
+            <p class="text-xs font-semibold text-ds-ink-3 mb-1">إجمالي أداء الشهر</p>
+            <p class="f-num text-ds-ink tabular-nums">
+              <bdi>{{ (stats()?.revenueMonthToDate ?? 0) | currencyEgp }}</bdi>
             </p>
           </div>
         </div>

@@ -19,15 +19,15 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
-    <div class="space-y-6 font-cairo" dir="rtl">
+    <div class="space-y-5" dir="rtl">
       <div class="flex items-center justify-between">
-        <h3 class="text-white font-black text-base flex items-center gap-2">
-          <lucide-icon name="arrow-right-from-line" class="text-amber-400" [size]="18"/>
+        <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+          <lucide-icon name="arrow-right-from-line" class="text-ds-st-wait-ink" [size]="18"/>
           التحويلات والإحالات الطبية
         </h3>
         @if (!readonly) {
           <button (click)="isAdding.set(!isAdding())"
-                  class="btn-primary text-sm flex items-center gap-2 px-4 py-2">
+                  class="btn-primary text-xs px-4 py-2">
             <lucide-icon name="plus" [size]="14"/>
             إضافة إحالة طبية
           </button>
@@ -41,11 +41,11 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
                          description="لم يتم إنشاء أي تحويلات لتخصصات أخرى من هذه الزيارة."/>
       } @else {
         @if (isAdding()) {
-          <div class="bg-[#09152C] border border-white/10 rounded-2xl p-6 border-r-4 border-r-amber-500 space-y-4">
+          <div class="mq-card p-6 border-r-4 border-r-ds-st-wait-ink space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
                 <label class="mq-label">التخصص المحال إليه</label>
-                <select [(ngModel)]="form.specialty" class="mq-input mq-select bg-[#060D1A]">
+                <select [(ngModel)]="form.specialty" class="mq-select">
                   <option [value]="MS._1">قلب وأوعية دموية</option>
                   <option [value]="MS._2">مخ وأعصاب</option>
                   <option [value]="MS._3">عظام ومفاصل</option>
@@ -63,13 +63,13 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
               </div>
             </div>
             <div class="space-y-1.5">
-              <label class="mq-label">سبب الإحالة <span class="text-rose-400">*</span></label>
-              <textarea [(ngModel)]="form.reason" class="mq-input" rows="2" placeholder="اكتب السبب السريري للتحويل..."></textarea>
+              <label class="mq-label">سبب الإحالة <span class="text-ds-st-late-ink">*</span></label>
+              <textarea [(ngModel)]="form.reason" class="mq-textarea" rows="2" placeholder="اكتب السبب السريري للتحويل..."></textarea>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
                 <label class="mq-label">درجة الاستعجال</label>
-                <select [(ngModel)]="form.urgency" class="mq-input mq-select bg-[#060D1A]">
+                <select [(ngModel)]="form.urgency" class="mq-select">
                   <option [value]="RU._1">عادي (Routine)</option>
                   <option [value]="RU._2">عاجل (Urgent)</option>
                   <option [value]="RU._3">طارئ (Emergency)</option>
@@ -82,30 +82,30 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
             </div>
             <div class="flex items-center gap-3 pt-2">
               <button (click)="confirmAdd()" [disabled]="!form.reason.trim()"
-                      class="btn-primary px-5 py-2.5 text-sm">حفظ الإحالة</button>
-              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2.5 text-sm">إلغاء</button>
+                      class="btn-primary px-5 py-2 text-xs">حفظ الإحالة</button>
+              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2 text-xs">إلغاء</button>
             </div>
           </div>
         }
 
         <div class="space-y-3">
           @for (item of items(); track item.id) {
-            <div class="flex items-center justify-between p-4 bg-[#09152C] border border-white/10 rounded-2xl border-r-4 border-r-amber-500/60 list-item">
+            <div class="flex items-center justify-between p-4 mq-card border-r-4 border-r-ds-st-wait-ink/70 list-item">
               <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-3">
-                  <span class="text-white font-bold text-sm">{{ item.referredToSpecialty }}</span>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span class="text-ds-ink font-semibold text-sm">{{ item.referredToSpecialty }}</span>
                   <span [class]="statusBadge(item.status)">{{ item.status === 'Completed' ? 'مكتمل' : item.status === 'Accepted' ? 'مقبول' : item.status === 'Declined' ? 'مرفوض' : 'قيد الانتظار' }}</span>
                 </div>
-                <p class="text-slate-300 text-xs mt-1">{{ item.reason }}</p>
+                <p class="text-ds-ink-2 text-xs mt-1">{{ item.reason }}</p>
                 @if (item.urgency) {
-                  <span class="text-slate-400 text-[10px] mt-1 block">
+                  <span class="text-ds-ink-3 text-xs mt-1 block">
                     الأولوية: {{ item.urgency }} @if (item.notes) { — {{ item.notes }} }
                   </span>
                 }
               </div>
               <div class="flex-shrink-0 mr-4">
                 <button (click)="printReferral(item)"
-                        class="btn-ghost text-xs px-3 py-1.5 text-teal-400 hover:text-white">
+                        class="btn-ghost !text-xs !px-3 !py-1.5 !text-ds-primary">
                   طباعة خطاب التحويل
                 </button>
               </div>

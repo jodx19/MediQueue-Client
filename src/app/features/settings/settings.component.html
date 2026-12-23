@@ -1,15 +1,15 @@
-<div class="p-6 space-y-6 max-w-7xl mx-auto font-cairo" dir="rtl">
+<div class="p-6 space-y-6 max-w-7xl mx-auto" dir="rtl">
 
   <!-- ══ رأس الصفحة ══ -->
-  <div class="border-b border-mq-700/60 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="border-b border-ds-line pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <h2 class="text-white font-extrabold text-2xl tracking-tight">إعدادات العيادة</h2>
-      <p class="text-mq-s400 text-sm mt-1">
+      <h2 class="text-ds-ink font-semibold text-2xl tracking-tight">إعدادات العيادة</h2>
+      <p class="text-ds-mute text-sm mt-1">
         إعداد هوية العيادة، ساعات العمل، تفضيلات الإشعارات، والمظهر.
       </p>
     </div>
     <button (click)="save()" [disabled]="isSaving()"
-      class="px-5 py-3 rounded-xl bg-gradient-to-r from-mq-teal to-mq-t600 hover:from-mq-t400 hover:to-mq-teal disabled:opacity-50 text-white font-semibold text-sm shadow-lg shadow-mq-teal/15 hover:shadow-mq-teal/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center gap-2 self-start sm:self-auto">
+      class="btn-primary flex items-center gap-2 self-start sm:self-auto disabled:opacity-50">
       @if (isSaving()) {
       <span class="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
       جاري الحفظ...
@@ -38,8 +38,8 @@
       { id: 'subscription', label: 'الاشتراك', icon: 'credit-card' },
       ]; track tab.id) {
       <button (click)="activeTab.set($any(tab.id))" [class]="activeTab() === tab.id
-                    ? 'bg-mq-teal/10 text-mq-t400 border border-mq-teal/20 font-semibold'
-                    : 'text-mq-s400 hover:text-white border border-transparent'"
+                    ? 'bg-ds-primary-tint text-ds-primary border border-ds-primary/20 font-semibold'
+                    : 'bg-ds-surface text-ds-ink-2 hover:text-ds-ink hover:bg-ds-sunken border border-ds-line'"
         class="w-full text-right px-4 py-3 rounded-xl transition-all flex items-center gap-3">
         <lucide-icon [name]="tab.icon" [size]="16" />
         <span class="text-sm">{{ tab.label }}</span>
@@ -48,35 +48,35 @@
     </div>
 
     <!-- ═══ بطاقة المحتوى ═══ -->
-    <div class="lg:col-span-3 bg-mq-800 border border-mq-700/60 rounded-2xl p-6 shadow-sm" [formGroup]="form">
+    <div class="lg:col-span-3 bg-ds-surface border border-ds-line rounded-2xl p-6 shadow-xs" [formGroup]="form">
 
       <!-- ─── تبويب: عام ─── -->
       @if (activeTab() === 'general') {
       <div class="space-y-6">
         <div>
-          <h3 class="text-white font-bold text-base flex items-center gap-2">
-            <lucide-icon name="building" class="text-mq-t400" [size]="18" />
+          <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+            <lucide-icon name="building" class="text-ds-primary" [size]="18" />
             معلومات العيادة العامة
           </h3>
-          <p class="text-mq-s400 text-xs mt-1">الهوية العامة وبيانات التواصل.</p>
+          <p class="text-ds-mute text-xs mt-1">الهوية العامة وبيانات التواصل.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">اسم العيادة *</label>
+            <label class="mq-label">اسم العيادة *</label>
             <input type="text" formControlName="clinicName" class="mq-input" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">الهاتف *</label>
-            <input type="text" formControlName="clinicPhone" class="mq-input" dir="ltr" />
+            <label class="mq-label">الهاتف *</label>
+            <input type="text" formControlName="clinicPhone" class="mq-input tabular-nums" dir="ltr" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">البريد الإلكتروني</label>
+            <label class="mq-label">البريد الإلكتروني</label>
             <input type="email" formControlName="clinicEmail" class="mq-input" dir="ltr" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">العملة</label>
-            <select formControlName="currency" class="mq-input">
+            <label class="mq-label">العملة</label>
+            <select formControlName="currency" class="mq-select">
               @for (c of currencies; track c.code) {
               <option [value]="c.code">{{ c.label }}</option>
               }
@@ -85,8 +85,8 @@
         </div>
 
         <div class="space-y-1.5">
-          <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">العنوان</label>
-          <textarea formControlName="clinicAddress" rows="2" class="mq-input resize-none"></textarea>
+          <label class="mq-label">العنوان</label>
+          <textarea formControlName="clinicAddress" rows="2" class="mq-textarea resize-none"></textarea>
         </div>
       </div>
       }
@@ -95,64 +95,64 @@
       @if (activeTab() === 'hours') {
       <div class="space-y-6">
         <div>
-          <h3 class="text-white font-bold text-base flex items-center gap-2">
-            <lucide-icon name="calendar-clock" class="text-mq-t400" [size]="18" />
+          <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+            <lucide-icon name="calendar-clock" class="text-ds-primary" [size]="18" />
             ساعات العمل
           </h3>
-          <p class="text-mq-s400 text-xs mt-1">ساعات التشغيل اليومية الافتراضية ومدة كل موعد.</p>
+          <p class="text-ds-mute text-xs mt-1">ساعات التشغيل اليومية الافتراضية ومدة كل موعد.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">بداية الدوام</label>
-            <input type="time" formControlName="workStartTime" class="mq-input [color-scheme:dark]" />
+            <label class="mq-label">بداية الدوام</label>
+            <input type="time" formControlName="workStartTime" class="mq-input [color-scheme:light] tabular-nums" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">نهاية الدوام</label>
-            <input type="time" formControlName="workEndTime" class="mq-input [color-scheme:dark]" />
+            <label class="mq-label">نهاية الدوام</label>
+            <input type="time" formControlName="workEndTime" class="mq-input [color-scheme:light] tabular-nums" />
           </div>
         </div>
 
         <div class="space-y-1.5">
-          <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">
+          <label class="mq-label">
             مدة الموعد الافتراضية (بالدقائق)
           </label>
           <input type="number" min="10" max="120" step="5" formControlName="appointmentDurationMinutes"
-            class="mq-input" />
-          <p class="text-mq-s500 text-[11px]">
-            المقترح: 15 / 30 / 45 / 60 دقيقة.
+            class="mq-input tabular-nums" />
+          <p class="text-ds-mute text-[11px]">
+            المقترح: <bdi class="tabular-nums">15 / 30 / 45 / 60</bdi> دقيقة.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-mq-navy/40 border border-mq-700/60
-                        flex items-center justify-between">
+        <div class="p-4 rounded-xl bg-ds-canvas border border-ds-line
+                        flex items-center justify-between gap-4">
           <div>
-            <span class="text-white text-sm font-semibold block">السماح بالحجز الإلكتروني</span>
-            <span class="text-mq-s400 text-[11px] block mt-0.5">
+            <span class="text-ds-ink text-sm font-semibold block">السماح بالحجز الإلكتروني</span>
+            <span class="text-ds-mute text-xs block mt-0.5">
               يمكن للمرضى حجز مواعيدهم بأنفسهم من البوابة الإلكترونية.
             </span>
           </div>
           <input type="checkbox" formControlName="allowOnlineBooking"
-            class="w-9 h-5 rounded-full bg-mq-800 border-mq-700 text-mq-teal focus:ring-0 cursor-pointer" />
+            class="w-5 h-5 rounded border-ds-line-strong accent-ds-primary cursor-pointer" />
         </div>
 
-        <div class="p-4 rounded-xl bg-mq-navy/40 border border-mq-700/60
+        <div class="p-4 rounded-xl bg-ds-canvas border border-ds-line
                         flex flex-col gap-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-4">
             <div>
-              <span class="text-white text-sm font-semibold block">اشتراط دفع عربون للحجز</span>
-              <span class="text-mq-s400 text-[11px] block mt-0.5">
+              <span class="text-ds-ink text-sm font-semibold block">اشتراط دفع عربون للحجز</span>
+              <span class="text-ds-mute text-xs block mt-0.5">
                 يجب على المريض دفع عربون قبل تأكيد الحجز.
               </span>
             </div>
             <input type="checkbox" formControlName="requireDepositForBooking"
-              class="w-9 h-5 rounded-full bg-mq-800 border-mq-700 text-mq-teal focus:ring-0 cursor-pointer" />
+              class="w-5 h-5 rounded border-ds-line-strong accent-ds-primary cursor-pointer" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">
+            <label class="mq-label">
               قيمة العربون
             </label>
-            <input type="number" min="0" step="0.01" formControlName="depositAmount" class="mq-input" />
+            <input type="number" min="0" step="0.01" formControlName="depositAmount" class="mq-input tabular-nums" />
           </div>
         </div>
       </div>
@@ -162,46 +162,46 @@
       @if (activeTab() === 'notifications') {
       <div class="space-y-6">
         <div>
-          <h3 class="text-white font-bold text-base flex items-center gap-2">
-            <lucide-icon name="bell" class="text-mq-t400" [size]="18" />
+          <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+            <lucide-icon name="bell" class="text-ds-primary" [size]="18" />
             الإشعارات
           </h3>
-          <p class="text-mq-s400 text-xs mt-1">تفضيلات التواصل مع المرضى.</p>
+          <p class="text-ds-mute text-xs mt-1">تفضيلات التواصل مع المرضى.</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-mq-navy/40 border border-mq-700/60
-                        flex items-center justify-between">
+        <div class="p-4 rounded-xl bg-ds-canvas border border-ds-line
+                        flex items-center justify-between gap-4">
           <div>
-            <span class="text-white text-sm font-semibold block">تفعيل الحجز الإلكتروني</span>
-            <span class="text-mq-s400 text-[11px] block mt-0.5">
+            <span class="text-ds-ink text-sm font-semibold block">تفعيل الحجز الإلكتروني</span>
+            <span class="text-ds-mute text-xs block mt-0.5">
               مفتاح رئيسي — تُرسَل تأكيدات الحجز عند التفعيل.
             </span>
           </div>
           <input type="checkbox" formControlName="allowOnlineBooking"
-            class="w-9 h-5 rounded-full bg-mq-800 border-mq-700 text-mq-teal focus:ring-0 cursor-pointer" />
+            class="w-5 h-5 rounded border-ds-line-strong accent-ds-primary cursor-pointer" />
         </div>
 
-        <div class="p-4 rounded-xl bg-mq-navy/40 border border-mq-700/60
+        <div class="p-4 rounded-xl bg-ds-canvas border border-ds-line
                         flex flex-col gap-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-4">
             <div>
-              <span class="text-white text-sm font-semibold block">اشتراط العربون</span>
-              <span class="text-mq-s400 text-[11px] block mt-0.5">
+              <span class="text-ds-ink text-sm font-semibold block">اشتراط العربون</span>
+              <span class="text-ds-mute text-xs block mt-0.5">
                 إرسال إشعار دفع للمريض عند الحجز.
               </span>
             </div>
             <input type="checkbox" formControlName="requireDepositForBooking"
-              class="w-9 h-5 rounded-full bg-mq-800 border-mq-700 text-mq-teal focus:ring-0 cursor-pointer" />
+              class="w-5 h-5 rounded border-ds-line-strong accent-ds-primary cursor-pointer" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">
+            <label class="mq-label">
               قيمة العربون
             </label>
-            <input type="number" min="0" step="0.01" formControlName="depositAmount" class="mq-input" />
+            <input type="number" min="0" step="0.01" formControlName="depositAmount" class="mq-input tabular-nums" />
           </div>
         </div>
 
-        <p class="text-mq-s500 text-[11px] italic">
+        <p class="text-ds-mute text-xs italic">
           إعدادات بوابة SMS / البريد الإلكتروني تتطلب وحدة خلفية إضافية — قريباً.
         </p>
       </div>
@@ -211,25 +211,25 @@
       @if (activeTab() === 'appearance') {
       <div class="space-y-6">
         <div>
-          <h3 class="text-white font-bold text-base flex items-center gap-2">
-            <lucide-icon name="palette" class="text-mq-t400" [size]="18" />
+          <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+            <lucide-icon name="palette" class="text-ds-primary" [size]="18" />
             المظهر والإعدادات الإقليمية
           </h3>
-          <p class="text-mq-s400 text-xs mt-1">تفضيلات التنسيق والمنطقة الزمنية.</p>
+          <p class="text-ds-mute text-xs mt-1">تفضيلات التنسيق والمنطقة الزمنية.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">العملة</label>
-            <select formControlName="currency" class="mq-input">
+            <label class="mq-label">العملة</label>
+            <select formControlName="currency" class="mq-select">
               @for (c of currencies; track c.code) {
               <option [value]="c.code">{{ c.label }}</option>
               }
             </select>
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">المنطقة الزمنية</label>
-            <select formControlName="timeZone" class="mq-input">
+            <label class="mq-label">المنطقة الزمنية</label>
+            <select formControlName="timeZone" class="mq-select">
               @for (tz of timezones; track tz) {
               <option [value]="tz">{{ tz }}</option>
               }
@@ -238,20 +238,20 @@
         </div>
 
         <div class="space-y-1.5">
-          <label class="text-xs text-mq-s400 font-bold uppercase tracking-wider block">
+          <label class="mq-label">
             مدة الموعد الافتراضية (بالدقائق)
           </label>
           <div class="flex flex-wrap gap-2">
             @for (step of durationSteps; track step) {
             <button type="button" (click)="form.controls.appointmentDurationMinutes.setValue(step)"
               [class]="(form.controls.appointmentDurationMinutes.value === step)
-                            ? 'px-4 py-2 rounded-lg bg-mq-teal text-white text-sm font-semibold'
-                            : 'px-4 py-2 rounded-lg bg-mq-navy border border-mq-700 text-mq-s400 text-sm hover:text-white'">
-              {{ step }} د
+                            ? 'px-4 py-2 rounded-lg bg-ds-primary text-white text-sm font-semibold'
+                            : 'px-4 py-2 rounded-lg bg-ds-surface border border-ds-line text-ds-ink-2 text-sm hover:text-ds-ink hover:bg-ds-sunken'">
+              <bdi class="tabular-nums">{{ step }}</bdi> د
             </button>
             }
           </div>
-          <p class="text-mq-s500 text-[11px]">
+          <p class="text-ds-mute text-xs">
             تحدد المدة الافتراضية لكل موعد على مستوى العيادة. يمكن التعديل لكل طبيب بشكل مستقل.
           </p>
         </div>
@@ -262,39 +262,39 @@
       @if (activeTab() === 'subscription') {
       <div class="space-y-6">
         <div>
-          <h3 class="text-white font-bold text-base flex items-center gap-2">
-            <lucide-icon name="credit-card" class="text-mq-t400" [size]="18" />
+          <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+            <lucide-icon name="credit-card" class="text-ds-primary" [size]="18" />
             الاشتراك والباقة
           </h3>
-          <p class="text-mq-s400 text-xs mt-1">إدارة باقة عيادتك وفاتورة الاشتراك.</p>
+          <p class="text-ds-mute text-xs mt-1">إدارة باقة عيادتك وفاتورة الاشتراك.</p>
         </div>
 
         @if (tenantInfo(); as tenant) {
         <!-- بطاقة الباقة الحالية -->
-        <div class="p-5 rounded-xl bg-gradient-to-br from-mq-navy/60 to-mq-800 border border-mq-700/60">
+        <div class="p-5 rounded-xl bg-ds-canvas border border-ds-line">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="text-xs text-mq-s400 font-bold uppercase tracking-wider">الباقة الحالية</span>
-              <div class="flex items-center gap-3 mt-1">
+              <span class="text-xs text-ds-mute font-semibold">الباقة الحالية</span>
+              <div class="flex items-center gap-3 mt-1.5">
                 <span [class]="planBadgeClass(tenant.plan)"
-                  class="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-bold">
+                  class="inline-flex items-center px-3 py-1 rounded-lg text-sm font-semibold">
                   {{ tenant.plan }}
                 </span>
                 @if (usageInfo()?.isInGracePeriod) {
-                <span class="text-red-400 text-sm font-medium animate-pulse">● فترة السماح</span>
+                <span class="badge-danger">● فترة السماح</span>
                 } @else if (tenant.subscriptionEndsAt) {
-                <span class="text-emerald-400 text-sm font-medium">● اشتراك نشط</span>
+                <span class="badge-success">● اشتراك نشط</span>
                 } @else {
-                <span class="text-amber-400 text-sm font-medium">● فترة تجريبية</span>
+                <span class="badge-warning">● فترة تجريبية</span>
                 }
               </div>
             </div>
-            <div class="text-left sm:text-right">
-              <p class="text-xs text-mq-s400">تنتهي التجربة المجانية</p>
-              <p class="text-white font-semibold">{{ tenant.trialEndsAt | date:'d MMM y' }}</p>
+            <div class="text-right sm:text-left">
+              <p class="text-xs text-ds-mute">تنتهي التجربة المجانية</p>
+              <p class="text-ds-ink font-semibold tabular-nums"><bdi>{{ tenant.trialEndsAt | date:'d MMM y' }}</bdi></p>
               @if (tenant.subscriptionEndsAt) {
-              <p class="text-xs text-mq-s400 mt-1">ينتهي الاشتراك</p>
-              <p class="text-emerald-400 font-semibold">{{ tenant.subscriptionEndsAt | date:'d MMM y' }}</p>
+              <p class="text-xs text-ds-mute mt-1">ينتهي الاشتراك</p>
+              <p class="text-ds-st-done-ink font-semibold tabular-nums"><bdi>{{ tenant.subscriptionEndsAt | date:'d MMM y' }}</bdi></p>
               }
             </div>
           </div>
@@ -302,12 +302,12 @@
           <!-- بانر فترة السماح -->
           @if (usageInfo(); as usage) {
           @if (usage.isInGracePeriod) {
-          <div class="mt-4 p-4 rounded-lg border border-red-500/40 bg-red-500/10">
+          <div class="mt-4 p-4 rounded-xl border border-ds-st-late-ink/30 bg-ds-st-late-bg">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p class="text-red-300 font-bold text-sm">⚠️ انتهى الاشتراك — فترة السماح سارية</p>
-                <p class="text-red-400/90 text-xs mt-1">
-                  ينتهي وصولك في {{ usage.gracePeriodEndsAt | date:'d MMM y' }}.
+                <p class="text-ds-st-late-ink font-semibold text-sm">⚠️ انتهى الاشتراك — فترة السماح سارية</p>
+                <p class="text-ds-ink-2 text-xs mt-1">
+                  ينتهي وصولك في <bdi class="tabular-nums">{{ usage.gracePeriodEndsAt | date:'d MMM y' }}</bdi>.
                   جدّد الآن للحفاظ على بيانات العيادة والمواعيد.
                 </p>
               </div>
@@ -317,96 +317,96 @@
           }
 
           <!-- استخدام الباقة -->
-          <div class="mt-5 pt-5 border-t border-mq-700/40 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div class="mt-5 pt-5 border-t border-ds-line grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
             @if (usageInfo(); as usage) {
-            <div class="p-3 rounded-lg bg-mq-900/40">
-              <p class="text-2xl font-black" [class.text-white]="!usage.doctors?.nearLimit"
-                [class.text-amber-400]="usage.doctors?.nearLimit">
-                {{ usage.doctors?.unlimited ? '∞' : (usage.doctors?.used + ' / ' + usage.doctors?.limit) }}
+            <div class="p-3 rounded-xl bg-ds-surface border border-ds-line">
+              <p class="text-2xl font-semibold tabular-nums" [class.text-ds-ink]="!usage.doctors?.nearLimit"
+                [class.text-ds-st-wait-ink]="usage.doctors?.nearLimit">
+                <bdi>{{ usage.doctors?.unlimited ? '∞' : (usage.doctors?.used + ' / ' + usage.doctors?.limit) }}</bdi>
               </p>
-              <p class="text-mq-s500 text-xs">الأطباء</p>
+              <p class="text-ds-mute text-xs mt-1">الأطباء</p>
               @if (!usage.doctors?.unlimited) {
-              <div class="mt-2 h-1.5 rounded-full bg-mq-800 overflow-hidden">
-                <div class="h-full rounded-full transition-all" [class.bg-emerald-500]="!usage.doctors?.nearLimit"
-                  [class.bg-amber-500]="usage.doctors?.nearLimit" [style.width.%]="usage.doctors?.percentUsed">
+              <div class="mt-2 h-1.5 rounded-full bg-ds-sunken overflow-hidden">
+                <div class="h-full rounded-full transition-all" [class.bg-ds-st-done-ink]="!usage.doctors?.nearLimit"
+                  [class.bg-ds-st-wait-ink]="usage.doctors?.nearLimit" [style.width.%]="usage.doctors?.percentUsed">
                 </div>
               </div>
               }
             </div>
-            <div class="p-3 rounded-lg bg-mq-900/40">
-              <p class="text-2xl font-black" [class.text-white]="!usage.patients?.nearLimit"
-                [class.text-amber-400]="usage.patients?.nearLimit">
-                {{ usage.patients?.unlimited ? '∞' : (usage.patients?.used + ' / ' + usage.patients?.limit) }}
+            <div class="p-3 rounded-xl bg-ds-surface border border-ds-line">
+              <p class="text-2xl font-semibold tabular-nums" [class.text-ds-ink]="!usage.patients?.nearLimit"
+                [class.text-ds-st-wait-ink]="usage.patients?.nearLimit">
+                <bdi>{{ usage.patients?.unlimited ? '∞' : (usage.patients?.used + ' / ' + usage.patients?.limit) }}</bdi>
               </p>
-              <p class="text-mq-s500 text-xs">المرضى</p>
+              <p class="text-ds-mute text-xs mt-1">المرضى</p>
               @if (!usage.patients?.unlimited) {
-              <div class="mt-2 h-1.5 rounded-full bg-mq-800 overflow-hidden">
-                <div class="h-full rounded-full transition-all" [class.bg-emerald-500]="!usage.patients?.nearLimit"
-                  [class.bg-amber-500]="usage.patients?.nearLimit" [style.width.%]="usage.patients?.percentUsed">
+              <div class="mt-2 h-1.5 rounded-full bg-ds-sunken overflow-hidden">
+                <div class="h-full rounded-full transition-all" [class.bg-ds-st-done-ink]="!usage.patients?.nearLimit"
+                  [class.bg-ds-st-wait-ink]="usage.patients?.nearLimit" [style.width.%]="usage.patients?.percentUsed">
                 </div>
               </div>
               }
             </div>
-            <div class="p-3 rounded-lg bg-mq-900/40">
-              <p class="text-2xl font-black" [class.text-white]="!usage.appointmentsThisMonth?.nearLimit"
-                [class.text-amber-400]="usage.appointmentsThisMonth?.nearLimit">
-                {{ usage.appointmentsThisMonth?.unlimited ? '∞' : (usage.appointmentsThisMonth?.used + ' / ' +
-                usage.appointmentsThisMonth?.limit) }}
+            <div class="p-3 rounded-xl bg-ds-surface border border-ds-line">
+              <p class="text-2xl font-semibold tabular-nums" [class.text-ds-ink]="!usage.appointmentsThisMonth?.nearLimit"
+                [class.text-ds-st-wait-ink]="usage.appointmentsThisMonth?.nearLimit">
+                <bdi>{{ usage.appointmentsThisMonth?.unlimited ? '∞' : (usage.appointmentsThisMonth?.used + ' / ' +
+                usage.appointmentsThisMonth?.limit) }}</bdi>
               </p>
-              <p class="text-mq-s500 text-xs">مواعيد / شهر</p>
+              <p class="text-ds-mute text-xs mt-1">مواعيد / شهر</p>
               @if (!usage.appointmentsThisMonth?.unlimited) {
-              <div class="mt-2 h-1.5 rounded-full bg-mq-800 overflow-hidden">
+              <div class="mt-2 h-1.5 rounded-full bg-ds-sunken overflow-hidden">
                 <div class="h-full rounded-full transition-all"
-                  [class.bg-emerald-500]="!usage.appointmentsThisMonth?.nearLimit"
-                  [class.bg-amber-500]="usage.appointmentsThisMonth?.nearLimit"
+                  [class.bg-ds-st-done-ink]="!usage.appointmentsThisMonth?.nearLimit"
+                  [class.bg-ds-st-wait-ink]="usage.appointmentsThisMonth?.nearLimit"
                   [style.width.%]="usage.appointmentsThisMonth?.percentUsed">
                 </div>
               </div>
               }
             </div>
             } @else {
-            <div class="p-3 rounded-lg bg-mq-900/40">
-              <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'doctors') }}</p>
-              <p class="text-mq-s500 text-xs">الحد الأقصى للأطباء</p>
+            <div class="p-3 rounded-xl bg-ds-surface border border-ds-line">
+              <p class="text-2xl font-semibold text-ds-ink tabular-nums"><bdi>{{ limitText(planValue(tenant.plan), 'doctors') }}</bdi></p>
+              <p class="text-ds-mute text-xs mt-1">الحد الأقصى للأطباء</p>
             </div>
-            <div class="p-3 rounded-lg bg-mq-900/40">
-              <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'patients') }}</p>
-              <p class="text-mq-s500 text-xs">الحد الأقصى للمرضى</p>
+            <div class="p-3 rounded-xl bg-ds-surface border border-ds-line">
+              <p class="text-2xl font-semibold text-ds-ink tabular-nums"><bdi>{{ limitText(planValue(tenant.plan), 'patients') }}</bdi></p>
+              <p class="text-ds-mute text-xs mt-1">الحد الأقصى للمرضى</p>
             </div>
-            <div class="p-3 rounded-lg bg-mq-900/40">
-              <p class="text-2xl font-black text-white">{{ limitText(planValue(tenant.plan), 'appointments') }}</p>
-              <p class="text-mq-s500 text-xs">الحد الأقصى للمواعيد/شهر</p>
+            <div class="p-3 rounded-xl bg-ds-surface border border-ds-line">
+              <p class="text-2xl font-semibold text-ds-ink tabular-nums"><bdi>{{ limitText(planValue(tenant.plan), 'appointments') }}</bdi></p>
+              <p class="text-ds-mute text-xs mt-1">الحد الأقصى للمواعيد/شهر</p>
             </div>
             }
           </div>
         </div>
 
         <!-- تغيير الباقة -->
-        <div class="p-5 rounded-xl bg-mq-800 border border-mq-700/60">
-          <h4 class="text-white font-semibold mb-4 flex items-center gap-2">
-            <lucide-icon name="arrow-up-right" class="text-mq-teal-400" [size]="16" />
+        <div class="p-5 rounded-xl bg-ds-surface border border-ds-line">
+          <h4 class="text-ds-ink font-semibold mb-1 flex items-center gap-2">
+            <lucide-icon name="arrow-up-right" class="text-ds-primary" [size]="16" />
             ترقية / تخفيض الباقة
           </h4>
-          <p class="text-mq-s400 text-sm mb-4">اختر باقة جديدة. يسري التغيير فوراً.</p>
+          <p class="text-ds-mute text-sm mb-4">اختر باقة جديدة. يسري التغيير فوراً.</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             @for (p of [1, 2, 3]; track p) {
             <button type="button" (click)="changePlan(p)" [disabled]="isSubLoading() || planValue(tenant.plan) === p"
               [class]="planValue(tenant.plan) === p
-                              ? 'p-4 rounded-xl bg-mq-teal/10 border-2 border-mq-teal/40 text-white cursor-default'
-                              : 'p-4 rounded-xl bg-mq-navy/40 border border-mq-700/60 hover:border-mq-teal/40 hover:bg-mq-navy/60 transition-all text-right'"
-              class="flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <span class="font-semibold text-base">{{ planName(p) }}</span>
-                <span class="text-xs text-mq-s400">{{ planPrice(p) }}</span>
+                              ? 'p-4 rounded-xl bg-ds-primary-tint border-2 border-ds-primary text-ds-ink cursor-default'
+                              : 'p-4 rounded-xl bg-ds-canvas border border-ds-line hover:border-ds-primary/50 hover:bg-ds-sunken transition-all text-right'"
+              class="flex flex-col gap-2 text-right">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-semibold text-base text-ds-ink">{{ planName(p) }}</span>
+                <span class="text-xs text-ds-mute tabular-nums">{{ planPrice(p) }}</span>
               </div>
-              <p class="text-mq-s500 text-[11px]">{{ planDescription(p) }}</p>
-              <div class="text-xs text-mq-s500 mt-1 flex flex-wrap gap-1">
-                <span class="px-2 py-0.5 rounded bg-mq-700">{{ planLimits(p).doctors === 2147483647 ? '∞' :
-                  planLimits(p).doctors }} دكتور</span>
-                <span class="px-2 py-0.5 rounded bg-mq-700">{{ planLimits(p).patients === 2147483647 ? '∞' :
-                  planLimits(p).patients }} مريض</span>
-                <span class="px-2 py-0.5 rounded bg-mq-700">{{ planLimits(p).appointments === 2147483647 ? '∞' :
-                  planLimits(p).appointments }} حجز/شهر</span>
+              <p class="text-ds-mute text-xs">{{ planDescription(p) }}</p>
+              <div class="text-xs text-ds-ink-2 mt-1 flex flex-wrap gap-1 tabular-nums">
+                <span class="px-2 py-0.5 rounded bg-ds-surface border border-ds-line"><bdi>{{ planLimits(p).doctors === 2147483647 ? '∞' :
+                  planLimits(p).doctors }}</bdi> دكتور</span>
+                <span class="px-2 py-0.5 rounded bg-ds-surface border border-ds-line"><bdi>{{ planLimits(p).patients === 2147483647 ? '∞' :
+                  planLimits(p).patients }}</bdi> مريض</span>
+                <span class="px-2 py-0.5 rounded bg-ds-surface border border-ds-line"><bdi>{{ planLimits(p).appointments === 2147483647 ? '∞' :
+                  planLimits(p).appointments }}</bdi> حجز/شهر</span>
               </div>
             </button>
             }
@@ -414,22 +414,22 @@
         </div>
 
         <!-- تصدير البيانات -->
-        <div class="p-5 rounded-xl bg-mq-800 border border-mq-700/60">
-          <h4 class="text-white font-semibold mb-4 flex items-center gap-2">
-            <lucide-icon name="download" class="text-mq-teal-400" [size]="16" />
+        <div class="p-5 rounded-xl bg-ds-surface border border-ds-line">
+          <h4 class="text-ds-ink font-semibold mb-1 flex items-center gap-2">
+            <lucide-icon name="download" class="text-ds-primary" [size]="16" />
             تصدير بيانات العيادة
           </h4>
-          <p class="text-mq-s400 text-sm mb-4">
+          <p class="text-ds-mute text-sm mb-4">
             تنزيل بيانات عيادتك بصيغة CSV (جاهزة لـ Excel، آمنة للعربية).
             تحتوي فقط على سجلات عيادتك — لا بيانات عيادات أخرى.
           </p>
           <div class="flex flex-wrap gap-3">
             <button type="button" (click)="exportCsv('patients')" [disabled]="exporting()"
-              class="px-4 py-2 rounded-lg bg-mq-teal/10 border border-mq-teal/40 text-mq-teal-400 hover:bg-mq-teal/20 text-sm font-medium transition-colors disabled:opacity-50">
+              class="btn-secondary !text-sm disabled:opacity-50">
               {{ exporting() === 'patients' ? 'جاري التحضير...' : 'تصدير المرضى CSV' }}
             </button>
             <button type="button" (click)="exportCsv('appointments')" [disabled]="exporting()"
-              class="px-4 py-2 rounded-lg bg-mq-teal/10 border border-mq-teal/40 text-mq-teal-400 hover:bg-mq-teal/20 text-sm font-medium transition-colors disabled:opacity-50">
+              class="btn-secondary !text-sm disabled:opacity-50">
               {{ exporting() === 'appointments' ? 'جاري التحضير...' : 'تصدير المواعيد CSV' }}
             </button>
           </div>
@@ -437,49 +437,48 @@
 
         <!-- الاشتراك / تمديد -->
         @if (!tenant.subscriptionEndsAt) {
-        <div class="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30">
-          <h4 class="text-amber-300 font-semibold mb-3 flex items-center gap-2">
+        <div class="p-5 rounded-xl bg-ds-st-wait-bg border border-ds-st-wait-ink/25">
+          <h4 class="text-ds-st-wait-ink font-semibold mb-2 flex items-center gap-2">
             <lucide-icon name="triangle-alert" [size]="16" />
             فترة تجريبية مجانية نشطة
           </h4>
-          <p class="text-amber-200 text-sm mb-4">
-            عيادتك في فترة تجريبية مجانية لمدة 14 يوماً تنتهي في <strong>{{ tenant.trialEndsAt | date:'d MMM y'
-              }}</strong>.
-            بعدها سيتوقف الوصول للـ API (402) حتى الاشتراك.
+          <p class="text-ds-ink-2 text-sm mb-4">
+            عيادتك في فترة تجريبية مجانية لمدة <bdi class="tabular-nums">14</bdi> يوماً تنتهي في <strong class="text-ds-ink tabular-nums"><bdi>{{ tenant.trialEndsAt | date:'d MMM y' }}</bdi></strong>.
+            بعدها سيتوقف الوصول للنظام (<bdi class="tabular-nums">402</bdi>) حتى الاشتراك.
           </p>
           <div class="flex flex-wrap gap-3">
             @for (m of [1, 3, 6, 12]; track m) {
             <button type="button" (click)="subscribe(m)" [disabled]="isSubLoading()"
-              class="px-4 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 text-sm font-medium transition-colors">
-              {{ m }} شهر
+              class="px-4 py-2 rounded-lg bg-ds-surface border border-ds-st-wait-ink/30 text-ds-st-wait-ink hover:bg-ds-st-wait-ink hover:text-white text-sm font-semibold transition-colors tabular-nums">
+              <bdi>{{ m }}</bdi> شهر
             </button>
             }
           </div>
         </div>
         } @else {
-        <div class="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-          <h4 class="text-emerald-300 font-semibold mb-2 flex items-center gap-2">
+        <div class="p-5 rounded-xl bg-ds-st-done-bg border border-ds-st-done-ink/25">
+          <h4 class="text-ds-st-done-ink font-semibold mb-2 flex items-center gap-2">
             <lucide-icon name="check-circle" [size]="16" />
             الاشتراك نشط
           </h4>
-          <p class="text-emerald-200 text-sm">
-            اشتراكك المدفوع ساري حتى <strong>{{ tenant.subscriptionEndsAt | date:'d MMM y' }}</strong>.
+          <p class="text-ds-ink-2 text-sm">
+            اشتراكك المدفوع ساري حتى <strong class="text-ds-ink tabular-nums"><bdi>{{ tenant.subscriptionEndsAt | date:'d MMM y' }}</bdi></strong>.
             يمكنك تمديده في أي وقت.
           </p>
           <div class="flex flex-wrap gap-3 mt-3">
             @for (m of [1, 3, 6, 12]; track m) {
             <button type="button" (click)="subscribe(m)" [disabled]="isSubLoading()"
-              class="px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 text-sm font-medium transition-colors">
-              تمديد {{ m }} شهر
+              class="px-4 py-2 rounded-lg bg-ds-surface border border-ds-st-done-ink/30 text-ds-st-done-ink hover:bg-ds-st-done-ink hover:text-white text-sm font-semibold transition-colors tabular-nums">
+              تمديد <bdi>{{ m }}</bdi> شهر
             </button>
             }
           </div>
         </div>
         }
         } @else {
-        <div class="p-6 rounded-xl bg-mq-800 border border-mq-700/60 text-center">
-          <lucide-icon name="loader" class="text-mq-teal-400 animate-spin mx-auto mb-3" [size]="32" />
-          <p class="text-mq-s400">جاري تحميل بيانات الاشتراك...</p>
+        <div class="p-6 rounded-xl bg-ds-surface border border-ds-line text-center">
+          <lucide-icon name="loader" class="text-ds-primary animate-spin mx-auto mb-3" [size]="32" />
+          <p class="text-ds-mute">جاري تحميل بيانات الاشتراك...</p>
         </div>
         }
       </div>

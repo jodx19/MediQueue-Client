@@ -17,15 +17,15 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
-    <div class="space-y-6 font-cairo" dir="rtl">
+    <div class="space-y-5" dir="rtl">
       <div class="flex items-center justify-between">
-        <h3 class="text-white font-black text-base flex items-center gap-2">
-          <lucide-icon name="syringe" class="text-rose-400" [size]="18"/>
+        <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+          <lucide-icon name="syringe" class="text-ds-st-late-ink" [size]="18"/>
           الإجراءات والتدخلات الطبية
         </h3>
         @if (!readonly) {
           <button (click)="isAdding.set(!isAdding())"
-                  class="btn-primary text-sm flex items-center gap-2 px-4 py-2">
+                  class="btn-primary text-xs px-4 py-2">
             <lucide-icon name="plus" [size]="14"/>
             إضافة إجراء طبي
           </button>
@@ -39,52 +39,52 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
                          description="لم يتم تسجيل أي إجراءات طبية في هذه الزيارة."/>
       } @else {
         @if (isAdding()) {
-          <div class="bg-[#09152C] border border-white/10 rounded-2xl p-6 border-r-4 border-r-rose-500 space-y-4">
+          <div class="mq-card p-6 border-r-4 border-r-ds-st-late-ink space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
-                <label class="mq-label">اسم الإجراء <span class="text-rose-400">*</span></label>
+                <label class="mq-label">اسم الإجراء <span class="text-ds-st-late-ink">*</span></label>
                 <input type="text" [(ngModel)]="form.name" class="mq-input" placeholder="مثال: تنظيف وتضميد جرح"/>
               </div>
               <div class="space-y-1.5">
                 <label class="mq-label">كود CPT</label>
-                <input type="text" [(ngModel)]="form.cptCode" dir="ltr" class="mq-input font-mono text-right" placeholder="11042"/>
+                <input type="text" [(ngModel)]="form.cptCode" dir="ltr" class="mq-input font-mono text-left" placeholder="11042"/>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
                 <label class="mq-label">التفاصيل والوصف</label>
-                <textarea [(ngModel)]="form.description" class="mq-input" rows="2" placeholder="تفاصيل الإجراء الطبي..."></textarea>
+                <textarea [(ngModel)]="form.description" class="mq-textarea" rows="2" placeholder="تفاصيل الإجراء الطبي..."></textarea>
               </div>
               <div class="space-y-1.5">
                 <label class="mq-label">المدة (بالدقائق)</label>
-                <input type="number" [(ngModel)]="form.durationMinutes" class="mq-input" placeholder="30"/>
+                <input type="number" [(ngModel)]="form.durationMinutes" dir="ltr" class="mq-input text-left tabular-nums" placeholder="30"/>
               </div>
             </div>
             <div class="flex items-center gap-3 pt-2">
               <button (click)="confirmAdd()" [disabled]="!form.name.trim()"
-                      class="btn-primary px-5 py-2.5 text-sm">حفظ الإجراء</button>
-              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2.5 text-sm">إلغاء</button>
+                      class="btn-primary px-5 py-2 text-xs">حفظ الإجراء</button>
+              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2 text-xs">إلغاء</button>
             </div>
           </div>
         }
 
         <div class="space-y-3">
           @for (item of items(); track item.id) {
-            <div class="flex items-center justify-between p-4 bg-[#09152C] border border-white/10 rounded-2xl border-r-4 border-r-rose-500/60 list-item">
+            <div class="flex items-center justify-between p-4 mq-card border-r-4 border-r-ds-st-late-ink/70 list-item">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-3">
                   @if (item.cptCode) {
-                    <span class="font-mono text-rose-400 text-xs font-bold px-2 py-0.5 rounded bg-rose-500/10" dir="ltr">{{ item.cptCode }}</span>
+                    <span class="font-mono text-ds-st-late-ink text-xs font-semibold px-2.5 py-0.5 rounded-md bg-ds-st-late-bg tabular-nums" dir="ltr"><bdi>{{ item.cptCode }}</bdi></span>
                   }
-                  <span class="text-white font-bold text-sm">{{ item.description }}</span>
+                  <span class="text-ds-ink font-semibold text-sm">{{ item.description }}</span>
                 </div>
                 @if (item.fee) {
-                  <span class="text-slate-400 text-xs mt-1 block">الرسوم: {{ item.fee }} ج.م</span>
+                  <span class="text-ds-ink-2 text-xs mt-1 block tabular-nums">الرسوم: <bdi>{{ item.fee }}</bdi> ج.م</span>
                 }
               </div>
               <div class="flex items-center gap-2 flex-shrink-0 mr-4">
                 <button (click)="addToInvoice.emit(item)"
-                        class="btn-ghost text-xs px-3 py-1.5 text-teal-400 hover:text-white">
+                        class="btn-ghost !text-xs !px-3 !py-1.5 !text-ds-primary">
                   إضافة للفاتورة
                 </button>
               </div>

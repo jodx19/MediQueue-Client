@@ -1,9 +1,6 @@
-<!-- Floating app promo: compact 48px FAB up to xl, pill from xl (1280px) up.
-     Stays in the DOM and is hidden with visibility + inert (never display:none),
-     so focus is never dropped while the FAB is being hidden.
-     NOTE: left-3/sm:left-6 is intentionally physical (fixed bottom-left in both
-     LTR and RTL); this is a deliberate design decision, not a logical start/end offset. -->
-@if (!dismissed()) {
+<!-- Circular "app coming soon" icon (like the assistant launcher) — NOT a section, NOT a modal.
+     Stacked directly above the assistant launcher on the same physical-left edge (intentional, same as the original FAB).
+     No visible text on the icon itself (no pill) to avoid the documented overlap issues. -->
 <div
   #promoRoot
   data-promo-banner
@@ -12,72 +9,36 @@
   [class.invisible]="!promoVisible()"
   [class.pointer-events-none]="!promoVisible()"
   [class.promo-pop]="promoVisible()"
-  class="fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-0.5 rounded-full bg-lp-elevated border border-white/[0.16] shadow-lp-dark-20-50 p-0 xl:p-1">
-  <button type="button" (click)="openAppModal()" data-promo-fab
-    aria-haspopup="dialog"
-    [attr.aria-label]="t().isAr ? 'تطبيق الموبايل: اعرض التفاصيل' : 'Mobile app: open details'"
-    class="w-12 h-12 xl:w-auto xl:h-auto xl:px-3.5 xl:py-2 rounded-full bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg">
-    <lucide-icon name="smartphone" aria-hidden="true" class="w-5 h-5 xl:w-4 xl:h-4 flex-shrink-0"></lucide-icon>
-    <span class="hidden xl:inline">{{ t().isAr ? 'تطبيق الموبايل' : 'Mobile App' }}</span>
-  </button>
-  <button type="button" (click)="dismissBanner()"
-    [attr.aria-label]="t().isAr ? 'إغلاق تنبيه تطبيق الموبايل' : 'Dismiss mobile app notice'"
-    class="hidden xl:flex w-11 h-11 rounded-full text-lp-text3 hover:text-lp-text1 hover:bg-white/10 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-lp-bg">
-    <lucide-icon name="x" aria-hidden="true" class="w-4 h-4"></lucide-icon>
-  </button>
-</div>
-}
+  class="fixed z-40 left-3 sm:left-6 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))]">
 
-<!-- Coming Soon Modal Dialog -->
-@if (showAppModal()) {
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
-  <div
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="promo-modal-title"
-    class="bg-lp-elevated border border-white/[0.16] rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-lp-dark-25-80 relative text-right">
-    <button type="button" (click)="closeAppModal()"
-      [attr.aria-label]="t().isAr ? 'إغلاق النافذة' : 'Close dialog'"
-      class="absolute top-3 left-3 w-11 h-11 rounded-xl text-lp-text3 hover:text-lp-text1 hover:bg-white/10 flex items-center justify-center transition-colors">
-      <lucide-icon name="x" class="w-5 h-5"></lucide-icon>
+  <!-- Small card above the icon (not a dialog backdrop) -->
+  @if (cardOpen()) {
+  <div role="dialog" aria-modal="false" aria-labelledby="promo-card-title" [attr.dir]="t().dir"
+    class="promo-card-pop absolute bottom-full mb-3 left-0 w-[min(280px,calc(100vw-1.5rem))] bg-ds-surface border border-ds-line-strong rounded-2xl p-4 shadow-lp-dark-20-70 text-start">
+    <button #closeBtn type="button" (click)="closeCard(true)"
+      [attr.aria-label]="t().isAr ? 'إغلاق' : 'Close'"
+      class="absolute top-2 end-2 w-9 h-9 rounded-lg text-ds-ink-3 hover:text-ds-ink hover:bg-ds-sunken flex items-center justify-center transition-colors">
+      <lucide-icon name="x" class="w-4 h-4"></lucide-icon>
     </button>
-
-    <div
-      class="w-12 h-12 rounded-xl bg-lp-teal/15 text-lp-teal-light flex items-center justify-center mb-4">
-      <lucide-icon name="smartphone" class="w-6 h-6"></lucide-icon>
+    <div class="w-10 h-10 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center mb-2.5">
+      <lucide-icon name="smartphone" class="w-5 h-5"></lucide-icon>
     </div>
-
-    <h3 id="promo-modal-title" class="text-xl font-bold text-lp-text1 font-cairo mb-2">
-      {{ t().isAr ? 'تطبيق MediQueue للهواتف قريباً' : 'MediQueue Mobile App Coming Soon' }}
+    <h3 id="promo-card-title" class="text-[15px] font-semibold text-ds-ink pe-8 mb-1.5">
+      {{ t().isAr ? 'انتظروا الأبلكيشن قريباً' : 'Our mobile app is coming soon' }}
     </h3>
-    <p class="text-sm text-lp-text2 leading-relaxed mb-6 max-w-[62ch]">
+    <p class="text-[13px] leading-[1.65] text-ds-ink-2">
       {{ t().isAr
-      ? 'نعمل حالياً على تجهيز تطبيق الموبايل لنظامي iOS وAndroid. أدخل بريدك الإلكتروني لإشعارك عند الإطلاق.'
-      : 'We are preparing our iOS & Android mobile app. Enter your email to be notified when it launches.' }}
+        ? 'نجهّز تطبيق MediQueue لنظامي iOS وAndroid. التسجيل المسبق لم يبدأ بعد، وسنعلن الإطلاق هنا.'
+        : 'We are preparing the MediQueue app for iOS and Android. Pre-registration has not opened yet; we will announce the launch here.' }}
     </p>
-
-    @if (!appWaitlistSubmitted()) {
-    <form (submit)="submitAppWaitlist($event)" class="space-y-3">
-      <input type="text" [ngModel]="appWaitlistInput()" (ngModelChange)="appWaitlistInput.set($event)"
-        name="waitlistInput"
-        [placeholder]="t().isAr ? 'أدخل بريدك الإلكتروني' : 'Enter your email address'"
-        class="w-full bg-lp-surface border border-white/[0.08] rounded-xl px-4 py-3 text-lp-text1 text-sm placeholder-lp-text3 focus:border-lp-teal-light min-h-[44px]">
-      <button type="submit"
-        class="w-full py-3 rounded-xl bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-sm transition-colors min-h-[44px]">
-        {{ t().isAr ? 'سجّل لإشعار الإطلاق' : 'Notify Me on Launch' }}
-      </button>
-    </form>
-    } @else {
-    <div
-      class="p-4 rounded-xl bg-lp-surface border border-lp-teal/40 text-lp-teal-light text-sm font-bold text-center">
-      {{ t().isAr ? 'تم تسجيل طلبك بنجاح.' : 'Your request has been recorded.' }}
-    </div>
-    }
-
-    <button type="button" (click)="dismissPermanently()"
-      class="mt-4 mx-auto block text-xs text-lp-text3 hover:text-lp-text1 underline underline-offset-4 min-h-[44px] px-2">
-      {{ t().isAr ? 'لا تعرض هذا التنبيه مرة أخرى' : "Don't show this notice again" }}
-    </button>
   </div>
+  }
+
+  <button #iconBtn type="button" (click)="toggleCard()"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="cardOpen()"
+    [attr.aria-label]="t().isAr ? 'انتظروا الأبلكيشن قريباً' : 'Our mobile app is coming soon'"
+    class="promo-ring relative text-ds-primary w-12 h-12 md:w-14 md:h-14 rounded-full bg-ds-primary hover:bg-ds-primary-hover shadow-lp-dark-20-70 border border-white/15 flex items-center justify-center transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ds-canvas">
+    <lucide-icon name="smartphone" aria-hidden="true" class="w-5 h-5 md:w-6 md:h-6 text-white"></lucide-icon>
+  </button>
 </div>
-}

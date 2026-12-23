@@ -1,42 +1,55 @@
 // ─────────────────────────────────────────────────────────────
-// MediQueue landing — design tokens (Stage 2)
-//
-// SINGLE SOURCE OF TRUTH: tailwind.config.js → theme.extend → colors.lp.*
-// Consolidated into 3 surfaces, 3 AA-compliant text tiers, border tokens,
-// primary brand teal, and one secondary accent (purple, < 5% of view).
+// MediQueue Landing — Design Tokens (Unified System v1.0)
+// SINGLE SOURCE OF TRUTH mirrored by tailwind.config.js (lp.* / ds.*).
 // ─────────────────────────────────────────────────────────────
 
-// 3 Surface tokens
-$lp-bg:           #060D1A;
-$lp-surface:      #081122;
-$lp-elevated:     #09152C;
+// Light canvas & surfaces
+$lp-bg: #F4F6F7;
+$lp-surface: #FFFFFF;
+$lp-elevated: #EDF1F3;
 
-// Border tokens
-$lp-border:       rgba(255, 255, 255, 0.08);
-$lp-border-hover: rgba(255, 255, 255, 0.16);
+// Dark structural band & footer rail
+$lp-rail: #0E1F26;
+$lp-rail-hover: #162C33;
+$lp-rail-ink: #C2D2D8;
 
-// 3 Text tiers (>= 4.5:1 on all 3 surfaces)
-$lp-text1:        #F1F5F9;
-$lp-text2:        #CBD5E1;
-$lp-text3:        #94A3B8;
+// Borders
+$lp-border: #E1E6E9;
+$lp-border-hover: #CDD5DA;
 
-// Brand & secondary accent
-$lp-teal:         #0D9488;
-$lp-teal-light:   #2DD4BF;
-$lp-purple:       #8B5CF6;
-$lp-purple-light: #A78BFA;
+// Text hierarchy on light surfaces
+$lp-text1: #0E1A20;
+$lp-text2: #3F4E58;
+$lp-text3: #6B7A85;
+
+// Primary Medical Deep Teal
+$lp-teal: #0B6B5D;
+$lp-teal-hover: #085A4E;
+$lp-teal-light: #128A78;
+$lp-teal-soft: #6FC0AF;
+$lp-teal-tint: #E6F2EF;
+
+// Secondary accent
+$lp-purple: #553CA0;
+$lp-purple-light: #553CA0;
 
 :host {
-  --lp-bg:           #{$lp-bg};
-  --lp-surface:      #{$lp-surface};
-  --lp-elevated:     #{$lp-elevated};
-  --lp-border:       #{$lp-border};
+  --lp-bg: #{$lp-bg};
+  --lp-surface: #{$lp-surface};
+  --lp-elevated: #{$lp-elevated};
+  --lp-rail: #{$lp-rail};
+  --lp-rail-hover: #{$lp-rail-hover};
+  --lp-rail-ink: #{$lp-rail-ink};
+  --lp-border: #{$lp-border};
   --lp-border-hover: #{$lp-border-hover};
-  --lp-text1:        #{$lp-text1};
-  --lp-text2:        #{$lp-text2};
-  --lp-text3:        #{$lp-text3};
-  --lp-teal:         #{$lp-teal};
-  --lp-teal-light:   #{$lp-teal-light};
-  --lp-purple:       #{$lp-purple};
+  --lp-text1: #{$lp-text1};
+  --lp-text2: #{$lp-text2};
+  --lp-text3: #{$lp-text3};
+  --lp-teal: #{$lp-teal};
+  --lp-teal-hover: #{$lp-teal-hover};
+  --lp-teal-light: #{$lp-teal-light};
+  --lp-teal-soft: #{$lp-teal-soft};
+  --lp-teal-tint: #{$lp-teal-tint};
+  --lp-purple: #{$lp-purple};
   --lp-purple-light: #{$lp-purple-light};
 }
