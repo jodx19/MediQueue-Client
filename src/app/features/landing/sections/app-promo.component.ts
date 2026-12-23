@@ -4,37 +4,45 @@ import {
   ElementRef,
   HostListener,
   OnDestroy,
-  ViewChild,
+  OnInit,
   computed,
   input,
   signal,
+  viewChild,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import type { LandingCopy } from '../data/landing.copy';
+
+/** Custom DOM event other widgets (e.g. the assistant) dispatch to open the app card. */
+export const OPEN_APP_CARD_EVENT = 'mediqueue:open-app-card';
 
 @Component({
   selector: 'app-promo',
   standalone: true,
-  imports: [FormsModule, LucideAngularModule],
+  imports: [LucideAngularModule],
   templateUrl: './app-promo.component.html',
   styles: [
     ':host { display: contents; }',
-    /* Entrance only when the visitor did not ask for reduced motion. */
-    '@media (prefers-reduced-motion: no-preference) { .promo-pop { animation: promo-pop 180ms ease-out; } }',
+    /* Entrance + 3-cycle pulse ring only when the visitor did not ask for reduced motion (transform/opacity only). */
+    '@media (prefers-reduced-motion: no-preference) {' +
+      ' .promo-pop { animation: promo-pop 180ms ease-out; }' +
+      ' .promo-card-pop { animation: promo-card-pop 160ms ease-out; }' +
+      ' .promo-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid currentColor; opacity: 0; animation: promo-ring 2.2s ease-out 3; pointer-events: none; }' +
+      ' }',
     '@keyframes promo-pop { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }',
+    '@keyframes promo-card-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }',
+    '@keyframes promo-ring { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }',
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppPromoComponent implements OnDestroy {
+export class AppPromoComponent implements OnInit, OnDestroy {
   readonly t = input.required<LandingCopy>();
 
-  @ViewChild('promoRoot') private promoRoot?: ElementRef<HTMLElement>;
+  private readonly promoRoot = viewChild<ElementRef<HTMLElement>>('promoRoot');
+  private readonly iconBtn = viewChild<ElementRef<HTMLButtonElement>>('iconBtn');
+  private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
 
-  readonly dismissed = signal(false);
-  readonly showAppModal = signal(false);
-  readonly appWaitlistInput = signal('');
-  readonly appWaitlistSubmitted = signal(false);
+  readonly cardOpen = signal(false);
 
   private readonly pastFirstViewport = signal(false);
   private readonly scrollingDown = signal(false);
@@ -42,12 +50,32 @@ export class AppPromoComponent implements OnDestroy {
   private scrollFrame = 0;
 
   /**
-   * Not visible at the top of the page (0 overlap with hero CTA/fields),
+   * Not visible at the top of the page (zero overlap with the hero CTAs),
    * appears after the first viewport and hides again on downward scroll.
-   * The host element stays in the DOM (visibility/inert) so a focused FAB
-   * never disappears underneath the user's focus.
+   * Stays in the DOM (visibility/inert) so a focused icon never vanishes under the user's focus.
+   * While its card is open it is always shown.
    */
-  readonly promoVisible = computed(() => this.pastFirstViewport() && !this.scrollingDown());
+  readonly promoVisible = computed(
+    () => this.cardOpen() || (this.pastFirstViewport() && !this.scrollingDown()),
+  );
+
+  private readonly openFromOutside = () => this.openCard();
+
+  ngOnInit() {
+    if (typeof document !== 'undefined') {
+      document.addEventListener(OPEN_APP_CARD_EVENT, this.openFromOutside);
+    }
+  }
+
+  ngOnDestroy() {
+    if (typeof document !== 'undefined') {
+      document.removeEventListener(OPEN_APP_CARD_EVENT, this.openFromOutside);
+    }
+    if (this.scrollFrame) {
+      cancelAnimationFrame(this.scrollFrame);
+      this.scrollFrame = 0;
+    }
+  }
 
   @HostListener('window:scroll')
   onScroll() {
@@ -58,7 +86,7 @@ export class AppPromoComponent implements OnDestroy {
       const past = y > window.innerHeight;
       const delta = y - this.lastScrollY;
       const down = Math.abs(delta) > 8 ? delta > 0 : this.scrollingDown();
-      if (!(past && !down)) {
+      if (!this.cardOpen() && !(past && !down)) {
         this.releaseFocusIfInsidePromo();
       }
       this.pastFirstViewport.set(past);
@@ -67,54 +95,36 @@ export class AppPromoComponent implements OnDestroy {
     });
   }
 
-  ngOnDestroy() {
-    if (this.scrollFrame) {
-      cancelAnimationFrame(this.scrollFrame);
-      this.scrollFrame = 0;
-    }
-  }
-
-  dismissBanner() {
-    this.releaseFocusIfInsidePromo();
-    this.dismissed.set(true);
-  }
-
-  dismissPermanently() {
-    this.dismissBanner();
-    this.showAppModal.set(false);
-  }
-
-  openAppModal() {
-    this.showAppModal.set(true);
-    this.appWaitlistSubmitted.set(false);
-  }
-
-  closeAppModal() {
-    this.showAppModal.set(false);
-  }
-
   @HostListener('document:keydown.escape')
   onEscape() {
-    if (this.showAppModal()) {
-      this.closeAppModal();
+    if (this.cardOpen()) {
+      this.closeCard(true);
     }
   }
 
-  submitAppWaitlist(event?: Event) {
-    if (event) event.preventDefault();
-    if (this.appWaitlistInput().trim()) {
-      this.appWaitlistSubmitted.set(true);
-      setTimeout(() => {
-        this.showAppModal.set(false);
-        this.appWaitlistInput.set('');
-        this.appWaitlistSubmitted.set(false);
-      }, 3000);
+  toggleCard() {
+    if (this.cardOpen()) {
+      this.closeCard(true);
+    } else {
+      this.openCard();
     }
   }
 
-  /** Move focus to the main landmark before the FAB becomes hidden/inert. */
+  openCard() {
+    this.cardOpen.set(true);
+    setTimeout(() => this.closeBtn()?.nativeElement.focus(), 30);
+  }
+
+  closeCard(restoreFocus: boolean) {
+    this.cardOpen.set(false);
+    if (restoreFocus) {
+      setTimeout(() => this.iconBtn()?.nativeElement.focus(), 30);
+    }
+  }
+
+  /** Move focus to the main landmark before the icon becomes hidden/inert. */
   private releaseFocusIfInsidePromo() {
-    const root = this.promoRoot?.nativeElement;
+    const root = this.promoRoot()?.nativeElement;
     const active = document.activeElement;
     if (!root || !active || !root.contains(active)) return;
     const main = document.getElementById('main-content');

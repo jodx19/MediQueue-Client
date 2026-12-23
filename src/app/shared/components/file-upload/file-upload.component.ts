@@ -15,7 +15,7 @@ import { NotificationService } from '../../../core/services/notification.service
   standalone: true,
   imports: [CommonModule, LucideAngularModule, FormsModule],
   template: `
-    <div class="space-y-4 font-cairo" dir="rtl">
+    <div class="space-y-4" dir="rtl">
       @if (allowCategoryChange()) {
         <div>
           <label class="mq-label">تصنيف الملف</label>
@@ -24,10 +24,10 @@ import { NotificationService } from '../../../core/services/notification.service
               <button
                 type="button"
                 (click)="selectedCategory.set(cat.value)"
-                [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all inline-flex items-center gap-1 ' + (
+                [class]="'px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors inline-flex items-center gap-1 ' + (
                   selectedCategory() === cat.value
-                    ? 'bg-mq-teal/15 text-mq-teal border-mq-teal/40'
-                    : 'bg-mq-800 text-mq-s400 border-mq-700 hover:border-mq-600'
+                    ? 'bg-ds-primary-tint text-ds-primary border-ds-primary/30'
+                    : 'bg-ds-surface text-ds-ink-2 border-ds-line hover:border-ds-line-strong'
                 )"
               >
                 <lucide-icon [name]="cat.icon" [size]="12"/>
@@ -39,8 +39,8 @@ import { NotificationService } from '../../../core/services/notification.service
       }
 
       <div
-        class="relative border-2 border-dashed rounded-xl p-8 text-center transition-all cursor-pointer"
-        [class]="isDragOver() ? 'border-mq-teal bg-mq-teal/5' : 'border-mq-700 hover:border-mq-600 bg-mq-800/50'"
+        class="relative border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer"
+        [class]="isDragOver() ? 'border-ds-primary bg-ds-primary-tint/50' : 'border-ds-line-strong hover:border-ds-primary/60 bg-ds-canvas'"
         (dragover)="onDragOver($event)"
         (dragleave)="onDragLeave()"
         (drop)="onDrop($event)"
@@ -54,36 +54,36 @@ import { NotificationService } from '../../../core/services/notification.service
           (change)="onFilesSelected($event)"
           [multiple]="multiple()"
         />
-        <lucide-icon name="upload" [size]="32" class="text-mq-s400 mb-3 mx-auto"/>
-        <p class="text-mq-text text-sm font-medium">اسحب الملفات وأفلتها هنا أو انقر للاختيار</p>
-        <p class="text-mq-s400 text-xs mt-1">JPEG, PNG, WebP, PDF — الحد الأقصى 10 ميجابايت للملف</p>
+        <lucide-icon name="upload" [size]="32" class="text-ds-ink-3 mb-3 mx-auto"/>
+        <p class="text-ds-ink text-sm font-medium">اسحب الملفات وأفلتها هنا أو انقر للاختيار</p>
+        <p class="text-ds-ink-3 text-xs mt-1">JPEG, PNG, WebP, PDF — الحد الأقصى 10 ميجابايت للملف</p>
       </div>
 
       @for (item of queue(); track item.file.name) {
-        <div class="bg-mq-800 rounded-xl border border-mq-700 p-4 space-y-2">
+        <div class="bg-ds-surface rounded-xl border border-ds-line p-4 space-y-2">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2 min-w-0">
               <lucide-icon
                 [name]="item.state === 'done' ? 'circle-check' : item.state === 'error' ? 'circle-x' : 'file'"
-                [class]="item.state === 'done' ? 'text-emerald-400' : item.state === 'error' ? 'text-rose-400' : 'text-mq-s400'"
+                [class]="item.state === 'done' ? 'text-ds-st-done-ink' : item.state === 'error' ? 'text-ds-st-late-ink' : 'text-ds-ink-3'"
                 [size]="16"
               />
-              <span class="text-sm text-mq-text truncate">{{ item.file.name }}</span>
+              <span class="text-sm text-ds-ink truncate">{{ item.file.name }}</span>
             </div>
             @if (item.state === 'error') {
-              <button (click)="retry(item.file)" class="text-xs text-mq-teal hover:underline">إعادة المحاولة</button>
+              <button (click)="retry(item.file)" class="text-xs text-ds-primary hover:underline">إعادة المحاولة</button>
             }
           </div>
           @if (item.state === 'uploading') {
-            <div class="w-full h-1.5 bg-mq-700 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-ds-sunken rounded-full overflow-hidden">
               <div
-                class="h-full bg-mq-teal rounded-full transition-all duration-300"
+                class="h-full bg-ds-primary rounded-full transition-all duration-300"
                 [style.width.%]="item.progress"
               ></div>
             </div>
           }
           @if (item.errorMessage) {
-            <p class="text-xs text-rose-400">{{ item.errorMessage }}</p>
+            <p class="text-xs text-ds-st-late-ink">{{ item.errorMessage }}</p>
           }
         </div>
       }

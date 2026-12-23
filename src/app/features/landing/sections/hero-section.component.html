@@ -1,51 +1,263 @@
-<section id="search-section"
-  aria-labelledby="hero-title"
-  class="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden flex items-center justify-center scroll-mt-24">
+<section id="search-section" aria-labelledby="hero-title"
+  class="relative isolate overflow-hidden bg-ds-rail pt-24 pb-12 md:pt-28 md:pb-16 scroll-mt-24">
 
-  <!-- Medical Photograph with Subtle Vignette & Single Soft Brand Glow -->
-  <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&auto=format&fit=crop&q=80"
-      [alt]="t().isAr ? 'استشارة طبية داخل عيادة حديثة' : 'Doctor and patient consultation in a modern clinic'"
-      class="w-full h-full object-cover object-[center_35%] opacity-70 filter brightness-105 contrast-105 scale-100">
-    <!-- Gradient Overlays for Readability -->
-    <div class="absolute inset-0 bg-gradient-to-b from-lp-bg/90 via-lp-bg/60 to-lp-bg/95"></div>
-    <div class="absolute inset-0 bg-lp-hero-glow"></div>
+  <!-- Full-bleed hospital photo (real <img> for LCP, never a CSS background) -->
+  <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <img src="/landing/hero-hospital.webp" alt="" fetchpriority="high" decoding="async" width="1344" height="756"
+      class="lp-hero-zoom absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-ds-rail/85 via-ds-rail/70 to-ds-rail/90"></div>
   </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
+    <!-- Split Hero Grid (PDF Page 4 Layout) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-    <!-- Top Badge -->
-    <div
-      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lp-elevated border border-lp-teal/40 text-lp-teal-light text-xs sm:text-sm font-bold mb-4">
-      <span>{{ t().hero.badge }}</span>
+        <!-- Right Column (in RTL): Headline, Copy, Primary CTAs -->
+        <div class="lg:col-span-5 space-y-5">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ds-primary-tint border border-ds-primary/20 text-ds-primary text-[12px] font-semibold">
+            <lucide-icon name="circle-check" class="w-3.5 h-3.5"></lucide-icon>
+            <span>{{ t().hero.badge }}</span>
+          </div>
+
+          <h1 id="hero-title"
+            class="text-[28px] sm:text-[36px] lg:text-[40px] leading-[1.25] font-semibold text-white tracking-tight">
+            {{ t().hero.title1 }}
+            <span class="block text-ds-primary-soft mt-1">{{ t().hero.title2Highlight }}</span>
+          </h1>
+
+          <p class="text-[15px] leading-[1.65] text-ds-rail-ink max-w-[54ch]">
+            {{ t().hero.subtitle }}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a routerLink="/register-clinic"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ds-primary hover:bg-ds-primary-hover active:bg-ds-primary-press text-white text-[14px] font-semibold transition-colors min-h-[44px]">
+              <span>{{ t().hero.primaryCta }}</span>
+              <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4"></lucide-icon>
+            </a>
+
+            <a href="#demo-section"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ds-surface hover:bg-ds-canvas border border-ds-line-strong text-ds-ink text-[14px] font-semibold transition-colors min-h-[44px]">
+              <span>{{ t().hero.secondaryCta }}</span>
+            </a>
+
+            <a routerLink="/book"
+              class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ds-primary-soft hover:underline px-2 py-2 min-h-[44px]">
+              <span>{{ t().hero.patientLinkCta }}</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-[12px] font-medium text-ds-rail-ink">
+            @for (item of t().hero.trustStrip; track item) {
+            <span class="inline-flex items-center gap-1.5">
+              <lucide-icon name="circle-check" class="w-3.5 h-3.5 text-ds-primary-soft"></lucide-icon>
+              <span>{{ item }}</span>
+            </span>
+            }
+          </div>
+        </div>
+
+        <!-- Left Column (in RTL): Live Animated Product Frame (Matching PDF Page 4 Browser Preview) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-ds-line-strong bg-ds-surface shadow-lp-dark-20-70 overflow-hidden">
+
+            <!-- Browser Chrome -->
+            <div class="flex items-center justify-between px-4 py-2.5 bg-ds-canvas border-b border-ds-line">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-ds-line-strong"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-ds-line-strong"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-ds-line-strong"></span>
+              </div>
+              <div
+                class="px-3 py-0.5 rounded-md bg-ds-surface border border-ds-line text-[11px] font-mono text-ds-ink-3"
+                dir="ltr">
+                <bdi>app.mediqueue.cloud/dashboard</bdi>
+              </div>
+              <span class="ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink">
+                <span class="ds-pill-dot bg-ds-primary lp-pulse-ring"></span>
+                <span>{{ t().isAr ? 'بث حي' : 'Live' }}</span>
+              </span>
+            </div>
+
+            <!-- Inside App Frame: Dark Rail (#0E1F26) + Light Canvas (#F4F6F7) -->
+            <div class="grid grid-cols-12 min-h-[340px] bg-ds-canvas">
+
+              <!-- Mini Dark Rail -->
+              <div
+                class="hidden sm:flex col-span-3 bg-ds-rail text-white p-3 flex-col justify-between border-e border-ds-rail-hover">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2 pb-2 border-b border-ds-rail-hover">
+                    <div
+                      class="w-6 h-6 rounded-md bg-ds-primary flex items-center justify-center text-[11px] font-semibold">
+                      M</div>
+                    <span class="text-[12px] font-semibold text-white">MediQueue</span>
+                  </div>
+                  <div class="space-y-1 text-[11px]">
+                    <div
+                      class="px-2.5 py-1.5 rounded-lg bg-ds-primary/25 text-white font-semibold flex items-center gap-2">
+                      <lucide-icon name="layout-dashboard" class="w-3.5 h-3.5 text-ds-primary-soft"></lucide-icon>
+                      <span>{{ t().isAr ? 'لوحة اليوم' : 'Today' }}</span>
+                    </div>
+                    <div class="px-2.5 py-1.5 rounded-lg text-ds-rail-ink flex items-center gap-2">
+                      <lucide-icon name="list-ordered" class="w-3.5 h-3.5"></lucide-icon>
+                      <span>{{ t().isAr ? 'الطابور' : 'Queue' }}</span>
+                    </div>
+                    <div class="px-2.5 py-1.5 rounded-lg text-ds-rail-ink flex items-center gap-2">
+                      <lucide-icon name="users" class="w-3.5 h-3.5"></lucide-icon>
+                      <span>{{ t().isAr ? 'المرضى' : 'Patients' }}</span>
+                    </div>
+                    <div class="px-2.5 py-1.5 rounded-lg text-ds-rail-ink flex items-center gap-2">
+                      <lucide-icon name="receipt" class="w-3.5 h-3.5"></lucide-icon>
+                      <span>{{ t().isAr ? 'الفواتير' : 'Billing' }}</span>
+                    </div>
+                    <div class="px-2.5 py-1.5 rounded-lg text-ds-rail-ink flex items-center gap-2">
+                      <lucide-icon name="file-text" class="w-3.5 h-3.5"></lucide-icon>
+                      <span>{{ t().isAr ? 'الزيارات EMR' : 'Visits EMR' }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-[10px] text-ds-rail-ink/80 px-2 py-1.5 rounded-lg bg-ds-rail-hover">
+                  {{ t().isAr ? 'عزل تام لكل عيادة' : 'Tenant Isolated' }}
+                </div>
+              </div>
+
+              <!-- Mini Workspace Canvas -->
+              <div class="col-span-12 sm:col-span-9 p-3.5 sm:p-4 space-y-3">
+
+                <!-- Topbar inside preview -->
+                <div
+                  class="flex items-center justify-between gap-2 bg-ds-surface border border-ds-line rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-2 text-[11px] text-ds-ink-3">
+                    <lucide-icon name="search" class="w-3.5 h-3.5"></lucide-icon>
+                    <span>{{ t().isAr ? 'بحث باسم المريض أو الملف...' : 'Search patient or MRN...' }}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-ds-sunken border border-ds-line text-[10px] font-mono"
+                      dir="ltr">Ctrl K</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-ds-primary text-white text-[11px] font-semibold">
+                    {{ t().isAr ? '+ موعد جديد' : '+ New Visit' }}
+                  </span>
+                </div>
+
+                <!-- 4 Compact KPI Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="bg-ds-surface border border-ds-line rounded-xl p-2.5">
+                    <span class="text-[10px] text-ds-ink-3 block">{{ t().isAr ? 'مواعيد اليوم' : 'Today' }}</span>
+                    <span class="text-[16px] font-semibold text-ds-ink tabular-nums" dir="ltr"><bdi>34</bdi></span>
+                  </div>
+                  <div class="bg-ds-surface border border-ds-line rounded-xl p-2.5">
+                    <span class="text-[10px] text-ds-ink-3 block">{{ t().isAr ? 'في الانتظار' : 'Waiting' }}</span>
+                    <span class="text-[16px] font-semibold text-ds-st-wait-ink tabular-nums"
+                      dir="ltr"><bdi>5</bdi></span>
+                  </div>
+                  <div class="bg-ds-surface border border-ds-line rounded-xl p-2.5">
+                    <span class="text-[10px] text-ds-ink-3 block">{{ t().isAr ? 'الانتظار' : 'Avg Wait' }}</span>
+                    <span class="text-[16px] font-semibold text-ds-ink tabular-nums"><bdi>12</bdi> {{ t().isAr ? 'د' :
+                      'm' }}</span>
+                  </div>
+                  <div class="bg-ds-surface border border-ds-line rounded-xl p-2.5">
+                    <span class="text-[10px] text-ds-ink-3 block">{{ t().isAr ? 'تحصيل اليوم' : 'Revenue' }}</span>
+                    <span class="text-[15px] font-semibold text-ds-primary tabular-nums"><bdi>8,450</bdi> {{ t().isAr ?
+                      'ج.م' : 'EGP' }}</span>
+                  </div>
+                </div>
+
+                <!-- Animated Live Queue Card + Mini Revenue Sparkline -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                  <div class="md:col-span-8 bg-ds-surface border border-ds-line rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between border-b border-ds-line pb-1.5">
+                      <span class="text-[11px] font-semibold text-ds-ink">{{ t().isAr ? 'الطابور الآن (تزامن لحظي)' :
+                        'Live Queue (Real-Time)' }}</span>
+                      <span class="text-[10px] text-ds-primary font-semibold">SignalR</span>
+                    </div>
+
+                    <!-- Row 0 -->
+                    <div
+                      [class]="'flex items-center justify-between px-2.5 py-1.5 rounded-lg border transition-colors ' +
+                    (activeQueueIndex() === 0 ? 'bg-ds-primary-tint/60 border-ds-primary/30' : 'bg-ds-canvas/60 border-transparent')">
+                      <div class="min-w-0">
+                        <span class="text-[11px] font-semibold text-ds-ink block truncate">{{ t().isAr ? 'مريم سامي' :
+                          'Mariam Samy' }}</span>
+                        <span class="text-[10px] text-ds-ink-3 tabular-nums" dir="ltr"><bdi>#10428 · 10:00
+                            AM</bdi></span>
+                      </div>
+                      <span class="ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink">
+                        <span class="ds-pill-dot bg-ds-st-clinic-ink"></span>
+                        {{ t().isAr ? 'داخل العيادة' : 'In Clinic' }}
+                      </span>
+                    </div>
+
+                    <!-- Row 1 -->
+                    <div
+                      [class]="'flex items-center justify-between px-2.5 py-1.5 rounded-lg border transition-colors ' +
+                    (activeQueueIndex() === 1 ? 'bg-ds-st-wait-bg/70 border-ds-st-wait-ink/30' : 'bg-ds-canvas/60 border-transparent')">
+                      <div class="min-w-0">
+                        <span class="text-[11px] font-semibold text-ds-ink block truncate">{{ t().isAr ? 'أحمد عبد
+                          الحميد' : 'Ahmed Abdelhamid' }}</span>
+                        <span class="text-[10px] text-ds-ink-3 tabular-nums" dir="ltr"><bdi>#10391 · 10:30
+                            AM</bdi></span>
+                      </div>
+                      <span class="ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink">
+                        <span class="ds-pill-dot bg-ds-st-wait-ink"></span>
+                        {{ t().isAr ? 'في الانتظار' : 'Waiting' }}
+                      </span>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div
+                      [class]="'flex items-center justify-between px-2.5 py-1.5 rounded-lg border transition-colors ' +
+                    (activeQueueIndex() === 2 ? 'bg-ds-st-sched-bg/80 border-ds-st-sched-ink/30' : 'bg-ds-canvas/60 border-transparent')">
+                      <div class="min-w-0">
+                        <span class="text-[11px] font-semibold text-ds-ink block truncate">{{ t().isAr ? 'يوسف الشريف' :
+                          'Youssef El-Sherif' }}</span>
+                        <span class="text-[10px] text-ds-ink-3 tabular-nums" dir="ltr"><bdi>#10277 · 11:00
+                            AM</bdi></span>
+                      </div>
+                      <span class="ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink">
+                        <span class="ds-pill-dot bg-ds-st-sched-ink"></span>
+                        {{ t().isAr ? 'مجدول' : 'Scheduled' }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Mini Revenue Bars -->
+                  <div
+                    class="md:col-span-4 bg-ds-surface border border-ds-line rounded-xl p-3 flex flex-col justify-between">
+                    <div>
+                      <span class="text-[10px] text-ds-ink-3 block">{{ t().isAr ? 'الإيراد آخر 7 أيام' : '7-Day Revenue'
+                        }}</span>
+                      <span class="text-[14px] font-semibold text-ds-ink tabular-nums"><bdi>41,900</bdi> {{ t().isAr ?
+                        'ج.م' : 'EGP' }}</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-1.5 h-20 pt-3" aria-hidden="true">
+                      <span class="w-full bg-ds-sunken rounded-t h-[35%]"></span>
+                      <span class="w-full bg-ds-sunken rounded-t h-[58%]"></span>
+                      <span class="w-full bg-ds-primary rounded-t h-[92%]"></span>
+                      <span class="w-full bg-ds-sunken rounded-t h-[64%]"></span>
+                      <span class="w-full bg-ds-sunken rounded-t h-[74%]"></span>
+                      <span class="w-full bg-ds-sunken rounded-t h-[48%]"></span>
+                    </div>
+                    <span class="text-[10px] text-ds-primary font-semibold pt-1.5">
+                      {{ t().isAr ? 'تصدير PDF · Excel · CSV' : 'Export PDF · Excel · CSV' }}
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Patient Direct Search Strip -->
+      <div class="mt-8">
+        <app-search-panel [t]="t()" [lang]="lang()" />
+      </div>
+
+      <!-- 4-Column Architectural Metrics Strip -->
+      <app-trust-badges [t]="t()" />
+
     </div>
-
-    <!-- Main Hero Headline -->
-    <h1 id="hero-title"
-      class="text-[clamp(2rem,5vw,3.5rem)] leading-[1.25] font-bold text-lp-text1 font-cairo mb-3 drop-shadow-lp-dark-4-24">
-      {{ t().hero.title1 }}
-      <span class="block sm:inline mt-1 sm:mt-0">
-        {{ t().hero.title2Prefix }}
-        <span class="text-transparent bg-clip-text bg-gradient-to-l from-lp-teal-light to-lp-teal">{{ t().hero.title2Highlight }}</span>
-      </span>
-    </h1>
-
-    <p
-      class="text-base text-lp-text2 font-medium leading-[1.8] max-w-[62ch] mx-auto mb-6 drop-shadow-lp-dark-2-12">
-      {{ t().hero.subtitle }}
-    </p>
-
-  <app-search-panel [t]="t()" [lang]="lang()" />
-
-  <div class="mb-6 flex flex-wrap items-center justify-center gap-3">
-    <a routerLink="/register-clinic"
-      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/[0.16] text-sm font-bold text-lp-text1 transition-colors duration-150 ease-out min-h-[44px]">
-      <span>{{ t().hero.trialCta }}</span>
-      <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4 text-lp-teal-light"></lucide-icon>
-    </a>
-  </div>
-
-  <app-trust-badges [t]="t()" />
-
-  </div>
 </section>

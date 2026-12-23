@@ -126,15 +126,15 @@ export class PatientDashboardComponent implements OnInit {
 
   getSeverityClass(status: any): string {
     if (status === IS._4 || status === AS._4 || status === AS._1) {
-      return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+      return 'bg-ds-st-done-bg text-ds-st-done-ink border border-ds-st-done-ink/20';
     }
     if (status === IS._3 || status === AS._2 || status === AS._3) {
-      return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
+      return 'bg-ds-st-wait-bg text-ds-st-wait-ink border border-ds-st-wait-ink/20';
     }
     if (status === IS._2 || status === IS._5 || status === AS._5 || status === AS._6) {
-      return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
+      return 'bg-ds-st-late-bg text-ds-st-late-ink border border-ds-st-late-ink/20';
     }
-    return 'bg-mq-700 text-mq-s300';
+    return 'bg-ds-st-muted-bg text-ds-st-muted-ink';
   }
 
   getStatusLabel(status: any): string {

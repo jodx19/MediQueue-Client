@@ -1,8 +1,12 @@
 /* ══════════════════════════════════
-   FORM SELECTS & INPUTS
+   FORM SELECTS & INPUTS (Unified Light Clinical Surface)
 ══════════════════════════════════ */
+select {
+  color-scheme: light;
+}
+
 select option {
-  background-color: var(--lp-elevated);
-  color: #F1F5F9;
+  background-color: #FFFFFF;
+  color: #0E1A20;
   padding: 10px;
 }

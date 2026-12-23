@@ -74,113 +74,110 @@ import { API_BASE_URL } from '../../../core/api/mediqueue-api';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f2744 100%);
+      background: #F4F6F7;
       padding: 1.5rem;
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
     }
 
     .verify-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      backdrop-filter: blur(20px);
-      border-radius: 1.5rem;
-      padding: 3rem 2.5rem;
+      background: #FFFFFF;
+      border: 1px solid #E1E6E9;
+      border-radius: 1.25rem;
+      padding: 2.5rem 2rem;
       width: 100%;
       max-width: 440px;
       text-align: center;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 32px rgba(14, 26, 32, 0.08);
     }
 
     .logo-ring {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0D9488, #0891B2);
+      width: 56px;
+      height: 56px;
+      border-radius: 1rem;
+      background: #0B6B5D;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 2rem;
+      margin: 0 auto 1.5rem;
       color: #fff;
-      box-shadow: 0 0 32px rgba(13,148,136,0.4);
     }
 
     h2 {
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #f1f5f9;
-      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #0E1A20;
+      margin: 0 0 0.65rem;
     }
 
     p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin: 0 0 1.75rem;
+      color: #3F4E58;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin: 0 0 1.5rem;
     }
 
     .spinner {
-      width: 44px;
-      height: 44px;
-      border: 3px solid rgba(13,148,136,0.2);
-      border-top-color: #0D9488;
+      width: 40px;
+      height: 40px;
+      border: 3px solid #E6F2EF;
+      border-top-color: #0B6B5D;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1.25rem;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .icon-wrap {
-      width: 64px;
-      height: 64px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1.25rem;
     }
 
     .icon-wrap.success {
-      background: rgba(16,185,129,0.12);
-      border: 2px solid rgba(16,185,129,0.3);
-      color: #10b981;
+      background: #E8F4EC;
+      border: 1px solid rgba(29, 107, 63, 0.25);
+      color: #1D6B3F;
     }
 
     .icon-wrap.error {
-      background: rgba(239,68,68,0.12);
-      border: 2px solid rgba(239,68,68,0.3);
-      color: #ef4444;
+      background: #FDECEA;
+      border: 1px solid rgba(180, 35, 24, 0.25);
+      color: #B42318;
     }
 
     .btn-primary, .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem 2rem;
-      border-radius: 0.625rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.75rem;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.15s;
       border: none;
       text-decoration: none;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0D9488, #0891B2);
+      background: #0B6B5D;
       color: #fff;
-      box-shadow: 0 4px 14px rgba(13,148,136,0.35);
     }
 
-    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary:hover { background: #085A4E; }
 
     .btn-secondary {
-      background: rgba(255,255,255,0.07);
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.12);
+      background: #FFFFFF;
+      color: #0E1A20;
+      border: 1px solid #CDD5DA;
     }
 
-    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+    .btn-secondary:hover { background: #F4F6F7; }
   `]
 })
 export class VerifyEmailComponent implements OnInit {

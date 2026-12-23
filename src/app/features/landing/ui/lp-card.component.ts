@@ -2,10 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 type Variant = 'panel-3' | 'panel-4';
 
-/**
- * Mock-UI panel card used by the interactive demo tabs.
- * Variants are limited to the two spacings that exist in the current markup.
- */
 @Component({
   selector: 'lp-card',
   standalone: true,
@@ -15,12 +11,11 @@ type Variant = 'panel-3' | 'panel-4';
 })
 export class LpCardComponent {
   readonly variant = input<Variant>('panel-4');
-  /** Extra layout classes that belong to the consumer (e.g. grid spans). */
   readonly extra = input('');
 
   private static readonly VARIANT = {
-    'panel-3': 'bg-lp-elevated rounded-2xl p-6 border border-white/[0.08] shadow-lp-dark-20-50 space-y-3',
-    'panel-4': 'bg-lp-elevated rounded-2xl p-6 border border-white/[0.08] shadow-lp-dark-20-50 space-y-4',
+    'panel-3': 'bg-ds-surface text-ds-ink rounded-2xl p-5 sm:p-6 border border-ds-line shadow-lp-dark-20-50 space-y-3',
+    'panel-4': 'bg-ds-surface text-ds-ink rounded-2xl p-5 sm:p-6 border border-ds-line shadow-lp-dark-20-50 space-y-4',
   } as const;
 
   readonly classes = computed(() => {

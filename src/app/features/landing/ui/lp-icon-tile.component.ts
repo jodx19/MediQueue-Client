@@ -1,10 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-type Tone = 'teal' | 'purple';
+type Tone = 'teal' | 'purple' | 'rail';
 
-/**
- * 40px rounded icon tile used across landing cards and badges.
- */
 @Component({
   selector: 'lp-icon-tile',
   standalone: true,
@@ -16,8 +13,9 @@ export class LpIconTileComponent {
   readonly tone = input<Tone>('teal');
 
   private static readonly TONE = {
-    teal: 'bg-lp-teal/15 text-lp-teal-light',
-    purple: 'bg-lp-purple/15 text-lp-purple-light',
+    teal: 'bg-ds-primary-tint text-ds-primary',
+    purple: 'bg-ds-st-part-bg text-ds-st-part-ink',
+    rail: 'bg-ds-rail-hover text-ds-primary-soft',
   } as const;
 
   readonly classes = computed(

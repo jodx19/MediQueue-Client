@@ -36,9 +36,9 @@ export class ToastComponent {
     info:    'info',
   };
   colorMap: Record<string,string> = {
-    success: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25',
-    error:   'text-rose-400 bg-rose-500/10 border-rose-500/25',
-    warning: 'text-amber-400 bg-amber-500/10 border-amber-500/25',
-    info:    'text-mq-t400 bg-mq-teal/10 border-mq-teal/25',
+    success: 'text-ds-st-done-ink bg-ds-st-done-bg border-ds-st-done-ink/25',
+    error:   'text-ds-st-late-ink bg-ds-st-late-bg border-ds-st-late-ink/25',
+    warning: 'text-ds-st-wait-ink bg-ds-st-wait-bg border-ds-st-wait-ink/25',
+    info:    'text-ds-primary bg-ds-primary-tint border-ds-primary/25',
   };
 }

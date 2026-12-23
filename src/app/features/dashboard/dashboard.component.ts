@@ -103,31 +103,31 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return [
       {
         label: 'إجمالي المرضى',
-        value: (s?.totalPatients ?? 0).toLocaleString('ar-EG'),
+        value: (s?.totalPatients ?? 0).toLocaleString('en-US'),
         icon: 'users',
-        color: '#2dd4bf',
-        glowColor: 'rgba(45, 212, 191, 0.2)'
+        color: '#0B6B5D',
+        glowColor: '#E6F2EF'
       },
       {
         label: 'إيرادات الشهر الحالي',
-        value: `${(s?.revenueMonthToDate ?? 0).toLocaleString()} ج.م`,
+        value: `${(s?.revenueMonthToDate ?? 0).toLocaleString('en-US')} ج.م`,
         icon: 'banknote',
-        color: '#fbbf24',
-        glowColor: 'rgba(251, 191, 36, 0.2)'
+        color: '#8A5A00',
+        glowColor: '#FFF4E0'
       },
       {
         label: 'حجوزات اليوم',
         value: s?.appointmentsToday ?? 0,
         icon: 'calendar',
-        color: '#818cf8',
-        glowColor: 'rgba(129, 140, 248, 0.2)'
+        color: '#2F5573',
+        glowColor: '#EBF1F7'
       },
       {
         label: 'فواتير معلقة',
         value: s?.pendingInvoices ?? 0,
         icon: 'receipt',
-        color: '#f43f5e',
-        glowColor: 'rgba(244, 63, 94, 0.2)'
+        color: '#B42318',
+        glowColor: '#FDECEA'
       }
     ];
   });

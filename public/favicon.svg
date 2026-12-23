@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <defs>
+    <linearGradient id="mqLogoG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#mqLogoG)"/>
+  <circle cx="19" cy="19" r="9.5" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M19 14.5v9M14.5 19h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M26.2 26.2l5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

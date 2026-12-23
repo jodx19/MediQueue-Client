@@ -14,13 +14,13 @@ import { InvoiceService } from '../../services/invoice.service';
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
-    <div class="p-6 bg-mq-navy min-h-screen font-cairo" dir="rtl">
+    <div class="space-y-6" dir="rtl">
       <div class="max-w-5xl mx-auto space-y-6">
 
         <div class="page-header">
           <div>
             <button (click)="router.navigate(['/invoices'])"
-                    class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm transition-colors mb-3">
+                    class="flex items-center gap-2 text-ds-ink-2 hover:text-ds-primary text-sm font-medium transition-colors mb-3">
               <lucide-icon name="arrow-right" [size]="14"/>
               العودة للفواتير
             </button>
@@ -30,20 +30,20 @@ import { InvoiceService } from '../../services/invoice.service';
         </div>
 
         <!-- نطاق التاريخ -->
-        <div class="mq-card-dark p-6">
+        <div class="mq-card p-6">
           <div class="flex items-end gap-4 flex-wrap">
             <div class="space-y-1.5">
               <label class="mq-label">من</label>
               <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event)"
-                     class="mq-input"/>
+                     dir="ltr" class="mq-input text-left tabular-nums [color-scheme:light]"/>
             </div>
             <div class="space-y-1.5">
               <label class="mq-label">إلى</label>
               <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event)"
-                     class="mq-input"/>
+                     dir="ltr" class="mq-input text-left tabular-nums [color-scheme:light]"/>
             </div>
             <button (click)="generateReport()" [disabled]="isLoading()"
-                    class="btn-primary flex items-center gap-2 px-6 py-2.5">
+                    class="btn-primary px-6 py-2.5">
               @if (isLoading()) {
                 <lucide-icon name="loader-circle" class="animate-spin" [size]="14"/>
               }
@@ -51,7 +51,7 @@ import { InvoiceService } from '../../services/invoice.service';
               إنشاء التقرير
             </button>
             @if (reportData()) {
-              <button (click)="exportCSV()" class="btn-ghost flex items-center gap-2 px-4 py-2.5 text-sm border border-mq-700">
+              <button (click)="exportCSV()" class="btn-secondary px-4 py-2.5 text-sm">
                 <lucide-icon name="download" [size]="14"/>
                 تصدير CSV
               </button>
@@ -62,7 +62,7 @@ import { InvoiceService } from '../../services/invoice.service';
         @if (isLoading()) {
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             @for (i of [1,2,3,4]; track i) {
-              <div class="h-28 rounded-xl bg-mq-800/80 animate-pulse"></div>
+              <div class="h-28 rounded-2xl skeleton"></div>
             }
           </div>
         }
@@ -70,28 +70,28 @@ import { InvoiceService } from '../../services/invoice.service';
         @if (reportData()) {
           <!-- بطاقات المؤشرات -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="metric-card border-r-4 border-emerald-500">
-              <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">إجمالي الإيرادات</p>
-              <p class="text-2xl font-black text-emerald-400">{{ (reportData()!.totalRevenue ?? 0).toLocaleString() }} ج.م</p>
+            <div class="mq-card p-5 border-r-4 border-r-ds-st-done-ink">
+              <p class="text-ds-ink-3 text-xs font-semibold mb-1">إجمالي الإيرادات</p>
+              <p class="f-num text-ds-st-done-ink tabular-nums"><bdi>{{ (reportData()!.totalRevenue ?? 0).toLocaleString('en-US') }}</bdi> ج.م</p>
             </div>
-            <div class="metric-card border-r-4 border-mq-teal">
-              <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">المحصّل</p>
-              <p class="text-2xl font-black text-mq-t400">{{ (reportData()!.collectedRevenue ?? 0).toLocaleString() }} ج.م</p>
+            <div class="mq-card p-5 border-r-4 border-r-ds-primary">
+              <p class="text-ds-ink-3 text-xs font-semibold mb-1">المحصّل</p>
+              <p class="f-num text-ds-primary tabular-nums"><bdi>{{ (reportData()!.collectedRevenue ?? 0).toLocaleString('en-US') }}</bdi> ج.م</p>
             </div>
-            <div class="metric-card border-r-4 border-amber-500">
-              <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">المتبقي</p>
-              <p class="text-2xl font-black text-amber-400">{{ (reportData()!.outstandingRevenue ?? 0).toLocaleString() }} ج.م</p>
+            <div class="mq-card p-5 border-r-4 border-r-ds-st-wait-ink">
+              <p class="text-ds-ink-3 text-xs font-semibold mb-1">المتبقي</p>
+              <p class="f-num text-ds-st-wait-ink tabular-nums"><bdi>{{ (reportData()!.outstandingRevenue ?? 0).toLocaleString('en-US') }}</bdi> ج.م</p>
             </div>
-            <div class="metric-card border-r-4 border-purple-500">
-              <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">عدد الفواتير</p>
-              <p class="text-2xl font-black text-white">{{ reportData()!.invoiceCount ?? 0 }}</p>
+            <div class="mq-card p-5 border-r-4 border-r-ds-st-part-ink">
+              <p class="text-ds-ink-3 text-xs font-semibold mb-1">عدد الفواتير</p>
+              <p class="f-num text-ds-ink tabular-nums"><bdi>{{ reportData()!.invoiceCount ?? 0 }}</bdi></p>
             </div>
           </div>
 
           <!-- التفصيل اليومي -->
           @if ((reportData()!.dailyRevenue ?? []).length > 0) {
-            <div class="mq-card-dark p-6">
-              <h3 class="text-white font-bold mb-4">التفصيل اليومي للإيرادات</h3>
+            <div class="mq-card p-6">
+              <h3 class="text-ds-ink font-semibold mb-4">التفصيل اليومي للإيرادات</h3>
               <div class="mq-table-wrapper">
                 <table class="mq-table">
                   <thead>
@@ -102,10 +102,10 @@ import { InvoiceService } from '../../services/invoice.service';
                   </thead>
                   <tbody>
                     @for (d of reportData()!.dailyRevenue!; track $index) {
-                      <tr>
-                        <td class="mq-td text-white text-sm text-right">{{ d.date | date:'MMM d, y' }}</td>
-                        <td class="mq-td text-left font-mono text-white font-semibold">
-                          {{ (d.amount ?? 0).toLocaleString() }} ج.م
+                      <tr class="mq-tr !cursor-default">
+                        <td class="mq-td text-ds-ink text-sm text-right tabular-nums" dir="ltr"><bdi>{{ d.date | date:'MMM d, y' }}</bdi></td>
+                        <td class="mq-td text-left font-mono text-ds-ink font-semibold tabular-nums">
+                          <bdi>{{ (d.amount ?? 0).toLocaleString('en-US') }}</bdi> ج.م
                         </td>
                       </tr>
                     }
@@ -117,9 +117,11 @@ import { InvoiceService } from '../../services/invoice.service';
         }
 
         @if (!isLoading() && !reportData()) {
-          <div class="flex flex-col items-center justify-center py-20 mq-card-dark text-center">
-            <lucide-icon name="chart-column" class="text-mq-s400 mb-3" [size]="36"/>
-            <p class="text-white font-medium">اختر نطاق تاريخ وأنشئ التقرير</p>
+          <div class="empty-state mq-card py-16">
+            <div class="empty-icon">
+              <lucide-icon name="chart-column" [size]="30"/>
+            </div>
+            <p class="empty-title">اختر نطاق تاريخ وأنشئ التقرير</p>
           </div>
         }
       </div>

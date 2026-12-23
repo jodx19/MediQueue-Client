@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
       @case ('cards') {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           @for (i of rows(); track i) {
-            <div class="mq-card-dark p-5 rounded-2xl border border-mq-700 space-y-3">
+            <div class="mq-card p-5 space-y-3">
               <div class="h-10 w-10 skeleton rounded-xl"></div>
               <div class="h-3 skeleton rounded w-3/4"></div>
               <div class="h-8 skeleton rounded w-1/2"></div>
@@ -76,7 +76,7 @@ import { CommonModule } from '@angular/common';
   styles: [`
     :host { display: block; }
     .skeleton {
-      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+      background: linear-gradient(90deg, #EDF1F3 25%, #E1E6E9 50%, #EDF1F3 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
     }

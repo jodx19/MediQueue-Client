@@ -20,15 +20,15 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
   standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
-    <div class="space-y-6 font-cairo" dir="rtl">
+    <div class="space-y-5" dir="rtl">
       <div class="flex items-center justify-between">
-        <h3 class="text-white font-black text-base flex items-center gap-2">
-          <lucide-icon name="pill" class="text-emerald-400" [size]="18"/>
+        <h3 class="text-ds-ink font-semibold text-base flex items-center gap-2">
+          <lucide-icon name="pill" class="text-ds-primary" [size]="18"/>
           الروشتة والأدوية الموصوفة
         </h3>
         @if (!readonly) {
           <button (click)="isAdding.set(!isAdding())"
-                  class="btn-primary text-sm flex items-center gap-2 px-4 py-2">
+                  class="btn-primary text-xs px-4 py-2">
             <lucide-icon name="plus" [size]="14"/>
             إضافة دواء للروشتة
           </button>
@@ -37,38 +37,40 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
 
       <!-- Drug Interaction Result Modal -->
       @if (interactionResult()) {
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" dir="rtl">
-          <div class="bg-[#09152C] p-6 rounded-2xl w-full max-w-lg space-y-4 shadow-2xl border border-amber-500/30">
+        <div class="modal-overlay" dir="rtl">
+          <div class="modal-panel max-w-lg p-6 space-y-4 border-ds-st-wait-ink/40">
             <div class="flex items-center gap-3">
-              <lucide-icon name="triangle-alert" class="text-amber-400 flex-shrink-0" [size]="20"/>
-              <h4 class="text-white font-black text-base">⚠️ تحذير تفاعل دوائي محتمل</h4>
+              <div class="w-10 h-10 rounded-xl bg-ds-st-wait-bg text-ds-st-wait-ink flex items-center justify-center flex-shrink-0">
+                <lucide-icon name="triangle-alert" [size]="20"/>
+              </div>
+              <h4 class="text-ds-ink font-semibold text-base">تحذير تفاعل دوائي محتمل</h4>
             </div>
-            <p class="text-slate-300 text-sm">{{ interactionResult()!.summary }}</p>
+            <p class="text-ds-ink-2 text-sm leading-relaxed">{{ interactionResult()!.summary }}</p>
             <div class="space-y-3 max-h-64 overflow-y-auto">
               @for (interaction of interactionResult()!.interactions; track $index) {
-                <div class="p-3 rounded-xl border" [ngClass]="severityClass(interaction.severity)">
+                <div class="p-3.5 rounded-xl border" [ngClass]="severityClass(interaction.severity)">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-white font-bold text-sm" dir="ltr">
-                      {{ interaction.drug1 }} + {{ interaction.drug2 }}
+                    <span class="text-ds-ink font-semibold text-sm" dir="ltr">
+                      <bdi>{{ interaction.drug1 }} + {{ interaction.drug2 }}</bdi>
                     </span>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded-full" [ngClass]="severityBadge(interaction.severity)">
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" [ngClass]="severityBadge(interaction.severity)">
                       {{ interaction.severity }}
                     </span>
                   </div>
-                  <p class="text-slate-300 text-xs">{{ interaction.description }}</p>
+                  <p class="text-ds-ink-2 text-xs leading-relaxed">{{ interaction.description }}</p>
                   @if (interaction.recommendation) {
-                    <p class="text-amber-300 text-xs mt-1 font-medium">⚕ {{ interaction.recommendation }}</p>
+                    <p class="text-ds-ink font-medium text-xs mt-1.5">{{ interaction.recommendation }}</p>
                   }
                 </div>
               }
             </div>
-            <div class="flex gap-3 pt-2 border-t border-white/10">
+            <div class="flex gap-3 pt-3 border-t border-ds-line">
               <button (click)="proceedAnyway()"
-                      class="btn-ghost px-4 py-2.5 text-xs text-amber-400 hover:text-white border border-amber-500/40 hover:border-amber-400 rounded-xl transition-colors">
-                ⚠ المتابعة على مسؤوليتي
+                      class="btn-ghost px-4 py-2 text-xs !text-ds-st-wait-ink !border-ds-st-wait-ink/40 hover:!bg-ds-st-wait-bg">
+                المتابعة على مسؤوليتي
               </button>
               <button (click)="cancelInteraction()"
-                      class="btn-primary px-4 py-2.5 text-sm flex-1">
+                      class="btn-primary px-4 py-2 text-xs flex-1">
                 إلغاء — اختيار دواء بديل
               </button>
             </div>
@@ -83,21 +85,21 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
                          description="لم يتم وصف أي أدوية لهذه الزيارة حتى الآن."/>
       } @else {
         @if (isAdding()) {
-          <div class="bg-[#09152C] border border-white/10 rounded-2xl p-6 border-r-4 border-r-emerald-500 space-y-4">
+          <div class="mq-card p-6 border-r-4 border-r-ds-primary space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
-                <label class="mq-label">اسم الدواء <span class="text-rose-400">*</span></label>
+                <label class="mq-label">اسم الدواء <span class="text-ds-st-late-ink">*</span></label>
                 <input type="text" [(ngModel)]="form.medicationName" class="mq-input" placeholder="مثال: Amoxicillin"/>
               </div>
               <div class="space-y-1.5">
-                <label class="mq-label">الجرعة / التركيز <span class="text-rose-400">*</span></label>
-                <input type="text" [(ngModel)]="form.dosage" class="mq-input" placeholder="مثال: 500mg"/>
+                <label class="mq-label">الجرعة / التركيز <span class="text-ds-st-late-ink">*</span></label>
+                <input type="text" [(ngModel)]="form.dosage" dir="ltr" class="mq-input text-left" placeholder="500mg"/>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="space-y-1.5">
                 <label class="mq-label">معدل التكرار</label>
-                <select [(ngModel)]="form.frequency" class="mq-input mq-select bg-[#060D1A]">
+                <select [(ngModel)]="form.frequency" class="mq-select">
                   <option value="Once daily">مرة واحدة يومياً</option>
                   <option value="Twice daily">مرتان يومياً (كل 12 ساعة)</option>
                   <option value="Three times daily">ثلاث مرات يومياً (كل 8 ساعات)</option>
@@ -111,64 +113,64 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
               </div>
               <div class="space-y-1.5">
                 <label class="mq-label">الكمية / العبوات</label>
-                <input type="number" [(ngModel)]="form.quantity" class="mq-input" placeholder="1"/>
+                <input type="number" [(ngModel)]="form.quantity" dir="ltr" class="mq-input text-left tabular-nums" placeholder="1"/>
               </div>
             </div>
             <div class="space-y-1.5">
               <label class="mq-label">تعليمات الاستخدام</label>
-              <textarea [(ngModel)]="form.instructions" class="mq-input" rows="2" placeholder="مثال: قرص بعد الأكل..."></textarea>
+              <textarea [(ngModel)]="form.instructions" class="mq-textarea" rows="2" placeholder="مثال: قرص بعد الأكل..."></textarea>
             </div>
             <div class="flex items-center gap-3 pt-2">
               <button (click)="confirmAdd()" [disabled]="!form.medicationName.trim() || !form.dosage.trim()"
-                      class="btn-primary px-5 py-2.5 text-sm">حفظ وإضافة للروشتة</button>
-              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2.5 text-sm">إلغاء</button>
+                      class="btn-primary px-5 py-2 text-xs">حفظ وإضافة للروشتة</button>
+              <button (click)="cancelAdd()" class="btn-ghost px-5 py-2 text-xs">إلغاء</button>
             </div>
           </div>
         }
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           @for (rx of prescriptions(); track rx.id) {
-            <div class="bg-[#09152C] p-5 border border-white/10 rounded-2xl card">
+            <div class="mq-card p-5">
               <div class="flex items-start justify-between mb-3">
                 <div>
                   @if (rx.prescriptionNumber) {
-                    <span class="text-[10px] text-slate-400 font-mono" dir="ltr">{{ rx.prescriptionNumber }}</span>
+                    <span class="text-xs text-ds-ink-3 font-mono tabular-nums" dir="ltr"><bdi>{{ rx.prescriptionNumber }}</bdi></span>
                   }
-                  <h4 class="text-white font-black text-sm mt-1">روشتة طبية</h4>
+                  <h4 class="text-ds-ink font-semibold text-sm mt-0.5">روشتة طبية</h4>
                 </div>
                 <button (click)="printPrescription(rx)"
-                        class="text-slate-400 hover:text-teal-400 transition-colors p-1.5 rounded-lg hover:bg-white/5 flex items-center gap-1 text-xs"
+                        class="btn-ghost !py-1 !px-2.5 !text-xs text-ds-primary"
                         title="طباعة الروشتة">
-                  <lucide-icon name="printer" [size]="15"/>
+                  <lucide-icon name="printer" [size]="14"/>
                   <span>طباعة</span>
                 </button>
               </div>
               <div class="space-y-2">
                 @for (item of rx.items; track $index) {
-                  <div class="p-3 rounded-xl bg-[#060D1A] border border-white/8">
+                  <div class="p-3 rounded-xl bg-ds-canvas border border-ds-line">
                     <div class="flex items-center justify-between">
-                      <span class="text-white font-bold text-sm">{{ item.medicationName }}</span>
-                      <span class="text-teal-400 text-xs font-black" dir="ltr">{{ item.dosage }}</span>
+                      <span class="text-ds-ink font-semibold text-sm">{{ item.medicationName }}</span>
+                      <span class="text-ds-primary text-xs font-semibold tabular-nums" dir="ltr"><bdi>{{ item.dosage }}</bdi></span>
                     </div>
-                    <div class="flex items-center gap-3 mt-1.5 text-[11px] text-slate-400">
+                    <div class="flex items-center gap-3 mt-1.5 text-xs text-ds-ink-3">
                       <span>{{ frequencyLabel(item.frequency) }}</span>
                       @if (item.duration) {
                         <span class="flex items-center gap-1">
-                          <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                          <span class="w-1 h-1 rounded-full bg-ds-line-strong"></span>
                           <span>{{ item.duration }}</span>
                         </span>
                       }
                     </div>
                     @if (item.instructions) {
-                      <p class="text-slate-400 text-[11px] mt-1.5">{{ item.instructions }}</p>
+                      <p class="text-ds-ink-2 text-xs mt-1.5">{{ item.instructions }}</p>
                     }
                   </div>
                 }
               </div>
-              <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/8 text-[10px] text-slate-400">
-                <span>تاريخ الإصدار: {{ rx.issuedAt | date:'MMM d, y' }}</span>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-ds-line text-xs text-ds-ink-3 tabular-nums">
+                <span>تاريخ الإصدار: <bdi dir="ltr">{{ rx.issuedAt | date:'MMM d, y' }}</bdi></span>
                 @if (rx.validUntil) {
-                  <span>صالحة حتى: {{ rx.validUntil | date:'MMM d, y' }}</span>
+                  <span>صالحة حتى: <bdi dir="ltr">{{ rx.validUntil | date:'MMM d, y' }}</bdi></span>
                 }
               </div>
             </div>
@@ -312,19 +314,19 @@ export class PrescriptionsTabComponent {
 
   severityClass(severity: string): string {
     switch (severity?.toLowerCase()) {
-      case 'contraindicated': return 'bg-rose-500/10 border-rose-500/40';
-      case 'major': return 'bg-red-500/10 border-red-500/40';
-      case 'moderate': return 'bg-amber-500/10 border-amber-500/40';
-      default: return 'bg-yellow-500/10 border-yellow-500/30';
+      case 'contraindicated': return 'bg-ds-st-late-bg border-ds-st-late-ink/35';
+      case 'major': return 'bg-ds-st-late-bg border-ds-st-late-ink/30';
+      case 'moderate': return 'bg-ds-st-wait-bg border-ds-st-wait-ink/30';
+      default: return 'bg-ds-st-wait-bg/70 border-ds-st-wait-ink/25';
     }
   }
 
   severityBadge(severity: string): string {
     switch (severity?.toLowerCase()) {
-      case 'contraindicated': return 'bg-rose-600/30 text-rose-300';
-      case 'major': return 'bg-red-600/30 text-red-300';
-      case 'moderate': return 'bg-amber-600/30 text-amber-300';
-      default: return 'bg-yellow-600/30 text-yellow-300';
+      case 'contraindicated': return 'bg-ds-st-late-ink text-white';
+      case 'major': return 'bg-ds-st-late-ink text-white';
+      case 'moderate': return 'bg-ds-st-wait-ink text-white';
+      default: return 'bg-ds-st-wait-ink text-white';
     }
   }
 

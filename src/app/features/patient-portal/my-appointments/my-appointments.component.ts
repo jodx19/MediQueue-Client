@@ -234,15 +234,15 @@ export class MyAppointmentsComponent implements OnInit {
 
   getSeverityClass(status: AppointmentStatus | undefined): string {
     switch (status) {
-      case AS._1: return 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
-      case AS._2: return 'bg-teal-500/10 text-teal-400 border border-teal-500/20';
-      case AS._3: return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
-      case AS._4: return 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
-      case AS._5: return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-      case AS._6: return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
-      case AS._7: return 'bg-mq-700 text-mq-s400';
-      case AS._8: return 'bg-mq-700 text-mq-s400';
-      default: return 'bg-mq-700 text-mq-s300';
+      case AS._1: return 'bg-ds-st-sched-bg text-ds-st-sched-ink';
+      case AS._2: return 'bg-ds-st-sched-bg text-ds-st-sched-ink';
+      case AS._3: return 'bg-ds-st-wait-bg text-ds-st-wait-ink';
+      case AS._4: return 'bg-ds-st-clinic-bg text-ds-st-clinic-ink';
+      case AS._5: return 'bg-ds-st-done-bg text-ds-st-done-ink';
+      case AS._6: return 'bg-ds-st-late-bg text-ds-st-late-ink';
+      case AS._7: return 'bg-ds-st-muted-bg text-ds-st-muted-ink';
+      case AS._8: return 'bg-ds-st-muted-bg text-ds-st-muted-ink';
+      default: return 'bg-ds-st-muted-bg text-ds-st-muted-ink';
     }
   }
 

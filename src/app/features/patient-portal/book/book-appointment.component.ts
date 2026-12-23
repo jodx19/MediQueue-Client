@@ -1,7 +1,7 @@
 import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { firstValueFrom, Subject, combineLatest, of, debounceTime, filter, tap, switchMap, catchError, finalize, takeUntil } from 'rxjs';
 import {
@@ -46,6 +46,7 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
   private readonly notify           = inject(NotificationService);
   private readonly apiErrorHandler  = inject(ApiErrorHandlerService);
   private readonly router           = inject(Router);
+  private readonly route            = inject(ActivatedRoute);
   private readonly destroy$         = new Subject<void>();
 
   // ── UI state ────────────────────────────────────────────────────────────────
@@ -101,6 +102,22 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
 
   // Specialty selection (step 2) — tracked by signal, no form control needed
   selectedSpecialty = signal<string>('');
+  initialDoctorQuery = signal<string>('');
+  showAllDoctors = signal<boolean>(false);
+  readonly visibleDoctors = computed(() => {
+    const list = this.doctors();
+    if (this.showAllDoctors()) return list;
+    const q = this.initialDoctorQuery().trim().toLowerCase();
+    const spec = this.selectedSpecialty();
+    const specAr = this.selectedSpecialtyAr().toLowerCase();
+    const filtered = list.filter(doc => {
+      const nameMatch = !q || (doc.fullName ?? '').toLowerCase().includes(q);
+      const docSpecLabel = this.specialtyLabel(doc.specialty).toLowerCase();
+      const specMatch = !spec || docSpecLabel.includes(specAr) || String(doc.specialty ?? '').toLowerCase().includes(spec.toLowerCase());
+      return nameMatch && specMatch;
+    });
+    return filtered.length > 0 ? filtered : list;
+  });
   readonly selectedSpecialtyAr = computed(() =>
     this.specialtiesAr.find(s => s.en === this.selectedSpecialty())?.ar ?? this.selectedSpecialty()
   );
@@ -161,11 +178,37 @@ export class BookAppointmentComponent implements OnInit, OnDestroy {
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────────
   ngOnInit(): void {
+    const spParam = (this.route.snapshot.queryParamMap.get('specialty') || '').toLowerCase();
+    const queryParam = (this.route.snapshot.queryParamMap.get('query') || '').trim();
+    const landingSpecialtyMap: Record<string, string> = {
+      dental: 'Dentistry',
+      derma: 'Dermatology',
+      pediatrics: 'Pediatrics',
+      eyes: 'Ophthalmology',
+      ortho: 'Orthopedics',
+      internal: 'General Medicine',
+      gynecology: 'Gynecology',
+      cardiology: 'Cardiology',
+    };
+    const mappedSpec = landingSpecialtyMap[spParam]
+      ?? this.specialties.find(s => s.toLowerCase() === spParam)
+      ?? '';
+    if (mappedSpec) {
+      this.selectedSpecialty.set(mappedSpec);
+    }
+    if (queryParam) {
+      this.initialDoctorQuery.set(queryParam);
+    }
+
     // Auto-fill patient if logged in as Patient role
     const user = this.authService.currentUser();
     if (user?.role === 'Patient' && user.patientId) {
       this.foundPatient.set({ id: user.patientId, fullName: user.name });
-      this.step.set(2);
+      if (mappedSpec) {
+        this.selectSpecialty(mappedSpec);
+      } else {
+        this.step.set(2);
+      }
     }
 
     // Reactive slot loading: doctorId + date → availability

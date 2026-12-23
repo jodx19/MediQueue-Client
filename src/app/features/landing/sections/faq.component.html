@@ -9,20 +9,20 @@
 
     <div class="max-w-4xl mx-auto space-y-3">
       @for (item of faqItems(); track item.id; let i = $index) {
-      <div class="rounded-2xl bg-lp-elevated border border-white/[0.08] overflow-hidden transition-colors">
+      <div class="rounded-2xl bg-ds-canvas border border-ds-line overflow-hidden transition-colors">
         <button type="button" (click)="toggleFaq(i)"
           [id]="'faq-btn-' + i"
           [attr.aria-expanded]="openFaqIndex() === i"
           [attr.aria-controls]="'faq-panel-' + i"
-          class="w-full p-4 text-right flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-lp-text1 hover:text-lp-teal-light transition-colors min-h-[44px]">
-          <span class="font-cairo">{{ item.q }}</span>
+          class="w-full p-4 text-start flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ds-ink hover:text-ds-primary transition-colors min-h-[44px]">
+          <span>{{ item.q }}</span>
           <lucide-icon [name]="openFaqIndex() === i ? 'minus' : 'plus'"
-            class="w-5 h-5 text-lp-teal-light flex-shrink-0"></lucide-icon>
+            class="w-5 h-5 text-ds-primary flex-shrink-0"></lucide-icon>
         </button>
 
         @if (openFaqIndex() === i) {
         <div [id]="'faq-panel-' + i" role="region" [attr.aria-labelledby]="'faq-btn-' + i"
-          class="px-4 pb-4 pt-2 text-sm text-lp-text2 leading-relaxed border-t border-white/[0.08] max-w-[62ch]">
+          class="px-4 pb-4 pt-3 text-sm text-ds-ink-2 leading-[1.65] border-t border-ds-line bg-ds-surface max-w-[65ch]">
           {{ item.a }}
         </div>
         }

@@ -182,15 +182,15 @@ export class AppointmentDetailComponent implements OnInit {
 
   statusClass(status?: AppointmentStatus): string {
     switch (status) {
-      case AppointmentStatus._1: return 'px-3 py-1 rounded-full text-sm bg-blue-500/15 text-blue-400 border border-blue-500/30';
-      case AppointmentStatus._2: return 'px-3 py-1 rounded-full text-sm bg-teal-500/15 text-teal-400 border border-teal-500/30';
-      case AppointmentStatus._3: return 'px-3 py-1 rounded-full text-sm bg-amber-500/15 text-amber-400 border border-amber-500/30';
-      case AppointmentStatus._4: return 'px-3 py-1 rounded-full text-sm bg-purple-500/15 text-purple-400 border border-purple-500/30';
-      case AppointmentStatus._5: return 'px-3 py-1 rounded-full text-sm bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-      case AppointmentStatus._6: return 'px-3 py-1 rounded-full text-sm bg-rose-500/15 text-rose-400 border border-rose-500/30';
-      case AppointmentStatus._7: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
-      case AppointmentStatus._8: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
-      default: return 'px-3 py-1 rounded-full text-sm bg-mq-700 text-mq-s400';
+      case AppointmentStatus._1: return 'ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._2: return 'ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._3: return 'ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._4: return 'ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._5: return 'ds-pill bg-ds-st-done-bg text-ds-st-done-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._6: return 'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._7: return 'ds-pill bg-ds-st-late-bg text-ds-st-late-ink !text-xs !px-3 !py-1';
+      case AppointmentStatus._8: return 'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink !text-xs !px-3 !py-1';
+      default: return 'ds-pill bg-ds-st-muted-bg text-ds-st-muted-ink !text-xs !px-3 !py-1';
     }
   }
 }

@@ -1,46 +1,30 @@
-    <!-- Trust Badges Strip -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-      <div
-        class="flex items-center gap-3 p-3.5 rounded-2xl bg-lp-elevated border border-white/[0.08] text-right shadow-lp-dark-20-50">
-        <lp-icon-tile tone="teal">
-          <lucide-icon name="shield-check" class="w-5 h-5"></lucide-icon>
-        </lp-icon-tile>
-        <div>
-          <span class="block text-xs font-bold text-lp-text1">{{ t().hero.trust1Title }}</span>
-          <span class="text-xs text-lp-text3">{{ t().hero.trust1Sub }}</span>
-        </div>
-      </div>
-
-      <div
-        class="flex items-center gap-3 p-3.5 rounded-2xl bg-lp-elevated border border-white/[0.08] text-right shadow-lp-dark-20-50">
-        <lp-icon-tile tone="teal">
-          <lucide-icon name="star" class="w-5 h-5"></lucide-icon>
-        </lp-icon-tile>
-        <div>
-          <span class="block text-xs font-bold text-lp-text1">{{ t().hero.trust2Title }}</span>
-          <span class="text-xs text-lp-text3">{{ t().hero.trust2Sub }}</span>
-        </div>
-      </div>
-
-      <div
-        class="flex items-center gap-3 p-3.5 rounded-2xl bg-lp-elevated border border-white/[0.08] text-right shadow-lp-dark-20-50">
-        <lp-icon-tile tone="teal">
-          <lucide-icon name="clock" class="w-5 h-5"></lucide-icon>
-        </lp-icon-tile>
-        <div>
-          <span class="block text-xs font-bold text-lp-text1">{{ t().hero.trust3Title }}</span>
-          <span class="text-xs text-lp-text3">{{ t().hero.trust3Sub }}</span>
-        </div>
-      </div>
-
-      <div
-        class="flex items-center gap-3 p-3.5 rounded-2xl bg-lp-elevated border border-white/[0.08] text-right shadow-lp-dark-20-50">
-        <lp-icon-tile tone="purple">
-          <lucide-icon name="circle-check" class="w-5 h-5"></lucide-icon>
-        </lp-icon-tile>
-        <div>
-          <span class="block text-xs font-bold text-lp-text1">{{ t().hero.trust4Title }}</span>
-          <span class="text-xs text-lp-text3">{{ t().hero.trust4Sub }}</span>
-        </div>
-      </div>
+  <!-- Clean 4-column Architectural Capabilities Strip (matching PDF Page 4) -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-ds-line pt-8 mt-8">
+    <div class="bg-ds-surface border border-ds-line rounded-xl p-4 sm:p-5 text-center sm:text-start">
+      <p class="text-[22px] sm:text-[26px] font-semibold text-ds-ink leading-tight tabular-nums" dir="ltr">
+        <bdi>{{ t().hero.stat1Value }}</bdi>
+      </p>
+      <p class="text-[12px] font-medium text-ds-ink-3 mt-1">{{ t().hero.stat1Label }}</p>
     </div>
+
+    <div class="bg-ds-surface border border-ds-line rounded-xl p-4 sm:p-5 text-center sm:text-start">
+      <p class="text-[22px] sm:text-[26px] font-semibold text-ds-ink leading-tight tabular-nums" dir="ltr">
+        <bdi>{{ t().hero.stat2Value }}</bdi>
+      </p>
+      <p class="text-[12px] font-medium text-ds-ink-3 mt-1">{{ t().hero.stat2Label }}</p>
+    </div>
+
+    <div class="bg-ds-surface border border-ds-line rounded-xl p-4 sm:p-5 text-center sm:text-start">
+      <p class="text-[22px] sm:text-[26px] font-semibold text-ds-ink leading-tight tabular-nums" dir="ltr">
+        <bdi>{{ t().hero.stat3Value }}</bdi>
+      </p>
+      <p class="text-[12px] font-medium text-ds-ink-3 mt-1">{{ t().hero.stat3Label }}</p>
+    </div>
+
+  <div class="bg-ds-surface border border-ds-line rounded-xl p-4 sm:p-5 text-center sm:text-start">
+    <p class="text-[22px] sm:text-[26px] font-semibold text-ds-primary leading-tight tabular-nums" dir="ltr">
+      <bdi>{{ t().hero.stat4Value }}</bdi>
+    </p>
+    <p class="text-[12px] font-medium text-ds-ink-3 mt-1">{{ t().hero.stat4Label }}</p>
+  </div>
+</div>

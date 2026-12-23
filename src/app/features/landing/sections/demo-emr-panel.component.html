@@ -1,65 +1,72 @@
-      <!-- TAB 3: DOCTOR EMR & SOAP -->
-      <div role="tabpanel" id="demo-panel-emr" aria-labelledby="demo-tab-emr" [hidden]="activeDemoTab() !== 'emr'">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-5 text-right space-y-4">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-purple/15 text-lp-purple-light text-xs font-bold border border-lp-purple/40">
-            {{ t().isAr ? 'ملف طبي إلكتروني EMR' : 'Electronic Medical Record' }}
+    <!-- TAB 3: 9-TAB CLINICAL VISIT EMR & DRUG INTERACTION ALERT -->
+    <div role="tabpanel" id="demo-panel-emr" aria-labelledby="demo-tab-emr" [hidden]="activeDemoTab() !== 'emr'">
+      <div class="space-y-4 lp-stage-enter">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-[18px] font-semibold text-ds-ink">
+              {{ t().isAr ? 'ملف الزيارة السريرية (9 تبويبات) + كاشف الأدوية' : '9-Tab Clinical Visit EMR & Drug Safety'
+              }}
+            </h3>
+            <p class="text-[12px] text-ds-ink-3">
+              {{ t().isAr ? 'SOAP + القياسات الحيوية + ICD-10 + تحذير الحساسية وتعارض الأدوية' : 'SOAP + vitals + ICD-10
+              + allergy alerts & interaction guard' }}
+            </p>
           </div>
-          <h3 class="text-2xl font-bold text-lp-text1 font-cairo">
-            {{ t().isAr ? 'ملف طبي إلكتروني وتشخيصات ICD-10 وفحص تفاعلات الأدوية' : 'Electronic EMR, ICD-10 Coding & Drug-Interaction Check' }}
-          </h3>
-          <p class="text-lp-text2 max-w-[62ch]">
-            {{ t().isAr
-            ? 'وثّق الزيارة الطبية، سجّل العلامات الحيوية ورموز التشخيص ICD-10، واستفد من فحص تفاعلات الأدوية المدعوم بالذكاء الاصطناعي كأداة مساعدة للقرار، مع إصدار الفاتورة بالجنيه المصري.'
-            : 'Document clinical visits with vitals and ICD-10 diagnosis codes, use AI-assisted drug-interaction checks for decision support, and issue EGP invoices.' }}
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-lp-text2 pt-2">
-            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-purple-light flex-shrink-0"></lucide-icon> تسجيل رموز التشخيص ICD-10 مع كل تشخيص</li>
-            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-purple-light flex-shrink-0"></lucide-icon> فحص تفاعلات الأدوية كأداة مساعدة للقرار الطبي</li>
-            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-purple-light flex-shrink-0"></lucide-icon> إصدار فواتير الكشف بالجنيه المصري</li>
-          </ul>
+          <a routerLink="/auth/login"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ds-primary hover:bg-ds-primary-hover text-white text-[12px] font-semibold min-h-[36px]">
+            <span>{{ t().isAr ? 'معاينة الـ EMR' : 'Open EMR' }}</span>
+            <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-3.5 h-3.5"></lucide-icon>
+          </a>
         </div>
 
-        <lp-card variant="panel-3" extra="md:col-span-7">
-          <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-            <span class="text-sm font-bold text-lp-text1">ملف الكشف الطبي EMR - نموذج عرض</span>
-            <span class="text-xs text-lp-purple-light">ICD-10 + Rx</span>
-          </div>
+          <lp-card variant="panel-3">
+            <!-- Allergy Warning Strip first (PDF Page 7 Patient File Rule) -->
+            <div
+              class="px-3.5 py-2 rounded-xl bg-ds-st-late-bg border border-ds-st-late-ink/20 flex items-center gap-2 text-[12px] font-semibold text-ds-st-late-ink">
+              <lucide-icon name="triangle-alert" class="w-4 h-4 flex-shrink-0"></lucide-icon>
+              <span>{{ t().isAr ? 'حساسية مسجلة: بنسيلين (تفاعل شديد) · يظهر في أعلى الملف' : 'Recorded Allergy:
+                Penicillin (Severe) — pinned at top' }}</span>
+            </div>
 
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-2 rounded-lg bg-white/5">
-              <span class="text-xs text-lp-text3 block">ضغط الدم:</span>
-              <span class="text-xs font-bold text-emerald-400">120 / 80 mmHg</span>
+            <!-- 9 Tabs Strip Preview -->
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-ds-primary text-white font-semibold">SOAP</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-sunken text-ds-ink-2">{{ t().isAr ? 'علامات حيوية' : 'Vitals'
+                }}</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-sunken text-ds-ink-2">ICD-10</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-primary-tint text-ds-primary font-semibold">{{ t().isAr ?
+                'الروشتة' : 'Rx' }}</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-sunken text-ds-ink-2">{{ t().isAr ? 'تحاليل' : 'Labs' }}</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-sunken text-ds-ink-2">{{ t().isAr ? 'أشعة' : 'Imaging' }}</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-sunken text-ds-ink-2">{{ t().isAr ? 'إجراءات' : 'Procedures'
+                }}</span>
+              <span class="px-2.5 py-1 rounded-md bg-ds-sunken text-ds-ink-2">{{ t().isAr ? 'إحالات' : 'Referrals'
+                }}</span>
             </div>
-            <div class="p-2 rounded-lg bg-white/5">
-              <span class="text-xs text-lp-text3 block">النبض:</span>
-              <span class="text-xs font-bold text-lp-text1">74 bpm</span>
-            </div>
-            <div class="p-2 rounded-lg bg-white/5">
-              <span class="text-xs text-lp-text3 block">الوزن:</span>
-              <span class="text-xs font-bold text-lp-text1">78 kg</span>
-            </div>
-          </div>
 
-          <div class="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] space-y-1.5 text-xs">
-            <span class="font-bold text-lp-purple-light block">الأدوية والتشخيص (نموذج):</span>
-            <div class="flex justify-between items-center text-lp-text2">
-              <span>1. Augmentin 1g Tablets</span>
-              <span class="text-lp-text3 text-xs">كل 12 ساعة</span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-2.5 rounded-xl bg-ds-canvas border border-ds-line">
+                <span class="text-[11px] text-ds-ink-3 block">{{ t().isAr ? 'ضغط الدم' : 'Blood Pressure' }}</span>
+                <span class="text-[14px] font-semibold text-ds-ink tabular-nums" dir="ltr"><bdi>120/80 mmHg</bdi></span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-ds-canvas border border-ds-line">
+                <span class="text-[11px] text-ds-ink-3 block">{{ t().isAr ? 'النبض' : 'Heart Rate' }}</span>
+                <span class="text-[14px] font-semibold text-ds-ink tabular-nums" dir="ltr"><bdi>76 bpm</bdi></span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-ds-canvas border border-ds-line">
+                <span class="text-[11px] text-ds-ink-3 block">{{ t().isAr ? 'الأكسجين' : 'SpO2' }}</span>
+                <span class="text-[14px] font-semibold text-ds-primary tabular-nums" dir="ltr"><bdi>98%</bdi></span>
+              </div>
             </div>
-            <div class="flex justify-between items-center text-lp-text2">
-              <span>2. Panadol Extra 500mg</span>
-              <span class="text-lp-text3 text-xs">عند اللزوم</span>
-            </div>
-          </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <span class="text-xs text-emerald-400 font-bold">فحص التفاعلات: لا توجد تعارضات ظاهرة</span>
-            <span class="px-3 py-1.5 rounded-lg bg-lp-purple text-lp-text1 text-xs font-bold">
-              معاينة الروشتة
-            </span>
+          <div
+            class="p-3 rounded-xl bg-ds-st-wait-bg/70 border border-ds-st-wait-ink/25 flex items-center justify-between gap-2 text-[12px]">
+            <span class="font-semibold text-ds-st-wait-ink">{{ t().isAr ? 'فحص تفاعلات الأدوية: تحذير تعارض جرعات قيد
+              المراجعة' : 'Drug Interaction Check: Dosage conflict flagged' }}</span>
+            <span
+              class="px-2.5 py-1 rounded-md bg-ds-surface border border-ds-line-strong text-[11px] font-semibold text-ds-ink">{{
+              t().isAr ? 'اختيار بديل' : 'Switch Drug' }}</span>
           </div>
-        </lp-card>
-      </div>
-      </div>
+      </lp-card>
+    </div>
+  </div>

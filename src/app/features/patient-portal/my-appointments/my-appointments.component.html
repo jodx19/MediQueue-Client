@@ -1,13 +1,13 @@
-<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto font-cairo" dir="rtl">
+<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto" dir="rtl">
 
   <!-- Header with book button -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ds-line pb-5">
     <div>
-      <h2 class="text-white font-black text-2xl sm:text-3xl tracking-tight font-cairo">مواعيدي والحجوزات</h2>
-      <p class="text-slate-400 text-sm mt-1">راجع سجل استشاراتك الطبية أو احجز موعد كشف جديد مع طبيبك.</p>
+      <h2 class="text-ds-ink font-semibold text-2xl tracking-tight">مواعيدي والحجوزات</h2>
+      <p class="text-ds-ink-3 text-sm mt-1">راجع سجل استشاراتك الطبية أو احجز موعد كشف جديد مع طبيبك.</p>
     </div>
     <button (click)="openBookingModal()"
-            class="px-5 py-3.5 rounded-2xl bg-gradient-to-l from-teal-500 to-emerald-500 hover:opacity-95 text-white font-black text-sm shadow-lg shadow-teal-500/25 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center gap-2 self-start sm:self-auto">
+            class="btn-primary !px-5 !py-3 self-start sm:self-auto">
       <lucide-icon name="calendar-plus" [size]="16"/>
       حجز موعد كشف جديد
     </button>
@@ -15,85 +15,82 @@
 
   @if (isLoading()) {
     <div class="space-y-4 animate-pulse">
-      <div class="h-12 bg-[#09152C] rounded-2xl"></div>
-      <div class="h-28 bg-[#09152C] rounded-2xl border border-white/10"></div>
-      <div class="h-28 bg-[#09152C] rounded-2xl border border-white/10"></div>
+      <div class="h-12 bg-ds-surface rounded-xl border border-ds-line"></div>
+      <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
+      <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
     </div>
   } @else {
 
     <!-- Filters Row -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/5">
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-ds-line">
       <button (click)="activeFilter.set('all')"
-              [class]="activeFilter() === 'all' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'all'">
         جميع المواعيد
       </button>
       <button (click)="activeFilter.set('upcoming')"
-              [class]="activeFilter() === 'upcoming' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'upcoming'">
         الزيارات القادمة
       </button>
       <button (click)="activeFilter.set('past')"
-              [class]="activeFilter() === 'past' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'past'">
         السجل السابق
       </button>
       <button (click)="activeFilter.set('cancelled')"
-              [class]="activeFilter() === 'cancelled' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'cancelled'">
         المواعيد الملغاة
       </button>
     </div>
 
     <!-- Appointments list representation -->
     @if (filteredAppointments().length === 0) {
-      <div class="flex flex-col items-center justify-center py-20 bg-[#09152C] rounded-3xl border border-white/10 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-[#060D1A] border border-white/10 flex items-center justify-center text-slate-500 mb-4">
-          <lucide-icon name="calendar-range" [size]="28"/>
+      <div class="flex flex-col items-center justify-center py-16 bg-ds-surface rounded-2xl border border-ds-line text-center">
+        <div class="w-14 h-14 rounded-2xl bg-ds-canvas border border-ds-line flex items-center justify-center text-ds-ink-3 mb-4">
+          <lucide-icon name="calendar-range" [size]="24"/>
         </div>
-        <h4 class="text-white font-bold text-base">لا توجد مواعيد مطابقة لهذا الفلتر</h4>
-        <p class="text-slate-400 text-xs mt-1.5 max-w-sm leading-relaxed">
+        <h4 class="text-ds-ink font-semibold text-base">لا توجد مواعيد مطابقة لهذا الفلتر</h4>
+        <p class="text-ds-ink-3 text-xs mt-1.5 max-w-sm leading-relaxed">
           لا توجد استشارات في هذا القسم حالياً. يمكنك حجز موعد جديد مع أي من أطبائنا المتخصصين.
         </p>
       </div>
     } @else {
       <div class="grid grid-cols-1 gap-4">
         @for (app of filteredAppointments(); track app.id) {
-          <div class="p-5 rounded-2xl bg-[#09152C] border border-white/10 hover:border-teal-500/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="mq-card p-5 hover:border-ds-primary/40 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <lucide-icon name="stethoscope" [size]="22"/>
+              <div class="w-11 h-11 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                <lucide-icon name="stethoscope" [size]="20"/>
               </div>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h4 class="text-white font-black text-base">د. {{ app.doctorName }}</h4>
-                  <span class="text-[10px] text-slate-400 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-lg font-mono">
-                    #{{ app.id?.substring(0, 8) }}
+                  <h4 class="text-ds-ink font-semibold text-base">د. {{ app.doctorName }}</h4>
+                  <span class="text-[11px] text-ds-ink-3 bg-ds-sunken border border-ds-line px-2.5 py-0.5 rounded-lg font-mono tabular-nums">
+                    <bdi>#{{ app.id?.substring(0, 8) }}</bdi>
                   </span>
                 </div>
-                <p class="text-slate-400 text-sm mt-1 font-medium">"{{ app.chiefComplaint || 'استشارة وكشف طبي عام' }}"</p>
-                <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-slate-400">
-                  <span class="flex items-center gap-1.5 text-emerald-400 font-semibold" dir="ltr">
+                <p class="text-ds-ink-2 text-sm mt-1">"{{ app.chiefComplaint || 'استشارة وكشف طبي عام' }}"</p>
+                <div class="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-ds-ink-3 tabular-nums">
+                  <span class="flex items-center gap-1.5 text-ds-primary font-semibold" dir="ltr">
                     <lucide-icon name="calendar" [size]="13"/>
-                    {{ app.scheduledAt | date:'EEEE, MMMM d, y' }}
+                    <bdi>{{ app.scheduledAt | date:'EEEE, MMMM d, y' }}</bdi>
                   </span>
                   <span class="flex items-center gap-1.5" dir="ltr">
                     <lucide-icon name="clock" [size]="13"/>
-                    {{ app.scheduledAt | date:'h:mm a' }} ({{ app.durationMinutes || 30 }} دقيقة)
+                    <bdi>{{ app.scheduledAt | date:'h:mm a' }}</bdi> ({{ app.durationMinutes || 30 }} دقيقة)
                   </span>
                 </div>
               </div>
             </div>
 
             <!-- Action buttons / status badge -->
-            <div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-3 border-t md:border-t-0 border-white/10 pt-4 md:pt-0">
-              <span [class]="getSeverityClass(app.status)" class="text-xs font-bold px-3.5 py-1 rounded-full">
+            <div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-3 border-t md:border-t-0 border-ds-line pt-4 md:pt-0">
+              <span [class]="getSeverityClass(app.status)" class="ds-pill">
+                <span class="ds-pill-dot bg-current"></span>
                 {{ getStatusLabel(app.status) }}
               </span>
 
               @if (canCancel(app.status)) {
                 <button (click)="cancelAppointment(app.id!)"
-                        class="text-xs font-bold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 px-3 py-1.5 rounded-xl border border-transparent hover:border-rose-500/20 transition-all">
+                        class="text-xs font-semibold text-ds-st-late-ink hover:bg-ds-st-late-bg px-3 py-1.5 rounded-xl border border-ds-st-late-ink/25 transition-colors">
                   إلغاء الحجز
                 </button>
               }
@@ -107,16 +104,16 @@
 
   <!-- Booking Modal -->
   @if (showBookModal()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div class="w-full max-w-lg bg-[#09152C] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-slide-in">
+    <div class="modal-overlay animate-fade-in">
+      <div class="modal-panel max-w-lg overflow-hidden flex flex-col animate-slide-in">
 
         <!-- Modal Header -->
-        <div class="px-6 py-5 bg-[#060D1A] border-b border-white/10 flex items-center justify-between">
+        <div class="modal-header bg-ds-canvas">
           <div class="flex items-center gap-2.5">
-            <lucide-icon name="calendar-plus" class="text-teal-400" [size]="20"/>
-            <h3 class="text-white font-black text-lg font-cairo">حجز استشارة طبية</h3>
+            <lucide-icon name="calendar-plus" class="text-ds-primary" [size]="20"/>
+            <h3 class="modal-title">حجز استشارة طبية</h3>
           </div>
-          <button (click)="closeBookingModal()" class="text-slate-400 hover:text-white transition-colors">
+          <button (click)="closeBookingModal()" class="text-ds-ink-3 hover:text-ds-ink transition-colors" aria-label="إغلاق">
             <lucide-icon name="x" [size]="20"/>
           </button>
         </div>
@@ -125,24 +122,23 @@
         <form (ngSubmit)="onBookSubmit()" class="p-6 space-y-4 overflow-y-auto max-h-[75vh] custom-scrollbar">
 
           @if (errorMsg()) {
-            <div class="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-xs font-bold">
+            <div class="p-3 bg-ds-st-late-bg border border-ds-st-late-ink/25 rounded-xl text-ds-st-late-ink text-xs font-semibold">
               {{ errorMsg() }}
             </div>
           }
           @if (successMsg()) {
-            <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs font-bold">
+            <div class="p-3 bg-ds-st-done-bg border border-ds-st-done-ink/25 rounded-xl text-ds-st-done-ink text-xs font-semibold">
               {{ successMsg() }}
             </div>
           }
 
           <!-- Doctor selector -->
           <div class="space-y-1.5">
-            <label class="text-xs text-slate-400 font-bold block">اختر الطبيب *</label>
+            <label class="mq-label">اختر الطبيب *</label>
             @if (doctors().length === 0) {
-              <p class="text-rose-400 text-xs font-bold">لا يوجد أطباء متاحين حالياً. يرجى التواصل مع الاستقبال.</p>
+              <p class="text-ds-st-late-ink text-xs font-semibold">لا يوجد أطباء متاحون حالياً. يرجى التواصل مع الاستقبال.</p>
             } @else {
-              <select name="doctorId" [(ngModel)]="bookingForm.doctorId"
-                      class="w-full bg-[#060D1A] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-teal-500 focus:outline-none transition-colors">
+              <select name="doctorId" [(ngModel)]="bookingForm.doctorId" class="mq-select">
                 @for (doc of doctors(); track doc.id) {
                   <option [value]="doc.id">د. {{ doc.fullName }} ({{ specialtyLabel(doc.specialty) }})</option>
                 }
@@ -152,17 +148,16 @@
 
           <!-- Date & Time picker -->
           <div class="space-y-1.5">
-            <label class="text-xs text-slate-400 font-bold block">التاريخ والوقت المفضل *</label>
-            <input type="datetime-local" name="dateTime" [(ngModel)]="bookingForm.dateTime" required
-                   class="w-full bg-[#060D1A] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-teal-500 focus:outline-none transition-colors [color-scheme:dark]"/>
+            <label class="mq-label">التاريخ والوقت المفضل *</label>
+            <input type="datetime-local" name="dateTime" [(ngModel)]="bookingForm.dateTime" required dir="ltr"
+                   class="mq-input text-left tabular-nums [color-scheme:light]"/>
           </div>
 
           <!-- Visit Type and Priority Row -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
-              <label class="text-xs text-slate-400 font-bold block">نوع الزيارة</label>
-              <select name="visitType" [(ngModel)]="bookingForm.visitType"
-                      class="w-full bg-[#060D1A] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-teal-500 focus:outline-none transition-colors">
+              <label class="mq-label">نوع الزيارة</label>
+              <select name="visitType" [(ngModel)]="bookingForm.visitType" class="mq-select">
                 <option value="1">كشف جديد</option>
                 <option value="2">متابعة / إعادة كشف</option>
                 <option value="3">استشارة متخصصة</option>
@@ -170,9 +165,8 @@
               </select>
             </div>
             <div class="space-y-1.5">
-              <label class="text-xs text-slate-400 font-bold block">الأولوية</label>
-              <select name="priority" [(ngModel)]="bookingForm.priority"
-                      class="w-full bg-[#060D1A] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-teal-500 focus:outline-none transition-colors">
+              <label class="mq-label">الأولوية</label>
+              <select name="priority" [(ngModel)]="bookingForm.priority" class="mq-select">
                 <option value="1">عادي</option>
                 <option value="2">عاجل</option>
               </select>
@@ -181,28 +175,26 @@
 
           <!-- Chief Complaint -->
           <div class="space-y-1.5">
-            <label class="text-xs text-slate-400 font-bold block">سبب الزيارة / الشكوى الرئيسية *</label>
+            <label class="mq-label">سبب الزيارة / الشكوى الرئيسية *</label>
             <input type="text" name="chiefComplaint" [(ngModel)]="bookingForm.chiefComplaint" required
                    placeholder="مثال: ألم في الظهر، أو فحص دوري عام"
-                   class="w-full bg-[#060D1A] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-teal-500 focus:outline-none transition-colors"/>
+                   class="mq-input"/>
           </div>
 
           <!-- Additional Notes -->
           <div class="space-y-1.5">
-            <label class="text-xs text-slate-400 font-bold block">ملاحظات إضافية أو تاريخ مرضي</label>
+            <label class="mq-label">ملاحظات إضافية أو تاريخ مرضي</label>
             <textarea name="notes" [(ngModel)]="bookingForm.notes" rows="3"
                       placeholder="أضف أي تفاصيل أو حساسية من أدوية..."
-                      class="w-full bg-[#060D1A] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:border-teal-500 focus:outline-none transition-colors custom-scrollbar resize-none"></textarea>
+                      class="mq-textarea"></textarea>
           </div>
 
           <!-- Modal Footer Buttons -->
-          <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10 mt-6">
-            <button type="button" (click)="closeBookingModal()"
-                    class="px-4 py-2.5 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:bg-white/5 text-sm font-semibold transition-all">
+          <div class="flex items-center justify-end gap-3 pt-4 border-t border-ds-line mt-4">
+            <button type="button" (click)="closeBookingModal()" class="btn-ghost">
               إلغاء
             </button>
-            <button type="submit" [disabled]="isSubmitting() || doctors().length === 0"
-                    class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-teal-500 to-emerald-500 hover:opacity-95 disabled:opacity-50 text-white text-sm font-black shadow-lg shadow-teal-500/20 transition-all flex items-center gap-1.5">
+            <button type="submit" [disabled]="isSubmitting() || doctors().length === 0" class="btn-primary">
               @if (isSubmitting()) {
                 <span class="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
                 جاري الحجز...

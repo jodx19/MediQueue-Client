@@ -1,56 +1,83 @@
-<!-- TAB 2: REAL-TIME CLINIC QUEUE -->
+<!-- TAB 2: REAL-TIME CLINIC QUEUE & 6 STATUS PILLS -->
 <div role="tabpanel" id="demo-panel-queue" aria-labelledby="demo-tab-queue" [hidden]="activeDemoTab() !== 'queue'">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-  <div class="md:col-span-5 text-right space-y-4">
-    <div
-      class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-teal/15 text-lp-teal-light text-xs font-bold border border-lp-teal/40">
-      {{ t().isAr ? 'تنظيم لحظي لطابور العيادة' : 'Real-Time Queue Updates' }}
-    </div>
-    <h3 class="text-2xl font-bold text-lp-text1 font-cairo">
-      {{ t().isAr ? 'شاشة طابور العيادة المتزامنة لحظياً' : 'Real-Time Synchronized Clinic Queue' }}
-    </h3>
-    <p class="text-lp-text2 max-w-[62ch]">
-      {{ t().isAr
-      ? 'شاشة عرض لترتيب الانتظار تتحدث لحظياً بين الاستقبال وغرفة الطبيب بمجرد استدعاء المريض التالي أو تغيير حالة الكشف.'
-      : 'A synchronized waiting-room queue between reception and the doctor room that updates immediately as visits progress.' }}
-    </p>
-    <ul class="space-y-2 text-xs font-semibold text-lp-text2 pt-2">
-      <li class="flex items-center gap-2"><lucide-icon name="circle-check"
-          class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> تحديث فوري لحالة الدور بدون إعادة تحميل</li>
-      <li class="flex items-center gap-2"><lucide-icon name="circle-check"
-          class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> تحديثات لحظية معزولة لكل عيادة</li>
-      <li class="flex items-center gap-2"><lucide-icon name="circle-check"
-          class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> ربط مباشر بين الاستقبال وغرفة الطبيب</li>
-    </ul>
+        <div class="space-y-4 lp-stage-enter">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[18px] font-semibold text-ds-ink">
+                {{ t().isAr ? 'طابور المواعيد الحي للطبيب والاستقبال' : 'Live Clinic Queue & Appointment Triage' }}
+              </h3>
+              <p class="text-[12px] text-ds-ink-3">
+                {{ t().isAr ? 'كل حالة بلون عربي موحد ونقطة تمييز واضحة دون تشتيت' : '6 crisp semantic status pills
+                synchronized in real time' }}
+              </p>
+            </div>
+            <a routerLink="/auth/login"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ds-primary hover:bg-ds-primary-hover text-white text-[12px] font-semibold min-h-[36px]">
+              <span>{{ t().isAr ? 'عرض الطابور الحي' : 'View Live Queue' }}</span>
+              <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-3.5 h-3.5"></lucide-icon>
+            </a>
+          </div>
+
+              <lp-card variant="panel-3">
+                <div class="flex items-center justify-between pb-2.5 border-b border-ds-line">
+                  <span class="text-[13px] font-semibold text-ds-ink">{{ t().isAr ? 'الطابور الآن · تزامن لحظي' :
+                    'Active Queue · Real-Time Sync' }}</span>
+                  <span class="ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink">
+                    <span class="ds-pill-dot bg-ds-primary lp-pulse-ring"></span>
+                    SignalR
+                  </span>
+                </div>
+
+                  <div class="divide-y divide-ds-line">
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <span class="text-[13px] font-semibold text-ds-ink block">{{ t().isAr ? 'مريم سامي عبد الله' :
+                          'Mariam Samy' }}</span>
+                        <span class="text-[11px] text-ds-ink-3 tabular-nums" dir="ltr"><bdi>10:00 AM ·
+                            #10428</bdi></span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="ds-pill bg-ds-st-clinic-bg text-ds-st-clinic-ink"><span
+                            class="ds-pill-dot bg-ds-st-clinic-ink"></span>{{ t().isAr ? 'داخل العيادة' : 'In Clinic'
+                          }}</span>
+                        <span
+                          class="px-2.5 py-1 rounded-md border border-ds-line-strong text-[11px] font-semibold text-ds-ink">{{
+                          t().isAr ? 'فتح الزيارة' : 'Open EMR' }}</span>
+                      </div>
+                    </div>
+
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <span class="text-[13px] font-semibold text-ds-ink block">{{ t().isAr ? 'أحمد عبد الحميد' :
+                          'Ahmed Abdelhamid' }}</span>
+                        <span class="text-[11px] text-ds-ink-3 tabular-nums" dir="ltr"><bdi>10:30 AM ·
+                            #10391</bdi></span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="ds-pill bg-ds-st-wait-bg text-ds-st-wait-ink"><span
+                            class="ds-pill-dot bg-ds-st-wait-ink"></span>{{ t().isAr ? 'في الانتظار' : 'Waiting'
+                          }}</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ds-primary text-white text-[11px] font-semibold">{{
+                          t().isAr ? 'بدء الكشف' : 'Start Visit' }}</span>
+                      </div>
+                    </div>
+
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <span class="text-[13px] font-semibold text-ds-ink block">{{ t().isAr ? 'يوسف الشريف' : 'Youssef
+                          El-Sherif' }}</span>
+                        <span class="text-[11px] text-ds-ink-3 tabular-nums" dir="ltr"><bdi>11:00 AM ·
+                            #10277</bdi></span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="ds-pill bg-ds-st-sched-bg text-ds-st-sched-ink"><span
+                            class="ds-pill-dot bg-ds-st-sched-ink"></span>{{ t().isAr ? 'مجدول' : 'Scheduled' }}</span>
+                        <span
+                          class="px-2.5 py-1 rounded-md border border-ds-line text-[11px] font-medium text-ds-ink-2">{{
+                          t().isAr ? 'تأكيد وصول' : 'Check-In' }}</span>
+                      </div>
+                    </div>
+                  </div>
+    </lp-card>
   </div>
-
-  <lp-card variant="panel-3" extra="md:col-span-7">
-    <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-      <span class="text-sm font-bold text-lp-text1">
-        شاشة صالة الانتظار - عيادة 3
-      </span>
-      <span class="text-xs text-lp-teal-light font-mono">تزامن لحظي</span>
-    </div>
-
-    <div class="p-4 rounded-xl bg-lp-surface border border-lp-teal/40 flex items-center justify-between">
-      <div>
-        <span class="text-xs text-lp-teal-light block font-bold">المريض الحالي داخل غرفة الكشف:</span>
-        <span class="text-lg font-bold text-lp-text1">كشف رقم #06 (نموذج عرض)</span>
-      </div>
-      <span class="px-3 py-1 rounded-lg bg-emerald-400/15 text-emerald-400 text-xs font-bold">جاري الكشف</span>
-    </div>
-
-    <div class="space-y-2 pt-2">
-      <span class="text-xs text-lp-text3 block">المرضى التاليون في قائمة الانتظار:</span>
-      <div class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 text-xs text-lp-text2">
-        <span>#07 - الدور التالي</span>
-        <span class="text-amber-400 font-bold">جاهز للدخول</span>
-      </div>
-      <div class="flex items-center justify-between p-2.5 rounded-lg bg-white/5 text-xs text-lp-text3">
-        <span>#08 - في الانتظار</span>
-        <span>في القائمة</span>
-      </div>
-    </div>
-  </lp-card>
-</div>
 </div>

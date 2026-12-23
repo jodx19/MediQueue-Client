@@ -1,10 +1,10 @@
-<div class="space-y-5 font-cairo" dir="rtl">
+<div class="space-y-5" dir="rtl">
 
   <!-- ══ رأس الصفحة ══ -->
   <div class="page-header">
     <div>
       <h1 class="page-title">المرضى</h1>
-      <p class="page-subtitle">{{ total() }} مريض مسجل</p>
+      <p class="page-subtitle tabular-nums"><bdi>{{ total() }}</bdi> مريض مسجل</p>
     </div>
     <button (click)="router.navigate(['/patients/register'])"
             class="btn-primary">
@@ -17,7 +17,7 @@
   <div class="flex flex-wrap gap-3">
     <div class="relative flex-1 min-w-64">
       <lucide-icon name="search"
-                   class="absolute right-3 top-1/2 -translate-y-1/2 text-mq-s500 pointer-events-none"
+                   class="absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-ink-3 pointer-events-none"
                    [size]="15"/>
       <input type="text"
              [value]="searchTerm"
@@ -40,9 +40,9 @@
 
   <!-- ══ لا يوجد نتائج ══ -->
   @else if (patients().length === 0) {
-    <div class="empty-state mq-card py-20">
+    <div class="empty-state mq-card py-16">
       <div class="empty-icon">
-        <lucide-icon name="users" class="text-mq-s400" [size]="26"/>
+        <lucide-icon name="users" [size]="26"/>
       </div>
       <h3 class="empty-title">لا يوجد مرضى</h3>
       <p class="empty-desc">
@@ -68,7 +68,7 @@
             <th class="mq-th">الهاتف</th>
             <th class="mq-th">آخر زيارة</th>
             <th class="mq-th">الحالة</th>
-            <th class="mq-th min-w-[120px] whitespace-nowrap"></th>
+            <th class="mq-th min-w-[100px] whitespace-nowrap"></th>
           </tr>
         </thead>
         <tbody>
@@ -83,38 +83,39 @@
                     {{ (p.fullName ?? 'م')[0].toUpperCase() }}
                   </div>
                   <div>
-                    <p class="text-mq-text font-semibold text-sm">{{ p.fullName }}</p>
-                    <p class="text-mq-s500 text-xs">{{ p.nationalId }}</p>
+                    <p class="text-ds-ink font-semibold text-sm">{{ p.fullName }}</p>
+                    <p class="text-ds-ink-3 text-xs font-mono tabular-nums" dir="ltr"><bdi>{{ p.nationalId }}</bdi></p>
                   </div>
                 </div>
               </td>
 
               <!-- رقم الملف الطبي -->
               <td class="mq-td">
-                <span class="font-mono text-[11px] text-mq-teal-400">
-                  {{ p.medicalRecordNumber }}
+                <span class="font-mono text-xs font-semibold text-ds-primary tabular-nums" dir="ltr">
+                  <bdi>{{ p.medicalRecordNumber }}</bdi>
                 </span>
               </td>
 
               <!-- الهاتف -->
-              <td class="mq-td text-xs text-mq-s300" dir="ltr">{{ p.phone }}</td>
+              <td class="mq-td text-xs text-ds-ink-2 font-mono tabular-nums" dir="ltr"><bdi>{{ p.phone }}</bdi></td>
 
               <!-- آخر زيارة -->
-              <td class="mq-td text-xs text-mq-s400">
-                {{ p.lastVisitDate ? (p.lastVisitDate | date:'d MMM y') : '—' }}
+              <td class="mq-td text-xs text-ds-ink-3 tabular-nums">
+                <bdi>{{ p.lastVisitDate ? (p.lastVisitDate | date:'d MMM y') : '—' }}</bdi>
               </td>
 
               <!-- شارة الحالة -->
               <td class="mq-td">
                 <span [class]="p.isActive ? 'badge badge-success' : 'badge badge-neutral'">
+                  <span class="ds-pill-dot bg-current"></span>
                   {{ p.isActive ? 'نشط' : 'غير نشط' }}
                 </span>
               </td>
 
               <!-- إجراءات الصف -->
-              <td class="mq-td whitespace-nowrap min-w-[120px]">
-                <div class="row-actions flex gap-1 whitespace-nowrap flex-shrink-0">
-                  <button class="btn-ghost !px-2.5 !py-1 !text-xs !border-0"
+              <td class="mq-td whitespace-nowrap min-w-[100px]">
+                <div class="flex justify-end whitespace-nowrap flex-shrink-0">
+                  <button class="btn-ghost !px-3 !py-1 !text-xs"
                           (click)="$event.stopPropagation();
                                    router.navigate(['/patients', p.id])">
                     عرض

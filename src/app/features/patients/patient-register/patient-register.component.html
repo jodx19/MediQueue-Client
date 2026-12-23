@@ -1,38 +1,31 @@
-<div class="min-h-screen bg-mq-navy flex items-center justify-center py-16 px-6 relative font-cairo" dir="rtl">
-
-  <!-- Grid bg -->
-  <div class="absolute inset-0" style="
-    background-image:
-      linear-gradient(rgba(13,148,136,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(13,148,136,.04) 1px, transparent 1px);
-    background-size: 60px 60px; pointer-events:none"></div>
+<div class="min-h-screen bg-ds-canvas flex items-center justify-center py-10 px-4 sm:px-6" dir="rtl">
 
   <div class="relative w-full max-w-xl">
 
     <!-- Back -->
     <button (click)="router.navigate(['/patients'])"
-            class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm
-                   transition-colors mb-8">
-      <lucide-icon name="arrow-right" [size]="14"/>
+            class="flex items-center gap-2 text-ds-ink-2 hover:text-ds-primary text-sm font-medium
+                   transition-colors mb-6">
+      <lucide-icon name="arrow-right" [size]="15"/>
       العودة لقائمة المرضى
     </button>
 
     <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-3xl font-black text-white tracking-tight">تسجيل مريض جديد</h1>
-      <p class="text-mq-s400 text-sm mt-1">إنشاء ملف طبي إلكتروني جديد للمريض</p>
+    <div class="mb-7">
+      <h1 class="text-2xl sm:text-3xl font-semibold text-ds-ink tracking-tight">تسجيل مريض جديد</h1>
+      <p class="text-ds-ink-3 text-sm mt-1">إنشاء ملف طبي إلكتروني جديد للمريض</p>
     </div>
 
     <!-- Progress bar -->
     @if (!mrn()) {
-      <div class="mb-8">
-        <div class="flex justify-between text-xs text-mq-s400 mb-2">
-          <span [class]="step() >= 1 ? 'text-mq-t400 font-semibold' : ''">البيانات الشخصية</span>
-          <span [class]="step() >= 2 ? 'text-mq-t400 font-semibold' : ''">بيانات التواصل</span>
-          <span [class]="step() >= 3 ? 'text-mq-t400 font-semibold' : ''">المراجعة والتأكيد</span>
+      <div class="mb-7">
+        <div class="flex justify-between text-xs text-ds-ink-3 mb-2">
+          <span [class]="step() >= 1 ? 'text-ds-primary font-semibold' : ''">1. البيانات الشخصية</span>
+          <span [class]="step() >= 2 ? 'text-ds-primary font-semibold' : ''">2. بيانات التواصل</span>
+          <span [class]="step() >= 3 ? 'text-ds-primary font-semibold' : ''">3. المراجعة والتأكيد</span>
         </div>
-        <div class="h-1.5 bg-mq-700 rounded-full overflow-hidden">
-          <div class="h-full bg-gradient-to-l from-mq-teal to-mq-t400 rounded-full transition-all duration-500"
+        <div class="h-1.5 bg-ds-sunken rounded-full overflow-hidden">
+          <div class="h-full bg-ds-primary rounded-full transition-all duration-500"
                [style.width]="(step() / 3 * 100) + '%'"></div>
         </div>
       </div>
@@ -43,10 +36,10 @@
 
       <!-- STEP 1 — البيانات الشخصية -->
       @if (step() === 1 && !mrn()) {
-        <div class="mq-card-dark p-8 space-y-5 rounded-2xl">
-          <h2 class="text-white font-bold text-lg mb-2">البيانات الشخصية</h2>
+        <div class="mq-card p-6 sm:p-8 space-y-5">
+          <h2 class="text-ds-ink font-semibold text-lg pb-3 border-b border-ds-line">البيانات الشخصية</h2>
 
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="mq-label">الاسم الأول *</label>
               <input formControlName="firstName"
@@ -69,7 +62,8 @@
             <label class="mq-label">تاريخ الميلاد *</label>
             <input formControlName="dateOfBirth"
                    type="date"
-                   [class]="inputClass('dateOfBirth')"
+                   dir="ltr"
+                   [class]="inputClass('dateOfBirth') + ' text-left tabular-nums [color-scheme:light]'"
                    [max]="today"/>
             <app-form-error [control]="c.dateOfBirth"/>
           </div>
@@ -86,7 +80,7 @@
             </div>
             <div>
               <label class="mq-label">فصيلة الدم</label>
-              <select formControlName="bloodType" class="mq-input">
+              <select formControlName="bloodType" class="mq-select">
                 @for (b of bloodTypeOptions; track b.value) {
                   <option [value]="b.value">{{ b.label }}</option>
                 }
@@ -99,8 +93,7 @@
             <input formControlName="nationalId"
                    type="text"
                    dir="ltr"
-                   [class]="inputClass('nationalId')"
-                   class="text-right"
+                   [class]="inputClass('nationalId') + ' text-left font-mono tabular-nums'"
                    placeholder="14 رقم"
                    maxlength="14"/>
             <app-form-error [control]="c.nationalId"/>
@@ -108,7 +101,7 @@
 
           <button type="button"
                   (click)="nextStep1()"
-                  class="btn-primary w-full flex items-center justify-center gap-2">
+                  class="btn-primary w-full !py-3">
             التالي: بيانات التواصل
             <lucide-icon name="arrow-left" [size]="15"/>
           </button>
@@ -117,16 +110,15 @@
 
       <!-- STEP 2 — بيانات التواصل -->
       @if (step() === 2 && !mrn()) {
-        <div class="mq-card-dark p-8 space-y-5 rounded-2xl">
-          <h2 class="text-white font-bold text-lg mb-2">بيانات التواصل</h2>
+        <div class="mq-card p-6 sm:p-8 space-y-5">
+          <h2 class="text-ds-ink font-semibold text-lg pb-3 border-b border-ds-line">بيانات التواصل</h2>
 
           <div>
             <label class="mq-label">رقم الهاتف *</label>
             <input formControlName="phone"
                    type="tel"
                    dir="ltr"
-                   [class]="inputClass('phone')"
-                   class="text-right"
+                   [class]="inputClass('phone') + ' text-left font-mono tabular-nums'"
                    placeholder="01xxxxxxxxx"/>
             <app-form-error [control]="c.phone"/>
           </div>
@@ -136,14 +128,13 @@
             <input formControlName="email"
                    type="email"
                    dir="ltr"
-                   [class]="inputClass('email')"
-                   class="text-right"
+                   [class]="inputClass('email') + ' text-left'"
                    placeholder="patient@email.com"/>
             <app-form-error [control]="c.email"/>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="sm:col-span-2">
+            <div class="sm:col-span-3">
               <label class="mq-label">الشارع / العنوان *</label>
               <input formControlName="street"
                      type="text"
@@ -151,7 +142,7 @@
                      placeholder="15 شارع النصر، شقة 4"/>
               <app-form-error [control]="c.street"/>
             </div>
-            <div>
+            <div class="sm:col-span-1">
               <label class="mq-label">المدينة *</label>
               <input formControlName="city"
                      type="text"
@@ -159,7 +150,7 @@
                      placeholder="القاهرة"/>
               <app-form-error [control]="c.city"/>
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label class="mq-label">المحافظة *</label>
               <input formControlName="governorate"
                      type="text"
@@ -171,18 +162,17 @@
 
           <div>
             <label class="mq-label">الحالة الاجتماعية *</label>
-            <select formControlName="maritalStatus" class="mq-input">
+            <select formControlName="maritalStatus" class="mq-select">
               @for (m of maritalStatusOptions; track m.value) {
                 <option [value]="m.value">{{ m.label }}</option>
               }
             </select>
           </div>
 
-          <!-- مشروط: حالة الحمل للإناث فقط -->
           @if (isFemale()) {
             <div>
               <label class="mq-label">حالة الحمل</label>
-              <select formControlName="pregnancyStatus" class="mq-input">
+              <select formControlName="pregnancyStatus" class="mq-select">
                 <option value="">-- اختر --</option>
                 @for (p of pregnancyStatusOptions; track p.value) {
                   <option [value]="p.value">{{ p.label }}</option>
@@ -191,14 +181,12 @@
             </div>
           }
 
-          <div class="flex gap-3">
-            <button type="button" (click)="step.set(1)" class="btn-ghost flex-1 flex items-center justify-center gap-2">
+          <div class="flex gap-3 pt-2">
+            <button type="button" (click)="step.set(1)" class="btn-ghost flex-1">
               <lucide-icon name="arrow-right" [size]="14"/>
               السابق
             </button>
-            <button type="button"
-                    (click)="nextStep2()"
-                    class="btn-primary flex-1 flex items-center justify-center gap-2">
+            <button type="button" (click)="nextStep2()" class="btn-primary flex-1">
               مراجعة البيانات
               <lucide-icon name="arrow-left" [size]="14"/>
             </button>
@@ -208,10 +196,10 @@
 
       <!-- STEP 3 — المراجعة والتسجيل -->
       @if (step() === 3 && !mrn()) {
-        <div class="mq-card-dark p-8 rounded-2xl">
-          <h2 class="text-white font-bold text-lg mb-6">مراجعة وتأكيد التسجيل</h2>
+        <div class="mq-card p-6 sm:p-8">
+          <h2 class="text-ds-ink font-semibold text-lg pb-3 border-b border-ds-line mb-5">مراجعة وتأكيد التسجيل</h2>
 
-          <div class="space-y-2 mb-8">
+          <div class="space-y-2 mb-7">
             @for (row of [
               { label: 'الاسم الأول',       value: c.firstName.value   },
               { label: 'الاسم الأخير',      value: c.lastName.value    },
@@ -224,27 +212,27 @@
               { label: 'المدينة',           value: c.city.value || '—'   },
               { label: 'المحافظة',          value: c.governorate.value || '—' }
             ]; track row.label) {
-              <div class="flex justify-between py-2.5 border-b border-mq-700/60 text-sm">
-                <span class="text-mq-s400">{{ row.label }}</span>
-                <span class="text-white font-medium">{{ row.value }}</span>
+              <div class="flex justify-between py-2.5 border-b border-ds-line text-sm">
+                <span class="text-ds-ink-3">{{ row.label }}</span>
+                <span class="text-ds-ink font-semibold tabular-nums">{{ row.value }}</span>
               </div>
             }
             @if (isFemale() && c.pregnancyStatus.value) {
-              <div class="flex justify-between py-2.5 border-b border-mq-700/60 text-sm">
-                <span class="text-mq-s400">حالة الحمل</span>
-                <span class="text-white font-medium">{{ c.pregnancyStatus.value }}</span>
+              <div class="flex justify-between py-2.5 border-b border-ds-line text-sm">
+                <span class="text-ds-ink-3">حالة الحمل</span>
+                <span class="text-ds-ink font-semibold">{{ c.pregnancyStatus.value }}</span>
               </div>
             }
           </div>
 
           <div class="flex gap-3">
-            <button type="button" (click)="step.set(2)" class="btn-ghost flex-1 flex items-center justify-center gap-2">
+            <button type="button" (click)="step.set(2)" class="btn-ghost flex-1">
               <lucide-icon name="arrow-right" [size]="14"/>
               تعديل
             </button>
             <button type="button"
                     (click)="onSubmit()"
-                    class="btn-primary flex-1 flex items-center justify-center gap-2"
+                    class="btn-primary flex-1"
                     [disabled]="isLoading()">
               @if (isLoading()) {
                 <span class="w-4 h-4 rounded-full border-2 border-white/30
@@ -257,38 +245,31 @@
       }
 
     </form>
-    <!-- ════════════════════════ END FORM ════════════════════════ -->
 
     <!-- SUCCESS — Step 4 -->
     @if (mrn()) {
-      <div class="mq-card-dark p-10 text-center rounded-2xl"
-           style="animation: scaleIn .6s cubic-bezier(0.34,1.56,0.64,1) both">
-        <div class="w-16 h-16 rounded-2xl bg-mq-teal/15 flex items-center
-                    justify-center mx-auto mb-6"
-             style="box-shadow:0 0 40px rgba(13,148,136,.4)">
-          <lucide-icon name="circle-check" class="text-mq-t400" [size]="32"/>
+      <div class="mq-card p-8 sm:p-10 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-ds-st-done-bg text-ds-st-done-ink flex items-center justify-center mx-auto mb-5">
+          <lucide-icon name="circle-check" [size]="32"/>
         </div>
-        <h2 class="text-2xl font-black text-white mb-2">تم تسجيل المريض بنجاح!</h2>
-        <p class="text-mq-s400 text-sm mb-8">
+        <h2 class="text-2xl font-semibold text-ds-ink mb-2">تم تسجيل المريض بنجاح!</h2>
+        <p class="text-ds-ink-3 text-sm mb-7">
           احفظ رقم السجل الطبي (MRN) — سيحتاجه المريض عند حجز المواعيد.
         </p>
 
-        <div class="bg-mq-teal/10 border border-mq-teal/30 rounded-2xl p-5 mb-6"
-             style="animation:glowPulse 3s ease-in-out infinite">
-          <p class="text-mq-s400 text-xs uppercase tracking-wider mb-2">رقم السجل الطبي (MRN)</p>
-          <p class="text-3xl font-black text-mq-t400 tracking-wider font-mono" dir="ltr">
-            {{ mrn() }}
+        <div class="bg-ds-primary-tint border border-ds-primary/25 rounded-2xl p-5 mb-6">
+          <p class="text-ds-ink-2 text-xs font-semibold mb-1.5">رقم السجل الطبي (MRN)</p>
+          <p class="text-3xl font-semibold text-ds-primary tracking-wider font-mono tabular-nums" dir="ltr">
+            <bdi>{{ mrn() }}</bdi>
           </p>
         </div>
 
         <div class="flex gap-3">
-          <button (click)="copyMrn()"
-                  class="btn-ghost flex-1 flex items-center justify-center gap-2">
+          <button (click)="copyMrn()" class="btn-ghost flex-1">
             <lucide-icon name="copy" [size]="14"/>
             نسخ الرقم الطبي
           </button>
-          <button (click)="router.navigate(['/patients'])"
-                  class="btn-primary flex-1 flex items-center justify-center gap-2">
+          <button (click)="router.navigate(['/patients'])" class="btn-primary flex-1">
             قائمة المرضى
             <lucide-icon name="arrow-left" [size]="14"/>
           </button>

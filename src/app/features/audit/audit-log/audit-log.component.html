@@ -1,16 +1,16 @@
-<div class="page-bg p-6 min-h-screen space-y-5 font-cairo" dir="rtl">
+<div class="space-y-5" dir="rtl">
 
   <div class="page-header">
     <div>
       <h1 class="page-title">سجلات المراجعة</h1>
-      <p class="page-subtitle">{{ total() }} حدث مسجل</p>
+      <p class="page-subtitle"><bdi class="tabular-nums">{{ total() }}</bdi> حدث مسجل</p>
     </div>
   </div>
 
   <div class="flex flex-wrap gap-3 items-center">
-    <input type="date" [(ngModel)]="fromDate" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs"
+    <input type="date" [(ngModel)]="fromDate" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs [color-scheme:light]"
       title="من تاريخ" aria-label="من تاريخ" />
-    <input type="date" [(ngModel)]="toDate" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs"
+    <input type="date" [(ngModel)]="toDate" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs [color-scheme:light]"
       title="إلى تاريخ" aria-label="إلى تاريخ" />
     <input type="text" [(ngModel)]="entityFilter" (ngModelChange)="onFilterChange()" class="mq-input max-w-xs"
       placeholder="تصفية حسب الكيان..." aria-label="تصفية حسب الكيان" />
@@ -50,11 +50,11 @@
       <tbody>
         @for (log of logs(); track log.id) {
         <tr class="mq-tr">
-          <td class="mq-td text-xs text-mq-s400" dir="ltr">
-            {{ log.timestamp | date:'d MMM y HH:mm' }}
+          <td class="mq-td text-xs text-ds-mute tabular-nums" dir="ltr">
+            <bdi>{{ log.timestamp | date:'d MMM y HH:mm' }}</bdi>
           </td>
-          <td class="mq-td text-sm" dir="ltr">{{ log.userEmail }}</td>
-          <td class="mq-td text-xs text-amber-400">
+          <td class="mq-td text-sm text-ds-ink" dir="ltr">{{ log.userEmail }}</td>
+          <td class="mq-td text-xs text-ds-st-wait-ink">
             @if (log.impersonatorEmail) {
             <span class="badge badge-warning text-[10px]" [title]="'جلسة دعم بواسطة ' + log.impersonatorEmail">
               {{ log.impersonatorEmail }}
@@ -65,17 +65,17 @@
             @if (log.userRole) {
             <span class="badge badge-neutral text-xs">{{ log.userRole }}</span>
             } @else {
-            <span class="text-xs text-mq-s400">النظام</span>
+            <span class="text-xs text-ds-mute">النظام</span>
             }
           </td>
-          <td class="mq-td text-sm font-mono text-mq-teal-400" dir="ltr">{{ log.action }}</td>
-          <td class="mq-td text-sm">{{ log.entityName }}</td>
+          <td class="mq-td text-sm font-mono text-ds-primary" dir="ltr">{{ log.action }}</td>
+          <td class="mq-td text-sm text-ds-ink-2">{{ log.entityName }}</td>
           <td class="mq-td">
             <span [class]="log.isSuccess ? 'badge badge-success' : 'badge badge-neutral'">
               {{ log.isSuccess ? 'ناجح' : 'فشل' }}
             </span>
             @if (log.errorMessage) {
-            <div class="text-[10px] text-rose-400 mt-1 max-w-[200px] truncate" [title]="log.errorMessage">
+            <div class="text-[10px] text-ds-st-late-ink mt-1 max-w-[200px] truncate" [title]="log.errorMessage">
               {{ log.errorMessage }}
             </div>
             }

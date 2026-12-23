@@ -2,7 +2,7 @@
   display: block;
   height: 100vh;
   direction: rtl;
-  font-family: 'Cairo', 'Readex Pro', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
 }
 
 .custom-scrollbar {
@@ -13,19 +13,16 @@
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: rgba(16, 185, 129, 0.15);
+    background: rgba(194, 210, 216, 0.22);
     border-radius: 10px;
   }
   &::-webkit-scrollbar-thumb:hover {
-    background: rgba(16, 185, 129, 0.35);
+    background: rgba(194, 210, 216, 0.42);
   }
 }
 
 a.active {
-  background-color: #09152C;
-  color: #10b981 !important;
-  font-weight: 700;
-  border-right: 3px solid #10b981;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  background-color: #0B6B5D;
+  color: #FFFFFF !important;
+  font-weight: 600;
 }

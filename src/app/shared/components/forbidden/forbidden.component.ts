@@ -26,38 +26,38 @@ import { AuthService } from '../../../core/auth/auth.service';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0A0F1E;
+      background: #F4F6F7;
       text-align: center;
       padding: 24px;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
     }
     .content {
       max-width: 400px;
       padding: 40px;
-      background: #1E293B;
-      border: 1px solid rgba(148,163,184,0.12);
-      border-radius: 24px;
-      box-shadow: 0 20px 80px rgba(0,0,0,0.60);
+      background: #FFFFFF;
+      border: 1px solid #E1E6E9;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(14,26,32,0.08);
     }
     .icon {
-      font-size: 64px;
-      margin-bottom: 24px;
+      font-size: 56px;
+      margin-bottom: 20px;
     }
     h1 {
-      font-size: 28px;
-      font-weight: 700;
-      color: #F1F5F9;
-      margin-bottom: 12px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #0E1A20;
+      margin-bottom: 10px;
     }
     p {
-      color: #94A3B8;
-      margin-bottom: 32px;
-      line-height: 1.6;
+      color: #3F4E58;
+      margin-bottom: 28px;
+      line-height: 1.65;
     }
     .actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
   `]
 })

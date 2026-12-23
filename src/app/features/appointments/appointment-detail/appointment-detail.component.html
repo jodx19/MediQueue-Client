@@ -1,17 +1,17 @@
-<div class="p-6 bg-mq-navy min-h-screen font-cairo" dir="rtl">
+<div class="space-y-6" dir="rtl">
 
   <!-- رجوع -->
   <button (click)="router.navigate(['/appointments'])"
-          class="flex items-center gap-2 text-mq-s400 hover:text-white text-sm
-                 transition-colors mb-6">
-    <lucide-icon name="arrow-right" [size]="14"/>
+          class="flex items-center gap-2 text-ds-ink-2 hover:text-ds-primary text-sm font-medium
+                 transition-colors">
+    <lucide-icon name="arrow-right" [size]="15"/>
     العودة للمواعيد
   </button>
 
   @if (isLoading()) {
     <div class="space-y-4">
       @for (i of [1,2,3]; track i) {
-        <div class="h-24 rounded-xl bg-mq-800/80 animate-pulse"></div>
+        <div class="h-24 rounded-2xl skeleton"></div>
       }
     </div>
   }
@@ -20,60 +20,62 @@
     <div class="max-w-2xl mx-auto space-y-5">
 
       <!-- بطاقة رأس الموعد -->
-      <div class="mq-card-dark p-6">
-        <div class="flex items-start justify-between mb-4">
+      <div class="mq-card p-6">
+        <div class="flex items-start justify-between mb-5 pb-4 border-b border-ds-line">
           <div>
-            <h1 class="text-2xl font-black text-white">{{ appointment()!.patientName }}</h1>
-            <p class="text-mq-s400 text-sm mt-1">{{ appointment()!.doctorName }}</p>
+            <h1 class="text-xl font-semibold text-ds-ink">{{ appointment()!.patientName }}</h1>
+            <p class="text-ds-ink-2 text-sm mt-1">د. {{ appointment()!.doctorName }}</p>
           </div>
-          <span [class]="statusClass(appointment()!.status)">{{ getStatusName(appointment()!.status) }}</span>
+          <span [class]="statusClass(appointment()!.status)">
+            <span class="ds-pill-dot bg-current"></span>
+            {{ getStatusName(appointment()!.status) }}
+          </span>
         </div>
 
-        <div class="grid grid-cols-2 gap-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div>
-            <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">الموعد المحدد</p>
-            <p class="text-white font-semibold">
-              {{ appointment()!.scheduledAt | date:'EEE، d MMM y · h:mm a' }}
+            <p class="text-ds-ink-3 text-xs font-semibold mb-1">الموعد المحدد</p>
+            <p class="text-ds-ink font-semibold tabular-nums" dir="ltr">
+              <bdi>{{ appointment()!.scheduledAt | date:'EEE، d MMM y · h:mm a' }}</bdi>
             </p>
           </div>
           <div>
-            <p class="text-mq-s400 text-xs uppercase tracking-wider mb-1">نوع الزيارة</p>
-            <p class="text-white font-semibold">{{ getVisitTypeName(appointment()!.visitType) }}</p>
+            <p class="text-ds-ink-3 text-xs font-semibold mb-1">نوع الزيارة</p>
+            <p class="text-ds-ink font-semibold">{{ getVisitTypeName(appointment()!.visitType) }}</p>
           </div>
         </div>
       </div>
 
       <!-- الإجراءات -->
-      <div class="mq-card-dark p-6">
-        <h3 class="text-white font-semibold mb-4">الإجراءات المتاحة</h3>
+      <div class="mq-card p-6">
+        <h3 class="text-ds-ink font-semibold mb-4 text-sm">الإجراءات المتاحة</h3>
         <div class="flex flex-wrap gap-3">
           @if (isStaff() && appointment()!.status === AppointmentStatus._1) {
-            <button (click)="confirmAppointment()" class="btn-primary flex items-center gap-2">
+            <button (click)="confirmAppointment()" class="btn-primary">
               <lucide-icon name="check" [size]="16"/>
               تأكيد الموعد
             </button>
           }
           @if (isStaff() && appointment()!.status === AppointmentStatus._2) {
-            <button (click)="checkIn()" class="btn-primary flex items-center gap-2">
+            <button (click)="checkIn()" class="btn-primary">
               <lucide-icon name="log-in" [size]="16"/>
               تسجيل حضور المريض
             </button>
           }
           @if (isDoctor() && appointment()!.status === AppointmentStatus._3) {
-            <button (click)="startVisit()" class="btn-primary flex items-center gap-2">
+            <button (click)="startVisit()" class="btn-primary">
               <lucide-icon name="stethoscope" [size]="16"/>
               بدء الكشف
             </button>
           }
           @if (isDoctor() && appointment()!.status === AppointmentStatus._4) {
-            <button (click)="startVisit()" class="btn-primary flex items-center gap-2">
+            <button (click)="startVisit()" class="btn-primary">
               <lucide-icon name="stethoscope" [size]="16"/>
               متابعة الكشف
             </button>
           }
           @if (canReschedule()) {
-            <button (click)="showReschedule.set(true)"
-                    class="btn-secondary flex items-center gap-2 !py-2 !px-4 !text-xs">
+            <button (click)="showReschedule.set(true)" class="btn-secondary">
               <lucide-icon name="calendar-clock" [size]="14"/>
               تأجيل الموعد
             </button>
@@ -89,55 +91,50 @@
 
 <!-- مودال تأجيل الموعد -->
 @if (showReschedule()) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-       style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
-       (click)="showReschedule.set(false)">
-    <div class="mq-card-dark w-full max-w-sm p-6 rounded-2xl font-cairo"
-         style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+  <div class="modal-overlay" (click)="showReschedule.set(false)">
+    <div class="modal-panel max-w-sm p-6"
          dir="rtl"
          (click)="$event.stopPropagation()">
 
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-mq-teal/15 text-mq-t400 flex items-center justify-center">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center">
             <lucide-icon name="calendar-clock" [size]="18"/>
           </div>
-          <h3 class="text-lg font-bold text-white">تأجيل الموعد</h3>
+          <h3 class="modal-title">تأجيل الموعد</h3>
         </div>
-        <button (click)="showReschedule.set(false)"
-                class="text-mq-s400 hover:text-white transition-colors">
+        <button (click)="showReschedule.set(false)" class="text-ds-ink-3 hover:text-ds-ink transition-colors">
           <lucide-icon name="x" [size]="20"/>
         </button>
       </div>
 
-      <!-- الوقت الحالي -->
       @if (appointment()?.scheduledAt) {
-        <div class="mb-4 p-3 rounded-xl bg-mq-navy/50 border border-mq-700/50">
-          <p class="text-mq-s400 text-[11px] uppercase tracking-wider mb-1">الموعد الحالي</p>
-          <p class="text-white text-sm font-semibold">
-            {{ appointment()!.scheduledAt | date:'EEE، d MMM y · h:mm a' }}
+        <div class="mb-4 p-3 rounded-xl bg-ds-canvas border border-ds-line">
+          <p class="text-ds-ink-3 text-xs font-semibold mb-1">الموعد الحالي</p>
+          <p class="text-ds-ink text-sm font-semibold tabular-nums" dir="ltr">
+            <bdi>{{ appointment()!.scheduledAt | date:'EEE، d MMM y · h:mm a' }}</bdi>
           </p>
         </div>
       }
 
-      <div class="space-y-4">
+      <div class="space-y-3">
         <div>
           <p class="mq-label">التاريخ والوقت الجديد</p>
           <input type="datetime-local"
                  [(ngModel)]="newScheduledAt"
                  [min]="minDate()"
-                 class="mq-input [color-scheme:dark]"/>
-          <p class="text-mq-s500 text-[11px] mt-1">
+                 dir="ltr"
+                 class="mq-input text-left tabular-nums [color-scheme:light]"/>
+          <p class="text-ds-ink-3 text-xs mt-1">
             أقرب وقت متاح هو 30 دقيقة من الآن.
           </p>
         </div>
       </div>
 
       <div class="flex gap-3 mt-6">
-        <button (click)="showReschedule.set(false)"
-                class="btn-secondary flex-1">إلغاء</button>
+        <button (click)="showReschedule.set(false)" class="btn-secondary flex-1">إلغاء</button>
         <button (click)="rescheduleAppointment()"
-                class="btn-primary flex-1 flex items-center justify-center gap-2"
+                class="btn-primary flex-1"
                 [disabled]="isSubmitting() || !newScheduledAt">
           @if (isSubmitting()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>

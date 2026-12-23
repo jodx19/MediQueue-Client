@@ -20,60 +20,60 @@ interface CmdItem {
   template: `
     <!-- Backdrop -->
     @if (isOpen()) {
-      <div class="fixed inset-0 bg-mq-navy/60 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[15vh] font-cairo"
+      <div class="fixed inset-0 bg-ds-rail/55 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[15vh] p-4"
            dir="rtl"
            (click)="close()">
         <!-- Modal -->
-        <div class="w-full max-w-xl bg-mq-800 border border-mq-700 rounded-2xl shadow-2xl overflow-hidden"
+        <div class="w-full max-w-xl bg-ds-surface border border-ds-line rounded-2xl shadow-lp-dark-25-80 overflow-hidden"
              (click)="$event.stopPropagation()">
           <!-- Search Input -->
-          <div class="flex items-center gap-3 px-5 py-4 border-b border-mq-700">
-            <lucide-icon name="search" class="text-mq-s400 flex-shrink-0" [size]="18"/>
+          <div class="flex items-center gap-3 px-5 py-4 border-b border-ds-line">
+            <lucide-icon name="search" class="text-ds-ink-3 flex-shrink-0" [size]="18"/>
             <input #searchInput
                    type="text"
                    [(ngModel)]="query"
                    (ngModelChange)="filterItems()"
                    placeholder="بحث سريع عن الصفحات والإجراءات..."
-                   class="flex-1 bg-transparent text-white text-base placeholder-mq-s500 outline-none border-none text-right"
+                   class="flex-1 bg-transparent text-ds-ink text-sm placeholder:text-ds-ink-4 outline-none border-none text-right"
                    autofocus/>
-            <kbd class="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-mq-700 text-mq-s400 text-xs font-mono border border-mq-600">
+            <kbd class="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-ds-sunken text-ds-ink-2 text-xs font-mono border border-ds-line">
               ESC
             </kbd>
           </div>
 
           <!-- Results -->
-          <div class="max-h-80 overflow-y-auto custom-scrollbar">
+          <div class="max-h-80 overflow-y-auto custom-scrollbar divide-y divide-ds-line/50">
             @if (filteredItems().length > 0) {
               @for (item of filteredItems(); track item.id; let i = $index) {
                 <button (click)="navigate(item)"
-                        [ngClass]="{'bg-mq-teal/10': selectedIndex() === i}"
-                        class="w-full flex items-center gap-3 px-5 py-3 text-right hover:bg-mq-700/50 transition-colors">
-                  <lucide-icon [name]="item.icon" class="text-mq-t400 flex-shrink-0" [size]="16"/>
-                  <span class="text-white text-sm flex-1 font-medium">{{ item.label }}</span>
-                  <span class="text-mq-s500 text-xs">{{ item.subtitle }}</span>
+                        [ngClass]="{'bg-ds-primary-tint/70': selectedIndex() === i}"
+                        class="w-full flex items-center gap-3 px-5 py-3 text-right hover:bg-ds-canvas transition-colors">
+                  <lucide-icon [name]="item.icon" class="text-ds-primary flex-shrink-0" [size]="16"/>
+                  <span class="text-ds-ink text-sm flex-1 font-medium">{{ item.label }}</span>
+                  <span class="text-ds-ink-3 text-xs">{{ item.subtitle }}</span>
                 </button>
               }
             } @else {
               <div class="px-5 py-12 text-center">
-                <lucide-icon name="search-x" class="text-mq-s500 mx-auto mb-2" [size]="24"/>
-                <p class="text-mq-s400 text-sm">لا توجد نتائج مطابقة</p>
-                <p class="text-mq-s500 text-xs mt-1">جرّب كلمة بحث أخرى</p>
+                <lucide-icon name="search-x" class="text-ds-ink-4 mx-auto mb-2" [size]="24"/>
+                <p class="text-ds-ink-2 text-sm">لا توجد نتائج مطابقة</p>
+                <p class="text-ds-ink-3 text-xs mt-1">جرّب كلمة بحث أخرى</p>
               </div>
             }
           </div>
 
           <!-- Footer hints -->
-          <div class="flex items-center gap-4 px-5 py-3 border-t border-mq-700 bg-mq-850">
-            <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
-              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">↑↓</kbd>
+          <div class="flex items-center gap-4 px-5 py-3 border-t border-ds-line bg-ds-canvas">
+            <span class="flex items-center gap-1.5 text-ds-ink-3 text-xs">
+              <kbd class="px-1.5 py-0.5 rounded bg-ds-surface border border-ds-line text-ds-ink-2 text-[10px] font-mono">↑↓</kbd>
               تنقل
             </span>
-            <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
-              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">↵</kbd>
+            <span class="flex items-center gap-1.5 text-ds-ink-3 text-xs">
+              <kbd class="px-1.5 py-0.5 rounded bg-ds-surface border border-ds-line text-ds-ink-2 text-[10px] font-mono">↵</kbd>
               فتح
             </span>
-            <span class="flex items-center gap-1.5 text-mq-s500 text-xs">
-              <kbd class="px-1.5 py-0.5 rounded bg-mq-700 text-mq-s400 text-[10px] font-mono">Esc</kbd>
+            <span class="flex items-center gap-1.5 text-ds-ink-3 text-xs">
+              <kbd class="px-1.5 py-0.5 rounded bg-ds-surface border border-ds-line text-ds-ink-2 text-[10px] font-mono">Esc</kbd>
               إغلاق
             </span>
           </div>
@@ -84,7 +84,7 @@ interface CmdItem {
   styles: [`
     .custom-scrollbar::-webkit-scrollbar { width: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CDD5DA; border-radius: 3px; }
   `]
 })
 export class CmdKComponent {

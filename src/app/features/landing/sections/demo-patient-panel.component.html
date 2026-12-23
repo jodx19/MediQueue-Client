@@ -1,69 +1,71 @@
-      <!-- TAB 1: PATIENT EXPERIENCE -->
-      <div role="tabpanel" id="demo-panel-patient" aria-labelledby="demo-tab-patient" [hidden]="activeDemoTab() !== 'patient'">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-5 text-right space-y-4">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lp-teal/15 text-lp-teal-light text-xs font-bold border border-lp-teal/40">
-            {{ t().isAr ? 'حجز مؤكد بدون خطوات معقدة' : 'Confirmed booking in simple steps' }}
+      <!-- TAB 1: DASHBOARD & LIVE OPERATIONS -->
+      <div role="tabpanel" id="demo-panel-patient" aria-labelledby="demo-tab-patient"
+        [hidden]="activeDemoTab() !== 'patient'">
+        <div class="space-y-4 lp-stage-enter">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[18px] font-semibold text-ds-ink">
+                {{ t().isAr ? 'لوحة اليوم وتنبيهات العيادة اللحظية' : 'Today Dashboard & Real-Time Clinic KPIs' }}
+              </h3>
+              <p class="text-[12px] text-ds-ink-3">
+                {{ t().isAr ? 'متابعة المواعيد والتحصيل الفوري وإشعارات SignalR في شاشة واحدة' : 'Appointments, live
+                revenue chart, and SignalR notifications in one place' }}
+              </p>
+            </div>
+            <a routerLink="/auth/login"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ds-primary hover:bg-ds-primary-hover text-white text-[12px] font-semibold min-h-[36px]">
+              <span>{{ t().isAr ? 'فتح لوحة اليوم' : 'Open Dashboard' }}</span>
+              <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-3.5 h-3.5"></lucide-icon>
+            </a>
           </div>
-          <h3 class="text-2xl font-bold text-lp-text1 font-cairo">
-            {{ t().isAr ? 'حجز فوري وتذكرة انتظار ذكية في جيب المريض' : 'Instant Booking & Smart Queue Ticket in Pocket'
-            }}
-          </h3>
-          <p class="text-lp-text2 max-w-[62ch]">
-            {{ t().isAr
-            ? 'يختار المريض التخصص والطبيب المناسب ويحجز موعده إلكترونياً، ويحصل على رقم دور حي لمتابعة ترتيب الكشف بوضوح.'
-            : 'Patients select the right specialty and clinic, book online, and follow their real-time queue position.' }}
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-lp-text2 pt-2">
-            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> متابعة عدد المرضى قبلك لحظياً</li>
-            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> استعراض المواعيد والملف الطبي والفواتير من بوابة المريض</li>
-            <li class="flex items-center gap-2"><lucide-icon name="circle-check" class="w-4 h-4 text-lp-teal-light flex-shrink-0"></lucide-icon> حفظ الروشتات والفحوصات في ملفك الطبي</li>
-          </ul>
-          <a routerLink="/book"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-lp-teal hover:bg-lp-teal/90 text-lp-text1 font-bold text-xs transition-colors min-h-[44px]">
-            <span>جرب حجز كشف الآن</span>
-            <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-4 h-4"></lucide-icon>
-          </a>
+
+          <lp-card variant="panel-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-ds-canvas border border-ds-line">
+                <span class="text-[11px] text-ds-ink-3 block">{{ t().isAr ? 'مواعيد اليوم' : 'Appointments' }}</span>
+                <span class="text-[20px] font-semibold text-ds-ink tabular-nums" dir="ltr"><bdi>34</bdi></span>
+              </div>
+              <div class="p-3 rounded-xl bg-ds-st-wait-bg/60 border border-ds-line">
+                <span class="text-[11px] text-ds-st-wait-ink block">{{ t().isAr ? 'في الانتظار' : 'Waiting' }}</span>
+                <span class="text-[20px] font-semibold text-ds-st-wait-ink tabular-nums" dir="ltr"><bdi>5</bdi></span>
+              </div>
+              <div class="p-3 rounded-xl bg-ds-canvas border border-ds-line">
+                <span class="text-[11px] text-ds-ink-3 block">{{ t().isAr ? 'متوسط الانتظار' : 'Avg Wait' }}</span>
+                <span class="text-[20px] font-semibold text-ds-ink tabular-nums"><bdi>12</bdi> {{ t().isAr ? 'د' : 'm'
+                  }}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ds-primary-tint/70 border border-ds-primary/20">
+                <span class="text-[11px] text-ds-primary block">{{ t().isAr ? 'تحصيل اليوم' : 'Collected Today'
+                  }}</span>
+                <span class="text-[18px] font-semibold text-ds-primary tabular-nums"><bdi>8,450</bdi> {{ t().isAr ?
+                  'ج.م' : 'EGP' }}</span>
+              </div>
+            </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div class="p-3 rounded-xl bg-ds-canvas border border-ds-line flex items-center justify-between">
+                    <div>
+                      <span class="text-[12px] font-semibold text-ds-ink block">{{ t().isAr ? 'إشعار فوري: تم سداد
+                        فاتورة #2419' : 'SignalR: Invoice #2419 Paid' }}</span>
+                      <span class="text-[11px] text-ds-ink-3">{{ t().isAr ? 'تحديث تلقائي للإيراد دون إعادة تحميل' :
+                        'Dashboard totals update automatically' }}</span>
+                    </div>
+                      <span class="ds-pill bg-ds-st-done-bg text-ds-st-done-ink">
+                        <span class="ds-pill-dot bg-ds-st-done-ink"></span>
+                        {{ t().isAr ? 'مدفوعة' : 'Paid' }}
+                      </span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-ds-canvas border border-ds-line flex items-center justify-between">
+                      <div>
+                        <span class="text-[12px] font-semibold text-ds-ink block">{{ t().isAr ? 'بحث سريع عن أي شاشة ⌘K'
+                          : 'Command Palette ⌘K' }}</span>
+                        <span class="text-[11px] text-ds-ink-3">{{ t().isAr ? 'وصول فوري عبر 14 مساراً بالنظام' :
+                          'Instant keyboard jump across 14 routes' }}</span>
+                      </div>
+            <span class="px-2 py-1 rounded bg-ds-surface border border-ds-line text-[11px] font-mono text-ds-ink-2"
+              dir="ltr">Ctrl K</span>
         </div>
-
-        <lp-card variant="panel-4" extra="md:col-span-7">
-          <!-- Mock Patient Ticket UI -->
-          <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-10 h-10 rounded-xl bg-lp-teal/15 text-lp-teal-light flex items-center justify-center font-bold">MQ
-              </div>
-              <div>
-                <span class="block text-sm font-bold text-lp-text1">تذكرة حجز كشف طبي</span>
-                <span class="text-xs text-lp-text3">حجز مؤكد (نموذج عرض)</span>
-              </div>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-400 text-xs font-bold">مؤكد ومفعل</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-            <div>
-              <span class="text-xs text-lp-text3 block">الطبيب:</span>
-              <span class="text-xs font-bold text-lp-text1">استشاري عظام (نموذج)</span>
-            </div>
-            <div>
-              <span class="text-xs text-lp-text3 block">العيادة:</span>
-              <span class="text-xs font-bold text-lp-teal-light">عيادة نموذجية - القاهرة</span>
-            </div>
-          </div>
-
-          <div
-            class="p-4 rounded-xl bg-lp-surface border border-lp-teal/40 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-lp-text2 block">رقم دورك في الكشف الآن:</span>
-              <span class="text-2xl font-bold text-lp-teal-light">رقم #07</span>
-            </div>
-            <div class="text-left">
-              <span class="text-xs text-lp-text2 block">الحالة:</span>
-              <span class="text-sm font-bold text-emerald-400">مريض واحد قبلك</span>
-            </div>
-          </div>
-        </lp-card>
       </div>
-      </div>
+    </lp-card>
+  </div>
+</div>

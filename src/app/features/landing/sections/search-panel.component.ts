@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
-import { getCities, getSpecialties, type LandingCopy, type Lang } from '../data/landing.copy';
+import { getBookingEntryModes, getSpecialties, type LandingCopy, type Lang } from '../data/landing.copy';
 import { LpButtonComponent } from '../ui/lp-button.component';
 
 @Component({
@@ -21,20 +21,24 @@ export class SearchPanelComponent {
   readonly lang = input.required<Lang>();
 
   readonly searchSpecialty = signal('all');
-  readonly searchCity = signal('all');
+  readonly bookingEntry = signal('book');
   readonly searchQuery = signal('');
 
-  readonly cities = computed(() => getCities(this.lang()));
+  readonly entryModes = computed(() => getBookingEntryModes(this.lang()));
   readonly specialties = computed(() => getSpecialties(this.lang()));
 
   onSearchSubmit(event?: Event) {
     if (event) event.preventDefault();
+    const specialty = this.searchSpecialty() !== 'all' ? this.searchSpecialty() : null;
+    const query = this.searchQuery().trim() || null;
+    if (this.bookingEntry() === 'register') {
+      this.router.navigate(['/register'], {
+        queryParams: { specialty, query },
+      });
+      return;
+    }
     this.router.navigate(['/book'], {
-      queryParams: {
-        specialty: this.searchSpecialty() !== 'all' ? this.searchSpecialty() : null,
-        city: this.searchCity() !== 'all' ? this.searchCity() : null,
-        query: this.searchQuery().trim() || null
-      }
+      queryParams: { specialty, query },
     });
   }
 }

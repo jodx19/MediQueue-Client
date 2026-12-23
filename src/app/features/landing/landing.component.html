@@ -2,9 +2,9 @@
      LANDING PAGE COMPOSITION (Stage 2 / D8)
      lang/dir scoped to landing root only.
 ══════════════════════════════════════════════════════ -->
-<div [attr.lang]="lang()" [attr.dir]="t().dir" class="min-h-screen bg-lp-bg text-lp-text1">
+<div [attr.lang]="lang()" [attr.dir]="t().dir" class="min-h-screen bg-ds-canvas text-ds-ink">
   <a href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-2 focus:right-2 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-lp-teal focus:text-white focus:font-bold min-h-[44px]">
+    class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-2 focus:right-2 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-ds-primary focus:text-white focus:font-medium min-h-[44px]">
     {{ t().isAr ? 'انتقل إلى المحتوى الرئيسي' : 'Skip to main content' }}
   </a>
 
@@ -13,7 +13,13 @@
   <main id="main-content" tabindex="-1">
     <app-hero-section [t]="t()" [lang]="lang()" />
 
+    <app-marquee-showcase [t]="t()" [lang]="lang()" />
+
+    <app-core-pillars [t]="t()" [lang]="lang()" />
+
     <app-demo-section [t]="t()" />
+
+    <app-workflow-showcase [t]="t()" [lang]="lang()" />
 
     <app-specialties [t]="t()" [lang]="lang()" />
 
@@ -22,9 +28,11 @@
     <app-pricing [t]="t()" [lang]="lang()" />
 
     <app-faq [t]="t()" [lang]="lang()" />
+
+    <app-promo [t]="t()" />
   </main>
 
-  <app-promo [t]="t()" />
+  <app-landing-chatbot [t]="t()" [lang]="lang()" />
 
   <app-footer [t]="t()" />
 </div>

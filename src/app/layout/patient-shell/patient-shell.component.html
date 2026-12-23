@@ -1,72 +1,72 @@
-<div class="flex h-screen bg-[#060D1A] overflow-hidden font-cairo" dir="rtl">
+<div class="flex h-screen bg-ds-canvas overflow-hidden" dir="rtl">
 
-  <!-- Sidebar -->
-  <aside [@sidebarToggle]="sidebarState()" class="flex-shrink-0 bg-[#060D1A] border-l border-white/10
-                flex flex-col transition-all duration-250 overflow-hidden">
+  <!-- Sidebar (PDF Dark Structural Rail #0E1F26 ONLY) -->
+  <aside [@sidebarToggle]="sidebarState()" class="hidden md:flex flex-shrink-0 bg-ds-rail border-l border-ds-rail-hover
+                flex-col transition-all duration-250 overflow-hidden">
 
     <!-- Logo & Portal Identifier -->
-    <div class="flex items-center gap-3 px-5 py-5 border-b border-white/10 flex-shrink-0">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-mq-teal to-emerald-600
-                  flex items-center justify-center flex-shrink-0">
-        <lucide-icon name="activity" class="text-white" [size]="16" />
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-ds-rail-hover flex-shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-ds-primary
+                  flex items-center justify-center flex-shrink-0 text-white">
+        <lucide-icon name="activity" [size]="16" />
       </div>
       @if (!collapsed()) {
       <div class="flex flex-col min-w-0">
-        <span class="text-white font-black text-base tracking-tight whitespace-nowrap">
+        <span class="text-white font-semibold text-base tracking-tight whitespace-nowrap">
           MediQueue
         </span>
-        <span class="text-[10px] text-emerald-400 font-bold">
-          بوابة المريض الذكية
+        <span class="text-[11px] text-ds-primary-soft font-medium">
+          بوابة المريض
         </span>
       </div>
       }
-      <button (click)="toggleSidebar()" class="mr-auto text-slate-400 hover:text-white transition-colors">
+      <button (click)="toggleSidebar()" class="mr-auto text-ds-rail-ink hover:text-white transition-colors" aria-label="طي القائمة الجانبية">
         <lucide-icon [name]="collapsed()?'chevron-left':'chevron-right'" [size]="16" />
       </button>
     </div>
 
     <!-- Nav -->
-    <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-2 custom-scrollbar">
+    <nav class="flex-1 overflow-y-auto py-5 px-3 space-y-1.5 custom-scrollbar">
       @for (item of navItems; track item.path) {
       <a [routerLink]="item.path" routerLinkActive="active"
-        class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-[#09152C] transition-all duration-150 group"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-ds-rail-ink hover:text-white hover:bg-ds-rail-hover transition-colors duration-150 group"
         [title]="collapsed() ? item.label : ''">
-        <lucide-icon [name]="item.icon" [size]="18" class="flex-shrink-0 group-hover:scale-105 transition-transform" />
+        <lucide-icon [name]="item.icon" [size]="18" class="flex-shrink-0 transition-colors" />
         @if (!collapsed()) {
-        <span class="whitespace-nowrap font-semibold text-sm">{{ item.label }}</span>
+        <span class="whitespace-nowrap font-medium text-sm">{{ item.label }}</span>
         }
       </a>
       }
     </nav>
 
     <!-- Bottom Account Panel -->
-    <div class="border-t border-white/10 p-3 space-y-2 flex-shrink-0">
+    <div class="border-t border-ds-rail-hover p-3 space-y-2 flex-shrink-0">
 
       <!-- SignalR Portal Connection Status -->
       <div class="flex items-center gap-2 px-3 py-2">
         <div [class]="connected()
-          ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0'
-          : 'w-2 h-2 rounded-full bg-rose-400 flex-shrink-0'"></div>
+          ? 'w-2 h-2 rounded-full bg-ds-primary-soft animate-pulse flex-shrink-0'
+          : 'w-2 h-2 rounded-full bg-ds-ink-3 flex-shrink-0'"></div>
         @if (!collapsed()) {
-        <span class="text-xs text-slate-400 font-semibold">
+        <span class="text-xs text-ds-rail-ink font-medium">
           {{ connected() ? 'البوابة متصلة مباشرة' : 'انقطع الاتصال' }}
         </span>
         }
       </div>
 
       <!-- User Information -->
-      <div class="flex items-center gap-3 px-3 py-2 bg-[#09152C] rounded-xl border border-white/10">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
-                    flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-md">
+      <div class="flex items-center gap-3 px-3 py-2 bg-ds-rail-hover rounded-xl border border-white/5">
+        <div class="w-8 h-8 rounded-full bg-ds-primary
+                    flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
           {{ initials() }}
         </div>
         @if (!collapsed()) {
         <div class="flex-1 min-w-0">
-          <p class="text-white text-xs font-bold truncate">{{ user()?.name }}</p>
-          <p class="text-emerald-400 text-[10px] font-bold">مريض</p>
+          <p class="text-white text-xs font-semibold truncate">{{ user()?.name }}</p>
+          <p class="text-ds-primary-soft text-[11px] font-medium">مريض</p>
         </div>
-        <button (click)="logout()" class="text-slate-400 hover:text-rose-400 transition-colors p-1"
-          title="تسجيل الخروج">
+        <button (click)="logout()" class="text-ds-rail-ink hover:text-rose-300 transition-colors p-1"
+          title="تسجيل الخروج" aria-label="تسجيل الخروج">
           <lucide-icon name="log-out" [size]="15" />
         </button>
         }
@@ -75,37 +75,37 @@
   </aside>
 
   <!-- Main Portal Workspace -->
-  <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#060D1A]">
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-ds-canvas">
 
-    <!-- Topbar -->
-    <header class="h-16 bg-[#09152C] border-b border-white/10 flex items-center
-                   justify-between px-6 flex-shrink-0 shadow-sm z-10">
-      <div class="flex items-center gap-4">
-        <button class="lg:hidden text-slate-400 hover:text-white transition-colors" (click)="toggleSidebar()">
-          <lucide-icon name="menu" [size]="20" />
+    <!-- Topbar (White Surface #FFFFFF) -->
+    <header class="h-16 bg-ds-surface border-b border-ds-line flex items-center
+                   justify-between px-4 sm:px-6 flex-shrink-0 z-10">
+      <div class="flex items-center gap-3">
+        <button (click)="logout()" class="md:hidden text-ds-ink-3 hover:text-ds-st-late-ink transition-colors p-1.5 rounded-lg border border-ds-line" title="تسجيل الخروج">
+          <lucide-icon name="log-out" [size]="16" />
         </button>
-        <h1 class="text-white font-black text-lg tracking-tight font-cairo">
+        <h1 class="text-ds-ink font-semibold text-[17px] tracking-tight">
           {{ pageTitle() }}
         </h1>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3">
 
         <!-- Quick Actions / Support Badge -->
         <div
-          class="hidden sm:flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-xs font-bold">
+          class="hidden sm:flex items-center gap-2 px-3 py-1 bg-ds-primary-tint border border-ds-primary/20 rounded-full text-ds-primary text-xs font-medium">
           <lucide-icon name="shield" [size]="12" />
-          جلسة مريض آمنة ومشفرة
+          جلسة مريض آمنة
         </div>
 
         <!-- Notification bell -->
         <div class="relative">
           <button (click)="showNotifs.set(!showNotifs())"
-            class="relative text-slate-400 hover:text-white hover:bg-white/5 p-2 rounded-full transition-all block">
-            <lucide-icon name="bell" [size]="19" />
+            class="btn-icon relative" aria-label="الإشعارات">
+            <lucide-icon name="bell" [size]="17" />
             @if (notifCount() > 0) {
-            <span class="absolute top-1.5 left-1.5 w-4 h-4 rounded-full
-                           bg-rose-500 text-white text-[9px] flex items-center justify-center
-                           font-bold animate-bounce">
+            <span class="absolute -top-1 -left-1 w-4 h-4 rounded-full
+                           bg-ds-st-late-ink text-white text-[9px] flex items-center justify-center
+                           font-semibold">
               {{ notifCount() > 9 ? '9+' : notifCount() }}
             </span>
             }
@@ -113,42 +113,41 @@
 
           @if (showNotifs()) {
           <div
-            class="absolute left-0 top-10 w-80 bg-[#09152C] border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col z-50 animate-slide-in">
+            class="absolute left-0 top-12 w-80 bg-ds-surface border border-ds-line rounded-2xl overflow-hidden shadow-lp-dark-25-80 flex flex-col z-50 animate-slide-in">
             <!-- Header -->
-            <div class="px-4 py-3 bg-[#060D1A] border-b border-white/10 flex items-center justify-between">
-              <span class="text-white font-bold text-sm">الإشعارات</span>
+            <div class="px-4 py-3 bg-ds-canvas border-b border-ds-line flex items-center justify-between">
+              <span class="text-ds-ink font-semibold text-sm">الإشعارات</span>
               <div class="flex items-center gap-2">
                 <button (click)="signalr.markAllAsRead(); $event.stopPropagation()"
-                  class="text-[10px] text-teal-400 hover:underline font-bold bg-transparent border-0 cursor-pointer">
+                  class="text-[11px] text-ds-primary hover:underline font-medium bg-transparent border-0 cursor-pointer">
                   تحديد كمقروء
                 </button>
-                <span class="text-white/20 text-xs">|</span>
+                <span class="text-ds-line-strong text-xs">|</span>
                 <button (click)="signalr.clearNotifications(); $event.stopPropagation()"
-                  class="text-[10px] text-rose-400 hover:underline font-bold bg-transparent border-0 cursor-pointer">
+                  class="text-[11px] text-ds-st-late-ink hover:underline font-medium bg-transparent border-0 cursor-pointer">
                   مسح الكل
                 </button>
               </div>
             </div>
 
             <!-- List -->
-            <div class="max-h-72 overflow-y-auto divide-y divide-white/5 custom-scrollbar">
+            <div class="max-h-72 overflow-y-auto divide-y divide-ds-line custom-scrollbar">
               @if (signalr.notificationsList().length === 0) {
-              <div class="py-8 text-center text-slate-500 text-xs">
+              <div class="py-8 text-center text-ds-ink-3 text-xs">
                 لا توجد إشعارات حتى الآن
               </div>
               } @else {
               @for (notif of signalr.notificationsList(); track notif.id) {
-              <div [class]="notif.read ? 'bg-[#09152C]' : 'bg-white/[0.03] font-medium'"
-                class="px-4 py-3 hover:bg-white/[0.05] transition-colors flex items-start gap-3">
+              <div [class]="notif.read ? 'bg-ds-surface' : 'bg-ds-primary-tint/40 font-medium'"
+                class="px-4 py-3 hover:bg-ds-canvas transition-colors flex items-start gap-3">
                 <div
-                  [class]="notif.type === 'success' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-blue-500/10 text-blue-400'"
+                  [class]="notif.type === 'success' ? 'bg-ds-st-done-bg text-ds-st-done-ink' : 'bg-ds-st-sched-bg text-ds-st-sched-ink'"
                   class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
                   <lucide-icon [name]="notif.type === 'success' ? 'circle-check' : 'bell'" [size]="14" />
                 </div>
                 <div class="min-w-0 flex-1">
-                  <p class="text-white text-xs leading-normal">{{ notif.message }}</p>
-                  <span class="text-[9px] text-slate-500 mt-1 block" dir="ltr">{{ notif.timestamp | date:'shortTime'
-                    }}</span>
+                  <p class="text-ds-ink text-xs leading-normal">{{ notif.message }}</p>
+                  <span class="text-[10px] text-ds-ink-3 mt-1 block tabular-nums" dir="ltr"><bdi>{{ notif.timestamp | date:'shortTime' }}</bdi></span>
                 </div>
               </div>
               }
@@ -159,16 +158,29 @@
         </div>
 
         <!-- User avatar -->
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
-                    flex items-center justify-center text-white text-xs font-bold ring-2 ring-white/10">
+        <div class="w-8 h-8 rounded-full bg-ds-primary
+                    flex items-center justify-center text-white text-xs font-semibold">
           {{ initials() }}
         </div>
       </div>
     </header>
 
     <!-- Router outlet -->
-    <main class="flex-1 overflow-y-auto bg-gradient-to-b from-[#060D1A] to-[#040914]">
+    <main class="flex-1 overflow-y-auto bg-ds-canvas pb-20 md:pb-6">
       <router-outlet />
     </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="flex items-center justify-around py-1.5 px-1">
+      @for (item of navItems; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="!text-ds-primary font-semibold"
+           class="flex flex-col items-center gap-1 px-2 py-1.5 text-ds-ink-3 hover:text-ds-ink transition-colors">
+          <lucide-icon [name]="item.icon" [size]="20" />
+          <span class="text-[10px] font-medium whitespace-nowrap">{{ item.label }}</span>
+        </a>
+      }
+    </div>
   </div>
 </div>

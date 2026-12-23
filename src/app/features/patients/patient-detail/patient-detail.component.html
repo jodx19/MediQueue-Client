@@ -7,26 +7,26 @@
 }
 
 @else if (patient()) {
-  <div class="flex gap-6 min-h-full font-cairo" dir="rtl">
+  <div class="flex flex-col lg:flex-row gap-6 min-h-full" dir="rtl">
 
     <!-- ══ الشريط الجانبي الأيمن ══ -->
-    <div class="w-64 flex-shrink-0 space-y-4">
+    <div class="w-full lg:w-68 lg:max-w-[270px] flex-shrink-0 space-y-4">
 
       <!-- الصورة الرمزية + الاسم -->
       <div class="mq-card p-5 text-center">
-        <div class="mq-avatar-xl mx-auto mb-4 text-2xl shadow-teal-glow">
+        <div class="mq-avatar-xl mx-auto mb-3 text-xl">
           {{ (patient()!.fullName ?? 'م')[0].toUpperCase() }}
         </div>
-        <h2 class="text-mq-text font-bold text-base leading-tight">
+        <h2 class="text-ds-ink font-semibold text-base leading-tight">
           {{ patient()!.fullName }}
         </h2>
-        <p class="font-mono text-mq-teal-400 text-xs mt-1">
-          {{ patient()!.medicalRecordNumber }}
+        <p class="font-mono text-ds-primary text-xs font-semibold mt-1 tabular-nums" dir="ltr">
+          <bdi>{{ patient()!.medicalRecordNumber }}</bdi>
         </p>
         <div class="flex items-center justify-center gap-2 mt-3">
-          <span class="badge badge-neutral">{{ patient()!.gender }}</span>
+          <span class="badge badge-neutral">{{ genderName(patient()!.gender) }}</span>
           @if (patient()!.bloodType) {
-            <span class="badge badge-danger">{{ patient()!.bloodType }}</span>
+            <span class="badge badge-danger">{{ bloodTypeName(patient()!.bloodType) }}</span>
           }
         </div>
       </div>
@@ -36,32 +36,32 @@
         <h3 class="mq-label">البيانات الأساسية</h3>
         @if (patient()!.dateOfBirth) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">العمر</p>
-            <p class="text-mq-text text-sm font-medium mt-0.5">{{ getAge(patient()!.dateOfBirth) }} سنة</p>
+            <p class="text-[11px] text-ds-ink-3 font-medium">العمر</p>
+            <p class="text-ds-ink text-sm font-medium mt-0.5 tabular-nums"><bdi>{{ getAge(patient()!.dateOfBirth) }}</bdi> سنة</p>
           </div>
         }
         @if (patient()!.phone) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">الهاتف</p>
-            <p class="text-mq-text text-sm mt-0.5" dir="ltr">{{ patient()!.phone }}</p>
+            <p class="text-[11px] text-ds-ink-3 font-medium">الهاتف</p>
+            <p class="text-ds-ink text-sm mt-0.5 font-mono tabular-nums text-right" dir="ltr"><bdi>{{ patient()!.phone }}</bdi></p>
           </div>
         }
         @if (patient()!.email) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">البريد الإلكتروني</p>
-            <p class="text-mq-text text-sm truncate mt-0.5" dir="ltr">{{ patient()!.email }}</p>
+            <p class="text-[11px] text-ds-ink-3 font-medium">البريد الإلكتروني</p>
+            <p class="text-ds-ink text-sm truncate mt-0.5 text-right" dir="ltr">{{ patient()!.email }}</p>
           </div>
         }
         @if (patient()!.nationalId) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">الرقم القومي</p>
-            <p class="text-mq-text text-sm font-mono mt-0.5">{{ patient()!.nationalId }}</p>
+            <p class="text-[11px] text-ds-ink-3 font-medium">الرقم القومي</p>
+            <p class="text-ds-ink text-sm font-mono mt-0.5 tabular-nums text-right" dir="ltr"><bdi>{{ patient()!.nationalId }}</bdi></p>
           </div>
         }
         @if (patient()!.street) {
           <div>
-            <p class="text-[10px] text-mq-s500 uppercase font-semibold tracking-wider">العنوان</p>
-            <p class="text-mq-text text-sm mt-0.5">
+            <p class="text-[11px] text-ds-ink-3 font-medium">العنوان</p>
+            <p class="text-ds-ink text-sm mt-0.5">
               {{ patient()!.street }}{{ patient()!.city ? '، ' + patient()!.city : '' }}
             </p>
           </div>
@@ -69,7 +69,7 @@
       </div>
 
       <!-- الإجراءات -->
-      <div class="mq-card p-5 space-y-2.5">
+      <div class="mq-card p-4 space-y-2.5">
         <button (click)="router.navigate(['/appointments/book'], {queryParams:{patientId:patient()!.id}})"
                 class="btn-primary w-full">
           <lucide-icon name="calendar-plus" [size]="15"/>
@@ -83,7 +83,7 @@
           تعديل بيانات التواصل
         </button>
         <button (click)="router.navigate(['/patients'])"
-                class="btn-secondary w-full">
+                class="btn-ghost w-full">
           <lucide-icon name="arrow-right" [size]="15"/>
           العودة للمرضى
         </button>
@@ -93,8 +93,21 @@
     <!-- ══ المحتوى الرئيسي ══ -->
     <div class="flex-1 min-w-0">
 
+      <!-- شريط تحذير الحساسية في أعلى الملف (PDF Page 7 Patient File Rule) -->
+      @if ((patient()?.allergies ?? []).length > 0) {
+        <div class="mb-4 px-4 py-3 rounded-xl bg-ds-st-late-bg border border-ds-st-late-ink/25 flex items-center flex-wrap gap-2 text-xs text-ds-st-late-ink">
+          <lucide-icon name="triangle-alert" [size]="15" class="flex-shrink-0"/>
+          <span class="font-semibold">تنبيه حساسية مسجلة:</span>
+          @for (a of patient()?.allergies ?? []; track a.id) {
+            <span class="px-2 py-0.5 rounded-full bg-ds-surface border border-ds-st-late-ink/25 font-semibold">
+              {{ a.allergen }}{{ a.severity ? ' (' + a.severity + ')' : '' }}
+            </span>
+          }
+        </div>
+      }
+
       <!-- شريط التبويبات -->
-      <div class="mq-tabs">
+      <div class="mq-tabs overflow-x-auto">
         @for (tab of [
           {id:'overview',      label:'نظرة عامة',       icon:'user'},
           {id:'medical',       label:'السجل الطبي',     icon:'heart-pulse'},
@@ -296,11 +309,11 @@
           <div class="space-y-3">
             @for (a of appointments(); track a.id) {
               <div class="mq-card p-4 flex items-center gap-4">
-                <div class="icon-box-md bg-mq-teal/10 text-mq-teal-400 flex-shrink-0 flex-col rounded-xl p-3 text-center">
-                  <p class="font-black text-base text-mq-teal-400 leading-none">
-                    {{ a.scheduledAt | date:'h:mm' }}
+                <div class="icon-box-md bg-ds-primary-tint text-ds-primary flex-shrink-0 flex-col rounded-xl p-3 text-center">
+                  <p class="font-semibold text-base text-ds-primary leading-none tabular-nums">
+                    <bdi>{{ a.scheduledAt | date:'h:mm' }}</bdi>
                   </p>
-                  <p class="text-[10px] text-mq-s400">{{ a.scheduledAt | date:'a' }}</p>
+                  <p class="text-[10px] text-ds-mute">{{ a.scheduledAt | date:'a' }}</p>
                 </div>
                 <div class="flex-1 min-w-0">
                   <p class="text-mq-text font-semibold text-sm">{{ a.doctorName }}</p>
@@ -356,9 +369,9 @@
 
           <!-- الحساسية -->
           <div class="mq-card p-5">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
-              <h3 class="text-sm font-semibold text-mq-text flex items-center gap-2">
-                <lucide-icon name="circle-alert" [size]="16" class="text-rose-400"/>
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-ds-line">
+              <h3 class="text-sm font-semibold text-ds-ink flex items-center gap-2">
+                <lucide-icon name="circle-alert" [size]="16" class="text-ds-st-late-ink"/>
                 الحساسية
               </h3>
               <button (click)="showAddAllergy.set(true)"
@@ -370,25 +383,25 @@
             </div>
 
             @if ((patient()?.allergies ?? []).length === 0) {
-              <p class="text-mq-s400 text-xs italic py-3">لا توجد حساسية مسجلة</p>
+              <p class="text-ds-ink-3 text-xs italic py-3">لا توجد حساسية مسجلة</p>
             } @else {
               <div class="flex flex-wrap gap-2">
                 @for (a of patient()?.allergies ?? []; track a.id) {
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
-                              bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs">
-                    <lucide-icon name="shield-alert" [size]="11"/>
-                    <span class="font-medium">{{ a.allergen }}</span>
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+                              bg-ds-st-late-bg text-ds-st-late-ink border border-ds-st-late-ink/25 text-xs">
+                    <lucide-icon name="shield-alert" [size]="12"/>
+                    <span class="font-semibold">{{ a.allergen }}</span>
                     @if (a.severity) {
-                      <span class="text-rose-400/60">· {{ a.severity }}</span>
+                      <span class="opacity-80">· {{ a.severity }}</span>
                     }
                     @if (a.reaction) {
-                      <span class="text-rose-400/50 italic">— {{ a.reaction }}</span>
+                      <span class="opacity-75">— {{ a.reaction }}</span>
                     }
                     <button (click)="removeAllergy(a.id!)"
                             *hasRole="['Admin', 'Doctor', 'Receptionist']"
-                            class="mr-0.5 hover:text-white transition-colors"
+                            class="mr-0.5 hover:opacity-75 transition-opacity"
                             aria-label="حذف الحساسية">
-                      <lucide-icon name="x" [size]="11"/>
+                      <lucide-icon name="x" [size]="12"/>
                     </button>
                   </div>
                 }
@@ -398,9 +411,9 @@
 
           <!-- الأمراض المزمنة -->
           <div class="mq-card p-5">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-mq-700">
-              <h3 class="text-sm font-semibold text-mq-text flex items-center gap-2">
-                <lucide-icon name="heart-pulse" [size]="16" class="text-amber-400"/>
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-ds-line">
+              <h3 class="text-sm font-semibold text-ds-ink flex items-center gap-2">
+                <lucide-icon name="heart-pulse" [size]="16" class="text-ds-st-wait-ink"/>
                 الأمراض المزمنة
               </h3>
               <button (click)="showAddCondition.set(true)"
@@ -412,36 +425,36 @@
             </div>
 
             @if ((patient()?.chronicConditions ?? []).length === 0) {
-              <p class="text-mq-s400 text-xs italic py-3">لا توجد أمراض مزمنة مسجلة</p>
+              <p class="text-ds-ink-3 text-xs italic py-3">لا توجد أمراض مزمنة مسجلة</p>
             } @else {
               <div class="space-y-2">
                 @for (c of patient()?.chronicConditions ?? []; track c.id) {
-                  <div class="flex items-start gap-3 p-3 rounded-xl bg-mq-800/40 border border-mq-700/50">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex-shrink-0">
+                  <div class="flex items-start gap-3 p-3 rounded-xl bg-ds-canvas border border-ds-line">
+                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-ds-st-wait-bg text-ds-st-wait-ink flex-shrink-0">
                       <lucide-icon name="activity" [size]="14"/>
                     </div>
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-mq-text text-sm font-semibold">{{ c.conditionName }}</span>
+                        <span class="text-ds-ink text-sm font-semibold">{{ c.conditionName }}</span>
                         @if (c.icD10Code) {
-                          <span class="text-mq-s400 text-xs font-mono">ICD-10: {{ c.icD10Code }}</span>
+                          <span class="text-ds-primary text-xs font-mono font-semibold">ICD-10: {{ c.icD10Code }}</span>
                         }
                         @if (c.diagnosedAt) {
-                          <span class="text-mq-s500 text-[11px]">
-                            · تشخيص {{ c.diagnosedAt | date:'d MMM y' }}
+                          <span class="text-ds-ink-3 text-xs tabular-nums">
+                            · تشخيص <bdi>{{ c.diagnosedAt | date:'d MMM y' }}</bdi>
                           </span>
                         }
                       </div>
                       @if (c.notes) {
-                        <p class="text-mq-s400 text-xs mt-1">{{ c.notes }}</p>
+                        <p class="text-ds-ink-2 text-xs mt-1">{{ c.notes }}</p>
                       }
                     </div>
                   </div>
                 }
               </div>
             }
-            <p class="text-mq-s500 text-[11px] mt-3 italic">
-              حذف الأمراض المزمنة غير مدعوم من الـ API حالياً وتم حذفه عمداً.
+            <p class="text-ds-ink-3 text-[11px] mt-3">
+              حذف الأمراض المزمنة غير متاح من الواجهة البرمجية الحالية.
             </p>
           </div>
         </div>
@@ -453,23 +466,20 @@
 
 <!-- ══════ مودال إضافة حساسية ══════ -->
 @if (showAddAllergy()) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-       style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
-       (click)="showAddAllergy.set(false)">
-    <div class="mq-card w-full max-w-md p-6 rounded-2xl font-cairo"
-         style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+  <div class="modal-overlay" (click)="showAddAllergy.set(false)">
+    <div class="modal-panel max-w-md p-6"
          dir="rtl"
          (click)="$event.stopPropagation()">
 
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-ds-st-late-bg text-ds-st-late-ink flex items-center justify-center">
             <lucide-icon name="circle-alert" [size]="18"/>
           </div>
-          <h3 class="text-lg font-bold text-mq-text">إضافة حساسية</h3>
+          <h3 class="text-base font-semibold text-ds-ink">إضافة حساسية</h3>
         </div>
         <button (click)="showAddAllergy.set(false)"
-                class="text-mq-s400 hover:text-mq-text transition-colors">
+                class="text-ds-ink-3 hover:text-ds-ink transition-colors">
           <lucide-icon name="x" [size]="20"/>
         </button>
       </div>
@@ -484,7 +494,7 @@
         </div>
         <div>
           <p class="mq-label">شدة التفاعل</p>
-          <select [(ngModel)]="newAllergy.severity" class="mq-input">
+          <select [(ngModel)]="newAllergy.severity" class="mq-select">
             @for (s of severityLabels; track s.value) {
               <option [value]="s.value">{{ s.label }}</option>
             }
@@ -503,7 +513,7 @@
         <button (click)="showAddAllergy.set(false)"
                 class="btn-secondary flex-1">إلغاء</button>
         <button (click)="addAllergy()"
-                class="btn-primary flex-1 flex items-center justify-center gap-2"
+                class="btn-primary flex-1"
                 [disabled]="isSubmitting() || !newAllergy.allergen.trim()">
           @if (isSubmitting()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
@@ -517,23 +527,20 @@
 
 <!-- ══════ مودال إضافة مرض مزمن ══════ -->
 @if (showAddCondition()) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-       style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
-       (click)="showAddCondition.set(false)">
-    <div class="mq-card w-full max-w-md p-6 rounded-2xl font-cairo"
-         style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+  <div class="modal-overlay" (click)="showAddCondition.set(false)">
+    <div class="modal-panel max-w-md p-6"
          dir="rtl"
          (click)="$event.stopPropagation()">
 
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-ds-st-wait-bg text-ds-st-wait-ink flex items-center justify-center">
             <lucide-icon name="heart-pulse" [size]="18"/>
           </div>
-          <h3 class="text-lg font-bold text-mq-text">إضافة مرض مزمن</h3>
+          <h3 class="text-base font-semibold text-ds-ink">إضافة مرض مزمن</h3>
         </div>
         <button (click)="showAddCondition.set(false)"
-                class="text-mq-s400 hover:text-mq-text transition-colors">
+                class="text-ds-ink-3 hover:text-ds-ink transition-colors">
           <lucide-icon name="x" [size]="20"/>
         </button>
       </div>
@@ -550,13 +557,14 @@
           <p class="mq-label">كود ICD-10 (اختياري)</p>
           <input type="text"
                  [(ngModel)]="newCondition.icD10Code"
-                 class="mq-input font-mono"
-                 placeholder="مثال: E11.9، I10..."/>
+                 dir="ltr"
+                 class="mq-input font-mono text-left"
+                 placeholder="E11.9, I10"/>
         </div>
         <div>
           <p class="mq-label">ملاحظات (اختياري)</p>
           <textarea [(ngModel)]="newCondition.notes"
-                    class="mq-input resize-none h-20"
+                    class="mq-textarea h-20"
                     placeholder="ملاحظات سريرية..."></textarea>
         </div>
       </div>
@@ -565,7 +573,7 @@
         <button (click)="showAddCondition.set(false)"
                 class="btn-secondary flex-1">إلغاء</button>
         <button (click)="addCondition()"
-                class="btn-primary flex-1 flex items-center justify-center gap-2"
+                class="btn-primary flex-1"
                 [disabled]="isSubmitting() || !newCondition.conditionName.trim()">
           @if (isSubmitting()) {
             <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>

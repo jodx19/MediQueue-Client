@@ -1,15 +1,14 @@
-<div class="min-h-screen bg-mq-navy p-6 lg:p-8 font-cairo" dir="rtl" @pageEnter>
+<div class="space-y-6" dir="rtl" @pageEnter>
 
   <!-- ══ رأس الصفحة ══ -->
-  <header class="flex items-center justify-between mb-8">
-    <div class="flex items-center gap-4">
-      <button class="w-10 h-10 rounded-xl bg-mq-800 border border-mq-700 flex items-center justify-center text-mq-s400 hover:text-white transition-colors"
-              (click)="router.navigate(['/doctors'])">
-        <lucide-icon name="arrow-right" [size]="20"/>
+  <header class="page-header">
+    <div class="flex items-center gap-3">
+      <button class="btn-icon" (click)="router.navigate(['/doctors'])" aria-label="رجوع">
+        <lucide-icon name="arrow-right" [size]="18"/>
       </button>
       <div>
-        <h1 class="text-2xl font-black text-white tracking-tight">ملف الطبيب</h1>
-        <p class="text-mq-s400 text-sm mt-1">إدارة بيانات الكادر الطبي وجداول العمل.</p>
+        <h1 class="page-title">ملف الطبيب</h1>
+        <p class="page-subtitle">إدارة بيانات الكادر الطبي وجداول العمل.</p>
       </div>
     </div>
   </header>
@@ -19,46 +18,39 @@
   } @else if (doctor()) {
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
 
-      <!-- ═══ اليسار — بطاقة الملف ═══ -->
-      <div class="col-span-1 md:col-span-1 space-y-6">
-        <div class="mq-card-dark p-6 flex flex-col items-center text-center relative overflow-hidden">
-          <div class="absolute -top-10 -left-10 w-32 h-32 bg-mq-teal/5 rounded-full blur-2xl"></div>
-
-          <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-mq-teal to-mq-t600 flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-mq-teal/20 mb-4 border-2 border-mq-800 relative z-10">
+      <!-- ═══ بطاقة الملف ═══ -->
+      <div class="col-span-1 space-y-5">
+        <div class="mq-card p-6 flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-2xl bg-ds-primary flex items-center justify-center text-white text-2xl font-semibold mb-4">
             {{ doctor()!.fullName?.[0] }}
           </div>
 
-          <h2 class="text-xl font-bold text-white relative z-10">د. {{ doctor()!.fullName }}</h2>
-          <p class="text-mq-t400 text-sm font-semibold mt-1 mb-6 relative z-10">{{ specialtyLabel(doctor()!.specialty) }}</p>
+          <h2 class="text-lg font-semibold text-ds-ink">د. {{ doctor()!.fullName }}</h2>
+          <p class="text-ds-primary text-sm font-medium mt-1 mb-5">{{ specialtyLabel(doctor()!.specialty) }}</p>
 
-          <div class="w-full flex items-center justify-between p-3 rounded-xl bg-mq-navy/50 border border-mq-700/50 mb-3">
-            <span class="text-xs text-mq-s400 uppercase font-bold">الحالة</span>
-            <div class="flex items-center gap-2">
-              <div class="w-2 h-2 rounded-full"
-                   [class]="doctor()!.isAvailable ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,.8)]' : 'bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,.8)]'"></div>
-              <span class="text-xs font-bold"
-                    [class]="doctor()!.isAvailable ? 'text-emerald-400' : 'text-rose-400'">
-                {{ doctor()!.isAvailable ? 'متاح' : 'غير متاح' }}
-              </span>
-            </div>
+          <div class="w-full flex items-center justify-between p-3 rounded-xl bg-ds-canvas border border-ds-line mb-3">
+            <span class="text-xs text-ds-ink-3 font-semibold">الحالة</span>
+            <span [class]="doctor()!.isAvailable ? 'badge badge-success' : 'badge badge-danger'">
+              <span class="ds-pill-dot bg-current"></span>
+              {{ doctor()!.isAvailable ? 'متاح' : 'غير متاح' }}
+            </span>
           </div>
 
-          <div class="w-full flex items-center justify-between p-3 rounded-xl bg-mq-navy/50 border border-mq-700/50">
-            <span class="text-xs text-mq-s400 uppercase font-bold">رقم الترخيص</span>
-            <span class="text-white text-xs font-mono font-bold">{{ doctor()!.licenseNumber ?? 'غير محدد' }}</span>
+          <div class="w-full flex items-center justify-between p-3 rounded-xl bg-ds-canvas border border-ds-line">
+            <span class="text-xs text-ds-ink-3 font-semibold">رقم الترخيص</span>
+            <span class="text-ds-ink text-xs font-mono font-semibold tabular-nums" dir="ltr"><bdi>{{ doctor()!.licenseNumber ?? 'غير محدد' }}</bdi></span>
           </div>
 
           <button (click)="startEdit()" [disabled]="isEditing()"
-                  class="mt-4 w-full btn-secondary !py-2 !text-xs flex items-center justify-center gap-1.5
-                         disabled:opacity-50">
+                  class="mt-4 w-full btn-secondary !py-2.5 !text-xs disabled:opacity-50">
             <lucide-icon name="pencil" [size]="14"/>
             تعديل الملف
           </button>
         </div>
       </div>
 
-      <!-- ═══ اليمين — المحتوى بالتبويبات ═══ -->
-      <div class="col-span-1 md:col-span-2 space-y-6">
+      <!-- ═══ المحتوى بالتبويبات ═══ -->
+      <div class="col-span-1 md:col-span-2 space-y-5">
 
         <!-- التبويبات -->
         <div class="mq-tabs">
@@ -76,39 +68,39 @@
 
         <!-- ─── تبويب الملف الشخصي ─── -->
         @if (activeTab() === 'profile') {
-          <div class="grid grid-cols-2 gap-4">
-            <div class="mq-card-dark p-6">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                  <lucide-icon name="dollar-sign" [size]="20"/>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="mq-card p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-ds-st-done-bg text-ds-st-done-ink flex items-center justify-center">
+                  <lucide-icon name="dollar-sign" [size]="18"/>
                 </div>
-                <h3 class="text-white font-bold">سعر كشف الطبيب</h3>
+                <h3 class="text-ds-ink font-semibold text-sm">سعر كشف الطبيب</h3>
               </div>
-              <p class="text-3xl font-black text-white">{{ doctor()!.consultationFee }} ج.م</p>
+              <p class="f-num text-ds-ink tabular-nums"><bdi>{{ doctor()!.consultationFee }}</bdi> ج.م</p>
             </div>
 
-            <div class="mq-card-dark p-6">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
-                  <lucide-icon name="refresh-cw" [size]="20"/>
+            <div class="mq-card p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-ds-st-sched-bg text-ds-st-sched-ink flex items-center justify-center">
+                  <lucide-icon name="refresh-cw" [size]="18"/>
                 </div>
-                <h3 class="text-white font-bold">سعر الكشف المتابعة</h3>
+                <h3 class="text-ds-ink font-semibold text-sm">سعر كشف المتابعة</h3>
               </div>
-              <p class="text-3xl font-black text-white">
-                {{ doctor()!.followUpFee ?? (doctor()!.consultationFee ? doctor()!.consultationFee! / 2 : '0') }} ج.م
+              <p class="f-num text-ds-ink tabular-nums">
+                <bdi>{{ doctor()!.followUpFee ?? (doctor()!.consultationFee ? doctor()!.consultationFee! / 2 : '0') }}</bdi> ج.م
               </p>
             </div>
 
-            <div class="col-span-2 mq-card-dark p-6">
-              <h3 class="text-xs font-black text-mq-s400 uppercase tracking-widest mb-4 border-r-2 border-mq-teal pr-3">تفاصيل إضافية</h3>
-              <div class="grid grid-cols-2 gap-6">
+            <div class="sm:col-span-2 mq-card p-6">
+              <h3 class="text-xs font-semibold text-ds-ink-2 mb-4 border-r-2 border-ds-primary pr-3">تفاصيل إضافية</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <p class="text-[10px] text-mq-s400 uppercase font-bold mb-1">التخصص الفرعي</p>
-                  <p class="text-white font-medium">{{ doctor()!.subSpecialty ?? specialtyLabel(doctor()!.specialty) }}</p>
+                  <p class="text-xs text-ds-ink-3 font-medium mb-1">التخصص الفرعي</p>
+                  <p class="text-ds-ink font-medium text-sm">{{ doctor()!.subSpecialty ?? specialtyLabel(doctor()!.specialty) }}</p>
                 </div>
                 <div>
-                  <p class="text-[10px] text-mq-s400 uppercase font-bold mb-1">المعرّف</p>
-                  <p class="text-white font-mono text-xs">{{ doctor()!.id }}</p>
+                  <p class="text-xs text-ds-ink-3 font-medium mb-1">المعرّف</p>
+                  <p class="text-ds-ink-2 font-mono text-xs tabular-nums" dir="ltr"><bdi>{{ doctor()!.id }}</bdi></p>
                 </div>
               </div>
             </div>
@@ -119,61 +111,50 @@
         @if (activeTab() === 'schedule') {
           <div class="space-y-3">
 
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-sm font-semibold text-white">
-                <lucide-icon name="calendar-clock" class="text-mq-t400 ml-1.5" [size]="16"/>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-semibold text-ds-ink flex items-center gap-1.5">
+                <lucide-icon name="calendar-clock" class="text-ds-primary" [size]="16"/>
                 جدول المناوبات
               </h3>
               <button (click)="showAddShift.set(true)"
-                      class="btn-primary !py-2 !px-4 !text-xs flex items-center gap-1.5">
+                      class="btn-primary !py-2 !px-4 !text-xs">
                 <lucide-icon name="plus" [size]="14"/>
                 إضافة مناوبة
               </button>
             </div>
 
-            <!-- تحميل -->
             @if (isShiftsLoading()) {
               @for (i of [1,2,3]; track i) {
-                <div class="h-16 rounded-xl bg-mq-800/80 animate-pulse"></div>
+                <div class="h-16 rounded-xl skeleton"></div>
               }
-            }
-
-            <!-- لا يوجد مناوبات -->
-            @else if (!hasAnyShift()) {
-              <div class="empty-state !py-10 mq-card-dark">
+            } @else if (!hasAnyShift()) {
+              <div class="empty-state !py-10 mq-card">
                 <div class="empty-icon">
-                  <lucide-icon name="calendar-x" class="text-mq-s400" [size]="22"/>
+                  <lucide-icon name="calendar-x" [size]="22"/>
                 </div>
                 <p class="empty-title text-sm">لا توجد مناوبات</p>
                 <p class="empty-desc text-xs">أضف ساعات عمل لهذا الطبيب</p>
               </div>
-            }
-
-            <!-- المناوبات الحالية -->
-            @else {
-              <div class="space-y-2">
+            } @else {
+              <div class="space-y-2.5">
                 @for (day of sortedDays(); track day) {
                   @if (shiftsByDay()[day]; as shift) {
-                    <div class="mq-card-dark p-4 flex items-center justify-between">
-                      <div class="flex items-center gap-4">
-                        <!-- شارة اليوم -->
-                        <span class="inline-flex w-24 justify-center px-2 py-1 rounded-full text-xs
-                                     bg-mq-teal/15 text-mq-t400 border border-mq-teal/30 font-semibold">
+                    <div class="mq-card p-4 flex items-center justify-between">
+                      <div class="flex items-center gap-4 flex-wrap">
+                        <span class="ds-pill w-24 justify-center bg-ds-primary-tint text-ds-primary">
                           {{ dayLabel(day) }}
                         </span>
-                        <!-- نطاق الوقت -->
-                        <span class="text-white text-sm font-medium">
-                          {{ shift.startTime }} — {{ shift.endTime }}
+                        <span class="text-ds-ink text-sm font-semibold tabular-nums" dir="ltr">
+                          <bdi>{{ shift.startTime }} — {{ shift.endTime }}</bdi>
                         </span>
-                        <!-- مدة الموعد -->
-                        <span class="text-mq-s400 text-xs">
-                          {{ shift.slotDurationMinutes }} دقيقة/موعد
+                        <span class="text-ds-ink-3 text-xs tabular-nums">
+                          <bdi>{{ shift.slotDurationMinutes }}</bdi> دقيقة/موعد
                         </span>
                       </div>
-                      <!-- حذف -->
                       <button (click)="confirmDelete(day)"
-                              class="w-8 h-8 rounded-lg border border-rose-500/30 text-rose-400
-                                     hover:bg-rose-500/10 transition-colors
+                              aria-label="حذف المناوبة"
+                              class="w-8 h-8 rounded-lg border border-ds-st-late-ink/25 text-ds-st-late-ink
+                                     hover:bg-ds-st-late-bg transition-colors
                                      flex items-center justify-center">
                         <lucide-icon name="trash-2" [size]="14"/>
                       </button>
@@ -191,18 +172,14 @@
 
   <!-- ══════ مودال تعديل الملف ══════ -->
   @if (isEditing()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-         style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
-         (click)="cancelEdit()">
-      <div class="mq-card-dark w-full max-w-sm p-6 rounded-2xl relative font-cairo"
-           style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+    <div class="modal-overlay" (click)="cancelEdit()">
+      <div class="modal-panel max-w-sm p-6"
            dir="rtl"
            (click)="$event.stopPropagation()">
 
         <div class="flex items-center justify-between mb-6">
-          <h3 class="text-lg font-bold text-white">تعديل الملف الشخصي</h3>
-          <button (click)="cancelEdit()"
-                  class="text-mq-s400 hover:text-white transition-colors">
+          <h3 class="modal-title">تعديل الملف الشخصي</h3>
+          <button (click)="cancelEdit()" class="text-ds-ink-3 hover:text-ds-ink transition-colors">
             <lucide-icon name="x" [size]="18"/>
           </button>
         </div>
@@ -211,31 +188,30 @@
           <div>
             <label class="mq-label">سعر كشف الطبيب (ج.م) *</label>
             <input type="number" min="0" step="0.01" [(ngModel)]="editForm.consultationFee"
-                   class="mq-input"/>
+                   dir="ltr" class="mq-input text-left tabular-nums"/>
           </div>
           <div>
             <label class="mq-label">سعر كشف المتابعة (ج.م)</label>
             <input type="number" min="0" step="0.01" [(ngModel)]="editForm.followUpFee"
-                   class="mq-input"/>
+                   dir="ltr" class="mq-input text-left tabular-nums"/>
           </div>
-          <div class="p-4 rounded-xl bg-mq-navy/40 border border-mq-700/60
+          <div class="p-4 rounded-xl bg-ds-canvas border border-ds-line
                       flex items-center justify-between">
             <div>
-              <span class="text-white text-sm font-semibold block">متاح للحجز</span>
-              <span class="text-mq-s400 text-[11px] block mt-0.5">
+              <span class="text-ds-ink text-sm font-semibold block">متاح للحجز</span>
+              <span class="text-ds-ink-3 text-[11px] block mt-0.5">
                 الأطباء غير المتاحين لا يقبلون مواعيد جديدة.
               </span>
             </div>
             <input type="checkbox" [(ngModel)]="editForm.isAvailable"
-                   class="w-9 h-5 rounded-full bg-mq-800 border-mq-700 text-mq-teal
-                          focus:ring-0 cursor-pointer"/>
+                   class="w-5 h-5 rounded accent-ds-primary cursor-pointer"/>
           </div>
         </div>
 
         <div class="flex gap-3 mt-6">
           <button (click)="cancelEdit()" class="btn-ghost flex-1">إلغاء</button>
           <button (click)="saveProfile()"
-                  class="btn-primary flex-1 flex items-center justify-center gap-2"
+                  class="btn-primary flex-1"
                   [disabled]="isSubmitting()">
             @if (isSubmitting()) {
               <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
@@ -249,18 +225,14 @@
 
   <!-- ══════ مودال إضافة مناوبة ══════ -->
   @if (showAddShift()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-         style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
-         (click)="showAddShift.set(false)">
-      <div class="mq-card-dark w-full max-w-sm p-6 rounded-2xl relative font-cairo"
-           style="animation:scaleIn .3s cubic-bezier(0.34,1.56,0.64,1) both"
+    <div class="modal-overlay" (click)="showAddShift.set(false)">
+      <div class="modal-panel max-w-sm p-6"
            dir="rtl"
            (click)="$event.stopPropagation()">
 
         <div class="flex items-center justify-between mb-6">
-          <h3 class="text-lg font-bold text-white">إضافة مناوبة عمل</h3>
-          <button (click)="showAddShift.set(false)"
-                  class="text-mq-s400 hover:text-white transition-colors">
+          <h3 class="modal-title">إضافة مناوبة عمل</h3>
+          <button (click)="showAddShift.set(false)" class="text-ds-ink-3 hover:text-ds-ink transition-colors">
             <lucide-icon name="x" [size]="20"/>
           </button>
         </div>
@@ -268,8 +240,7 @@
         <div class="space-y-4">
           <div>
             <p class="mq-label">يوم الأسبوع</p>
-            <select [(ngModel)]="newShift.dayOfWeek"
-                    class="mq-input">
+            <select [(ngModel)]="newShift.dayOfWeek" class="mq-select">
               @for (d of dayLabels; track d.value) {
                 <option [value]="d.value">{{ d.label }}</option>
               }
@@ -279,29 +250,28 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <p class="mq-label">وقت البداية</p>
-              <input type="time" [(ngModel)]="newShift.startTime"
-                     class="mq-input [color-scheme:dark]"/>
+              <input type="time" [(ngModel)]="newShift.startTime" dir="ltr"
+                     class="mq-input text-left tabular-nums [color-scheme:light]"/>
             </div>
             <div>
               <p class="mq-label">وقت النهاية</p>
-              <input type="time" [(ngModel)]="newShift.endTime"
-                     class="mq-input [color-scheme:dark]"/>
+              <input type="time" [(ngModel)]="newShift.endTime" dir="ltr"
+                     class="mq-input text-left tabular-nums [color-scheme:light]"/>
             </div>
           </div>
 
           <div>
             <p class="mq-label">مدة الموعد (بالدقائق)</p>
-            <input type="number" [(ngModel)]="newShift.slotDurationMinutes"
-                   class="mq-input" min="10" max="120" step="5"/>
-            <p class="text-mq-s500 text-[11px] mt-1">المقترح: 15 / 30 / 45 / 60.</p>
+            <input type="number" [(ngModel)]="newShift.slotDurationMinutes" dir="ltr"
+                   class="mq-input text-left tabular-nums" min="10" max="120" step="5"/>
+            <p class="text-ds-ink-3 text-[11px] mt-1">المقترح: 15 / 30 / 45 / 60.</p>
           </div>
         </div>
 
         <div class="flex gap-3 mt-6">
-          <button (click)="showAddShift.set(false)"
-                  class="btn-secondary flex-1">إلغاء</button>
+          <button (click)="showAddShift.set(false)" class="btn-secondary flex-1">إلغاء</button>
           <button (click)="addShift()"
-                  class="btn-primary flex-1 flex items-center justify-center gap-2"
+                  class="btn-primary flex-1"
                   [disabled]="isSubmitting()">
             @if (isSubmitting()) {
               <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
@@ -315,27 +285,24 @@
 
   <!-- ══════ مودال تأكيد الحذف ══════ -->
   @if (deleteTarget() !== null) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-         style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px)"
-         (click)="cancelDelete()">
-      <div class="mq-card-dark w-full max-w-sm p-6 rounded-2xl font-cairo"
+    <div class="modal-overlay" (click)="cancelDelete()">
+      <div class="modal-panel max-w-sm p-6"
            dir="rtl"
            (click)="$event.stopPropagation()">
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+          <div class="w-10 h-10 rounded-xl bg-ds-st-late-bg text-ds-st-late-ink flex items-center justify-center">
             <lucide-icon name="triangle-alert" [size]="20"/>
           </div>
-          <h3 class="text-lg font-bold text-white">حذف المناوبة؟</h3>
+          <h3 class="modal-title">حذف المناوبة؟</h3>
         </div>
-        <p class="text-mq-s400 text-sm mb-6">
-          هل تريد حذف مناوبة يوم <span class="text-white font-semibold">{{ dayLabel(deleteTarget()!) }}</span>؟
+        <p class="text-ds-ink-2 text-sm mb-6">
+          هل تريد حذف مناوبة يوم <span class="text-ds-ink font-semibold">{{ dayLabel(deleteTarget()!) }}</span>؟
           لن يتأثر أي موعد محجوز مسبقاً.
         </p>
         <div class="flex gap-3">
-          <button (click)="cancelDelete()"
-                  class="btn-secondary flex-1">إلغاء</button>
+          <button (click)="cancelDelete()" class="btn-secondary flex-1">إلغاء</button>
           <button (click)="deleteShift()"
-                  class="flex-1 px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm flex items-center justify-center gap-2"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-ds-st-late-ink hover:opacity-90 text-white font-semibold text-sm flex items-center justify-center gap-2"
                   [disabled]="isSubmitting()">
             @if (isSubmitting()) {
               <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>

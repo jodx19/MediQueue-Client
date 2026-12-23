@@ -56,21 +56,21 @@ export interface VisitItem {
     .visits-list { display: flex; flex-direction: column; gap: 12px; }
     .visit-card {
       display: flex; align-items: center; gap: 20px;
-      background: #1E293B; border: 1px solid rgba(148,163,184,0.12);
+      background: #FFFFFF; border: 1px solid #E1E6E9;
       border-radius: 14px; padding: 16px 20px;
-      cursor: pointer; transition: all 150ms; box-shadow: 0 1px 3px rgba(0,0,0,0.30);
+      cursor: pointer; transition: all 150ms; box-shadow: 0 1px 2px rgba(14,26,32,0.04);
     }
-    .visit-card:hover { border-color: #0D9488; box-shadow: 0 4px 16px rgba(0,0,0,0.30); }
+    .visit-card:hover { border-color: #0B6B5D; box-shadow: 0 4px 12px rgba(14,26,32,0.06); }
     .visit-card__date {
       display: flex; flex-direction: column; align-items: center;
-      width: 44px; padding: 8px; background: rgba(13,148,136,0.15);
-      border-radius: 10px; flex-shrink: 0;
+      width: 48px; padding: 8px; background: #E6F2EF;
+      border-radius: 10px; flex-shrink: 0; font-variant-numeric: tabular-nums;
     }
-    .day { font-size: 24px; font-weight: 700; color: #0D9488; line-height: 1; }
-    .month { font-size: 11px; color: #0D9488; font-weight: 600; text-transform: uppercase; }
+    .day { font-size: 22px; font-weight: 600; color: #0B6B5D; line-height: 1; }
+    .month { font-size: 11px; color: #0B6B5D; font-weight: 600; }
     .visit-card__info { flex: 1; }
-    .visit-patient { font-weight: 600; font-size: 15px; color: #F1F5F9; }
-    .visit-reason { font-size: 13px; color: #94A3B8; margin-top: 2px; }
+    .visit-patient { font-weight: 600; font-size: 15px; color: #0E1A20; }
+    .visit-reason { font-size: 13px; color: #6B7A85; margin-top: 2px; }
   `],
 })
 export class VisitListComponent implements OnInit {

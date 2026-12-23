@@ -1,19 +1,19 @@
-<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto font-cairo" dir="rtl">
+<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto" dir="rtl">
 
   <!-- Header Section -->
-  <div class="border-b border-white/10 pb-6">
-    <h2 class="text-white font-black text-2xl sm:text-3xl tracking-tight font-cairo">الفواتير والمدفوعات</h2>
-    <p class="text-slate-400 text-sm mt-1">اطّلع على فواتير الكشف والخدمات الطبية، سدّد المستحقات إلكترونياً، وتابع سجل مدفوعاتك.</p>
+  <div class="border-b border-ds-line pb-5">
+    <h2 class="text-ds-ink font-semibold text-2xl tracking-tight">الفواتير والمدفوعات</h2>
+    <p class="text-ds-ink-3 text-sm mt-1">اطّلع على فواتير الكشف والخدمات الطبية، سدّد المستحقات إلكترونياً، وتابع سجل مدفوعاتك.</p>
   </div>
 
   @if (noticeMsg()) {
-    <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-300 text-sm font-bold flex items-center gap-2">
+    <div class="p-4 bg-ds-st-done-bg border border-ds-st-done-ink/25 rounded-xl text-ds-st-done-ink text-sm font-semibold flex items-center gap-2">
       <lucide-icon name="circle-check" [size]="18" class="flex-shrink-0"/>
       {{ noticeMsg() }}
     </div>
   }
   @if (errorMsg() && !showPayModal()) {
-    <div class="p-4 bg-rose-500/10 border border-rose-500/20 rounded-2xl text-rose-300 text-sm font-bold flex items-center gap-2">
+    <div class="p-4 bg-ds-st-late-bg border border-ds-st-late-ink/25 rounded-xl text-ds-st-late-ink text-sm font-semibold flex items-center gap-2">
       <lucide-icon name="circle-alert" [size]="18" class="flex-shrink-0"/>
       {{ errorMsg() }}
     </div>
@@ -21,153 +21,149 @@
 
   @if (isLoading()) {
     <div class="space-y-6 animate-pulse">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="h-28 bg-[#09152C] rounded-2xl"></div>
-        <div class="h-28 bg-[#09152C] rounded-2xl"></div>
-        <div class="h-28 bg-[#09152C] rounded-2xl"></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
+        <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
+        <div class="h-28 bg-ds-surface rounded-2xl border border-ds-line"></div>
       </div>
-      <div class="h-64 bg-[#09152C] rounded-2xl"></div>
+      <div class="h-64 bg-ds-surface rounded-2xl border border-ds-line"></div>
     </div>
   } @else {
 
     <!-- Financial Stats Banner -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
       <!-- Outstanding Balance -->
-      <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 shadow-sm">
-        <span class="text-xs text-rose-400 font-bold block">إجمالي المبالغ المستحقة</span>
-        <h3 class="text-white font-black text-3xl mt-2 tracking-tight">
-          {{ totalOutstanding() | number:'1.2-2' }} <span class="text-base text-slate-400 font-bold">ج.م</span>
+      <div class="mq-card p-5">
+        <span class="text-xs text-ds-st-late-ink font-semibold block">إجمالي المبالغ المستحقة</span>
+        <h3 class="f-num text-ds-ink mt-2 tabular-nums">
+          <bdi>{{ totalOutstanding() | number:'1.2-2' }}</bdi> <span class="text-sm text-ds-ink-3 font-medium">ج.م</span>
         </h3>
-        <p class="text-slate-400 text-xs mt-2 font-medium">إجمالي رسوم الاستشارات والفحوصات غير المسددة</p>
+        <p class="text-ds-ink-3 text-xs mt-1.5">إجمالي رسوم الاستشارات والفحوصات غير المسددة</p>
       </div>
 
       <!-- Pending Bills Count -->
-      <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 shadow-sm">
-        <span class="text-xs text-amber-400 font-bold block">فواتير بانتظار السداد</span>
-        <h3 class="text-white font-black text-3xl mt-2 tracking-tight">
-          {{ unpaidCount() }}
+      <div class="mq-card p-5">
+        <span class="text-xs text-ds-st-wait-ink font-semibold block">فواتير بانتظار السداد</span>
+        <h3 class="f-num text-ds-ink mt-2 tabular-nums">
+          <bdi>{{ unpaidCount() }}</bdi>
         </h3>
-        <p class="text-slate-400 text-xs mt-2 font-medium">فواتير تتطلب مراجعة أو سداد</p>
+        <p class="text-ds-ink-3 text-xs mt-1.5">فواتير تتطلب مراجعة أو سداد</p>
       </div>
 
       <!-- Settled Bills Count -->
-      <div class="bg-[#09152C] border border-white/10 rounded-2xl p-5 shadow-sm">
-        <span class="text-xs text-emerald-400 font-bold block">الفواتير المسددة بالكامل</span>
-        <h3 class="text-emerald-400 font-black text-3xl mt-2 tracking-tight">
-          {{ paidCount() }}
+      <div class="mq-card p-5">
+        <span class="text-xs text-ds-st-done-ink font-semibold block">الفواتير المسددة بالكامل</span>
+        <h3 class="f-num text-ds-st-done-ink mt-2 tabular-nums">
+          <bdi>{{ paidCount() }}</bdi>
         </h3>
-        <p class="text-slate-400 text-xs mt-2 font-medium">فواتير تم تسويتها وسدادها</p>
+        <p class="text-ds-ink-3 text-xs mt-1.5">فواتير تم تسويتها وسدادها</p>
       </div>
 
     </div>
 
     <!-- Filter Navigation Tabs -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/5">
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-ds-line">
       <button (click)="activeFilter.set('all')"
-              [class]="activeFilter() === 'all' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'all'">
         جميع الفواتير
       </button>
       <button (click)="activeFilter.set('unpaid')"
-              [class]="activeFilter() === 'unpaid' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'unpaid'">
         غير المسددة
       </button>
       <button (click)="activeFilter.set('paid')"
-              [class]="activeFilter() === 'paid' ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30 font-bold' : 'text-slate-400 hover:text-white border border-transparent'"
-              class="px-4 py-2 text-xs rounded-xl transition-all whitespace-nowrap">
+              class="filter-pill whitespace-nowrap" [class.active]="activeFilter() === 'paid'">
         الفواتير المسددة
       </button>
     </div>
 
     <!-- Invoices List -->
     @if (filteredInvoices().length === 0) {
-      <div class="flex flex-col items-center justify-center py-20 bg-[#09152C] rounded-3xl border border-white/10 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-[#060D1A] border border-white/10 flex items-center justify-center text-slate-500 mb-4">
-          <lucide-icon name="receipt" [size]="28"/>
+      <div class="flex flex-col items-center justify-center py-16 bg-ds-surface rounded-2xl border border-ds-line text-center">
+        <div class="w-14 h-14 rounded-2xl bg-ds-canvas border border-ds-line flex items-center justify-center text-ds-ink-3 mb-4">
+          <lucide-icon name="receipt" [size]="24"/>
         </div>
-        <h4 class="text-white font-bold text-base">لا توجد فواتير مطابقة</h4>
-        <p class="text-slate-400 text-xs mt-1.5 max-w-sm leading-relaxed">
+        <h4 class="text-ds-ink font-semibold text-base">لا توجد فواتير مطابقة</h4>
+        <p class="text-ds-ink-3 text-xs mt-1.5 max-w-sm leading-relaxed">
           لا توجد فواتير مسجلة ضمن هذا التصنيف في الوقت الحالي.
         </p>
       </div>
     } @else {
 
-      <div class="bg-[#09152C] border border-white/10 rounded-2xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-right border-collapse">
-            <thead>
-              <tr class="bg-[#060D1A] border-b border-white/10 text-xs text-slate-400 font-bold">
-                <th class="px-6 py-4">رقم الفاتورة</th>
-                <th class="px-6 py-4">تاريخ الإصدار</th>
-                <th class="px-6 py-4">تاريخ الاستحقاق</th>
-                <th class="px-6 py-4">الإجمالي</th>
-                <th class="px-6 py-4">المتبقي للسداد</th>
-                <th class="px-6 py-4">الحالة</th>
-                <th class="px-6 py-4 text-left">الإجراء</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/5 text-sm text-slate-300">
-              @for (inv of filteredInvoices(); track inv.id) {
-                <tr class="hover:bg-white/[0.02] transition-colors">
-                  <td class="px-6 py-4 font-bold text-white font-mono" dir="ltr">
-                    {{ inv.invoiceNumber || ('INV-' + inv.id?.substring(0, 6)) }}
-                  </td>
-                  <td class="px-6 py-4" dir="ltr">
-                    {{ inv.issuedAt | date:'MMM d, y' }}
-                  </td>
-                  <td class="px-6 py-4" dir="ltr">
-                    {{ inv.dueDate | date:'MMM d, y' }}
-                  </td>
-                  <td class="px-6 py-4 font-bold text-white">
-                    {{ inv.totalAmount | number:'1.2-2' }} ج.م
-                  </td>
-                  <td class="px-6 py-4 font-bold text-white">
-                    {{ getOutstandingAmount(inv) | number:'1.2-2' }} ج.م
-                  </td>
-                  <td class="px-6 py-4">
-                    <span [class]="getSeverityClass(inv.status)" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                      {{ getStatusLabel(inv.status) }}
+      <div class="mq-table-wrapper">
+        <table class="mq-table">
+          <thead>
+            <tr>
+              <th class="mq-th">رقم الفاتورة</th>
+              <th class="mq-th">تاريخ الإصدار</th>
+              <th class="mq-th">تاريخ الاستحقاق</th>
+              <th class="mq-th">الإجمالي</th>
+              <th class="mq-th">المتبقي للسداد</th>
+              <th class="mq-th">الحالة</th>
+              <th class="mq-th text-left">الإجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (inv of filteredInvoices(); track inv.id) {
+              <tr class="mq-tr !cursor-default">
+                <td class="mq-td font-semibold text-ds-ink font-mono tabular-nums" dir="ltr">
+                  <bdi>{{ inv.invoiceNumber || ('INV-' + inv.id?.substring(0, 6)) }}</bdi>
+                </td>
+                <td class="mq-td text-ds-ink-2 tabular-nums" dir="ltr">
+                  <bdi>{{ inv.issuedAt | date:'MMM d, y' }}</bdi>
+                </td>
+                <td class="mq-td text-ds-ink-2 tabular-nums" dir="ltr">
+                  <bdi>{{ inv.dueDate | date:'MMM d, y' }}</bdi>
+                </td>
+                <td class="mq-td font-semibold text-ds-ink tabular-nums">
+                  <bdi>{{ inv.totalAmount | number:'1.2-2' }}</bdi> ج.م
+                </td>
+                <td class="mq-td font-semibold text-ds-ink tabular-nums">
+                  <bdi>{{ getOutstandingAmount(inv) | number:'1.2-2' }}</bdi> ج.م
+                </td>
+                <td class="mq-td">
+                  <span [class]="getSeverityClass(inv.status)" class="ds-pill">
+                    <span class="ds-pill-dot bg-current"></span>
+                    {{ getStatusLabel(inv.status) }}
+                  </span>
+                </td>
+                <td class="mq-td text-left">
+                  @if (needsPayment(inv)) {
+                    <button (click)="openPaymentModal(inv)"
+                            class="btn-primary !py-1.5 !px-3.5 !text-xs mr-auto">
+                      <lucide-icon name="credit-card" [size]="12"/>
+                      سداد الفاتورة
+                    </button>
+                  } @else {
+                    <span class="text-xs text-ds-st-done-ink font-semibold inline-flex items-center justify-end gap-1">
+                      <lucide-icon name="circle-check" [size]="13"/>
+                      مسددة
                     </span>
-                  </td>
-                  <td class="px-6 py-4 text-left">
-                    @if (needsPayment(inv)) {
-                      <button (click)="openPaymentModal(inv)"
-                              class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs shadow-md shadow-emerald-500/15 transition-all inline-flex items-center gap-1.5 mr-auto">
-                        <lucide-icon name="credit-card" [size]="12"/>
-                        سداد الفاتورة
-                      </button>
-                    } @else {
-                      <span class="text-xs text-emerald-400 font-bold inline-flex items-center justify-end gap-1">
-                        <lucide-icon name="circle-check" [size]="13"/>
-                        مسددة
-                      </span>
-                    }
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
 
     }
 
   }
 
-  <!-- Credit Card Checkout Modal -->
+  <!-- Checkout Redirect Modal -->
   @if (showPayModal()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div class="w-full max-w-md bg-[#09152C] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-slide-in">
+    <div class="modal-overlay animate-fade-in">
+      <div class="modal-panel max-w-md overflow-hidden flex flex-col animate-slide-in">
 
         <!-- Modal Header -->
-        <div class="px-6 py-5 bg-[#060D1A] border-b border-white/10 flex items-center justify-between">
+        <div class="modal-header bg-ds-canvas">
           <div class="flex items-center gap-2">
-            <lucide-icon name="shield-check" class="text-emerald-400" [size]="20"/>
-            <h3 class="text-white font-black text-base font-cairo">بوابة الدفع الإلكتروني الآمنة</h3>
+            <lucide-icon name="shield-check" class="text-ds-primary" [size]="20"/>
+            <h3 class="modal-title">بوابة الدفع الإلكتروني الآمنة</h3>
           </div>
-          <button (click)="closePaymentModal()" class="text-slate-400 hover:text-white transition-colors">
+          <button (click)="closePaymentModal()" class="text-ds-ink-3 hover:text-ds-ink transition-colors" aria-label="إغلاق">
             <lucide-icon name="x" [size]="20"/>
           </button>
         </div>
@@ -175,57 +171,55 @@
         <!-- Checkout Form Body -->
         <form (ngSubmit)="onPaySubmit()" class="p-6 space-y-4">
 
-          <div class="p-4 bg-[#060D1A] border border-white/10 rounded-2xl flex items-center justify-between">
+          <div class="p-4 bg-ds-canvas border border-ds-line rounded-xl flex items-center justify-between">
             <div>
-              <span class="text-[11px] text-slate-400 font-bold block">سداد فاتورة رقم</span>
-              <span class="text-white text-sm font-black mt-0.5 block font-mono" dir="ltr">
-                {{ selectedInvoice()?.invoiceNumber || ('INV-' + selectedInvoice()?.id?.substring(0, 6)) }}
+              <span class="text-[11px] text-ds-ink-3 font-semibold block">سداد فاتورة رقم</span>
+              <span class="text-ds-ink text-sm font-semibold mt-0.5 block font-mono tabular-nums" dir="ltr">
+                <bdi>{{ selectedInvoice()?.invoiceNumber || ('INV-' + selectedInvoice()?.id?.substring(0, 6)) }}</bdi>
               </span>
             </div>
             <div class="text-left">
-              <span class="text-[11px] text-slate-400 font-bold block">المبلغ المطلوب</span>
-              <span class="text-emerald-400 font-black text-base block">
-                {{ selectedInvoice() ? (getOutstandingAmount(selectedInvoice()!) | number:'1.2-2') : 0 }} ج.م
+              <span class="text-[11px] text-ds-ink-3 font-semibold block">المبلغ المطلوب</span>
+              <span class="text-ds-primary font-semibold text-base block tabular-nums">
+                <bdi>{{ selectedInvoice() ? (getOutstandingAmount(selectedInvoice()!) | number:'1.2-2') : 0 }}</bdi> ج.م
               </span>
             </div>
           </div>
 
           @if (errorMsg()) {
-            <div class="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-xs font-bold">
+            <div class="p-3 bg-ds-st-late-bg border border-ds-st-late-ink/25 rounded-xl text-ds-st-late-ink text-xs font-semibold">
               {{ errorMsg() }}
             </div>
           }
           @if (successMsg()) {
-            <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs font-bold">
+            <div class="p-3 bg-ds-st-done-bg border border-ds-st-done-ink/25 rounded-xl text-ds-st-done-ink text-xs font-semibold">
               {{ successMsg() }}
             </div>
           }
 
-          <!-- Gateway redirect notice: card data is never collected by this app -->
-          <div class="p-4 bg-[#060D1A] border border-white/10 rounded-2xl space-y-2">
-            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold">
+          <!-- Gateway redirect notice -->
+          <div class="p-4 bg-ds-canvas border border-ds-line rounded-xl space-y-1.5">
+            <div class="flex items-center gap-2 text-ds-primary text-xs font-semibold">
               <lucide-icon name="shield-check" [size]="16" class="flex-shrink-0"/>
               دفع آمن عبر بوابة الدفع المعتمدة
             </div>
-            <p class="text-slate-400 text-xs leading-relaxed">
+            <p class="text-ds-ink-2 text-xs leading-relaxed">
               سيتم تحويلك إلى صفحة الدفع الآمنة الخاصة بمزود الخدمة لإتمام العملية.
               لا تقم بإدخال بيانات بطاقتك داخل نظام العيادة.
             </p>
           </div>
 
-          <div class="flex items-center gap-2 p-3 bg-emerald-500/5 border border-emerald-500/15 rounded-xl text-[11px] text-emerald-400 font-semibold">
+          <div class="flex items-center gap-2 p-3 bg-ds-primary-tint border border-ds-primary/20 rounded-xl text-[11px] text-ds-primary font-medium">
             <lucide-icon name="lock" [size]="12" class="flex-shrink-0"/>
             بيانات بطاقتك تُدخل وتُشفّر لدى بوابة الدفع فقط، ولا تُخزَّن في MediQueue.
           </div>
 
           <!-- Modal footer actions -->
-          <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10 mt-6">
-            <button type="button" (click)="closePaymentModal()"
-                    class="px-4 py-2.5 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:bg-white/5 text-sm font-semibold transition-all">
+          <div class="flex items-center justify-end gap-3 pt-4 border-t border-ds-line mt-4">
+            <button type="button" (click)="closePaymentModal()" class="btn-ghost">
               إلغاء
             </button>
-            <button type="submit" [disabled]="isSubmitting()"
-                    class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-teal-500 to-emerald-500 hover:opacity-95 disabled:opacity-50 text-white text-sm font-black shadow-lg shadow-teal-500/20 transition-all flex items-center gap-1.5">
+            <button type="submit" [disabled]="isSubmitting()" class="btn-primary">
               @if (isSubmitting()) {
                 <span class="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
                 جاري التنفيذ...
