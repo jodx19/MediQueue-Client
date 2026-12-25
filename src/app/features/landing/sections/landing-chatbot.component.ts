@@ -103,37 +103,21 @@ interface ChatMessage {
             </div>
           </div>
 
-          <!-- Audience Selector Bar -->
-          <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5">
-            @for (tab of audienceTabs(); track tab.id) {
-              <button type="button" (click)="audience.set(tab.id)"
-                [class]="'flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap ' +
-                  (audience() === tab.id
-                    ? 'bg-[#0E1F26] text-white'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900')">
-                {{ tab.label }}
-              </button>
-            }
-          </div>
-
-          <!-- Messages Feed: Question followed directly by AI Answer -->
-          <div #messagesContainer class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70 min-h-[240px]">
+          <!-- Messages Feed: clean calm chat (Question → Answer) -->
+          <div #messagesContainer class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] min-h-[260px]">
             @for (msg of displayedMessages(); track msg.id) {
               <div [class]="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
                 <div [class]="msg.sender === 'user'
-                  ? 'max-w-[85%] rounded-2xl rounded-ee-sm px-3.5 py-2.5 bg-teal-700 text-white text-[13px] font-medium leading-relaxed shadow-sm'
-                  : 'max-w-[92%] rounded-2xl rounded-ss-sm px-3.5 py-3 bg-white border border-slate-200 text-[#0E1F26] text-[13px] leading-relaxed shadow-sm space-y-2.5'">
+                  ? 'max-w-[82%] rounded-2xl rounded-ee-sm px-3.5 py-2.5 bg-teal-700 text-white text-[13px] leading-relaxed'
+                  : 'max-w-[88%] rounded-2xl rounded-ss-sm px-3.5 py-2.5 bg-white border border-slate-200 text-[#0E1F26] text-[13px] leading-relaxed'">
 
                   <p class="whitespace-pre-line">{{ msg.text }}</p>
 
-                  @if (msg.actions?.length && msg.sender === 'assistant') {
-                    <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
-                      @for (act of msg.actions; track act.label) {
+                  @if (msg.id > 0 && msg.actions?.length && msg.sender === 'assistant') {
+                    <div class="flex flex-wrap gap-2 pt-2 mt-2 border-t border-slate-100">
+                      @for (act of msg.actions!.slice(0, 2); track act.label) {
                         <button type="button" (click)="triggerAction(act)"
-                          [class]="'px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors inline-flex items-center gap-1 ' +
-                            (act.primary
-                              ? 'bg-teal-700 hover:bg-teal-800 text-white'
-                              : 'bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200')">
+                          class="text-[11px] font-semibold text-teal-700 hover:text-teal-900 hover:underline inline-flex items-center gap-1 transition-colors">
                           <span>{{ act.label }}</span>
                           <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-3 h-3"></lucide-icon>
                         </button>
@@ -146,23 +130,25 @@ interface ChatMessage {
 
             @if (isThinking()) {
               <div class="flex justify-start">
-                <div class="rounded-2xl rounded-ss-sm px-3.5 py-2.5 bg-white border border-slate-200 text-slate-600 text-xs font-medium flex items-center gap-2 shadow-sm">
-                  <span class="w-2 h-2 rounded-full bg-teal-600 animate-bounce"></span>
-                  <span>{{ t().isAr ? 'جاري الرد من الذكاء الاصطناعي...' : 'Thinking...' }}</span>
+                <div class="rounded-2xl rounded-ss-sm px-3.5 py-2.5 bg-white border border-slate-200 text-slate-500 text-xs flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse"></span>
+                  <span>{{ t().isAr ? 'جاري الرد...' : 'Thinking...' }}</span>
                 </div>
               </div>
             }
           </div>
 
-          <!-- Quick Suggestions Strip -->
-          <div class="px-3 py-2 bg-white border-t border-slate-200 flex gap-1.5 overflow-x-auto">
-            @for (s of suggestions(); track s.id) {
-              <button type="button" (click)="askQuestion(s.query)"
-                class="px-2.5 py-1 rounded-full bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 text-[11px] font-medium text-slate-700 hover:text-teal-800 transition-colors whitespace-nowrap flex-shrink-0">
-                {{ s.label }}
-              </button>
-            }
-          </div>
+          <!-- Show minimal starter prompts ONLY before the first question -->
+          @if (messages().length === 0) {
+            <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+              @for (s of suggestions().slice(0, 3); track s.id) {
+                <button type="button" (click)="askQuestion(s.query)"
+                  class="px-2.5 py-1 rounded-full bg-slate-50 hover:bg-teal-50 border border-slate-200 text-[11px] text-slate-600 hover:text-teal-800 transition-colors whitespace-nowrap flex-shrink-0">
+                  {{ s.label }}
+                </button>
+              }
+            </div>
+          }
 
           <!-- Input Composer -->
           <form (submit)="submitPrompt($event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
@@ -307,22 +293,12 @@ export class LandingChatbotComponent {
       ? {
           id: 0,
           sender: 'assistant',
-          badge: 'مساعد MediQueue',
-          text: 'أهلاً بك! اسأل هنا عن تسجيل العيادات والتجربة المجانية 14 يوماً، الباقات، حجز المواعيد، أو بوابة المريض.',
-          actions: [
-            { label: 'سجّل عيادتك (14 يوم مجاناً)', route: '/register-clinic', primary: true },
-            { label: 'احجز موعداً', route: '/book' },
-          ],
+          text: 'أهلاً بك! اكتب سؤالك عن MediQueue وسأجيبك فوراً.',
         }
       : {
           id: 0,
           sender: 'assistant',
-          badge: 'MediQueue Guide',
-          text: 'Welcome! Ask here about clinic onboarding, the 14-day free trial, plans, appointment booking, or the Patient Portal.',
-          actions: [
-            { label: 'Start 14-Day Clinic Trial', route: '/register-clinic', primary: true },
-            { label: 'Book a Visit', route: '/book' },
-          ],
+          text: 'Hi! Ask me anything about MediQueue.',
         };
   }
 
