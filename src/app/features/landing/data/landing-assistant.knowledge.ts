@@ -107,7 +107,7 @@ export class HybridLandingAssistantTransport implements LandingAssistantTranspor
     }
 
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timeoutId = controller ? setTimeout(() => controller.abort(), 14000) : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 25000) : null;
 
     try {
       const response = await fetch(`${base}/api/public/assistant/chat`, {
