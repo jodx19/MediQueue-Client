@@ -1,6 +1,6 @@
-<!-- Circular "app coming soon" icon (like the assistant launcher) — NOT a section, NOT a modal.
-     Stacked directly above the assistant launcher on the same physical-left edge (intentional, same as the original FAB).
-     No visible text on the icon itself (no pill) to avoid the documented overlap issues. -->
+<!-- Floating "App Coming Soon" launcher — stacked cleanly above the assistant on the RIGHT edge.
+     Uses a crisp white surface pill with a dark-navy smartphone icon + amber pulse dot so it is
+     immediately distinct from the teal AI assistant button and clearly tells visitors what it is. -->
 <div
   #promoRoot
   data-promo-banner
@@ -9,27 +9,27 @@
   [class.invisible]="!promoVisible()"
   [class.pointer-events-none]="!promoVisible()"
   [class.promo-pop]="promoVisible()"
-  class="fixed z-40 left-3 sm:left-6 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))]">
+  class="fixed z-40 right-3 sm:right-6 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))]">
 
-  <!-- Small card above the icon (not a dialog backdrop) -->
+  <!-- Small card above the button (not a dialog backdrop) -->
   @if (cardOpen()) {
   <div role="dialog" aria-modal="false" aria-labelledby="promo-card-title" [attr.dir]="t().dir"
-    class="promo-card-pop absolute bottom-full mb-3 left-0 w-[min(280px,calc(100vw-1.5rem))] bg-ds-surface border border-ds-line-strong rounded-2xl p-4 shadow-lp-dark-20-70 text-start">
+    class="promo-card-pop absolute bottom-full mb-3 right-0 w-[min(290px,calc(100vw-1.5rem))] bg-white border border-slate-200 rounded-2xl p-4 shadow-xl text-start">
     <button #closeBtn type="button" (click)="closeCard(true)"
       [attr.aria-label]="t().isAr ? 'إغلاق' : 'Close'"
-      class="absolute top-2 end-2 w-9 h-9 rounded-lg text-ds-ink-3 hover:text-ds-ink hover:bg-ds-sunken flex items-center justify-center transition-colors">
+      class="absolute top-2.5 end-2.5 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition-colors">
       <lucide-icon name="x" class="w-4 h-4"></lucide-icon>
     </button>
-    <div class="w-10 h-10 rounded-xl bg-ds-primary-tint text-ds-primary flex items-center justify-center mb-2.5">
+    <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mb-2.5">
       <lucide-icon name="smartphone" class="w-5 h-5"></lucide-icon>
     </div>
-    <h3 id="promo-card-title" class="text-[15px] font-semibold text-ds-ink pe-8 mb-1.5">
-      {{ t().isAr ? 'انتظروا الأبلكيشن قريباً' : 'Our mobile app is coming soon' }}
+    <h3 id="promo-card-title" class="text-[15px] font-bold text-[#0E1F26] pe-8 mb-1.5">
+      {{ t().isAr ? 'تطبيق الهاتف قريباً' : 'Mobile App Coming Soon' }}
     </h3>
-    <p class="text-[13px] leading-[1.65] text-ds-ink-2">
+    <p class="text-[13px] leading-[1.65] text-slate-600">
       {{ t().isAr
-        ? 'نجهّز تطبيق MediQueue لنظامي iOS وAndroid. التسجيل المسبق لم يبدأ بعد، وسنعلن الإطلاق هنا.'
-        : 'We are preparing the MediQueue app for iOS and Android. Pre-registration has not opened yet; we will announce the launch here.' }}
+        ? 'نجهّز تطبيق MediQueue لنظامي iOS وAndroid. يمكنك حالياً استخدام بوابة المريض من المتصفح بسهولة.'
+        : 'We are preparing the MediQueue app for iOS and Android. You can use the web portal right now.' }}
     </p>
   </div>
   }
@@ -37,8 +37,19 @@
   <button #iconBtn type="button" (click)="toggleCard()"
     aria-haspopup="dialog"
     [attr.aria-expanded]="cardOpen()"
-    [attr.aria-label]="t().isAr ? 'انتظروا الأبلكيشن قريباً' : 'Our mobile app is coming soon'"
-    class="promo-ring relative text-ds-primary w-12 h-12 md:w-14 md:h-14 rounded-full bg-ds-primary hover:bg-ds-primary-hover shadow-lp-dark-20-70 border border-white/15 flex items-center justify-center transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ds-canvas">
-    <lucide-icon name="smartphone" aria-hidden="true" class="w-5 h-5 md:w-6 md:h-6 text-white"></lucide-icon>
+    [attr.aria-label]="t().isAr ? 'تطبيق الهاتف قريباً' : 'Mobile app coming soon'"
+    class="group flex items-center gap-2 pl-3.5 pr-2 py-2 rounded-full bg-white hover:bg-slate-50 text-[#0E1F26] border border-slate-200/90 shadow-lg hover:shadow-xl transition-all min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2">
+    <span class="relative w-8 h-8 rounded-full bg-[#0E1F26] text-white flex items-center justify-center flex-shrink-0">
+      <lucide-icon name="smartphone" aria-hidden="true" class="w-4 h-4"></lucide-icon>
+      <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
+    </span>
+    <span class="text-start leading-tight whitespace-nowrap">
+      <span class="block text-[12px] font-bold text-[#0E1F26]">
+        {{ t().isAr ? 'التطبيق قريباً' : 'App Soon' }}
+      </span>
+      <span class="hidden sm:block text-[10px] font-medium text-amber-600">
+        iOS · Android
+      </span>
+    </span>
   </button>
 </div>

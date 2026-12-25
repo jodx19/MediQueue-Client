@@ -41,49 +41,49 @@ interface ChatMessage {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- Floating Trigger ("اسأل هنا" / "Ask Here") -->
-    <div class="fixed z-40 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
+    <!-- Floating Trigger ("اسأل هنا" / "Ask Here") on the RIGHT edge -->
+    <div class="fixed z-40 right-3 sm:right-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]">
       @if (!isOpen()) {
         <button #launcherBtn type="button" (click)="toggleOpen()"
           aria-haspopup="dialog"
           [attr.aria-expanded]="isOpen()"
           [attr.aria-label]="t().isAr ? 'اسأل هنا - افتح مساعد MediQueue الذكي' : 'Ask Here - Open MediQueue Assistant'"
-          class="group flex items-center gap-2.5 pl-4 pr-3.5 py-2.5 rounded-full bg-ds-primary hover:bg-ds-primary-hover active:bg-ds-primary-press text-white shadow-lp-dark-25-80 border border-white/15 transition-all min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ds-canvas">
-          <span class="relative w-7 h-7 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
-            <lucide-icon name="message-circle" class="w-4 h-4"></lucide-icon>
-            <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-300 border-2 border-ds-primary"></span>
+          class="group flex items-center gap-2.5 pl-4 pr-2.5 py-2 rounded-full bg-[#0E1F26] hover:bg-[#16303B] text-white shadow-xl border border-white/10 transition-all min-h-[50px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">
+          <span class="relative w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center flex-shrink-0">
+            <lucide-icon name="sparkles" class="w-4 h-4 text-white"></lucide-icon>
+            <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0E1F26]"></span>
           </span>
-          <span class="text-start leading-tight">
-            <span class="block text-[13px] font-semibold whitespace-nowrap">
+          <span class="text-start leading-tight whitespace-nowrap">
+            <span class="block text-[13px] font-bold text-white">
               {{ t().isAr ? 'اسأل هنا' : 'Ask Here' }}
             </span>
-            <span class="hidden sm:block text-[10px] text-white/85 whitespace-nowrap">
-              {{ t().isAr ? 'مساعد MediQueue الذكي' : 'MediQueue Smart Guide' }}
+            <span class="hidden sm:block text-[10px] text-teal-200 font-medium">
+              {{ t().isAr ? 'مساعد MediQueue الذكي' : 'AI Smart Assistant' }}
             </span>
           </span>
         </button>
       }
     </div>
 
-    <!-- Assistant Drawer Dialog -->
+    <!-- Assistant Drawer Dialog on the RIGHT edge -->
     @if (isOpen()) {
-      <div class="fixed z-50 left-3 sm:left-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] w-[min(calc(100vw-1.5rem),390px)]"
+      <div class="fixed z-50 right-3 sm:right-6 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))] w-[min(calc(100vw-1.5rem),390px)]"
         role="dialog" aria-modal="false" aria-labelledby="landing-chat-title" [attr.dir]="t().dir">
-        <div class="chat-panel-enter rounded-2xl bg-ds-surface border border-ds-line-strong shadow-lp-dark-25-80 overflow-hidden flex flex-col max-h-[min(78vh,580px)]">
+        <div class="chat-panel-enter rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[min(78vh,580px)]">
 
-          <!-- Dark Rail Brand Header -->
-          <div class="bg-ds-rail text-white px-4 py-3.5 border-b border-ds-rail-hover flex items-center justify-between gap-3">
+          <!-- Crisp Dark Navy Header -->
+          <div class="bg-[#0E1F26] text-white px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-ds-primary flex items-center justify-center flex-shrink-0">
+              <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center flex-shrink-0">
                 <lucide-icon name="sparkles" class="w-4 h-4 text-white"></lucide-icon>
               </div>
               <div class="min-w-0">
-                <h3 id="landing-chat-title" class="text-[14px] font-semibold text-white truncate">
-                  {{ t().isAr ? 'مساعد MediQueue — اسأل هنا' : 'MediQueue Smart Guide' }}
+                <h3 id="landing-chat-title" class="text-[14px] font-bold text-white truncate">
+                  {{ t().isAr ? 'مساعد MediQueue الذكي' : 'MediQueue Smart Guide' }}
                 </h3>
-                <p class="text-[11px] text-ds-rail-ink flex items-center gap-1.5">
+                <p class="text-[11px] text-teal-200 flex items-center gap-1.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>{{ t().isAr ? 'إرشاد فوري للعيادات والمرضى' : 'Instant guide for clinics & patients' }}</span>
+                  <span>{{ t().isAr ? 'مدعوم بالذكاء الاصطناعي — اسأل أي سؤال' : 'AI-powered — ask anything' }}</span>
                 </p>
               </div>
             </div>
@@ -92,54 +92,32 @@ interface ChatMessage {
               <button type="button" (click)="resetConversation()"
                 [attr.aria-label]="t().isAr ? 'محادثة جديدة' : 'Reset conversation'"
                 [title]="t().isAr ? 'محادثة جديدة' : 'New chat'"
-                class="w-9 h-9 rounded-lg text-ds-rail-ink hover:text-white hover:bg-ds-rail-hover flex items-center justify-center transition-colors">
+                class="w-9 h-9 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors">
                 <lucide-icon name="rotate-ccw" class="w-4 h-4"></lucide-icon>
               </button>
               <button type="button" (click)="closeDialog()"
                 [attr.aria-label]="t().isAr ? 'إغلاق المساعد' : 'Close assistant'"
-                class="w-9 h-9 rounded-lg text-ds-rail-ink hover:text-white hover:bg-ds-rail-hover flex items-center justify-center transition-colors">
+                class="w-9 h-9 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors">
                 <lucide-icon name="x" class="w-4 h-4"></lucide-icon>
               </button>
             </div>
           </div>
 
-          <!-- Audience Selector Bar -->
-          <div class="px-3 py-2 bg-ds-canvas border-b border-ds-line flex items-center gap-1.5">
-            @for (tab of audienceTabs(); track tab.id) {
-              <button type="button" (click)="audience.set(tab.id)"
-                [class]="'flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap ' +
-                  (audience() === tab.id
-                    ? 'bg-ds-primary text-white'
-                    : 'bg-ds-surface text-ds-ink-2 border border-ds-line hover:text-ds-ink')">
-                {{ tab.label }}
-              </button>
-            }
-          </div>
-
-          <!-- Messages Feed -->
-          <div #messagesContainer class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-ds-canvas min-h-[220px]">
+          <!-- Messages Feed: clean calm chat (Question → Answer) -->
+          <div #messagesContainer class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] min-h-[260px]">
             @for (msg of displayedMessages(); track msg.id) {
               <div [class]="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
                 <div [class]="msg.sender === 'user'
-                  ? 'max-w-[85%] rounded-2xl rounded-ee-sm px-3.5 py-2.5 bg-ds-primary text-white text-[13px] leading-relaxed'
-                  : 'max-w-[92%] rounded-2xl rounded-ss-sm px-3.5 py-3 bg-ds-surface border border-ds-line text-ds-ink text-[13px] leading-relaxed shadow-xs space-y-2.5'">
-
-                  @if (msg.badge && msg.sender === 'assistant') {
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ds-primary-tint text-ds-primary text-[10px] font-semibold">
-                      {{ msg.badge }}
-                    </span>
-                  }
+                  ? 'max-w-[82%] rounded-2xl rounded-ee-sm px-3.5 py-2.5 bg-teal-700 text-white text-[13px] leading-relaxed'
+                  : 'max-w-[88%] rounded-2xl rounded-ss-sm px-3.5 py-2.5 bg-white border border-slate-200 text-[#0E1F26] text-[13px] leading-relaxed'">
 
                   <p class="whitespace-pre-line">{{ msg.text }}</p>
 
-                  @if (msg.actions?.length && msg.sender === 'assistant') {
-                    <div class="flex flex-wrap gap-1.5 pt-1">
-                      @for (act of msg.actions; track act.label) {
+                  @if (msg.id > 0 && msg.actions?.length && msg.sender === 'assistant') {
+                    <div class="flex flex-wrap gap-2 pt-2 mt-2 border-t border-slate-100">
+                      @for (act of msg.actions!.slice(0, 2); track act.label) {
                         <button type="button" (click)="triggerAction(act)"
-                          [class]="'px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors inline-flex items-center gap-1 ' +
-                            (act.primary
-                              ? 'bg-ds-primary hover:bg-ds-primary-hover text-white'
-                              : 'bg-ds-canvas hover:bg-ds-sunken text-ds-ink border border-ds-line-strong')">
+                          class="text-[11px] font-semibold text-teal-700 hover:text-teal-900 hover:underline inline-flex items-center gap-1 transition-colors">
                           <span>{{ act.label }}</span>
                           <lucide-icon [name]="t().isAr ? 'arrow-left' : 'arrow-right'" class="w-3 h-3"></lucide-icon>
                         </button>
@@ -152,33 +130,35 @@ interface ChatMessage {
 
             @if (isThinking()) {
               <div class="flex justify-start">
-                <div class="rounded-2xl px-3.5 py-2.5 bg-ds-surface border border-ds-line text-ds-ink-3 text-xs flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-ds-primary animate-pulse"></span>
-                  <span>{{ t().isAr ? 'جاري تجهيز الإجابة...' : 'Preparing answer...' }}</span>
+                <div class="rounded-2xl rounded-ss-sm px-3.5 py-2.5 bg-white border border-slate-200 text-slate-500 text-xs flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse"></span>
+                  <span>{{ t().isAr ? 'جاري الرد...' : 'Thinking...' }}</span>
                 </div>
               </div>
             }
           </div>
 
-          <!-- Quick Suggestions Strip -->
-          <div class="px-3 py-2 bg-ds-surface border-t border-ds-line flex gap-1.5 overflow-x-auto">
-            @for (s of suggestions(); track s.id) {
-              <button type="button" (click)="askQuestion(s.query)"
-                class="px-2.5 py-1 rounded-full bg-ds-canvas hover:bg-ds-primary-tint border border-ds-line hover:border-ds-primary/30 text-[11px] font-medium text-ds-ink-2 hover:text-ds-primary transition-colors whitespace-nowrap flex-shrink-0">
-                {{ s.label }}
-              </button>
-            }
-          </div>
+          <!-- Show minimal starter prompts ONLY before the first question -->
+          @if (messages().length === 0) {
+            <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+              @for (s of suggestions().slice(0, 3); track s.id) {
+                <button type="button" (click)="askQuestion(s.query)"
+                  class="px-2.5 py-1 rounded-full bg-slate-50 hover:bg-teal-50 border border-slate-200 text-[11px] text-slate-600 hover:text-teal-800 transition-colors whitespace-nowrap flex-shrink-0">
+                  {{ s.label }}
+                </button>
+              }
+            </div>
+          }
 
           <!-- Input Composer -->
-          <form (submit)="submitPrompt($event)" class="p-2.5 bg-ds-surface border-t border-ds-line flex items-center gap-2">
+          <form (submit)="submitPrompt($event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
             <input #promptInput type="text"
               [ngModel]="draft()" (ngModelChange)="draft.set($event)" name="assistantPrompt"
-              [placeholder]="t().isAr ? 'اكتب سؤالك هنا (مثلاً: الباقات، حجز موعد...)' : 'Ask anything about MediQueue...'"
-              class="flex-1 bg-ds-canvas border border-ds-line-strong rounded-xl px-3.5 py-2 text-[13px] text-ds-ink placeholder:text-ds-ink-3 focus:outline-none focus:border-ds-primary min-h-[42px]">
+              [placeholder]="t().isAr ? 'اكتب سؤالك هنا...' : 'Ask anything about MediQueue...'"
+              class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-[13px] text-[#0E1F26] placeholder:text-slate-400 focus:outline-none focus:border-teal-600 focus:bg-white min-h-[42px]">
             <button type="submit" [disabled]="!draft().trim() || isThinking()"
               [attr.aria-label]="t().isAr ? 'إرسال السؤال' : 'Send question'"
-              class="w-[42px] h-[42px] rounded-xl bg-ds-primary hover:bg-ds-primary-hover disabled:opacity-45 text-white flex items-center justify-center flex-shrink-0 transition-colors">
+              class="w-[42px] h-[42px] rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-45 text-white flex items-center justify-center flex-shrink-0 transition-colors">
               <lucide-icon name="send" class="w-4 h-4"></lucide-icon>
             </button>
           </form>
@@ -313,22 +293,12 @@ export class LandingChatbotComponent {
       ? {
           id: 0,
           sender: 'assistant',
-          badge: 'مساعد MediQueue',
-          text: 'أهلاً بك! اسأل هنا عن تسجيل العيادات والتجربة المجانية 14 يوماً، الباقات، حجز المواعيد، أو بوابة المريض.',
-          actions: [
-            { label: 'سجّل عيادتك (14 يوم مجاناً)', route: '/register-clinic', primary: true },
-            { label: 'احجز موعداً', route: '/book' },
-          ],
+          text: 'أهلاً بك! اكتب سؤالك عن MediQueue وسأجيبك فوراً.',
         }
       : {
           id: 0,
           sender: 'assistant',
-          badge: 'MediQueue Guide',
-          text: 'Welcome! Ask here about clinic onboarding, the 14-day free trial, plans, appointment booking, or the Patient Portal.',
-          actions: [
-            { label: 'Start 14-Day Clinic Trial', route: '/register-clinic', primary: true },
-            { label: 'Book a Visit', route: '/book' },
-          ],
+          text: 'Hi! Ask me anything about MediQueue.',
         };
   }
 

@@ -23,16 +23,14 @@ export const OPEN_APP_CARD_EVENT = 'mediqueue:open-app-card';
   templateUrl: './app-promo.component.html',
   styles: [
     ':host { display: contents; }',
-    /* Gentle continuous float + pulse ring (transform/opacity only), respecting reduced motion. */
+    /* Gentle continuous float (transform/opacity only), respecting reduced motion. */
     '@media (prefers-reduced-motion: no-preference) {' +
       ' .promo-pop { animation: promo-pop 220ms ease-out, promo-float 3.4s ease-in-out 220ms infinite; }' +
       ' .promo-card-pop { animation: promo-card-pop 160ms ease-out; }' +
-      ' .promo-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid currentColor; opacity: 0; animation: promo-ring 2.6s ease-out infinite; pointer-events: none; }' +
       ' }',
     '@keyframes promo-pop { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }',
-    '@keyframes promo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }',
+    '@keyframes promo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }',
     '@keyframes promo-card-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }',
-    '@keyframes promo-ring { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.65); } }',
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
